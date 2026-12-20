@@ -594,9 +594,9 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 6. CONTACT                                                -->
+    <!-- 6. CONTACT (Includes Policies & Terms)                    -->
     <!-- ========================================================= -->
-    <section id="view-contact" class="page-view" aria-label="Contact">
+    <section id="view-contact" class="page-view" aria-label="Contact and Policies">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
         <div class="neu-card p-8 sm:p-12">
@@ -635,42 +635,36 @@
           </form>
         </div>
 
-      </div>
-    </section>
+        <!-- POLICIES & TERMS (Merged into Contact) -->
+        <div id="contact-policies" class="space-y-6">
+          <div class="neu-card p-8 sm:p-12 prose-measure space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Policies &amp; terms</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Publish confirmed privacy, terms, refund/cancellation and data-retention notices before opening paid enrolment.
+            </p>
+          </div>
 
-    <!-- ========================================================= -->
-    <!-- 7. POLICIES                                               -->
-    <!-- ========================================================= -->
-    <section id="view-policies" class="page-view" aria-label="Policies">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-6">
+          <div class="neu-card p-8 space-y-2 prose-measure">
+            <h3 class="font-serif text-2xl text-clarte-ink">Educational disclaimer</h3>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Acadicia Attention Programme is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic, professional or personal outcome.
+            </p>
+          </div>
 
-        <div class="neu-card p-8 sm:p-12 prose-measure space-y-3">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
-          <h1 class="font-serif text-4xl font-normal text-clarte-ink">Policies &amp; terms</h1>
-          <p class="text-sm text-clarte-muted leading-relaxed">
-            Publish confirmed privacy, terms, refund/cancellation and data-retention notices before opening paid enrolment.
-          </p>
-        </div>
+          <div class="neu-card p-8 space-y-2 prose-measure">
+            <h3 class="font-serif text-2xl text-clarte-ink">Privacy &amp; participant records</h3>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Collect only information needed for enrolment, delivery and support. Explain clearly what reflections are collected, who can access them, and how retention and deletion work.
+            </p>
+          </div>
 
-        <div class="neu-card p-8 space-y-2 prose-measure">
-          <h2 class="font-serif text-2xl text-clarte-ink">Educational disclaimer</h2>
-          <p class="text-sm text-clarte-muted leading-relaxed">
-            Acadicia Attention Programme is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic, professional or personal outcome.
-          </p>
-        </div>
-
-        <div class="neu-card p-8 space-y-2 prose-measure">
-          <h2 class="font-serif text-2xl text-clarte-ink">Privacy &amp; participant records</h2>
-          <p class="text-sm text-clarte-muted leading-relaxed">
-            Collect only information needed for enrolment, delivery and support. Explain clearly what reflections are collected, who can access them, and how retention and deletion work.
-          </p>
-        </div>
-
-        <div class="neu-card p-8 space-y-2 prose-measure">
-          <h2 class="font-serif text-2xl text-clarte-ink">Enrolment, access &amp; refunds</h2>
-          <p class="text-sm text-clarte-muted leading-relaxed">
-            Confirm NGN/USD pricing, checkout provider, cohort start date, weekly release schedule, access duration and refund/cancellation terms prior to launch.
-          </p>
+          <div class="neu-card p-8 space-y-2 prose-measure">
+            <h3 class="font-serif text-2xl text-clarte-ink">Enrolment, access &amp; refunds</h3>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Confirm NGN/USD pricing, checkout provider, cohort start date, weekly release schedule, access duration and refund/cancellation terms prior to launch.
+            </p>
+          </div>
         </div>
 
       </div>
@@ -678,42 +672,16 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="px-4 sm:px-6 pb-8">
-    <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-xs text-clarte-muted">
-      <div class="prose-measure">
-        <p class="font-serif text-lg tracking-[0.2em] uppercase text-clarte-ink">ACADICIA</p>
-        <p class="mt-1">An independent education brand focused on personal capability development across attention and concentration, learning and intellectual capability, and self-regulation and consistency.</p>
-      </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <button type="button" onclick="navigate('home')" class="neu-btn px-4 py-2">Home</button>
-        <button type="button" onclick="navigate('about')" class="neu-btn px-4 py-2">About</button>
-        <button type="button" onclick="navigate('our-work')" class="neu-btn px-4 py-2">Our Work</button>
-        <button type="button" onclick="navigate('programmes')" class="neu-btn px-4 py-2">Programmes</button>
-        <button type="button" onclick="navigate('contact')" class="neu-btn px-4 py-2">Contact</button>
-        <button type="button" onclick="navigate('policies')" class="neu-btn px-4 py-2">Policies</button>
-      </div>
-    </div>
-  </footer>
-
   <!-- FIXED BOTTOM FLOATING NEUMORPHIC PILL NAVIGATION DOCK -->
   <header class="fixed bottom-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-5xl mx-auto neu-dock px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 pointer-events-auto">
-      <button type="button" onclick="navigate('home')" class="font-serif text-base sm:text-2xl tracking-[0.18em] sm:tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity shrink-0">
-        ACADICIA
-      </button>
-
+    <div class="max-w-fit mx-auto neu-dock px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-center pointer-events-auto">
       <nav class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.15em] uppercase font-medium overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors whitespace-nowrap">Home</button>
-        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">About</button>
-        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Our Work</button>
-        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Programmes</button>
-        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Contact</button>
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors whitespace-nowrap">Home</button>
+        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">About</button>
+        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Our Work</button>
+        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Programmes</button>
+        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Contact</button>
       </nav>
-
-      <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em] uppercase font-medium whitespace-nowrap shrink-0">
-        Attention Programme
-      </button>
     </div>
   </header>
 
