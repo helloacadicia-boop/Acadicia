@@ -218,6 +218,35 @@
       background: var(--accent-bronze);
     }
 
+    /* Scroll-aware Micro-chevron */
+    .scroll-chevron {
+      position: fixed;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      width: 28px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: rgba(45, 44, 42, 0.46);
+      transition: opacity 0.26s ease, transform 0.26s ease, background-color 0.26s ease, color 0.26s ease;
+    }
+    .scroll-chevron.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .scroll-chevron.on-dark {
+      color: rgba(251, 250, 247, 0.65);
+      background: rgba(45, 44, 42, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
     /* Expandable Grouped Row */
     .neu-row {
       background: var(--surface-canvas);
@@ -751,6 +780,13 @@
 
   </main>
 
+  <!-- SCROLL-AWARE MICRO-CHEVRON -->
+  <div id="scroll-chevron" class="scroll-chevron" aria-hidden="true">
+    <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1.5 1.5L7 6.5L12.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+
   <!-- FIXED BOTTOM PAGINATION DOTS -->
   <div id="deck-dots" class="fixed bottom-5 inset-x-0 z-50 flex items-center justify-center gap-2 pointer-events-auto" role="tablist" aria-label="Page indicators">
     <button type="button" class="deck-dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Home" onclick="goToSlide(0)"></button>
@@ -765,6 +801,7 @@
     const viewport = document.getElementById('deck-viewport');
     const track = document.getElementById('deck-track');
     const detailView = document.getElementById('view-programme-detail');
+    const scrollChevron = document.getElementById('scroll-chevron');
 
     let currentSlide = 0;
     let isDragging = false;
@@ -781,6 +818,26 @@
       });
     }
 
+    function updateScrollChevron() {
+      if (!scrollChevron) return;
+      const isDetail = detailView.classList.contains('active');
+      const slide = isDetail ? detailView : track.children[currentSlide];
+      const scrolled = window.scrollY > 24;
+      const hasOverflow = slide
+        ? slide.getBoundingClientRect().height > window.innerHeight + 60 ||
+          document.documentElement.scrollHeight > window.innerHeight + 60
+        : false;
+
+      const show = Boolean(hasOverflow && !scrolled && (isDetail || currentSlide > 0));
+      scrollChevron.classList.toggle('visible', show);
+
+      const firstDark = slide && slide.querySelector('.neu-card-graphite');
+      const overDark = firstDark
+        ? firstDark.getBoundingClientRect().bottom > window.innerHeight - 64
+        : false;
+      scrollChevron.classList.toggle('on-dark', Boolean(show && overDark));
+    }
+
     function goToSlide(index) {
       currentSlide = Math.max(0, Math.min(SLIDE_NAMES.length - 1, index));
       detailView.classList.remove('active');
@@ -789,6 +846,7 @@
       track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
       syncChrome(currentSlide);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateScrollChevron);
     }
 
     function openProgrammeDetail() {
@@ -796,6 +854,7 @@
       detailView.classList.add('active');
       syncChrome(3);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(updateScrollChevron);
     }
 
     function closeProgrammeDetail() {
@@ -861,16 +920,20 @@
       }
 
       track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+      updateScrollChevron();
     }
 
     window.addEventListener('pointerup', finishDrag);
     window.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('scroll', updateScrollChevron, { passive: true });
+    window.addEventListener('resize', updateScrollChevron);
 
     function toggleAcc(button) {
       const item = button.closest('.acc-item');
       const isOpen = item.dataset.open === 'true';
       item.dataset.open = String(!isOpen);
       button.setAttribute('aria-expanded', String(!isOpen));
+      requestAnimationFrame(updateScrollChevron);
     }
 
     function handleContactSubmit(event) {
@@ -880,6 +943,8 @@
       status.classList.remove('hidden');
       event.target.reset();
     }
+
+    updateScrollChevron();
   </script>
 </body>
 </html>
