@@ -5,848 +5,447 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clarté — Educational Programmes for Human Capabilities</title>
   <meta name="description" content="Clarté is an independent educational brand creating carefully designed programmes to help people understand and deliberately develop important human capabilities." />
+
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clarte: {
+              light: '#fbfaf7',
+              canvas: '#e4e0d7',
+              dark: '#b6b2a8',
+              muted: '#7e7b76',
+              ink: '#3a3836',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
     :root {
-      --bg: #E2E5E2;
-      --bg-subtle: #DBE0DB;
-      --ink: #1F2623;
-      --muted: #535E59;
-      --accent: #2B453F;
-      --accent-hover: #213732;
-      --placeholder: #7A5C32;
-      --hairline: rgba(31, 38, 35, 0.11);
-      --light-shadow: rgba(255, 255, 255, 0.78);
-      --dark-shadow: rgba(168, 176, 170, 0.62);
-      --bevel-light: rgba(255, 255, 255, 0.65);
-      --bevel-dark: rgba(155, 163, 157, 0.35);
-      --font-serif: 'Lora', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+      --light: #fbfaf7;
+      --canvas: #e4e0d7;
+      --dark: #b6b2a8;
+      --muted: #7e7b76;
+      --ink: #3a3836;
+      --placeholder: #7a5c32;
     }
 
     html {
       scroll-behavior: smooth;
-      background: var(--bg);
+      background-color: var(--canvas);
       color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background-color: var(--bg);
+      background-color: var(--canvas);
+      overflow-x: hidden;
+    }
+
+    /* Raised Neumorphic Surface */
+    .neu-card {
+      background: var(--canvas);
+      border-radius: 26px;
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+    }
+
+    /* Subtle Raised Pill / Button */
+    .neu-btn {
+      background: var(--canvas);
       color: var(--ink);
-      line-height: 1.72;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      border-radius: 999px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.2s ease, transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .neu-btn:hover {
+      transform: translateY(-1px);
+    }
+    .neu-btn:active {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      transform: translateY(0);
     }
 
-    /* Subtle matte anodized stone grain */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.026;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Active Dark CTA / Active Pill */
+    .neu-btn-dark,
+    .neu-btn.active {
+      background: var(--ink);
+      color: var(--light);
+      border-radius: 999px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .neu-btn-dark:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .neu-btn-dark:active {
+      transform: translateY(0);
+      opacity: 0.86;
     }
 
-    .site-wrapper {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+    /* Pressed / Inset Surface */
+    .neu-inset {
+      background: var(--canvas);
+      border-radius: 20px;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
     }
 
-    /* Typography */
-    h1, h2, h3, .serif {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      letter-spacing: -0.015em;
+    /* Floating Navigation Pill */
+    .neu-nav {
+      background: var(--canvas);
+      border-radius: 999px;
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+    }
+
+    /* Expandable Neumorphic Accordion Row */
+    .neu-row {
+      background: var(--canvas);
+      border-radius: 20px;
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.25s ease;
+    }
+    .neu-row.open {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 520px;
+    }
+    .accordion-caret {
+      transition: transform 0.24s ease;
+      display: inline-block;
+    }
+    .accordion-item.open .accordion-caret {
+      transform: rotate(180deg);
+    }
+
+    /* Inset Neumorphic Form Controls */
+    .neu-input {
+      width: 100%;
+      background: var(--canvas);
       color: var(--ink);
-      margin: 0;
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.925rem;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease;
     }
-
-    h1 {
-      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
-      line-height: 1.18;
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      line-height: 1.28;
-    }
-
-    h3 {
-      font-size: 1.2rem;
-      line-height: 1.35;
-    }
-
-    p {
-      margin: 0 0 1.25rem 0;
-      color: var(--ink);
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .muted {
+    .neu-input::placeholder {
       color: var(--muted);
     }
+    .neu-input:focus {
+      outline: none;
+      border-color: var(--dark);
+    }
 
-    .eyebrow {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
+    .prose-measure {
+      max-width: 60ch;
+    }
+
+    /* View switching */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .page-view.active {
       display: block;
+      opacity: 1;
+    }
+
+    /* Mobile bottom navigation active pill */
+    .bnav-btn {
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .bnav-btn.active {
+      background: var(--ink);
+      color: var(--light);
     }
 
     .placeholder-note {
       color: var(--placeholder);
-      font-size: 0.88em;
       font-style: italic;
     }
 
-    /* Whisper Soft UI (3D Neumorphism) — STRICTLY for interactive controls */
-    .neu-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-top-color: var(--bevel-light);
-      border-left-color: var(--bevel-light);
-      border-right-color: var(--bevel-dark);
-      border-bottom-color: var(--bevel-dark);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      padding: 0.78rem 1.45rem;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      box-shadow:
-        -3px -3px 7px var(--light-shadow),
-        3px 3px 8px var(--dark-shadow);
-      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .neu-btn:hover {
-      box-shadow:
-        -4px -4px 9px var(--light-shadow),
-        4px 4px 10px var(--dark-shadow);
-      transform: translateY(-1px);
-    }
-
-    .neu-btn:active {
-      transform: translateY(0);
-      box-shadow:
-        inset 2px 2px 5px var(--dark-shadow),
-        inset -2px -2px 5px var(--light-shadow);
-    }
-
-    .neu-btn-primary {
-      background: var(--accent);
-      color: #F4F6F4;
-      border-top-color: rgba(255, 255, 255, 0.22);
-      border-left-color: rgba(255, 255, 255, 0.16);
-      border-right-color: rgba(0, 0, 0, 0.28);
-      border-bottom-color: rgba(0, 0, 0, 0.34);
-      box-shadow:
-        -3px -3px 8px var(--light-shadow),
-        4px 4px 10px rgba(31, 38, 35, 0.28);
-    }
-
-    .neu-btn-primary:hover {
-      background: var(--accent-hover);
-      box-shadow:
-        -4px -4px 10px var(--light-shadow),
-        5px 5px 12px rgba(31, 38, 35, 0.32);
-    }
-
-    .neu-btn-primary:active {
-      box-shadow:
-        inset 2px 2px 6px rgba(0, 0, 0, 0.35),
-        inset -1px -1px 4px rgba(255, 255, 255, 0.1);
-    }
-
-    .text-link {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--accent);
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: rgba(43, 69, 63, 0.35);
-      transition: text-decoration-color 0.18s ease, color 0.18s ease;
-    }
-
-    .text-link:hover {
-      color: var(--accent-hover);
-      text-decoration-color: var(--accent);
-    }
-
-    /* Header & 4-Tab Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(226, 229, 226, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.05rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand-mark {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.25rem 0;
-    }
-
-    nav.desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .nav-key {
-      appearance: none;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.18s ease;
-    }
-
-    .nav-key:hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .nav-key.active {
-      color: var(--ink);
-      background: var(--bg);
-      border-top-color: var(--bevel-dark);
-      border-left-color: var(--bevel-dark);
-      border-right-color: var(--bevel-light);
-      border-bottom-color: var(--bevel-light);
-      box-shadow:
-        inset 2px 2px 4px rgba(168, 176, 170, 0.58),
-        inset -2px -2px 4px rgba(255, 255, 255, 0.78);
-    }
-
-    .nav-led {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: transparent;
-      transition: background 0.18s ease;
-    }
-
-    .nav-key.active .nav-led {
-      background: var(--accent);
-      box-shadow: 0 0 4px rgba(43, 69, 63, 0.55);
-    }
-
-    .header-cta {
-      padding: 0.55rem 1.05rem;
-      font-size: 0.8rem;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      padding: 0.48rem 0.8rem;
-      font-size: 0.8rem;
-    }
-
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--hairline);
-      padding: 1rem 1.5rem 1.25rem;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .mobile-nav.open {
-      display: flex;
-    }
-
-    @media (max-width: 720px) {
-      nav.desktop-nav, .header-cta {
-        display: none;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
+    @media (max-width: 1023px) {
+      body {
+        padding-bottom: 96px;
       }
     }
 
-    /* Main Calm Single Column */
-    main {
-      flex: 1;
-      width: 100%;
-    }
-
-    .view {
-      display: none;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 6rem;
-      animation: fadeIn 0.28s ease;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section {
-      padding-top: 3.5rem;
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .hero {
-      padding: 2rem 0 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-      margin-top: 2.25rem;
-    }
-
-    /* Flat editorial lists */
-    .clean-list {
-      list-style: none;
-      padding: 0;
-      margin: 1.5rem 0 0;
-    }
-
-    .clean-list li {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .clean-list li:last-child {
-      border-bottom: none;
-    }
-
-    .list-label {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-
-    .list-desc {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    /* Progressive Disclosure Accordions */
-    .accordion-group {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .acc-item {
-      border-radius: 12px;
-      background: var(--bg);
-    }
-
-    .acc-trigger {
-      width: 100%;
-      text-align: left;
-      appearance: none;
-      background: var(--bg);
-      border: 1px solid transparent;
-      border-top-color: var(--bevel-light);
-      border-left-color: var(--bevel-light);
-      border-right-color: var(--bevel-dark);
-      border-bottom-color: var(--bevel-dark);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      font-family: var(--font-sans);
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--ink);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow:
-        -3px -3px 6px var(--light-shadow),
-        3px 3px 7px var(--dark-shadow);
-      transition: box-shadow 0.18s ease, color 0.18s ease;
-    }
-
-    .acc-trigger:hover {
-      color: var(--accent);
-    }
-
-    .acc-trigger[aria-expanded="true"] {
-      border-top-color: var(--bevel-dark);
-      border-left-color: var(--bevel-dark);
-      border-right-color: var(--bevel-light);
-      border-bottom-color: var(--bevel-light);
-      box-shadow:
-        inset 2px 2px 5px var(--dark-shadow),
-        inset -2px -2px 5px var(--light-shadow);
-    }
-
-    .acc-icon {
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--muted);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .acc-trigger[aria-expanded="true"] .acc-icon {
-      transform: rotate(45deg);
-      color: var(--accent);
-    }
-
-    .acc-panel {
-      display: none;
-      padding: 1.15rem 1.25rem 0.5rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .acc-panel.open {
-      display: block;
-    }
-
-    /* Flat Comparison / Spec Table */
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1.5rem;
-      font-size: 0.93rem;
-    }
-
-    .spec-table th,
-    .spec-table td {
-      text-align: left;
-      padding: 0.9rem 0.75rem 0.9rem 0;
-      border-bottom: 1px solid var(--hairline);
-      vertical-align: top;
-    }
-
-    .spec-table th {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-bottom: 0.75rem;
-    }
-
-    .spec-table td {
-      color: var(--ink);
-    }
-
-    /* Programme Listing (flat editorial with interactive action only) */
-    .programme-entry {
-      padding: 2rem 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-top: 1.75rem;
-    }
-
-    .programme-meta {
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
-    }
-
-    .programme-details-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin: 1.25rem 0 1.6rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Recessed Form Inputs (Whisper Soft UI) */
-    .form-field {
-      margin-bottom: 1.35rem;
-    }
-
-    .form-field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .neu-input {
-      width: 100%;
-      appearance: none;
-      background: var(--bg);
-      border: 1px solid transparent;
-      border-top-color: var(--bevel-dark);
-      border-left-color: var(--bevel-dark);
-      border-right-color: var(--bevel-light);
-      border-bottom-color: var(--bevel-light);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      color: var(--ink);
-      box-shadow:
-        inset 2px 2px 5px rgba(168, 176, 170, 0.55),
-        inset -2px -2px 5px rgba(255, 255, 255, 0.78);
-      transition: box-shadow 0.18s ease;
-    }
-
-    .neu-input:focus {
-      outline: none;
-      box-shadow:
-        inset 3px 3px 6px rgba(155, 163, 157, 0.68),
-        inset -2px -2px 5px rgba(255, 255, 255, 0.88),
-        0 0 0 2px rgba(43, 69, 63, 0.22);
-    }
-
-    textarea.neu-input {
-      min-height: 130px;
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    .form-status {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: var(--accent);
-      display: none;
-    }
-
-    .form-status.show {
-      display: block;
-    }
-
-    /* Breadcrumb back link */
-    .back-link {
-      margin-bottom: 2rem;
-      display: inline-block;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--hairline);
-      padding: 3rem 1.5rem 3.5rem;
-      margin-top: 2rem;
-    }
-
-    .footer-inner {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .footer-brand {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.15rem;
-      margin: 1.35rem 0;
-      font-size: 0.86rem;
-    }
-
-    .footer-links button {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--muted);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: color 0.18s ease;
-    }
-
-    .footer-links button:hover {
-      color: var(--ink);
-    }
-
-    .footer-bottom {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
   </style>
 </head>
-<body>
-  <div class="site-wrapper">
-    <header>
-      <div class="header-inner">
-        <button class="brand-mark" onclick="navigate('home')" aria-label="Clarté Home">Clarté</button>
+<body class="bg-clarte-canvas text-clarte-ink min-h-screen flex flex-col">
 
-        <nav class="desktop-nav" aria-label="Primary">
-          <button class="nav-key active" data-view="home" onclick="navigate('home')">
-            <span class="nav-led"></span>Home
-          </button>
-          <button class="nav-key" data-view="about" onclick="navigate('about')">
-            <span class="nav-led"></span>About
-          </button>
-          <button class="nav-key" data-view="programmes" onclick="navigate('programmes')">
-            <span class="nav-led"></span>Programmes
-          </button>
-          <button class="nav-key" data-view="contact" onclick="navigate('contact')">
-            <span class="nav-led"></span>Contact
-          </button>
-        </nav>
+  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION (DESKTOP) -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+    <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between">
+      <a href="#home" onclick="navigateTo('home'); return false;" class="font-serif text-2xl tracking-[0.24em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
+        CLARTÉ
+      </a>
 
-        <button class="neu-btn neu-btn-primary header-cta" onclick="navigate('programmes')">
-          Explore Programmes
-        </button>
-
-        <button class="neu-btn mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false">
-          Menu
-        </button>
-      </div>
-
-      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
-        <button class="nav-key active" data-view="home" onclick="navigate('home')">
-          <span class="nav-led"></span>Home
-        </button>
-        <button class="nav-key" data-view="about" onclick="navigate('about')">
-          <span class="nav-led"></span>About
-        </button>
-        <button class="nav-key" data-view="programmes" onclick="navigate('programmes')">
-          <span class="nav-led"></span>Programmes
-        </button>
-        <button class="nav-key" data-view="contact" onclick="navigate('contact')">
-          <span class="nav-led"></span>Contact
-        </button>
+      <nav class="hidden lg:flex items-center gap-2 text-[11px] tracking-[0.16em] uppercase font-medium" aria-label="Main navigation">
+        <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Home</a>
+        <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">About</a>
+        <a href="#programmes" data-nav="programmes" onclick="navigateTo('programmes'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programmes</a>
+        <a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Contact</a>
       </nav>
-    </header>
 
-    <main>
-      <!-- VIEW 1: HOME -->
-      <section class="view active" id="view-home" aria-label="Home">
-        <div class="hero">
-          <span class="eyebrow">Clarté</span>
-          <h1>Develop the abilities that shape how you learn, think and move forward.</h1>
-          <p class="muted" style="margin-top: 1.5rem; font-size: 1.06rem;">
-            Clarté creates educational programmes that help people understand and deliberately develop important human capabilities. We bring clear explanations and structured learning experiences to subjects that influence how people learn, think and engage with the world.
-          </p>
-          <div class="hero-actions">
-            <button class="neu-btn neu-btn-primary" onclick="navigate('programmes')">Explore our programmes</button>
-            <button class="text-link" onclick="navigate('about')">Discover Clarté</button>
+      <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-5 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
+        Programmes
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- 1. HOME VIEW                                              -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="page-view active" aria-label="Home">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
+
+        <!-- HERO -->
+        <div class="neu-card p-8 sm:p-12 md:p-16">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">CLARTÉ</p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-6">
+              Develop the abilities that shape how you learn, think and move forward.
+            </h1>
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-9">
+              Clarté creates educational programmes that help people understand and deliberately develop important human capabilities. We bring clear explanations and structured learning experiences to subjects that influence how people learn, think and engage with the world.
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <button type="button" onclick="navigateTo('programmes')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
+                Explore our programmes
+              </button>
+              <button type="button" onclick="navigateTo('about')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Discover Clarté
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="section">
-          <span class="eyebrow">Why Clarté exists</span>
-          <h2>Important capabilities deserve clear, practical education.</h2>
-          <p style="margin-top: 1.15rem;">
-            Many of the abilities that influence how we learn, understand information and approach challenges are rarely examined in a clear or practical way. They are often treated as fixed traits, reduced to general advice or discussed without showing people how to work with them.
-          </p>
-          <p class="muted">
-            Clarté exists to make these subjects easier to understand and more deliberate to develop. We create programmes that connect useful knowledge with guided activities, reflection and practical application.
-          </p>
-        </div>
-
-        <div class="section">
-          <span class="eyebrow">What we work on</span>
-          <h2>Focused programmes across learning, thinking and capability development.</h2>
-          <p style="margin-top: 1.15rem;" class="muted">
-            Our programmes explore different capabilities involved in learning, thinking and personal development. Each programme focuses on a defined subject and gives participants a structured way to understand and work with it. Clarté begins with attention, and over time will develop additional programmes where a clear subject and coherent learning experience exist.
-          </p>
-        </div>
-
-        <div class="section">
-          <span class="eyebrow">Our approach</span>
-          <h2>Moving beyond information alone.</h2>
-          <p class="muted" style="margin-top: 1rem;">
-            Clarté programmes are designed to help participants understand an idea, examine how it appears in their own experience, practise relevant skills and reflect on what they learn.
-          </p>
-          <ul class="clean-list">
-            <li>
-              <span class="list-label">Understand</span>
-              <span class="list-desc">Build a clear understanding of the subject.</span>
-            </li>
-            <li>
-              <span class="list-label">Observe</span>
-              <span class="list-desc">Notice how it appears in everyday situations.</span>
-            </li>
-            <li>
-              <span class="list-label">Practise</span>
-              <span class="list-desc">Work through activities connected to a defined objective.</span>
-            </li>
-            <li>
-              <span class="list-label">Reflect</span>
-              <span class="list-desc">Examine what happened and what can be learned.</span>
-            </li>
-            <li>
-              <span class="list-label">Measure</span>
-              <span class="list-desc">Use appropriate indicators or personal records where meaningful, without treating them as more precise than they are.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <span class="eyebrow">Featured programme</span>
-          <h2>Clarté Attention Project</h2>
-          <p class="muted" style="margin-top: 1rem;">
-            A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
-          </p>
-          <div style="margin-top: 1.75rem;">
-            <button class="neu-btn" onclick="navigate('attention-project')">Explore the programme</button>
+        <!-- WHY CLARTÉ EXISTS -->
+        <div class="neu-card p-8 sm:p-12">
+          <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-5">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Why Clarté exists</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-tight">
+                Important capabilities deserve clear, practical education.
+              </h2>
+            </div>
+            <div class="md:col-span-7 space-y-4 prose-measure">
+              <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed">
+                Many of the abilities that influence how we learn, understand information and approach challenges are rarely examined in a clear or practical way. They are often treated as fixed traits, reduced to general advice or discussed without showing people how to work with them.
+              </p>
+              <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                Clarté exists to make these subjects easier to understand and more deliberate to develop. We create programmes that connect useful knowledge with guided activities, reflection and practical application.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div class="section">
-          <span class="eyebrow">Begin exploring</span>
-          <h2>Explore what Clarté is building.</h2>
-          <p class="muted" style="margin-top: 1rem;">
+        <!-- WHAT WE WORK ON -->
+        <div class="neu-card p-8 sm:p-11">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">What we work on</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">
+              Focused programmes across learning, thinking and capability development.
+            </h2>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Our programmes explore different capabilities involved in learning, thinking and personal development. Each programme focuses on a defined subject and gives participants a structured way to understand and work with it. Clarté begins with attention, and over time will develop additional programmes where a clear subject and coherent learning experience exist.
+            </p>
+          </div>
+        </div>
+
+        <!-- OUR APPROACH: 5-Stage Grid -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
+            <div>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Our approach</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Moving beyond information alone.</h2>
+            </div>
+            <button type="button" onclick="navigateTo('about')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
+              About our standards
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
+              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">01</span>
+              <div>
+                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Understand</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">Build a clear understanding of the subject.</p>
+              </div>
+            </div>
+            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
+              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">02</span>
+              <div>
+                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Observe</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">Notice how it appears in everyday situations.</p>
+              </div>
+            </div>
+            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
+              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">03</span>
+              <div>
+                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Practise</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">Work through activities connected to a defined objective.</p>
+              </div>
+            </div>
+            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
+              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">04</span>
+              <div>
+                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Reflect</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">Examine what happened and what can be learned.</p>
+              </div>
+            </div>
+            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px] sm:col-span-2 lg:col-span-2">
+              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">05</span>
+              <div class="prose-measure">
+                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Measure</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">Use appropriate indicators or personal records where meaningful, without treating them as more precise than they are.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED PROGRAMME -->
+        <div class="neu-card p-8 sm:p-11">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="prose-measure">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Featured programme</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Clarté Attention Project</h2>
+              <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('attention-project')" class="neu-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
+              Explore the programme
+            </button>
+          </div>
+        </div>
+
+        <!-- CLOSING CTA -->
+        <div class="neu-inset p-8 sm:p-12 text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-snug mb-2">
+            Explore what Clarté is building.
+          </p>
+          <p class="text-sm text-clarte-muted mb-6">
             Discover our educational approach and explore the programmes currently available.
           </p>
-          <div style="margin-top: 1.75rem;">
-            <button class="neu-btn neu-btn-primary" onclick="navigate('programmes')">View all programmes</button>
+          <button type="button" onclick="navigateTo('programmes')" class="neu-btn-dark px-7 py-3 text-sm font-medium">
+            View all programmes
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. ABOUT VIEW                                             -->
+    <!-- ========================================================= -->
+    <section id="view-about" class="page-view" aria-label="About Clarté">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
+
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">About Clarté</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight">
+              An independent home for deliberate capability development.
+            </h1>
+            <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed">
+              Clarté is an educational brand concerned with the development of the human capabilities that shape how people learn, think and engage with the world.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              We believe important capabilities deserve more than vague advice or information that is difficult to apply. They deserve to be understood clearly and approached through thoughtful education, deliberate practice and meaningful reflection.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Our programmes focus on specific subjects and are designed to help people move from understanding an idea to working with it in their own lives. We draw on relevant research and established knowledge while keeping explanations accessible and expectations realistic.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Clarté is being developed as a home for educational programmes across different areas of human capability. We begin with attention, but our wider interest is in helping people understand and develop the abilities that support learning, thinking and purposeful action.
+            </p>
           </div>
         </div>
-      </section>
 
-      <!-- VIEW 2: ABOUT -->
-      <section class="view" id="view-about" aria-label="About Clarté">
-        <span class="eyebrow">About Clarté</span>
-        <h1>An independent home for deliberate capability development.</h1>
-        <p style="margin-top: 1.5rem;">
-          Clarté is an educational brand concerned with the development of the human capabilities that shape how people learn, think and engage with the world.
-        </p>
-        <p class="muted">
-          We believe important capabilities deserve more than vague advice or information that is difficult to apply. They deserve to be understood clearly and approached through thoughtful education, deliberate practice and meaningful reflection.
-        </p>
-        <p class="muted">
-          Our programmes focus on specific subjects and are designed to help people move from understanding an idea to working with it in their own lives. We draw on relevant research and established knowledge while keeping explanations accessible and expectations realistic.
-        </p>
-        <p class="muted">
-          Clarté is being developed as a home for educational programmes across different areas of human capability. We begin with attention, but our wider interest is in helping people understand and develop the abilities that support learning, thinking and purposeful action.
-        </p>
+        <!-- Brand Principles -->
+        <div class="space-y-5">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">What guides our work</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Brand principles</h2>
+          </div>
 
-        <div class="section">
-          <span class="eyebrow">What guides our work</span>
-          <h2>Brand principles</h2>
-          <ul class="clean-list">
-            <li>
-              <span class="list-label">Clarity</span>
-              <span class="list-desc">Explain ideas in language people can understand without making the subject simplistic.</span>
-            </li>
-            <li>
-              <span class="list-label">Intellectual honesty</span>
-              <span class="list-desc">Distinguish established evidence, reasonable interpretation and uncertainty.</span>
-            </li>
-            <li>
-              <span class="list-label">Substance</span>
-              <span class="list-desc">Prioritise useful understanding and meaningful practice over impressive presentation.</span>
-            </li>
-            <li>
-              <span class="list-label">Deliberate development</span>
-              <span class="list-desc">Connect what people learn with activities that help them apply and examine it.</span>
-            </li>
-            <li>
-              <span class="list-label">Respect for the learner</span>
-              <span class="list-desc">Create experiences that are structured, accessible and free from unnecessary pressure.</span>
-            </li>
-            <li>
-              <span class="list-label">Consistency</span>
-              <span class="list-desc">Maintain a recognisable standard across every programme and public-facing experience.</span>
-            </li>
-          </ul>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Clarity</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Explain ideas in language people can understand without making the subject simplistic.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Intellectual honesty</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Distinguish established evidence, reasonable interpretation and uncertainty.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Substance</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Prioritise useful understanding and meaningful practice over impressive presentation.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Deliberate development</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Connect what people learn with activities that help them apply and examine it.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Respect for the learner</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Create experiences that are structured, accessible and free from unnecessary pressure.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Consistency</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Maintain a recognisable standard across every programme and public-facing experience.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="section">
-          <span class="eyebrow">Boundaries</span>
-          <h2>What Clarté is not</h2>
-          <div class="accordion-group">
-            <div class="acc-item">
-              <button class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
-                <span>View what Clarté does not aim to be</span>
-                <span class="acc-icon">+</span>
-              </button>
-              <div class="acc-panel">
+        <!-- Boundaries Accordion -->
+        <div class="space-y-4">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Boundaries</p>
+            <h2 class="font-serif text-3xl font-normal text-clarte-ink">What Clarté is not</h2>
+          </div>
+
+          <div class="accordion-item neu-row px-6 py-1">
+            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left gap-4">
+              <span class="text-sm sm:text-base font-medium text-clarte-ink">View what Clarté does not aim to be</span>
+              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
+            </button>
+            <div class="accordion-content">
+              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
                 <p>Clarté is not a personal influencer brand built around a founder, nor a general motivational platform promising success or transformation.</p>
                 <p>It is not a marketplace that lists unrelated courses, a social network, an entertainment feed, or a productivity app.</p>
                 <p>It is not a clinical or medical service unless a future offering is separately and appropriately qualified to provide one.</p>
@@ -855,268 +454,256 @@
           </div>
         </div>
 
-        <div class="section">
-          <span class="eyebrow">Structure</span>
-          <h2>One brand, many distinct programmes.</h2>
-          <p class="muted" style="margin-top: 1rem;">
+        <!-- Structure Table -->
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Structure</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">One brand, many distinct programmes.</h2>
+          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed prose-measure mb-6">
             Each Clarté programme is developed around its own subject, learning objectives and participant experience. Programmes share the same educational standards and brand identity, without forcing every subject into identical exercises, formats or durations.
           </p>
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Shared across Clarté</th>
-                <th>Defined per programme</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Clarté name and visual identity</td>
-                <td>Programme name and subject</td>
-              </tr>
-              <tr>
-                <td>Brand voice and writing standards</td>
-                <td>Intended participants and suitability</td>
-              </tr>
-              <tr>
-                <td>Commitment to clear, honest education</td>
-                <td>Learning objectives and expected work</td>
-              </tr>
-              <tr>
-                <td>Consistent public website navigation</td>
-                <td>Programme structure, duration and format</td>
-              </tr>
-              <tr>
-                <td>Common page and listing design system</td>
-                <td>Activities, materials and participant support</td>
-              </tr>
-              <tr>
-                <td>Privacy, accessibility and quality standards</td>
-                <td>Appropriate progress measures and completion criteria</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
 
-      <!-- VIEW 3: PROGRAMMES DIRECTORY -->
-      <section class="view" id="view-programmes" aria-label="Programmes">
-        <span class="eyebrow">Programmes Directory</span>
-        <h1>Our programmes</h1>
-        <p class="muted" style="margin-top: 1.25rem;">
-          Clarté creates educational programmes focused on specific areas of learning, thinking and human capability. Each programme is designed to make its subject easier to understand and give participants a structured way to engage with it.
-        </p>
-
-        <div class="programme-entry">
-          <div class="programme-meta">First Programme · Attention &amp; Learning</div>
-          <h2>Clarté Attention Project</h2>
-          <p class="muted" style="margin-top: 0.75rem;">
-            A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
-          </p>
-          <div class="programme-details-row">
-            <span><strong>Duration:</strong> Six weeks</span>
-            <span><strong>Format:</strong> Guided digital programme</span>
-            <span><strong>Status:</strong> <span class="placeholder-note">[Confirm availability]</span></span>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-clarte-dark/50 text-[11px] tracking-[0.14em] uppercase text-clarte-muted">
+                  <th class="py-3 pr-4 font-semibold">Shared across Clarté</th>
+                  <th class="py-3 font-semibold">Defined per programme</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-clarte-dark/30 text-clarte-ink">
+                <tr><td class="py-3.5 pr-4">Clarté name and visual identity</td><td class="py-3.5 text-clarte-muted">Programme name and subject</td></tr>
+                <tr><td class="py-3.5 pr-4">Brand voice and writing standards</td><td class="py-3.5 text-clarte-muted">Intended participants and suitability</td></tr>
+                <tr><td class="py-3.5 pr-4">Commitment to clear, honest education</td><td class="py-3.5 text-clarte-muted">Learning objectives and expected work</td></tr>
+                <tr><td class="py-3.5 pr-4">Consistent public website navigation</td><td class="py-3.5 text-clarte-muted">Programme structure, duration and format</td></tr>
+                <tr><td class="py-3.5 pr-4">Common page and listing design system</td><td class="py-3.5 text-clarte-muted">Activities, materials and participant support</td></tr>
+                <tr><td class="py-3.5 pr-4">Privacy, accessibility and quality standards</td><td class="py-3.5 text-clarte-muted">Appropriate progress measures and completion criteria</td></tr>
+              </tbody>
+            </table>
           </div>
-          <button class="neu-btn neu-btn-primary" onclick="navigate('attention-project')">
-            View programme details
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. PROGRAMMES DIRECTORY VIEW                              -->
+    <!-- ========================================================= -->
+    <section id="view-programmes" class="page-view" aria-label="Programmes">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div class="px-2 prose-measure">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Programmes Directory</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Our programmes</h1>
+          <p class="text-base text-clarte-muted leading-relaxed">
+            Clarté creates educational programmes focused on specific areas of learning, thinking and human capability. Each programme is designed to make its subject easier to understand and give participants a structured way to engage with it.
+          </p>
+        </div>
+
+        <article class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="bg-clarte-ink text-clarte-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">First Programme</span>
+              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-clarte-ink">Attention &amp; Learning</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-4">Clarté Attention Project</h2>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-6">
+              A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+            </p>
+
+            <div class="neu-inset px-5 py-3.5 text-xs sm:text-sm text-clarte-ink font-medium mb-7 flex flex-wrap gap-x-4 gap-y-1">
+              <span><strong>Duration:</strong> Six weeks</span>
+              <span class="text-clarte-muted">|</span>
+              <span><strong>Format:</strong> Guided digital programme</span>
+              <span class="text-clarte-muted">|</span>
+              <span><strong>Status:</strong> <span class="placeholder-note">[Confirm availability]</span></span>
+            </div>
+
+            <button type="button" onclick="navigateTo('attention-project')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
+              View programme details
+            </button>
+          </div>
+        </article>
+
+        <div class="neu-inset p-6 sm:p-8">
+          <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+            Additional programmes will be listed here only when their content, delivery format and enrolment details are ready.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. INDIVIDUAL PROGRAMME VIEW                              -->
+    <!-- ========================================================= -->
+    <section id="view-attention-project" class="page-view" aria-label="Clarté Attention Project">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div>
+          <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
+            ← Back to all programmes
           </button>
         </div>
 
-        <p class="muted" style="margin-top: 2.5rem; font-size: 0.9rem;">
-          Additional programmes will be listed here only when their content, delivery format and enrolment details are ready.
-        </p>
-      </section>
-
-      <!-- VIEW 4: INDIVIDUAL PROGRAMME PAGE TEMPLATE (CLARTÉ ATTENTION PROJECT) -->
-      <section class="view" id="view-attention-project" aria-label="Clarté Attention Project">
-        <button class="text-link back-link" onclick="navigate('programmes')">← Back to all programmes</button>
-
-        <span class="eyebrow">Clarté Programme · 01</span>
-        <h1>Clarté Attention Project</h1>
-        <p class="muted" style="margin-top: 1.25rem; font-size: 1.05rem;">
-          A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
-        </p>
-
-        <div class="section">
-          <span class="eyebrow">Overview</span>
-          <h2>What this programme addresses</h2>
-          <p class="muted" style="margin-top: 1rem;">
-            This page uses Clarté’s reusable individual programme template. For the full approved curriculum, free exercise, FAQs and participant details of Clarté Attention Project, link directly to the dedicated programme website.
-          </p>
-          <ul class="clean-list">
-            <li>
-              <span class="list-label">Focus</span>
-              <span class="list-desc">Sustained attention, behaviour awareness and active reading.</span>
-            </li>
-            <li>
-              <span class="list-label">Format &amp; Duration</span>
-              <span class="list-desc">Six-week guided digital sequence designed for mobile and desktop.</span>
-            </li>
-            <li>
-              <span class="list-label">Enrolment &amp; Dates</span>
-              <span class="list-desc"><span class="placeholder-note">[Confirm price, currency, start date, access period and checkout link before publishing]</span></span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <span class="eyebrow">Important context</span>
-          <h2>Educational scope</h2>
-          <p class="muted" style="margin-top: 1rem;">
-            Clarté Attention Project is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic or personal outcome.
-          </p>
-          <div style="margin-top: 1.75rem;">
-            <button class="neu-btn" onclick="navigate('contact')">Ask a question about this programme</button>
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Clarté Programme · 01</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Clarté Attention Project</h1>
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
+              A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+            </p>
           </div>
         </div>
-      </section>
 
-      <!-- VIEW 5: CONTACT -->
-      <section class="view" id="view-contact" aria-label="Contact Clarté">
-        <span class="eyebrow">Contact</span>
-        <h1>Get in touch with Clarté</h1>
-        <p class="muted" style="margin-top: 1.25rem;">
-          Use this page for general enquiries about Clarté, our educational approach, or current programmes.
-        </p>
+        <div class="neu-card p-8 sm:p-12 space-y-6">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Overview</p>
+            <h2 class="font-serif text-3xl font-normal text-clarte-ink mb-3">What this programme addresses</h2>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              This page uses Clarté’s reusable individual programme template. For the full approved curriculum, free exercise, FAQs and participant details of Clarté Attention Project, link directly to the dedicated programme website.
+            </p>
+          </div>
 
-        <div class="section" style="margin-top: 2.5rem; padding-top: 2.5rem;">
-          <form id="contactForm" onsubmit="handleContactSubmit(event)">
-            <div class="form-field">
-              <label for="cName">Name</label>
-              <input class="neu-input" id="cName" type="text" required placeholder="Your name" />
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Focus</p>
+              <p class="text-sm text-clarte-ink leading-relaxed">Sustained attention, behaviour awareness and active reading.</p>
             </div>
-            <div class="form-field">
-              <label for="cEmail">Email address</label>
-              <input class="neu-input" id="cEmail" type="email" required placeholder="you@example.com" />
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Format &amp; Duration</p>
+              <p class="text-sm text-clarte-ink leading-relaxed">Six-week guided digital sequence designed for mobile and desktop.</p>
             </div>
-            <div class="form-field">
-              <label for="cMessage">Enquiry</label>
-              <textarea class="neu-input" id="cMessage" required placeholder="How can we help?"></textarea>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Enrolment &amp; Dates</p>
+              <p class="text-sm text-clarte-ink leading-relaxed"><span class="placeholder-note">[Confirm price, currency, start date, access period and checkout link before publishing]</span></p>
             </div>
-            <button type="submit" class="neu-btn neu-btn-primary">Send message</button>
-            <div class="form-status" id="contactStatus">
-              Thank you — your message has been noted locally. <span class="placeholder-note">[Connect a live form handler or email endpoint before publishing.]</span>
+          </div>
+        </div>
+
+        <div class="neu-inset p-8 sm:p-10">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Important context</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-clarte-ink mb-3">Educational scope</h2>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-6">
+              Clarté Attention Project is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic or personal outcome.
+            </p>
+            <button type="button" onclick="navigateTo('contact')" class="neu-btn px-6 py-3 text-sm font-medium">
+              Ask a question about this programme
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. CONTACT VIEW                                           -->
+    <!-- ========================================================= -->
+    <section id="view-contact" class="page-view" aria-label="Contact">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Contact</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Get in touch</h1>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              For questions about Clarté, our educational programmes, or institutional inquiries, send a note below.
+            </p>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="mt-8 space-y-5 prose-measure">
+            <div>
+              <label for="contactName" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Name</label>
+              <input id="contactName" type="text" required placeholder="Your name" class="neu-input" />
             </div>
+            <div>
+              <label for="contactEmail" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Email</label>
+              <input id="contactEmail" type="email" required placeholder="you@example.com" class="neu-input" />
+            </div>
+            <div>
+              <label for="contactMessage" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
+            </div>
+            <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
+              Send inquiry
+            </button>
+            <p id="contactStatus" class="hidden text-sm text-clarte-ink font-medium pt-1">
+              Note recorded locally in this preview. Connect your backend or form endpoint before publishing.
+            </p>
           </form>
         </div>
 
-        <div class="section">
-          <span class="eyebrow">Direct contact</span>
-          <p class="muted">
-            Email: <span class="placeholder-note">[Insert verified Clarté contact email]</span><br />
-            Expected response time: <span class="placeholder-note">[Confirm response time before publishing]</span>
-          </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-4 sm:px-6 pb-8">
+    <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-clarte-dark/40">
+        <div>
+          <p class="font-serif text-xl tracking-[0.2em] uppercase text-clarte-ink">CLARTÉ</p>
+          <p class="text-xs text-clarte-muted mt-1">Educational programmes for human capabilities.</p>
         </div>
-      </section>
-
-      <!-- VIEW 6: POLICIES -->
-      <section class="view" id="view-policies" aria-label="Policies">
-        <span class="eyebrow">Policies &amp; Trust</span>
-        <h1>Public policies and terms</h1>
-        <p class="muted" style="margin-top: 1.25rem;">
-          Final, plain-language policies must be published here before accepting any payments or personal submissions.
-        </p>
-
-        <div class="accordion-group" style="margin-top: 2.25rem;">
-          <div class="acc-item">
-            <button class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
-              <span>Privacy Policy</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="acc-panel">
-              <p><span class="placeholder-note">[Publish confirmed wording explaining what information is collected, why, how it is used, how it is stored and how long it is retained.]</span></p>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <button class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
-              <span>Terms and Conditions</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="acc-panel">
-              <p><span class="placeholder-note">[Publish confirmed website use and programme purchase terms matching your actual delivery and payment systems.]</span></p>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <button class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
-              <span>Refund and Cancellation Policy</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="acc-panel">
-              <p><span class="placeholder-note">[Publish confirmed refund window, conditions and request procedure before accepting enrolments.]</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <div class="footer-brand">Clarté</div>
-        <p class="muted" style="font-size: 0.88rem; margin: 0;">
-          Educational programmes for the development of human capabilities.
-        </p>
-
-        <div class="footer-links">
-          <button onclick="navigate('home')">Home</button>
-          <button onclick="navigate('about')">About</button>
-          <button onclick="navigate('programmes')">Programmes</button>
-          <button onclick="navigate('contact')">Contact</button>
-          <button onclick="navigate('attention-project')">Explore Clarté Attention Project</button>
-        </div>
-
-        <div class="footer-bottom">
-          <div class="footer-links" style="margin: 0; gap: 1rem;">
-            <button onclick="navigate('policies')">Privacy Policy</button>
-            <button onclick="navigate('policies')">Terms and Conditions</button>
-            <button onclick="navigate('policies')">Refund Policy</button>
-          </div>
-          <span>© 2026 Clarté. All rights reserved.</span>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <button type="button" onclick="navigateTo('home')" class="neu-btn px-4 py-2">Home</button>
+          <button type="button" onclick="navigateTo('about')" class="neu-btn px-4 py-2">About</button>
+          <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-4 py-2">Programmes</button>
+          <button type="button" onclick="navigateTo('contact')" class="neu-btn px-4 py-2">Contact</button>
         </div>
       </div>
-    </footer>
-  </div>
+      <div class="pt-5 flex flex-wrap justify-between gap-3 text-xs text-clarte-muted">
+        <span>© Clarté</span>
+        <span>Cormorant Garamond · DM Sans · Warm Monochrome Soft UI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-3 inset-x-4 z-40 neu-nav px-2 py-2 flex items-center justify-around text-[11px] font-medium" aria-label="Mobile navigation">
+    <button type="button" data-bnav="home" onclick="navigateTo('home')" class="bnav-btn active px-3.5 py-2">Home</button>
+    <button type="button" data-bnav="about" onclick="navigateTo('about')" class="bnav-btn px-3.5 py-2">About</button>
+    <button type="button" data-bnav="programmes" onclick="navigateTo('programmes')" class="bnav-btn px-3.5 py-2">Programmes</button>
+    <button type="button" data-bnav="contact" onclick="navigateTo('contact')" class="bnav-btn px-3.5 py-2">Contact</button>
+  </nav>
 
   <script>
-    function navigate(viewId) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + viewId);
-      if (target) target.classList.add('active');
+    function navigateTo(view) {
+      const views = document.querySelectorAll('.page-view');
+      views.forEach(el => el.classList.remove('active'));
 
-      const navView = viewId === 'attention-project' ? 'programmes' : viewId;
-      document.querySelectorAll('.nav-key').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === navView);
+      const target = document.getElementById('view-' + view) || document.getElementById('view-home');
+      target.classList.add('active');
+
+      const navKey = view === 'attention-project' ? 'programmes' : view;
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.dataset.nav === navKey;
+        link.classList.toggle('active', isActive);
+        link.classList.toggle('bg-clarte-ink', isActive);
+        link.classList.toggle('text-clarte-light', isActive);
+        link.classList.toggle('text-clarte-muted', !isActive);
       });
 
-      const mobileNav = document.getElementById('mobileNav');
-      const mobileBtn = document.getElementById('mobileMenuBtn');
-      if (mobileNav && mobileNav.classList.contains('open')) {
-        mobileNav.classList.remove('open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      }
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bnav === navKey);
+      });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleMobileMenu() {
-      const mobileNav = document.getElementById('mobileNav');
-      const btn = document.getElementById('mobileMenuBtn');
-      const isOpen = mobileNav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    function toggleAccordion(button) {
+      const item = button.closest('.accordion-item');
+      const isOpen = item.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
     }
 
-    function toggleAccordion(trigger) {
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', String(!expanded));
-      const panel = trigger.nextElementSibling;
-      if (panel) panel.classList.toggle('open', !expanded);
-    }
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      document.getElementById('contactStatus').classList.add('show');
-      e.target.reset();
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      document.getElementById('contactStatus').classList.remove('hidden');
+      event.target.reset();
     }
   </script>
 </body>
