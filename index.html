@@ -44,15 +44,6 @@
   </script>
 
   <style>
-    /*
-     * Apple-style Semantic Color System
-     * 1. Surfaces (Neutrals): Canvas (#e4e0d7), Elevated Paper (#fbfaf7), Hairline/Shadow (#b6b2a8)
-     * 2. Labels & Icons (Hierarchy): Primary Ink (#2d2c2a), Secondary Label (#6e6a64), Tertiary Silver (#aeb0ad)
-     * 3. Brand Accents (Intent-locked):
-     *    - Sage (#62735f): Active states, primary capability/focus, confirmation
-     *    - Bronze (#b8764b): Primary call-to-action, flagship highlight, key links
-     *    - Graphite (#4a4c49): High-contrast dark material / technical boundary
-     */
     :root {
       --surface-canvas: #e4e0d7;
       --surface-elevated: #fbfaf7;
@@ -74,7 +65,6 @@
       --material-graphite: #353734;
       --material-graphite-elevated: #4a4c49;
 
-      /* Backwards-compatible aliases used in existing rules */
       --light: var(--surface-elevated);
       --canvas: var(--surface-canvas);
       --dark: var(--surface-shadow);
@@ -102,32 +92,31 @@
       padding-bottom: 112px;
     }
 
-    /* Apple-inspired Grouped Neutral Surface (single material, hairline rim, restrained depth) */
     .neu-card {
       background: var(--surface-canvas);
       border-radius: 26px;
       border: 1px solid var(--hairline-light);
       box-shadow: 8px 8px 18px var(--surface-shadow), -8px -8px 18px var(--surface-elevated);
+      text-align: center;
     }
 
-    /* Dark Material Card (reserved strictly for flagship/hero contrast, matching Apple dark-plate sections) */
     .neu-card-graphite {
       background: linear-gradient(160deg, var(--material-graphite-elevated) 0%, var(--material-graphite) 100%);
       color: var(--surface-elevated);
       border-radius: 26px;
       border: 1px solid rgba(251, 250, 247, 0.12);
       box-shadow: 10px 10px 22px rgba(45, 44, 42, 0.24), -6px -6px 16px var(--surface-elevated);
+      text-align: center;
     }
 
-    /* Subtle Inset Group Surface */
     .neu-inset {
       background: var(--surface-canvas);
       border-radius: 20px;
       border: 1px solid var(--separator);
       box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
+      text-align: center;
     }
 
-    /* Controls: Secondary (Neutral), Primary (Bronze), Dark (Graphite) */
     .neu-btn {
       cursor: pointer;
       background: var(--surface-canvas);
@@ -190,7 +179,6 @@
       background: #ffffff;
     }
 
-    /* Semantic Pills (low-saturation Apple-style tints) */
     .pill-sage {
       background: var(--accent-sage-tint);
       color: var(--accent-sage-strong);
@@ -207,13 +195,11 @@
       border: 1px solid var(--separator);
     }
 
-    /* Compact Finish Dots (hardware finish indicator, no rainbow accents) */
     .finish-dot-sage { background: var(--accent-sage); }
     .finish-dot-bronze { background: var(--accent-bronze); }
     .finish-dot-silver { background: #aeb0ad; }
     .finish-dot-graphite { background: var(--material-graphite-elevated); }
 
-    /* Frosted Translucent Bottom Dock (iOS/macOS floating bar aesthetic) */
     .neu-dock {
       background: rgba(251, 250, 247, 0.76);
       backdrop-filter: saturate(180%) blur(20px);
@@ -228,13 +214,13 @@
       color: var(--surface-elevated);
     }
 
-    /* Expandable Grouped Row */
     .neu-row {
       background: var(--surface-canvas);
       border-radius: 20px;
       border: 1px solid var(--hairline-light);
       box-shadow: 5px 5px 11px var(--surface-shadow), -5px -5px 11px var(--surface-elevated);
       transition: box-shadow 0.25s ease;
+      text-align: center;
     }
     .neu-row.open {
       box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
@@ -256,7 +242,6 @@
       transform: rotate(180deg);
     }
 
-    /* Inset Form Controls */
     .neu-input {
       width: 100%;
       background: var(--surface-canvas);
@@ -267,6 +252,7 @@
       box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
       border: 1.5px solid transparent;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
     }
     .neu-input::placeholder {
       color: var(--label-tertiary);
@@ -279,6 +265,7 @@
 
     .prose-measure {
       max-width: 62ch;
+      margin-inline: auto;
     }
 
     .tabular-nums {
@@ -314,15 +301,14 @@
   <main class="flex-1">
 
     <!-- ========================================================= -->
-    <!-- 1. HOME (Lean Hero + Direct Link to Our Work)             -->
+    <!-- 1. HOME                                                   -->
     <!-- ========================================================= -->
     <section id="view-home" class="page-view active" aria-label="Home">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
 
-        <!-- HERO -->
         <div class="neu-card p-8 sm:p-12 md:p-16">
           <div class="prose-measure">
-            <div class="flex items-center gap-2.5 mb-5">
+            <div class="flex items-center justify-center gap-2.5 mb-5">
               <span class="pill-sage px-3 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">
                 Independent Education
               </span>
@@ -349,7 +335,7 @@
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-9">
               We're glad you're here.
             </p>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-center gap-4">
               <button type="button" onclick="navigate('our-work')" class="neu-btn-bronze px-7 py-3.5 text-sm font-medium tracking-wide">
                 Explore our work
               </button>
@@ -393,7 +379,6 @@
           </div>
         </div>
 
-        <!-- PURPOSE, MISSION, VISION, PROMISE (Single neutral group, quiet label tints) -->
         <div class="grid sm:grid-cols-2 gap-5">
           <div class="neu-card p-7">
             <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold mb-2">Purpose</p>
@@ -413,9 +398,8 @@
           </div>
         </div>
 
-        <!-- PRINCIPLES -->
         <div class="space-y-5">
-          <div class="px-2">
+          <div class="px-2 text-center">
             <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Positioning Pillars</p>
             <h2 class="font-serif text-3xl text-clarte-ink">What guides Acadicia</h2>
           </div>
@@ -448,14 +432,14 @@
           </div>
         </div>
 
-        <!-- BOUNDARIES ACCORDION -->
         <div class="acc-item neu-row px-6 py-1" data-open="false">
-          <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4 text-left">
-            <span class="font-serif text-xl text-clarte-ink">What Acadicia is not</span>
+          <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4">
+            <span class="w-3 text-xs opacity-0" aria-hidden="true">▾</span>
+            <span class="font-serif text-xl text-clarte-ink text-center flex-1">What Acadicia is not</span>
             <span class="accordion-caret text-clarte-muted text-xs">▾</span>
           </button>
           <div class="accordion-content">
-            <ul class="pb-6 space-y-2 text-sm text-clarte-muted leading-relaxed list-disc list-inside prose-measure">
+            <ul class="pb-6 space-y-2 text-sm text-clarte-muted leading-relaxed list-none prose-measure">
               <li>A founder-led influencer or personality brand.</li>
               <li>A motivational coaching business promising success through mindset alone.</li>
               <li>A general course marketplace listing unrelated subjects.</li>
@@ -471,26 +455,25 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 3. OUR WORK (Three Areas + 5 Stages + Flagship Card)      -->
+    <!-- 3. OUR WORK                                               -->
     <!-- ========================================================= -->
     <section id="view-our-work" class="page-view" aria-label="Our Work">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
 
-        <!-- THREE CONNECTED AREAS -->
         <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
+          <div class="flex flex-col items-center text-center gap-4 px-2">
             <div>
               <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Three Connected Areas</p>
               <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Education for personal capability development</h1>
             </div>
-            <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
+            <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium">
               All programmes
             </button>
           </div>
 
           <div class="grid md:grid-cols-3 gap-5">
-            <div class="neu-card p-7 flex flex-col justify-between">
-              <div>
+            <div class="neu-card p-7 flex flex-col items-center justify-between">
+              <div class="flex flex-col items-center">
                 <span class="w-9 h-9 pill-sage rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">01</span>
                 <h2 class="font-serif text-2xl text-clarte-ink mb-2">Attention and concentration</h2>
                 <p class="text-sm text-clarte-muted leading-relaxed">
@@ -502,8 +485,8 @@
               </div>
             </div>
 
-            <div class="neu-card p-7 flex flex-col justify-between">
-              <div>
+            <div class="neu-card p-7 flex flex-col items-center justify-between">
+              <div class="flex flex-col items-center">
                 <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">02</span>
                 <h2 class="font-serif text-2xl text-clarte-ink mb-2">Learning and intellectual capability</h2>
                 <p class="text-sm text-clarte-muted leading-relaxed">
@@ -515,8 +498,8 @@
               </div>
             </div>
 
-            <div class="neu-card p-7 flex flex-col justify-between">
-              <div>
+            <div class="neu-card p-7 flex flex-col items-center justify-between">
+              <div class="flex flex-col items-center">
                 <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">03</span>
                 <h2 class="font-serif text-2xl text-clarte-ink mb-2">Self-regulation and consistency</h2>
                 <p class="text-sm text-clarte-muted leading-relaxed">
@@ -530,35 +513,34 @@
           </div>
         </div>
 
-        <!-- LEARNING APPROACH -->
         <div class="space-y-5">
-          <div class="px-2">
+          <div class="px-2 text-center">
             <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
             <h2 class="font-serif text-3xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="neu-card p-6">
+            <div class="neu-card p-6 flex flex-col items-center">
               <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
               <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Understand</h3>
               <p class="text-xs text-clarte-muted leading-relaxed">Build an accurate working understanding and distinguish evidence from interpretation.</p>
             </div>
-            <div class="neu-card p-6">
+            <div class="neu-card p-6 flex flex-col items-center">
               <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
               <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Observe</h3>
               <p class="text-xs text-clarte-muted leading-relaxed">Notice how cues, contexts and habits appear in everyday life without self-judgement.</p>
             </div>
-            <div class="neu-card p-6">
+            <div class="neu-card p-6 flex flex-col items-center">
               <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
               <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Practise</h3>
               <p class="text-xs text-clarte-muted leading-relaxed">Work through structured exercises with clear instructions and realistic expectations.</p>
             </div>
-            <div class="neu-card p-6">
+            <div class="neu-card p-6 flex flex-col items-center">
               <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
               <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Reflect</h3>
               <p class="text-xs text-clarte-muted leading-relaxed">Examine what happened, including difficulties and genuine constraints.</p>
             </div>
-            <div class="neu-card p-6">
+            <div class="neu-card p-6 flex flex-col items-center">
               <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
               <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Measure</h3>
               <p class="text-xs text-clarte-muted leading-relaxed">Use proportionate personal records and explain limits—never clinical proof.</p>
@@ -566,9 +548,8 @@
           </div>
         </div>
 
-        <!-- FEATURED PROGRAMME -->
         <div class="neu-card p-8 sm:p-11">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div class="flex flex-col items-center text-center gap-6">
             <div class="prose-measure">
               <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-3">Flagship Programme</p>
               <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Acadicia Attention Programme</h2>
@@ -576,7 +557,7 @@
                 A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
               </p>
             </div>
-            <button type="button" onclick="navigate('programme-detail')" class="neu-btn-bronze px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn-bronze px-7 py-3.5 text-sm font-medium">
               View programme
             </button>
           </div>
@@ -598,7 +579,7 @@
     <section id="view-programmes" class="page-view" aria-label="Programmes">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
-        <div class="px-2 prose-measure">
+        <div class="px-2 prose-measure text-center">
           <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Current Offer</p>
           <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Programmes</h1>
           <p class="text-base text-clarte-muted leading-relaxed">
@@ -608,7 +589,7 @@
 
         <article class="neu-card p-8 sm:p-12">
           <div class="prose-measure">
-            <div class="flex flex-wrap items-center gap-3 mb-5">
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
               <span class="pill-sage px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold">Flagship Programme</span>
               <span class="pill-neutral px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase">Six Weeks</span>
             </div>
@@ -634,17 +615,17 @@
     <section id="view-programme-detail" class="page-view" aria-label="Acadicia Attention Programme">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
-        <div>
+        <div class="text-center">
           <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
             ← Back to programmes
           </button>
         </div>
 
         <div class="neu-card-graphite p-8 sm:p-12">
-          <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze font-medium mb-3">Acadicia · First Programme</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-light mb-4">Acadicia Attention Programme</h1>
-            <p class="text-base sm:text-[17px] text-clarte-light/90 leading-relaxed mb-4">
+          <div class="prose-measure space-y-4">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze font-medium">Acadicia · First Programme</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-light">Acadicia Attention Programme</h1>
+            <p class="text-base sm:text-[17px] text-clarte-light/90 leading-relaxed">
               A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
             </p>
             <p class="text-sm text-clarte-light/75 leading-relaxed">
@@ -707,14 +688,14 @@
           </div>
         </div>
 
-        <div class="neu-inset p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="neu-inset p-7 sm:p-8 flex flex-col items-center justify-center gap-4">
           <div class="prose-measure">
             <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-ink font-semibold mb-1">Enrolment &amp; Commercial Details</p>
             <p class="text-sm text-clarte-muted leading-relaxed">
               Initial model: one-time enrolment via founding cohort. Confirmed pricing, dates, access period, checkout and policies will be published before enrolment opens.
             </p>
           </div>
-          <button type="button" onclick="navigate('contact')" class="neu-btn-bronze px-6 py-3 text-sm font-medium shrink-0">
+          <button type="button" onclick="navigate('contact')" class="neu-btn-bronze px-6 py-3 text-sm font-medium">
             Enquire / updates
           </button>
         </div>
@@ -764,7 +745,6 @@
           </form>
         </div>
 
-        <!-- POLICIES & TERMS -->
         <div id="contact-policies" class="space-y-6">
           <div class="neu-card p-8 sm:p-12 prose-measure space-y-3">
             <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
