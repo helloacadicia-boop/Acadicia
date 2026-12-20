@@ -57,12 +57,6 @@
       overflow-x: hidden;
     }
 
-    /* Offset anchor scroll for sticky header */
-    section[id],
-    div[id] {
-      scroll-margin-top: 96px;
-    }
-
     /* Raised Neumorphic Surface */
     .neu-card {
       background: var(--canvas);
@@ -137,7 +131,7 @@
       transition: max-height 0.34s ease;
     }
     .acc-item[data-open="true"] .accordion-content {
-      max-height: 900px;
+      max-height: 700px;
     }
     .accordion-caret {
       transition: transform 0.24s ease;
@@ -175,12 +169,18 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Nav active states */
-    .nav-link.active {
-      background: var(--ink);
-      color: var(--light);
+    /* View switching */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
     }
 
+    /* Mobile bottom navigation active pill */
     .bnav-btn {
       border-radius: 999px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -207,317 +207,500 @@
   <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION -->
   <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
     <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
+      <button type="button" onclick="navigate('home')" class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
         ACADICIA
-      </a>
+      </button>
 
       <nav class="hidden lg:flex items-center gap-1.5 text-[11px] tracking-[0.15em] uppercase font-medium" aria-label="Primary Navigation">
-        <a href="#top" data-spy="top" class="nav-link active px-4 py-2 rounded-full transition-colors">Overview</a>
-        <a href="#work" data-spy="work" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Our Work</a>
-        <a href="#method" data-spy="method" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">About</a>
-        <a href="#programmes" data-spy="programmes" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programmes</a>
-        <a href="#contact" data-spy="contact" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Contact</a>
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Home</button>
+        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">About</button>
+        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Our Work</button>
+        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programmes</button>
+        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Contact</button>
       </nav>
 
-      <a href="#programmes" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
+      <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
         Attention Programme
-      </a>
+      </button>
     </div>
   </header>
 
-  <main id="top" class="flex-1">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-14 sm:space-y-16">
+  <main class="flex-1">
 
-      <!-- ========================================================= -->
-      <!-- 1. HERO + FLAGSHIP HOOK                                   -->
-      <!-- ========================================================= -->
-      <section aria-label="Welcome to Acadicia" class="neu-card p-8 sm:p-12 md:p-16">
-        <div class="prose-measure">
-          <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">
-            Education for Personal Capability Development
-          </p>
-          <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-6">
-            Welcome to Acadicia
-          </h1>
-          <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed mb-4">
-            Acadicia is an independent education initiative focused on helping people strengthen their attention, learning and self-control.
-          </p>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-4">
-            In a world full of distractions, it is hard to concentrate, truly understand what you learn, resist impulses and follow through on what you set out to do. Most of us struggle with at least one of these, and none of it is a personal failing.
-          </p>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-9">
-            We turn established knowledge into structured, practical learning experiences so you can build these capabilities and use them in everyday life.
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href="#programmes" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide text-center">
-              Explore Attention Programme
-            </a>
-            <a href="#work" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide text-center">
-              How we work
-            </a>
-          </div>
-        </div>
-      </section>
+    <!-- ========================================================= -->
+    <!-- 1. HOME (Lean Hero + Direct Link to Our Work)             -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="page-view active" aria-label="Home">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
 
-      <!-- ========================================================= -->
-      <!-- 2. CAPABILITY TERRITORY (#work)                           -->
-      <!-- ========================================================= -->
-      <section id="work" aria-label="Our Work" class="space-y-6">
-        <div class="px-2 prose-measure">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Capability Territory</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-2">
-            Three connected areas of personal capability development
-          </h2>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-            Each programme belongs clearly to one primary area and distinguishes knowing about a capability from being able to use it.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-5">
-          <article class="neu-card p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted tabular-nums">01</span>
-                <span class="bg-clarte-ink text-clarte-light px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase font-medium">Active</span>
-              </div>
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Attention and concentration</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">
-                Directing and sustaining attention, recognising cues and practising deliberate engagement with reading, study and meaningful work—starting with phone habits that repeatedly interrupt focus.
-              </p>
-            </div>
-            <a href="#programmes" class="text-[11px] tracking-[0.14em] uppercase text-clarte-ink font-semibold mt-6 hover:opacity-70 transition-opacity">
-              View active programme →
-            </a>
-          </article>
-
-          <article class="neu-card p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted tabular-nums">02</span>
-                <span class="neu-inset px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase text-clarte-muted font-medium">In development</span>
-              </div>
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Learning and intellectual capability</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">
-                Engaging with information long enough to understand, remember, evaluate and use it—supporting deeper reading, comprehension, reasoning and critical judgement.
-              </p>
-            </div>
-            <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
-          </article>
-
-          <article class="neu-card p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted tabular-nums">03</span>
-                <span class="neu-inset px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase text-clarte-muted font-medium">In development</span>
-              </div>
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Self-regulation and consistency</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">
-                Recognising impulses, making deliberate choices, shaping routines and responding constructively to lapses—grounded in context rather than willpower alone.
-              </p>
-            </div>
-            <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- 3. METHOD & STANDARDS (#method)                           -->
-      <!-- ========================================================= -->
-      <section id="method" aria-label="About and Method" class="space-y-8">
-        <div class="px-2 prose-measure">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">About &amp; Method</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-2">
-            One brand. Many programmes. One educational standard.
-          </h2>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-            Every programme follows the same five-stage deliberate learning sequence and is held to four core commitments.
-          </p>
-        </div>
-
-        <!-- 5 Stages Horizontal Strip -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
-            <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Understand</h3>
-            <p class="text-xs text-clarte-muted leading-relaxed">Build an accurate working understanding and separate evidence from assumption.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
-            <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Observe</h3>
-            <p class="text-xs text-clarte-muted leading-relaxed">Notice how cues, contexts and habits show up in everyday life.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
-            <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Practise</h3>
-            <p class="text-xs text-clarte-muted leading-relaxed">Work through structured exercises with clear instructions and realistic limits.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
-            <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Reflect</h3>
-            <p class="text-xs text-clarte-muted leading-relaxed">Examine what happened, including difficulties and real-world constraints.</p>
-          </div>
-          <div class="neu-card p-6">
-            <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
-            <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Measure</h3>
-            <p class="text-xs text-clarte-muted leading-relaxed">Keep proportionate personal records—never treated as clinical proof.</p>
-          </div>
-        </div>
-
-        <!-- Purpose, Mission, Vision, Promise (2x2 Inset Grid) -->
-        <div class="neu-card p-7 sm:p-9">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div class="neu-inset p-6">
-              <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold mb-2">Purpose</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">Make the development of important human capabilities more understandable, deliberate and practical through thoughtful education and digital learning experiences.</p>
-            </div>
-            <div class="neu-inset p-6">
-              <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold mb-2">Mission</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">Help people develop the capabilities needed to learn, think, understand information, develop skills and put knowledge into practice.</p>
-            </div>
-            <div class="neu-inset p-6">
-              <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold mb-2">Vision</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">A world in which people better understand the abilities that shape their learning and thinking, and have meaningful opportunities to develop them.</p>
-            </div>
-            <div class="neu-inset p-6">
-              <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold mb-2">Promise</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">Make complex subjects understandable, give learners purposeful ways to engage and communicate honestly about what a programme can and cannot deliver.</p>
+        <!-- HERO -->
+        <div class="neu-card p-8 sm:p-12 md:p-16">
+          <div class="prose-measure">
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-6">
+              Welcome to Acadicia
+            </h1>
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-4">
+              Acadicia is an independent education initiative focused on helping people strengthen their attention, learning and self-control.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-4">
+              In a world full of distractions, it's hard to concentrate, truly understand what you learn, resist impulses and follow through on what you set out to do. Most of us struggle with at least one of these, and none of it is a personal failing.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-4">
+              We create structured programmes that turn established knowledge into practical learning experiences, so you can build these capabilities and use them in everyday life.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-9">
+              We're glad you're here.
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <button type="button" onclick="navigate('our-work')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
+                Explore our work
+              </button>
+              <button type="button" onclick="navigate('programmes')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Explore our programmes
+              </button>
+              <button type="button" onclick="navigate('about')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Discover Acadicia
+              </button>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ========================================================= -->
-      <!-- 4. FLAGSHIP PROGRAMME & ENROLMENT BRIDGE (#programmes)    -->
-      <!-- ========================================================= -->
-      <section id="programmes" aria-label="Acadicia Attention Programme" class="space-y-6">
-        <article class="neu-card p-8 sm:p-12 space-y-8">
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. ABOUT                                                  -->
+    <!-- ========================================================= -->
+    <section id="view-about" class="page-view" aria-label="About Acadicia">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
+
+        <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure space-y-4">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="bg-clarte-ink text-clarte-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">Flagship Programme</span>
-              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-clarte-ink">Six Weeks · Digital-First</span>
-            </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">About Acadicia</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight">
+              One brand. Many programmes. One consistent educational standard.
+            </h1>
+            <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed">
+              Acadicia is an independent education brand focused on personal capability development. It creates structured educational programmes that help people develop the capabilities behind attention, learning, thinking and purposeful action.
+            </p>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              A six-week guided educational programme for adults whose phone habits repeatedly consume their attention, interrupt concentration and compete with what they genuinely want to accomplish.
+              We believe these capabilities deserve careful attention. They should not be reduced to vague advice or treated as qualities people either have or do not have. They can be explored, understood and developed through informed education and deliberate practice.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Our work combines accessible explanations, relevant research and structured learning experiences. We aim to create programmes that are intellectually sound, practical to use and honest about what participants can reasonably expect.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Our first programme, Acadicia Attention Programme, begins with phone habits that interfere with attention and supports more deliberate engagement with reading, learning and meaningful work. It is the first expression of Acadicia’s wider educational work.
+            </p>
+          </div>
+        </div>
+
+        <!-- PURPOSE, MISSION, VISION, PROMISE -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Purpose</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Make the development of important human capabilities more understandable, deliberate and practical through thoughtful education and digital learning experiences.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Mission</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Help people develop the capabilities needed to learn, think, understand information, develop skills and put knowledge into practice.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Vision</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">A world in which people better understand the abilities that shape their learning and thinking, and have meaningful opportunities to develop those abilities.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Promise</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Make complex subjects understandable, give learners purposeful ways to engage with them and communicate honestly about what a programme can and cannot deliver.</p>
+          </div>
+        </div>
+
+        <!-- PRINCIPLES -->
+        <div class="space-y-5">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Positioning Pillars</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">What guides Acadicia</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Capability-focused</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Focus on the abilities that support learning and thinking, not just the information people consume.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Research-informed</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Use relevant research and established knowledge, and explain limits and uncertainty clearly.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Structured learning</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Give each programme clear objectives, sequence, exercises and participant guidance.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Practical application</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Help participants connect concepts with activities and situations in their own lives.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Respectful technology</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Use digital tools to improve access, clarity and practice without adding distraction or complexity.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Honest outcomes</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Describe the work and intended learning without guaranteeing personal transformation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOUNDARIES ACCORDION -->
+        <div class="acc-item neu-row px-6 py-1" data-open="false">
+          <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4 text-left">
+            <span class="font-serif text-xl text-clarte-ink">What Acadicia is not</span>
+            <span class="accordion-caret text-clarte-muted text-xs">▾</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="pb-6 space-y-2 text-sm text-clarte-muted leading-relaxed list-disc list-inside prose-measure">
+              <li>A founder-led influencer or personality brand.</li>
+              <li>A motivational coaching business promising success through mindset alone.</li>
+              <li>A general course marketplace listing unrelated subjects.</li>
+              <li>A social network, entertainment feed or generic productivity application.</li>
+              <li>A clinical, diagnostic or medical service.</li>
+              <li>A technology platform claiming capabilities that have not been built and tested.</li>
+              <li>A brand whose first programme defines the limits of its future.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. OUR WORK (Three Areas + 5 Stages + Flagship Card)      -->
+    <!-- ========================================================= -->
+    <section id="view-our-work" class="page-view" aria-label="Our Work">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
+
+        <!-- THREE CONNECTED AREAS -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
+            <div>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Three Connected Areas</p>
+              <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Education for personal capability development</h1>
+            </div>
+            <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
+              All programmes
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="neu-card p-7 flex flex-col justify-between">
+              <div>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">01</span>
+                <h2 class="font-serif text-2xl text-clarte-ink mb-2">Attention and concentration</h2>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Directing and sustaining attention, noticing attention shifts, managing cues and practising sustained engagement with reading, study and meaningful work.
+                </p>
+              </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-ink font-medium mt-6">First active programme</p>
+            </div>
+
+            <div class="neu-card p-7 flex flex-col justify-between">
+              <div>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">02</span>
+                <h2 class="font-serif text-2xl text-clarte-ink mb-2">Learning and intellectual capability</h2>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Engaging with information long enough to understand, remember, evaluate and use it—supporting deeper reading, reasoning and critical judgement.
+                </p>
+              </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
+            </div>
+
+            <div class="neu-card p-7 flex flex-col justify-between">
+              <div>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">03</span>
+                <h2 class="font-serif text-2xl text-clarte-ink mb-2">Self-regulation and consistency</h2>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Recognising impulses, making deliberate choices, shaping routines and responding constructively to lapses—grounded in context rather than willpower alone.
+                </p>
+              </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEARNING APPROACH -->
+        <div class="space-y-5">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
+            <h2 class="font-serif text-3xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Understand</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Build an accurate working understanding and distinguish evidence from interpretation.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Observe</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Notice how cues, contexts and habits appear in everyday life without self-judgement.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Practise</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Work through structured exercises with clear instructions and realistic expectations.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Reflect</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Examine what happened, including difficulties and genuine constraints.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Measure</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Use proportionate personal records and explain limits—never clinical proof.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED PROGRAMME -->
+        <div class="neu-card p-8 sm:p-11">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="prose-measure">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Flagship Programme</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Acadicia Attention Programme</h2>
+              <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
+              </p>
+            </div>
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
+              View programme
+            </button>
+          </div>
+        </div>
+
+        <div class="neu-inset p-6 sm:p-8 text-sm text-clarte-muted leading-relaxed prose-measure">
+          <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-ink font-semibold mb-2">Boundaries</p>
+          <p>
+            Future areas remain in development and are published only once curriculum, format and validation standards are ready. Confidence, emotional wellness, discipline or lifestyle topics belong only where they directly support a defined capability.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. PROGRAMMES DIRECTORY                                   -->
+    <!-- ========================================================= -->
+    <section id="view-programmes" class="page-view" aria-label="Programmes">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div class="px-2 prose-measure">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Current Offer</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Programmes</h1>
+          <p class="text-base text-clarte-muted leading-relaxed">
+            Acadicia publishes programmes only when their curriculum, format, access terms, pricing and support arrangements are ready. Future areas remain in development rather than speculative listings.
+          </p>
+        </div>
+
+        <article class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="bg-clarte-ink text-clarte-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">Flagship Programme</span>
+              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-clarte-ink">Six Weeks</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Acadicia Attention Programme</h2>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-6">
+              A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
+            </p>
+            <div class="neu-inset px-5 py-3.5 text-xs sm:text-sm text-clarte-ink font-medium mb-7">
+              Format: Digital-first six-week guided programme <span class="text-clarte-muted mx-2">|</span> Delivery: Acadicia Learning Space (private participant environment)
+            </div>
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
+              View programme details
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. PROGRAMME DETAIL                                       -->
+    <!-- ========================================================= -->
+    <section id="view-programme-detail" class="page-view" aria-label="Acadicia Attention Programme">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div>
+          <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
+            ← Back to programmes
+          </button>
+        </div>
+
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Acadicia · First Programme</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Acadicia Attention Programme</h1>
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-4">
+              A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
             </p>
             <p class="text-sm text-clarte-muted leading-relaxed">
-              Includes baseline and closing 15-minute reading sessions, a 3-day phone-use snapshot, guided practice blocks and a Personal Attention Plan with your own phone-use protocol.
+              Participants learn to understand their phone-use patterns, practise more deliberate responses, strengthen sustained attention and review their progress—without claiming to rewire the brain or cure addiction.
             </p>
           </div>
+        </div>
 
-          <!-- Six-Week Progression -->
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Progression</p>
+          <h2 class="font-serif text-3xl text-clarte-ink mb-6">Intended six-week participant progression</h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 1</p>
-              <h3 class="font-serif text-xl text-clarte-ink mb-1">Understand phone behaviour</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">Foundational concepts, cues, baseline reading sessions and 3-day phone-use snapshot.</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Understand your phone behaviour</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Foundational concepts, cues, contexts, recurring patterns and baseline reading observations.</p>
             </div>
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 2</p>
-              <h3 class="font-serif text-xl text-clarte-ink mb-1">Interrupt automatic use</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">Notice urges before checking, pause briefly and test deliberate alternatives.</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Interrupt automatic phone use</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Recognise the moment before unintentional checking, pause and test deliberate alternatives.</p>
             </div>
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 3</p>
               <h3 class="font-serif text-xl text-clarte-ink mb-1">Rebuild sustained attention</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">Structured reading blocks with calm return after lapses or phone urges.</p>
+              <p class="text-xs text-clarte-muted leading-relaxed">Structured reading, study or work sessions with calm return after lapses.</p>
             </div>
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 4</p>
-              <h3 class="font-serif text-xl text-clarte-ink mb-1">Tolerate boredom &amp; engage</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">Active-reading prompts, comprehension repair and brief recall without looking back.</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Tolerate boredom &amp; difficulty</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Notice urges to switch without acting automatically; examine cues and consequences.</p>
             </div>
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 5</p>
-              <h3 class="font-serif text-xl text-clarte-ink mb-1">Build consistent routines</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">If–Then plans for recurring everyday transitions, energy limits and lapse recovery.</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Build consistent behaviour</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Realistic routines, environmental adjustments, If–Then plans and lapse responses.</p>
             </div>
             <div class="neu-inset p-5">
               <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 6</p>
-              <h3 class="font-serif text-xl text-clarte-ink mb-1">Review &amp; maintain</h3>
-              <p class="text-xs text-clarte-muted leading-relaxed">Repeat baseline reading and snapshot separately; finalise your Personal Attention Plan.</p>
-            </div>
-          </div>
-
-          <!-- Enrolment Readiness Strip -->
-          <div class="neu-inset p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="prose-measure space-y-1.5">
-              <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-ink font-semibold">Enrolment Readiness &amp; Founding Cohort</p>
-              <p class="text-sm text-clarte-muted leading-relaxed">
-                Best for adults who have reading material, a timer and 3–5 day windows for baseline/closing sessions. Educational programme—not clinical care. Confirmed pricing, dates, access period and refund terms are published before payment opens.
-              </p>
-            </div>
-            <a href="#contact" class="neu-btn-dark px-7 py-3.5 text-sm font-medium shrink-0 text-center">
-              Enquire / join waitlist
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- 5. BOUNDARIES & POLICIES ACCORDION (#about-boundaries)    -->
-      <!-- ========================================================= -->
-      <section id="about-boundaries" aria-label="Boundaries and Educational Disclaimer" class="space-y-4">
-        <div class="acc-item neu-row px-6 py-1" data-open="false">
-          <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4 text-left">
-            <span class="font-serif text-xl text-clarte-ink">What Acadicia is not &amp; educational disclaimer</span>
-            <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-          </button>
-          <div class="accordion-content">
-            <div class="pb-6 space-y-4 text-sm text-clarte-muted leading-relaxed prose-measure">
-              <p>
-                Acadicia is an education brand focused strictly on its three capability areas. It is <strong class="text-clarte-ink font-medium">not</strong> a founder-led influencer brand, motivational coaching service, general course marketplace, social network, generic productivity app or clinical/medical provider.
-              </p>
-              <p>
-                Acadicia Attention Programme is an educational programme—not an ADHD treatment, diagnostic assessment or substitute for professional care. Self-tracking records are personal observations, not validated clinical measurements. No specific personal, academic or career outcome is guaranteed.
-              </p>
-              <p>
-                Privacy and enrolment terms—including data retention, deletion, cohort dates, pricing and refund policies—are published clearly before paid enrolment opens.
-              </p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Review, reassess &amp; maintain</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Repeat selected reading assessments with unfamiliar material and prepare a personal report.</p>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ========================================================= -->
-      <!-- 6. CONTACT & ENROLMENT ENQUIRY (#contact)                 -->
-      <!-- ========================================================= -->
-      <section id="contact" aria-label="Contact" class="neu-card p-8 sm:p-12">
-        <div class="prose-measure mb-8">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Contact &amp; Cohort Updates</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Get in touch</h2>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-            For enquiries about Acadicia, the Acadicia Attention Programme, founding cohort dates or participant support. Please do not share sensitive medical or clinical records in an initial enquiry.
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium">Suitability</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">Who it is designed for</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Adults—with a particular communication focus on people in their twenties—whose phone habits repeatedly interrupt reading, study, work or intentions and who want a structured process rather than generic screen-time advice.
+            </p>
+          </div>
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium">Boundaries</p>
+            <h2 class="font-serif text-2xl text-clarte-ink">What it is not</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              An educational programme, not a clinical intervention, ADHD treatment, diagnostic assessment or substitute for professional care. Self-tracking records are personal observations, not validated clinical measurements.
+            </p>
+          </div>
+        </div>
+
+        <div class="neu-inset p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-clarte-ink font-semibold mb-1">Enrolment &amp; Commercial Details</p>
+            <p class="text-sm text-clarte-muted leading-relaxed">
+              Initial model: one-time enrolment via founding cohort. Confirmed pricing, dates, access period, checkout and policies will be published before enrolment opens.
+            </p>
+          </div>
+          <button type="button" onclick="navigate('contact')" class="neu-btn-dark px-6 py-3 text-sm font-medium shrink-0">
+            Enquire / updates
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. CONTACT                                                -->
+    <!-- ========================================================= -->
+    <section id="view-contact" class="page-view" aria-label="Contact">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure mb-8">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Contact</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-3">Get in touch</h1>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              For enquiries about Acadicia, the Acadicia Attention Programme, cohort details or participant support. Please do not share sensitive medical or clinical records in an initial enquiry.
+            </p>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="space-y-5 prose-measure">
+            <div>
+              <label for="c-name" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Name</label>
+              <input id="c-name" type="text" required placeholder="Your name" class="neu-input" />
+            </div>
+            <div>
+              <label for="c-email" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Email</label>
+              <input id="c-email" type="email" required placeholder="you@example.com" class="neu-input" />
+            </div>
+            <div>
+              <label for="c-topic" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Enquiry topic</label>
+              <select id="c-topic" class="neu-input">
+                <option value="attention-programme">Acadicia Attention Programme</option>
+                <option value="cohort-dates">Cohort dates &amp; enrolment</option>
+                <option value="support">Participant support</option>
+                <option value="general">General / partnerships</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-message" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Message</label>
+              <textarea id="c-message" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
+            </div>
+            <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Send enquiry</button>
+            <p id="contact-status" class="text-sm text-clarte-ink hidden" role="status"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. POLICIES                                               -->
+    <!-- ========================================================= -->
+    <section id="view-policies" class="page-view" aria-label="Policies">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-6">
+
+        <div class="neu-card p-8 sm:p-12 prose-measure space-y-3">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
+          <h1 class="font-serif text-4xl font-normal text-clarte-ink">Policies &amp; terms</h1>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Publish confirmed privacy, terms, refund/cancellation and data-retention notices before opening paid enrolment.
           </p>
         </div>
 
-        <form onsubmit="handleContactSubmit(event)" class="space-y-5 prose-measure">
-          <div>
-            <label for="c-name" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Name</label>
-            <input id="c-name" type="text" required placeholder="Your name" class="neu-input" />
-          </div>
-          <div>
-            <label for="c-email" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Email</label>
-            <input id="c-email" type="email" required placeholder="you@example.com" class="neu-input" />
-          </div>
-          <div>
-            <label for="c-topic" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Enquiry topic</label>
-            <select id="c-topic" class="neu-input">
-              <option value="cohort-enrolment">Acadicia Attention Programme — Cohort enrolment</option>
-              <option value="support">Participant support</option>
-              <option value="general">General / partnerships</option>
-            </select>
-          </div>
-          <div>
-            <label for="c-message" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Message</label>
-            <textarea id="c-message" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
-          </div>
-          <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Send enquiry</button>
-          <p id="contact-status" class="text-sm text-clarte-ink hidden" role="status"></p>
-        </form>
-      </section>
+        <div class="neu-card p-8 space-y-2 prose-measure">
+          <h2 class="font-serif text-2xl text-clarte-ink">Educational disclaimer</h2>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Acadicia Attention Programme is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic, professional or personal outcome.
+          </p>
+        </div>
 
-    </div>
+        <div class="neu-card p-8 space-y-2 prose-measure">
+          <h2 class="font-serif text-2xl text-clarte-ink">Privacy &amp; participant records</h2>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Collect only information needed for enrolment, delivery and support. Explain clearly what reflections are collected, who can access them, and how retention and deletion work.
+          </p>
+        </div>
+
+        <div class="neu-card p-8 space-y-2 prose-measure">
+          <h2 class="font-serif text-2xl text-clarte-ink">Enrolment, access &amp; refunds</h2>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Confirm NGN/USD pricing, checkout provider, cohort start date, weekly release schedule, access duration and refund/cancellation terms prior to launch.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
@@ -525,33 +708,54 @@
     <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-xs text-clarte-muted">
       <div class="prose-measure">
         <p class="font-serif text-lg tracking-[0.2em] uppercase text-clarte-ink">ACADICIA</p>
-        <p class="mt-1">Independent education for personal capability development.</p>
+        <p class="mt-1">An independent education brand focused on personal capability development across attention and concentration, learning and intellectual capability, and self-regulation and consistency.</p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <a href="#top" class="neu-btn px-4 py-2">Overview</a>
-        <a href="#work" class="neu-btn px-4 py-2">Our Work</a>
-        <a href="#method" class="neu-btn px-4 py-2">About</a>
-        <a href="#programmes" class="neu-btn px-4 py-2">Programmes</a>
-        <a href="#contact" class="neu-btn px-4 py-2">Contact</a>
+        <button type="button" onclick="navigate('home')" class="neu-btn px-4 py-2">Home</button>
+        <button type="button" onclick="navigate('about')" class="neu-btn px-4 py-2">About</button>
+        <button type="button" onclick="navigate('our-work')" class="neu-btn px-4 py-2">Our Work</button>
+        <button type="button" onclick="navigate('programmes')" class="neu-btn px-4 py-2">Programmes</button>
+        <button type="button" onclick="navigate('contact')" class="neu-btn px-4 py-2">Contact</button>
+        <button type="button" onclick="navigate('policies')" class="neu-btn px-4 py-2">Policies</button>
       </div>
     </div>
   </footer>
 
   <!-- MOBILE BOTTOM NAV -->
   <nav class="lg:hidden fixed bottom-3 inset-x-4 z-40 neu-nav px-2 py-2 flex items-center justify-around text-[11px] font-medium" aria-label="Mobile navigation">
-    <a href="#top" data-bspy="top" class="bnav-btn active px-3 py-2">Home</a>
-    <a href="#work" data-bspy="work" class="bnav-btn px-3 py-2">Work</a>
-    <a href="#method" data-bspy="method" class="bnav-btn px-3 py-2">About</a>
-    <a href="#programmes" data-bspy="programmes" class="bnav-btn px-3 py-2">Offers</a>
-    <a href="#contact" data-bspy="contact" class="bnav-btn px-3 py-2">Contact</a>
+    <button type="button" data-bnav="home" onclick="navigate('home')" class="bnav-btn active px-3 py-2">Home</button>
+    <button type="button" data-bnav="about" onclick="navigate('about')" class="bnav-btn px-3 py-2">About</button>
+    <button type="button" data-bnav="our-work" onclick="navigate('our-work')" class="bnav-btn px-3 py-2">Work</button>
+    <button type="button" data-bnav="programmes" onclick="navigate('programmes')" class="bnav-btn px-3 py-2">Offers</button>
+    <button type="button" data-bnav="contact" onclick="navigate('contact')" class="bnav-btn px-3 py-2">Contact</button>
   </nav>
 
   <script>
+    function navigate(view) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + view) || document.getElementById('view-home');
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('bg-clarte-ink', active);
+        btn.classList.toggle('text-clarte-light', active);
+        btn.classList.toggle('text-clarte-muted', !active);
+      });
+
+      const mobileKey = view === 'programme-detail' ? 'programmes' : view;
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bnav === mobileKey);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function toggleAcc(button) {
       const item = button.closest('.acc-item');
       const isOpen = item.dataset.open === 'true';
       item.dataset.open = String(!isOpen);
-      item.classList.toggle('open', !isOpen);
       button.setAttribute('aria-expanded', String(!isOpen));
     }
 
@@ -562,29 +766,6 @@
       status.classList.remove('hidden');
       event.target.reset();
     }
-
-    // Highlight active nav pill on scroll
-    const spyIds = ['top', 'work', 'method', 'programmes', 'contact'];
-    const sections = spyIds.map(id => document.getElementById(id)).filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          document.querySelectorAll('.nav-link').forEach(link => {
-            link.classList.toggle('active', link.dataset.spy === id);
-            link.classList.toggle('text-clarte-muted', link.dataset.spy !== id);
-          });
-          document.querySelectorAll('.bnav-btn').forEach(link => {
-            link.classList.toggle('active', link.dataset.bspy === id);
-          });
-        });
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 }
-    );
-
-    sections.forEach(sec => observer.observe(sec));
   </script>
 </body>
 </html>
