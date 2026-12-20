@@ -168,6 +168,45 @@
       border: 1px solid var(--separator);
     }
 
+    /* Metallic per-letter wordmark styling for Acadicia */
+    .acadicia-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .acadicia-letter {
+      display: inline-block;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1.5px 1px rgba(45, 44, 42, 0.24));
+    }
+
+    .acadicia-letter--silver {
+      background-image: linear-gradient(165deg, #d7d8d5 0%, #aeb0ad 52%, #858784 100%);
+    }
+    .acadicia-letter--sage {
+      background-image: linear-gradient(165deg, #98a895 0%, #6f806c 55%, #51604f 100%);
+    }
+    .acadicia-letter--sand {
+      background-image: linear-gradient(165deg, #cfc2ad 0%, #a89880 55%, #847560 100%);
+    }
+    .acadicia-letter--terracotta {
+      background-image: linear-gradient(165deg, #d69d83 0%, #b47358 55%, #8c533c 100%);
+    }
+    .acadicia-letter--slate {
+      background-image: linear-gradient(165deg, #747775 0%, #555856 58%, #3c3f3d 100%);
+    }
+    .acadicia-letter--graphite {
+      background-image: linear-gradient(165deg, #686b68 0%, #484b48 58%, #313331 100%);
+    }
+    .acadicia-letter--copper {
+      background-image: linear-gradient(165deg, #d89b79 0%, #b57350 55%, #8c5336 100%);
+    }
+
     /* Swipeable Page Deck */
     .deck-viewport {
       width: 100%;
@@ -335,12 +374,23 @@
 
         <!-- SLIDE 0: HOME -->
         <section id="view-home" class="deck-slide" data-slide="0" aria-label="Home">
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-12">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-6">
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight text-center">
+              Welcome to
+              <span class="acadicia-wordmark" aria-label="Acadicia">
+                <span class="acadicia-letter acadicia-letter--silver">A</span>
+                <span class="acadicia-letter acadicia-letter--sage">c</span>
+                <span class="acadicia-letter acadicia-letter--sand">a</span>
+                <span class="acadicia-letter acadicia-letter--terracotta">d</span>
+                <span class="acadicia-letter acadicia-letter--slate">i</span>
+                <span class="acadicia-letter acadicia-letter--graphite">c</span>
+                <span class="acadicia-letter acadicia-letter--copper">i</span>
+                <span class="acadicia-letter acadicia-letter--silver">a</span>
+              </span>
+            </h1>
+
             <div class="neu-card p-8 sm:p-12">
               <div class="prose-measure space-y-4">
-                <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight">
-                  Welcome to Acadicia
-                </h1>
                 <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
                   Acadicia is an independent education initiative focused on helping people strengthen their attention, learning and self-control.
                 </p>
