@@ -89,7 +89,7 @@
     body {
       background-color: var(--surface-canvas);
       overflow-x: hidden;
-      padding-bottom: 132px;
+      padding-bottom: 64px;
     }
 
     .neu-card {
@@ -172,21 +172,6 @@
     .finish-dot-bronze { background: var(--accent-bronze); }
     .finish-dot-silver { background: #aeb0ad; }
     .finish-dot-graphite { background: var(--material-graphite-elevated); }
-
-    /* Frosted Translucent Bottom Dock */
-    .neu-dock {
-      background: rgba(251, 250, 247, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border: 1px solid rgba(251, 250, 247, 0.88);
-      box-shadow: 0 10px 28px rgba(45, 44, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
-      border-radius: 999px;
-    }
-
-    .nav-link.active {
-      background: var(--label-primary);
-      color: var(--surface-elevated);
-    }
 
     /* Swipeable Page Deck */
     .deck-viewport {
@@ -298,14 +283,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
     .page-view {
       display: none;
       opacity: 0;
@@ -333,7 +310,7 @@
       <div id="deck-track" class="deck-track">
 
         <!-- SLIDE 0: HOME -->
-        <section id="view-home" class="deck-slide" data-slide="0" data-nav="home" aria-label="Home">
+        <section id="view-home" class="deck-slide" data-slide="0" aria-label="Home">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-12">
             <div class="neu-card p-8 sm:p-12 md:p-16">
               <div class="prose-measure">
@@ -370,7 +347,7 @@
         </section>
 
         <!-- SLIDE 1: ABOUT -->
-        <section id="view-about" class="deck-slide" data-slide="1" data-nav="about" aria-label="About Acadicia">
+        <section id="view-about" class="deck-slide" data-slide="1" aria-label="About Acadicia">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-12">
 
             <div class="neu-card-graphite p-8 sm:p-12">
@@ -470,7 +447,7 @@
         </section>
 
         <!-- SLIDE 2: OUR WORK -->
-        <section id="view-our-work" class="deck-slide" data-slide="2" data-nav="our-work" aria-label="Our Work">
+        <section id="view-our-work" class="deck-slide" data-slide="2" aria-label="Our Work">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-12">
 
             <div class="space-y-6">
@@ -587,7 +564,7 @@
         </section>
 
         <!-- SLIDE 3: PROGRAMMES -->
-        <section id="view-programmes" class="deck-slide" data-slide="3" data-nav="programmes" aria-label="Programmes">
+        <section id="view-programmes" class="deck-slide" data-slide="3" aria-label="Programmes">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-10">
 
             <div class="px-2 prose-measure text-center">
@@ -621,7 +598,7 @@
         </section>
 
         <!-- SLIDE 4: CONTACT -->
-        <section id="view-contact" class="deck-slide" data-slide="4" data-nav="contact" aria-label="Contact and Policies">
+        <section id="view-contact" class="deck-slide" data-slide="4" aria-label="Contact and Policies">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 space-y-10">
 
             <div class="neu-card p-8 sm:p-12">
@@ -791,26 +768,14 @@
 
   </main>
 
-  <!-- FIXED BOTTOM FLOATING DOCK: PAGINATION DOTS + PILL NAVIGATION -->
-  <header class="fixed bottom-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none flex flex-col items-center gap-2.5">
-    <div id="deck-dots" class="flex items-center justify-center gap-2 pointer-events-auto" role="tablist" aria-label="Page indicators">
-      <button type="button" class="deck-dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Home" onclick="goToSlide(0)"></button>
-      <button type="button" class="deck-dot" data-dot="1" role="tab" aria-selected="false" aria-label="About" onclick="goToSlide(1)"></button>
-      <button type="button" class="deck-dot" data-dot="2" role="tab" aria-selected="false" aria-label="Our Work" onclick="goToSlide(2)"></button>
-      <button type="button" class="deck-dot" data-dot="3" role="tab" aria-selected="false" aria-label="Programmes" onclick="goToSlide(3)"></button>
-      <button type="button" class="deck-dot" data-dot="4" role="tab" aria-selected="false" aria-label="Contact" onclick="goToSlide(4)"></button>
-    </div>
-
-    <div class="max-w-fit mx-auto neu-dock px-3 sm:px-5 h-13 sm:h-15 py-1.5 flex items-center justify-center pointer-events-auto">
-      <nav class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.15em] uppercase font-medium overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
-        <button type="button" data-nav="home" onclick="goToSlide(0)" class="nav-link active px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors whitespace-nowrap">Home</button>
-        <button type="button" data-nav="about" onclick="goToSlide(1)" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">About</button>
-        <button type="button" data-nav="our-work" onclick="goToSlide(2)" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Our Work</button>
-        <button type="button" data-nav="programmes" onclick="goToSlide(3)" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Programmes</button>
-        <button type="button" data-nav="contact" onclick="goToSlide(4)" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors whitespace-nowrap">Contact</button>
-      </nav>
-    </div>
-  </header>
+  <!-- FIXED BOTTOM PAGINATION DOTS -->
+  <div id="deck-dots" class="fixed bottom-5 inset-x-0 z-50 flex items-center justify-center gap-2 pointer-events-auto" role="tablist" aria-label="Page indicators">
+    <button type="button" class="deck-dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Home" onclick="goToSlide(0)"></button>
+    <button type="button" class="deck-dot" data-dot="1" role="tab" aria-selected="false" aria-label="About" onclick="goToSlide(1)"></button>
+    <button type="button" class="deck-dot" data-dot="2" role="tab" aria-selected="false" aria-label="Our Work" onclick="goToSlide(2)"></button>
+    <button type="button" class="deck-dot" data-dot="3" role="tab" aria-selected="false" aria-label="Programmes" onclick="goToSlide(3)"></button>
+    <button type="button" class="deck-dot" data-dot="4" role="tab" aria-selected="false" aria-label="Contact" onclick="goToSlide(4)"></button>
+  </div>
 
   <script>
     const SLIDE_NAMES = ['home', 'about', 'our-work', 'programmes', 'contact'];
@@ -830,13 +795,6 @@
         const active = i === index;
         dot.classList.toggle('active', active);
         dot.setAttribute('aria-selected', String(active));
-      });
-
-      const navName = SLIDE_NAMES[index];
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        const active = btn.dataset.nav === navName;
-        btn.classList.toggle('active', active);
-        btn.classList.toggle('text-clarte-muted', !active);
       });
     }
 
