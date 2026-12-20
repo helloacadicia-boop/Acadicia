@@ -19,15 +19,16 @@
         extend: {
           colors: {
             acadicia: {
-              paper: '#f5f4f1',
-              surface: '#eceae5',
-              hairline: '#d6d2c9',
-              ink: '#1f1e1c',
-              secondary: '#5d5a54',
-              silver: '#b8bab9',
-              graphite: '#5a5c5a',
-              bronze: '#c48d67',
-              sage: '#7d8a7a',
+              paper: '#f4f3f0',
+              canvas: '#e4e0d7',
+              dark: '#b6b2a8',
+              light: '#fbfaf7',
+              ink: '#3a3836',
+              muted: '#7e7b76',
+              silver: '#b9b8b4',
+              graphite: '#5c5b58',
+              bronze: '#c38c65',
+              sage: '#7e8a7b',
             }
           },
           fontFamily: {
@@ -41,109 +42,124 @@
 
   <style>
     :root {
-      --paper: #f5f4f1;
-      --surface: #eceae5;
-      --hairline: #d6d2c9;
-      --ink: #1f1e1c;
-      --secondary: #5d5a54;
-      --silver: #b8bab9;
-      --graphite: #5a5c5a;
-      --bronze: #c48d67;
-      --sage: #7d8a7a;
-      --dock-bg: rgba(245, 244, 241, 0.76);
+      --light: #fbfaf7;
+      --paper: #f4f3f0;
+      --canvas: #e4e0d7;
+      --dark: #b6b2a8;
+      --muted: #7e7b76;
+      --ink: #3a3836;
+      --silver: #b9b8b4;
+      --graphite: #5c5b58;
+      --bronze: #c38c65;
+      --sage: #7e8a7b;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--paper);
+      background-color: var(--canvas);
       color: var(--ink);
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: var(--paper);
+      background-color: var(--canvas);
       overflow-x: hidden;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
     }
 
-    /* Apple-inspired hardware surfaces: crisp hairlines + restrained elevation */
-    .apple-card {
-      background: linear-gradient(180deg, #faf9f7 0%, #f1efea 100%);
-      border: 1px solid var(--hairline);
-      border-radius: 28px;
-      box-shadow: 0 18px 40px -28px rgba(31, 30, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    /* Raised Neumorphic Surface with Apple-inspired specular rim */
+    .neu-card {
+      background: var(--canvas);
+      border-radius: 26px;
+      border: 1px solid rgba(251, 250, 247, 0.55);
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
     }
 
-    .apple-inset {
-      background: var(--surface);
-      border: 1px solid rgba(90, 92, 90, 0.16);
-      border-radius: 20px;
-    }
-
-    /* Metallic hardware accents derived from the Acadicia emblem */
-    .finish-silver {
-      background: linear-gradient(135deg, #d7d8d7 0%, #9fa2a0 100%);
-    }
-    .finish-sage {
-      background: linear-gradient(135deg, #98a595 0%, #687565 100%);
-    }
-    .finish-bronze {
-      background: linear-gradient(135deg, #d8a682 0%, #a9734f 100%);
-    }
-    .finish-graphite {
-      background: linear-gradient(135deg, #6d6f6d 0%, #3a3b3a 100%);
-    }
-
-    .apple-btn {
+    /* Subtle Raised Pill / Button */
+    .neu-btn {
       cursor: pointer;
-      background: var(--paper);
+      background: var(--canvas);
       color: var(--ink);
-      border: 1px solid var(--hairline);
       border-radius: 999px;
-      box-shadow: 0 1px 2px rgba(31, 30, 28, 0.06);
-      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+      border: 1px solid rgba(251, 250, 247, 0.45);
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.2s ease, transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
     }
-    .apple-btn:hover {
-      border-color: var(--graphite);
+    .neu-btn:hover {
       transform: translateY(-1px);
     }
+    .neu-btn:active {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      transform: translateY(0);
+    }
 
-    .apple-btn-primary {
+    /* Active Dark CTA / Active Pill (Graphite hardware finish) */
+    .neu-btn-dark,
+    .neu-btn.active {
       cursor: pointer;
       background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--ink);
+      color: var(--light);
       border-radius: 999px;
-      box-shadow: 0 8px 20px -10px rgba(31, 30, 28, 0.55);
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
       transition: transform 0.16s ease, opacity 0.2s ease;
     }
-    .apple-btn-primary:hover {
-      opacity: 0.92;
+    .neu-btn-dark:hover {
+      opacity: 0.94;
       transform: translateY(-1px);
     }
-
-    /* Frosted translucent bottom dock (Apple-style material) */
-    .apple-dock {
-      background: var(--dock-bg);
-      backdrop-filter: saturate(180%) blur(22px);
-      -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(31, 30, 28, 0.12);
-      border-radius: 999px;
-      box-shadow: 0 14px 34px -12px rgba(31, 30, 28, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    .neu-btn-dark:active {
+      transform: translateY(0);
+      opacity: 0.88;
     }
 
-    .nav-link.active {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    /* Expandable Row */
-    .apple-row {
-      background: #f8f7f4;
-      border: 1px solid var(--hairline);
+    /* Pressed / Inset Surface */
+    .neu-inset {
+      background: var(--canvas);
       border-radius: 20px;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
     }
+
+    /* Metallic Finish Badges (Apple-style restrained hardware swatches from Acadicia mark) */
+    .swatch-silver {
+      background: linear-gradient(145deg, #d7d5d0, var(--silver));
+      color: var(--ink);
+    }
+    .swatch-sage {
+      background: linear-gradient(145deg, #98a495, var(--sage));
+      color: var(--light);
+    }
+    .swatch-bronze {
+      background: linear-gradient(145deg, #d7a682, var(--bronze));
+      color: var(--ink);
+    }
+    .swatch-graphite {
+      background: linear-gradient(145deg, #757370, var(--graphite));
+      color: var(--light);
+    }
+
+    /* Fixed Bottom Navigation Dock (frosted glass + neumorphic depth) */
+    .neu-dock {
+      background: rgba(228, 224, 215, 0.84);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid rgba(251, 250, 247, 0.65);
+      border-radius: 999px;
+      box-shadow: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+    }
+
+    /* Expandable Neumorphic Accordion Row */
+    .neu-row {
+      background: var(--canvas);
+      border-radius: 20px;
+      border: 1px solid rgba(251, 250, 247, 0.45);
+      box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px var(--light);
+      transition: box-shadow 0.25s ease;
+    }
+    .neu-row.open {
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+    }
+
     .accordion-content {
       max-height: 0;
       overflow: hidden;
@@ -160,23 +176,24 @@
       transform: rotate(180deg);
     }
 
-    .apple-input {
+    /* Inset Neumorphic Form Controls */
+    .neu-input {
       width: 100%;
-      background: #faf9f7;
+      background: var(--canvas);
       color: var(--ink);
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      padding: 0.85rem 1.05rem;
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
       font-size: 0.925rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 4px 4px 9px var(--dark), inset -4px -4px 9px var(--light);
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease;
     }
-    .apple-input::placeholder {
-      color: #8a867e;
+    .neu-input::placeholder {
+      color: var(--muted);
     }
-    .apple-input:focus {
+    .neu-input:focus {
       outline: none;
       border-color: var(--bronze);
-      box-shadow: 0 0 0 3px rgba(196, 141, 103, 0.18);
     }
 
     .prose-measure {
@@ -187,6 +204,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Hide scrollbar inside horizontal dock on small screens */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -195,6 +213,7 @@
       scrollbar-width: none;
     }
 
+    /* View switching */
     .page-view {
       display: none;
       opacity: 0;
@@ -211,39 +230,53 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-acadicia-canvas text-acadicia-ink min-h-screen flex flex-col">
 
   <main class="flex-1">
 
     <!-- ========================================================= -->
-    <!-- 1. HOME                                                   -->
+    <!-- 1. HOME (Lean Hero + Direct Link to Our Work)             -->
     <!-- ========================================================= -->
     <section id="view-home" class="page-view active" aria-label="Home">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
 
-        <div class="apple-card p-8 sm:p-12 md:p-16 relative overflow-hidden">
-          <div class="h-1 w-28 rounded-full mb-8" style="background: linear-gradient(90deg, var(--silver), var(--sage), var(--bronze), var(--graphite));"></div>
-
+        <!-- HERO -->
+        <div class="neu-card p-8 sm:p-12 md:p-16">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.24em] uppercase text-acadicia-secondary font-medium mb-3">
-              Acadicia · Hardware-Calm Education
-            </p>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.55rem] font-normal leading-[1.1] text-acadicia-ink mb-6">
+            <!-- Brand finish strip (Apple-style hardware cue) -->
+            <div class="flex items-center gap-2 mb-6" aria-hidden="true">
+              <span class="h-1.5 w-8 rounded-full swatch-silver"></span>
+              <span class="h-1.5 w-8 rounded-full swatch-sage"></span>
+              <span class="h-1.5 w-8 rounded-full swatch-bronze"></span>
+              <span class="h-1.5 w-8 rounded-full swatch-graphite"></span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-acadicia-ink mb-6">
               Welcome to Acadicia
             </h1>
-            <p class="text-base sm:text-[17px] text-acadicia-ink/90 leading-relaxed mb-4">
-              Acadicia is an independent education initiative helping young people break the everyday habits that get in the way of concentrating, learning well and managing themselves.
+            <p class="text-base sm:text-[17px] text-acadicia-muted leading-relaxed mb-4">
+              Acadicia is an independent education initiative focused on helping people strengthen their attention, learning and self-control.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed mb-4">
-              Endless scrolling, constant distraction, impulsive habits and procrastination can make it hard to focus on your studies, manage your time and follow through on the goals that matter. These habits are common, and they can be changed.
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed mb-4">
+              In a world full of distractions, it's hard to concentrate, truly understand what you learn, resist impulses and follow through on what you set out to do. Most of us struggle with at least one of these, and none of it is a personal failing.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed mb-4">
-              We create structured programmes that turn established knowledge into practical learning experiences, helping young people build stronger attention, learning and self-regulation skills and use them in everyday life.
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed mb-4">
+              We create structured programmes that turn established knowledge into practical learning experiences, so you can build these capabilities and use them in everyday life.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed mb-9">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed mb-9">
               We're glad you're here.
             </p>
-        
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <button type="button" onclick="navigate('our-work')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
+                Explore our work
+              </button>
+              <button type="button" onclick="navigate('programmes')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Explore our programmes
+              </button>
+              <button type="button" onclick="navigate('about')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Discover Acadicia
+              </button>
+            </div>
           </div>
         </div>
 
@@ -256,22 +289,22 @@
     <section id="view-about" class="page-view" aria-label="About Acadicia">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
 
-        <div class="apple-card p-8 sm:p-12">
+        <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure space-y-4">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium">About Acadicia</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium">About Acadicia</p>
             <h1 class="font-serif text-4xl sm:text-5xl font-normal text-acadicia-ink leading-tight">
               One brand. Many programmes. One consistent educational standard.
             </h1>
             <p class="text-base sm:text-[17px] text-acadicia-ink leading-relaxed">
               Acadicia is an independent education brand focused on personal capability development. It creates structured educational programmes that help people develop the capabilities behind attention, learning, thinking and purposeful action.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed">
               We believe these capabilities deserve careful attention. They should not be reduced to vague advice or treated as qualities people either have or do not have. They can be explored, understood and developed through informed education and deliberate practice.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed">
               Our work combines accessible explanations, relevant research and structured learning experiences. We aim to create programmes that are intellectually sound, practical to use and honest about what participants can reasonably expect.
             </p>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed">
               Our first programme, Acadicia Attention Programme, begins with phone habits that interfere with attention and supports more deliberate engagement with reading, learning and meaningful work. It is the first expression of Acadicia’s wider educational work.
             </p>
           </div>
@@ -279,31 +312,31 @@
 
         <!-- PURPOSE, MISSION, VISION, PROMISE -->
         <div class="grid sm:grid-cols-2 gap-5">
-          <div class="apple-card p-7">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <span class="w-2.5 h-2.5 rounded-full finish-silver inline-block"></span>
-              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Purpose</p>
+          <div class="neu-card p-7">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full swatch-sage inline-block"></span>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Purpose</p>
             </div>
             <p class="text-sm text-acadicia-ink leading-relaxed">Make the development of important human capabilities more understandable, deliberate and practical through thoughtful education and digital learning experiences.</p>
           </div>
-          <div class="apple-card p-7">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <span class="w-2.5 h-2.5 rounded-full finish-sage inline-block"></span>
-              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Mission</p>
+          <div class="neu-card p-7">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full swatch-bronze inline-block"></span>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Mission</p>
             </div>
             <p class="text-sm text-acadicia-ink leading-relaxed">Help people develop the capabilities needed to learn, think, understand information, develop skills and put knowledge into practice.</p>
           </div>
-          <div class="apple-card p-7">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <span class="w-2.5 h-2.5 rounded-full finish-bronze inline-block"></span>
-              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Vision</p>
+          <div class="neu-card p-7">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full swatch-silver inline-block"></span>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Vision</p>
             </div>
             <p class="text-sm text-acadicia-ink leading-relaxed">A world in which people better understand the abilities that shape their learning and thinking, and have meaningful opportunities to develop those abilities.</p>
           </div>
-          <div class="apple-card p-7">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <span class="w-2.5 h-2.5 rounded-full finish-graphite inline-block"></span>
-              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Promise</p>
+          <div class="neu-card p-7">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full swatch-graphite inline-block"></span>
+              <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Promise</p>
             </div>
             <p class="text-sm text-acadicia-ink leading-relaxed">Make complex subjects understandable, give learners purposeful ways to engage with them and communicate honestly about what a programme can and cannot deliver.</p>
           </div>
@@ -312,28 +345,46 @@
         <!-- PRINCIPLES -->
         <div class="space-y-5">
           <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-1">Positioning Pillars</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-1">Positioning Pillars</p>
             <h2 class="font-serif text-3xl text-acadicia-ink">What guides Acadicia</h2>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Capability-focused</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Focus on the abilities that support learning and thinking, not just the information people consume.</p></div>
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Research-informed</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Use relevant research and established knowledge, and explain limits and uncertainty clearly.</p></div>
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Structured learning</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Give each programme clear objectives, sequence, exercises and participant guidance.</p></div>
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Practical application</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Help participants connect concepts with activities and situations in their own lives.</p></div>
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Respectful technology</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Use digital tools to improve access, clarity and practice without adding distraction or complexity.</p></div>
-            <div class="apple-card p-6"><h3 class="font-serif text-2xl text-acadicia-ink mb-2">Honest outcomes</h3><p class="text-sm text-acadicia-secondary leading-relaxed">Describe the work and intended learning without guaranteeing personal transformation.</p></div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Capability-focused</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Focus on the abilities that support learning and thinking, not just the information people consume.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Research-informed</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Use relevant research and established knowledge, and explain limits and uncertainty clearly.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Structured learning</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Give each programme clear objectives, sequence, exercises and participant guidance.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Practical application</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Help participants connect concepts with activities and situations in their own lives.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Respectful technology</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Use digital tools to improve access, clarity and practice without adding distraction or complexity.</p>
+            </div>
+            <div class="neu-card p-6">
+              <h3 class="font-serif text-2xl text-acadicia-ink mb-2">Honest outcomes</h3>
+              <p class="text-sm text-acadicia-muted leading-relaxed">Describe the work and intended learning without guaranteeing personal transformation.</p>
+            </div>
           </div>
         </div>
 
         <!-- BOUNDARIES ACCORDION -->
-        <div class="acc-item apple-row px-6 py-1" data-open="false">
+        <div class="acc-item neu-row px-6 py-1" data-open="false">
           <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4 text-left">
             <span class="font-serif text-xl text-acadicia-ink">What Acadicia is not</span>
-            <span class="accordion-caret text-acadicia-secondary text-xs">▾</span>
+            <span class="accordion-caret text-acadicia-muted text-xs">▾</span>
           </button>
           <div class="accordion-content">
-            <ul class="pb-6 space-y-2 text-sm text-acadicia-secondary leading-relaxed list-disc list-inside prose-measure">
+            <ul class="pb-6 space-y-2 text-sm text-acadicia-muted leading-relaxed list-disc list-inside prose-measure">
               <li>A founder-led influencer or personality brand.</li>
               <li>A motivational coaching business promising success through mindset alone.</li>
               <li>A general course marketplace listing unrelated subjects.</li>
@@ -349,89 +400,112 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 3. OUR WORK                                               -->
+    <!-- 3. OUR WORK (Three Areas + 5 Stages + Flagship Card)      -->
     <!-- ========================================================= -->
     <section id="view-our-work" class="page-view" aria-label="Our Work">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
 
+        <!-- THREE CONNECTED AREAS -->
         <div class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
             <div>
-              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-1.5">Three Connected Areas</p>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-1.5">Three Connected Areas</p>
               <h1 class="font-serif text-3xl sm:text-4xl font-normal text-acadicia-ink">Education for personal capability development</h1>
             </div>
-            <button type="button" onclick="navigate('programmes')" class="apple-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
+            <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
               All programmes
             </button>
           </div>
 
           <div class="grid md:grid-cols-3 gap-5">
-            <div class="apple-card p-7 flex flex-col justify-between">
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <span class="w-9 h-9 finish-sage text-acadicia-paper rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">01</span>
+                <span class="w-9 h-9 swatch-sage rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">01</span>
                 <h2 class="font-serif text-2xl text-acadicia-ink mb-2">Attention and concentration</h2>
-                <p class="text-sm text-acadicia-secondary leading-relaxed">
+                <p class="text-sm text-acadicia-muted leading-relaxed">
                   Directing and sustaining attention, noticing attention shifts, managing cues and practising sustained engagement with reading, study and meaningful work.
                 </p>
               </div>
               <p class="text-[11px] tracking-[0.14em] uppercase text-acadicia-ink font-semibold mt-6">First active programme</p>
             </div>
 
-            <div class="apple-card p-7 flex flex-col justify-between">
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <span class="w-9 h-9 finish-silver text-acadicia-ink rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">02</span>
+                <span class="w-9 h-9 swatch-silver rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">02</span>
                 <h2 class="font-serif text-2xl text-acadicia-ink mb-2">Learning and intellectual capability</h2>
-                <p class="text-sm text-acadicia-secondary leading-relaxed">
+                <p class="text-sm text-acadicia-muted leading-relaxed">
                   Engaging with information long enough to understand, remember, evaluate and use it—supporting deeper reading, reasoning and critical judgement.
                 </p>
               </div>
-              <p class="text-[11px] tracking-[0.14em] uppercase text-acadicia-secondary font-medium mt-6">Future territory</p>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-acadicia-muted font-medium mt-6">Future territory</p>
             </div>
 
-            <div class="apple-card p-7 flex flex-col justify-between">
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <span class="w-9 h-9 finish-bronze text-acadicia-ink rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">03</span>
+                <span class="w-9 h-9 swatch-bronze rounded-full flex items-center justify-center text-[11px] font-semibold mb-5 tabular-nums">03</span>
                 <h2 class="font-serif text-2xl text-acadicia-ink mb-2">Self-regulation and consistency</h2>
-                <p class="text-sm text-acadicia-secondary leading-relaxed">
+                <p class="text-sm text-acadicia-muted leading-relaxed">
                   Recognising impulses, making deliberate choices, shaping routines and responding constructively to lapses—grounded in context rather than willpower alone.
                 </p>
               </div>
-              <p class="text-[11px] tracking-[0.14em] uppercase text-acadicia-secondary font-medium mt-6">Future territory</p>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-acadicia-muted font-medium mt-6">Future territory</p>
             </div>
           </div>
         </div>
 
+        <!-- LEARNING APPROACH -->
         <div class="space-y-5">
           <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-1">Our approach</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-1">Our approach</p>
             <h2 class="font-serif text-3xl font-normal text-acadicia-ink">Five stages of deliberate learning</h2>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="apple-card p-6"><span class="w-8 h-8 apple-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-secondary mb-4 tabular-nums">01</span><h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Understand</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Build an accurate working understanding and distinguish evidence from interpretation.</p></div>
-            <div class="apple-card p-6"><span class="w-8 h-8 apple-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-secondary mb-4 tabular-nums">02</span><h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Observe</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Notice how cues, contexts and habits appear in everyday life without self-judgement.</p></div>
-            <div class="apple-card p-6"><span class="w-8 h-8 apple-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-secondary mb-4 tabular-nums">03</span><h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Practise</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Work through structured exercises with clear instructions and realistic expectations.</p></div>
-            <div class="apple-card p-6"><span class="w-8 h-8 apple-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-secondary mb-4 tabular-nums">04</span><h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Reflect</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Examine what happened, including difficulties and genuine constraints.</p></div>
-            <div class="apple-card p-6"><span class="w-8 h-8 apple-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-secondary mb-4 tabular-nums">05</span><h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Measure</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Use proportionate personal records and explain limits—never clinical proof.</p></div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-muted mb-4 tabular-nums">01</span>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Understand</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Build an accurate working understanding and distinguish evidence from interpretation.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-muted mb-4 tabular-nums">02</span>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Observe</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Notice how cues, contexts and habits appear in everyday life without self-judgement.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-muted mb-4 tabular-nums">03</span>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Practise</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Work through structured exercises with clear instructions and realistic expectations.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-muted mb-4 tabular-nums">04</span>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Reflect</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Examine what happened, including difficulties and genuine constraints.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-acadicia-muted mb-4 tabular-nums">05</span>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1.5">Measure</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Use proportionate personal records and explain limits—never clinical proof.</p>
+            </div>
           </div>
         </div>
 
-        <div class="apple-card p-8 sm:p-11">
+        <!-- FEATURED PROGRAMME -->
+        <div class="neu-card p-8 sm:p-11">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div class="prose-measure">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-3">Flagship Programme</p>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-3">Flagship Programme</p>
               <h2 class="font-serif text-3xl sm:text-4xl font-normal text-acadicia-ink mb-3">Acadicia Attention Programme</h2>
-              <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed">
+              <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed">
                 A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
               </p>
             </div>
-            <button type="button" onclick="navigate('programme-detail')" class="apple-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
               View programme
             </button>
           </div>
         </div>
 
-        <div class="apple-inset p-6 sm:p-8 text-sm text-acadicia-secondary leading-relaxed prose-measure">
+        <div class="neu-inset p-6 sm:p-8 text-sm text-acadicia-muted leading-relaxed prose-measure">
           <p class="text-[11px] tracking-[0.18em] uppercase text-acadicia-ink font-semibold mb-2">Boundaries</p>
           <p>
             Future areas remain in development and are published only once curriculum, format and validation standards are ready. Confidence, emotional wellness, discipline or lifestyle topics belong only where they directly support a defined capability.
@@ -448,27 +522,27 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
         <div class="px-2 prose-measure">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-2">Current Offer</p>
+          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-2">Current Offer</p>
           <h1 class="font-serif text-4xl sm:text-5xl font-normal text-acadicia-ink mb-4">Programmes</h1>
-          <p class="text-base text-acadicia-secondary leading-relaxed">
+          <p class="text-base text-acadicia-muted leading-relaxed">
             Acadicia publishes programmes only when their curriculum, format, access terms, pricing and support arrangements are ready. Future areas remain in development rather than speculative listings.
           </p>
         </div>
 
-        <article class="apple-card p-8 sm:p-12">
+        <article class="neu-card p-8 sm:p-12">
           <div class="prose-measure">
             <div class="flex flex-wrap items-center gap-3 mb-5">
-              <span class="bg-acadicia-ink text-acadicia-paper px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">Flagship Programme</span>
-              <span class="apple-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-acadicia-ink">Six Weeks</span>
+              <span class="bg-acadicia-ink text-acadicia-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">Flagship Programme</span>
+              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-acadicia-ink">Six Weeks</span>
             </div>
             <h2 class="font-serif text-3xl sm:text-4xl font-normal text-acadicia-ink mb-3">Acadicia Attention Programme</h2>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed mb-6">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed mb-6">
               A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
             </p>
-            <div class="apple-inset px-5 py-3.5 text-xs sm:text-sm text-acadicia-ink font-medium mb-7">
-              Format: Digital-first six-week guided programme <span class="text-acadicia-secondary mx-2">|</span> Delivery: Acadicia Learning Space (private participant environment)
+            <div class="neu-inset px-5 py-3.5 text-xs sm:text-sm text-acadicia-ink font-medium mb-7">
+              Format: Digital-first six-week guided programme <span class="text-acadicia-muted mx-2">|</span> Delivery: Acadicia Learning Space (private participant environment)
             </div>
-            <button type="button" onclick="navigate('programme-detail')" class="apple-btn-primary px-7 py-3.5 text-sm font-medium">
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
               View programme details
             </button>
           </div>
@@ -484,62 +558,86 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
         <div>
-          <button type="button" onclick="navigate('programmes')" class="apple-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
+          <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
             ← Back to programmes
           </button>
         </div>
 
-        <div class="apple-card p-8 sm:p-12">
+        <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-3">Acadicia · First Programme</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-3">Acadicia · First Programme</p>
             <h1 class="font-serif text-4xl sm:text-5xl font-normal text-acadicia-ink mb-4">Acadicia Attention Programme</h1>
-            <p class="text-base sm:text-[17px] text-acadicia-secondary leading-relaxed mb-4">
+            <p class="text-base sm:text-[17px] text-acadicia-muted leading-relaxed mb-4">
               A six-week guided educational programme for adults whose phone habits are consuming too much of their attention, interrupting their ability to concentrate and competing with the things they genuinely want to accomplish.
             </p>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Participants learn to understand their phone-use patterns, practise more deliberate responses, strengthen sustained attention and review their progress—without claiming to rewire the brain or cure addiction.
             </p>
           </div>
         </div>
 
-        <div class="apple-card p-8 sm:p-10">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-2">Progression</p>
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-2">Progression</p>
           <h2 class="font-serif text-3xl text-acadicia-ink mb-6">Intended six-week participant progression</h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 1</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Understand your phone behaviour</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Foundational concepts, cues, contexts, recurring patterns and baseline reading observations.</p></div>
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 2</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Interrupt automatic phone use</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Recognise the moment before unintentional checking, pause and test deliberate alternatives.</p></div>
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 3</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Rebuild sustained attention</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Structured reading, study or work sessions with calm return after lapses.</p></div>
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 4</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Tolerate boredom &amp; difficulty</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Notice urges to switch without acting automatically; examine cues and consequences.</p></div>
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 5</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Build consistent behaviour</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Realistic routines, environmental adjustments, If–Then plans and lapse responses.</p></div>
-            <div class="apple-inset p-5"><p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-1">Week 6</p><h3 class="font-serif text-xl text-acadicia-ink mb-1">Review, reassess &amp; maintain</h3><p class="text-xs text-acadicia-secondary leading-relaxed">Repeat selected reading assessments with unfamiliar material and prepare a personal report.</p></div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 1</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Understand your phone behaviour</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Foundational concepts, cues, contexts, recurring patterns and baseline reading observations.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 2</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Interrupt automatic phone use</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Recognise the moment before unintentional checking, pause and test deliberate alternatives.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 3</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Rebuild sustained attention</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Structured reading, study or work sessions with calm return after lapses.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 4</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Tolerate boredom &amp; difficulty</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Notice urges to switch without acting automatically; examine cues and consequences.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 5</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Build consistent behaviour</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Realistic routines, environmental adjustments, If–Then plans and lapse responses.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-1">Week 6</p>
+              <h3 class="font-serif text-xl text-acadicia-ink mb-1">Review, reassess &amp; maintain</h3>
+              <p class="text-xs text-acadicia-muted leading-relaxed">Repeat selected reading assessments with unfamiliar material and prepare a personal report.</p>
+            </div>
           </div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="apple-card p-8 space-y-3">
-            <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Suitability</p>
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Suitability</p>
             <h2 class="font-serif text-2xl text-acadicia-ink">Who it is designed for</h2>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Adults—with a particular communication focus on people in their twenties—whose phone habits repeatedly interrupt reading, study, work or intentions and who want a structured process rather than generic screen-time advice.
             </p>
           </div>
-          <div class="apple-card p-8 space-y-3">
-            <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-secondary font-medium">Boundaries</p>
+          <div class="neu-card p-8 space-y-3">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-muted font-medium">Boundaries</p>
             <h2 class="font-serif text-2xl text-acadicia-ink">What it is not</h2>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               An educational programme, not a clinical intervention, ADHD treatment, diagnostic assessment or substitute for professional care. Self-tracking records are personal observations, not validated clinical measurements.
             </p>
           </div>
         </div>
 
-        <div class="apple-inset p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="neu-inset p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="prose-measure">
             <p class="text-[11px] tracking-[0.18em] uppercase text-acadicia-ink font-semibold mb-1">Enrolment &amp; Commercial Details</p>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Initial model: one-time enrolment via founding cohort. Confirmed pricing, dates, access period, checkout and policies will be published before enrolment opens.
             </p>
           </div>
-          <button type="button" onclick="navigate('contact')" class="apple-btn-primary px-6 py-3 text-sm font-medium shrink-0">
+          <button type="button" onclick="navigate('contact')" class="neu-btn-dark px-6 py-3 text-sm font-medium shrink-0">
             Enquire / updates
           </button>
         </div>
@@ -553,27 +651,27 @@
     <section id="view-contact" class="page-view" aria-label="Contact and Policies">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
-        <div class="apple-card p-8 sm:p-12">
+        <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure mb-8">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium mb-2">Contact</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium mb-2">Contact</p>
             <h1 class="font-serif text-4xl sm:text-5xl font-normal text-acadicia-ink mb-3">Get in touch</h1>
-            <p class="text-sm sm:text-base text-acadicia-secondary leading-relaxed">
+            <p class="text-sm sm:text-base text-acadicia-muted leading-relaxed">
               For enquiries about Acadicia, the Acadicia Attention Programme, cohort details or participant support. Please do not share sensitive medical or clinical records in an initial enquiry.
             </p>
           </div>
 
           <form onsubmit="handleContactSubmit(event)" class="space-y-5 prose-measure">
             <div>
-              <label for="c-name" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-2">Name</label>
-              <input id="c-name" type="text" required placeholder="Your name" class="apple-input" />
+              <label for="c-name" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-2">Name</label>
+              <input id="c-name" type="text" required placeholder="Your name" class="neu-input" />
             </div>
             <div>
-              <label for="c-email" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-2">Email</label>
-              <input id="c-email" type="email" required placeholder="you@example.com" class="apple-input" />
+              <label for="c-email" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-2">Email</label>
+              <input id="c-email" type="email" required placeholder="you@example.com" class="neu-input" />
             </div>
             <div>
-              <label for="c-topic" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-2">Enquiry topic</label>
-              <select id="c-topic" class="apple-input">
+              <label for="c-topic" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-2">Enquiry topic</label>
+              <select id="c-topic" class="neu-input">
                 <option value="attention-programme">Acadicia Attention Programme</option>
                 <option value="cohort-dates">Cohort dates &amp; enrolment</option>
                 <option value="support">Participant support</option>
@@ -581,41 +679,41 @@
               </select>
             </div>
             <div>
-              <label for="c-message" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-secondary font-semibold mb-2">Message</label>
-              <textarea id="c-message" rows="4" required placeholder="How can we help?" class="apple-input"></textarea>
+              <label for="c-message" class="block text-[11px] tracking-[0.16em] uppercase text-acadicia-muted font-semibold mb-2">Message</label>
+              <textarea id="c-message" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
             </div>
-            <button type="submit" class="apple-btn-primary px-7 py-3.5 text-sm font-medium">Send enquiry</button>
+            <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Send enquiry</button>
             <p id="contact-status" class="text-sm text-acadicia-ink hidden" role="status"></p>
           </form>
         </div>
 
         <!-- POLICIES & TERMS -->
         <div id="contact-policies" class="space-y-6">
-          <div class="apple-card p-8 sm:p-12 prose-measure space-y-3">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-secondary font-medium">Governance</p>
+          <div class="neu-card p-8 sm:p-12 prose-measure space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-muted font-medium">Governance</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-normal text-acadicia-ink">Policies &amp; terms</h2>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Publish confirmed privacy, terms, refund/cancellation and data-retention notices before opening paid enrolment.
             </p>
           </div>
 
-          <div class="apple-card p-8 space-y-2 prose-measure">
+          <div class="neu-card p-8 space-y-2 prose-measure">
             <h3 class="font-serif text-2xl text-acadicia-ink">Educational disclaimer</h3>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Acadicia Attention Programme is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic, professional or personal outcome.
             </p>
           </div>
 
-          <div class="apple-card p-8 space-y-2 prose-measure">
+          <div class="neu-card p-8 space-y-2 prose-measure">
             <h3 class="font-serif text-2xl text-acadicia-ink">Privacy &amp; participant records</h3>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Collect only information needed for enrolment, delivery and support. Explain clearly what reflections are collected, who can access them, and how retention and deletion work.
             </p>
           </div>
 
-          <div class="apple-card p-8 space-y-2 prose-measure">
+          <div class="neu-card p-8 space-y-2 prose-measure">
             <h3 class="font-serif text-2xl text-acadicia-ink">Enrolment, access &amp; refunds</h3>
-            <p class="text-sm text-acadicia-secondary leading-relaxed">
+            <p class="text-sm text-acadicia-muted leading-relaxed">
               Confirm NGN/USD pricing, checkout provider, cohort start date, weekly release schedule, access duration and refund/cancellation terms prior to launch.
             </p>
           </div>
@@ -626,15 +724,15 @@
 
   </main>
 
-  <!-- FIXED BOTTOM FROSTED PILL NAVIGATION DOCK -->
+  <!-- FIXED BOTTOM FLOATING NEUMORPHIC PILL NAVIGATION DOCK -->
   <header class="fixed bottom-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-fit mx-auto apple-dock px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-center pointer-events-auto">
+    <div class="max-w-fit mx-auto neu-dock px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-center pointer-events-auto">
       <nav class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.15em] uppercase font-medium overflow-x-auto no-scrollbar" aria-label="Primary Navigation">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors whitespace-nowrap">Home</button>
-        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-secondary hover:text-acadicia-ink transition-colors whitespace-nowrap">About</button>
-        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-secondary hover:text-acadicia-ink transition-colors whitespace-nowrap">Our Work</button>
-        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-secondary hover:text-acadicia-ink transition-colors whitespace-nowrap">Programmes</button>
-        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-secondary hover:text-acadicia-ink transition-colors whitespace-nowrap">Contact</button>
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-acadicia-ink text-acadicia-light transition-colors whitespace-nowrap">Home</button>
+        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-muted hover:text-acadicia-ink transition-colors whitespace-nowrap">About</button>
+        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-muted hover:text-acadicia-ink transition-colors whitespace-nowrap">Our Work</button>
+        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-muted hover:text-acadicia-ink transition-colors whitespace-nowrap">Programmes</button>
+        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-acadicia-muted hover:text-acadicia-ink transition-colors whitespace-nowrap">Contact</button>
       </nav>
     </div>
   </header>
@@ -648,8 +746,9 @@
       document.querySelectorAll('.nav-link').forEach(btn => {
         const active = btn.dataset.nav === view;
         btn.classList.toggle('active', active);
-        btn.classList.toggle('text-acadicia-secondary', !active);
-        btn.classList.toggle('text-acadicia-ink', false);
+        btn.classList.toggle('bg-acadicia-ink', active);
+        btn.classList.toggle('text-acadicia-light', active);
+        btn.classList.toggle('text-acadicia-muted', !active);
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
