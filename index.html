@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clarté — Educational Programmes for Human Capabilities</title>
-  <meta name="description" content="Clarté is an independent educational brand creating carefully designed programmes to help people understand and deliberately develop important human capabilities." />
+  <title>ACADICIA — Education for Personal Capability Development</title>
+  <meta name="description" content="Acadicia is an independent education brand creating structured programmes and digital learning experiences that help people develop the capabilities behind attention, learning and intellectual growth, and self-regulation." />
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -42,7 +42,6 @@
       --dark: #b6b2a8;
       --muted: #7e7b76;
       --ink: #3a3836;
-      --placeholder: #7a5c32;
     }
 
     html {
@@ -67,6 +66,7 @@
 
     /* Subtle Raised Pill / Button */
     .neu-btn {
+      cursor: pointer;
       background: var(--canvas);
       color: var(--ink);
       border-radius: 999px;
@@ -84,6 +84,7 @@
     /* Active Dark CTA / Active Pill */
     .neu-btn-dark,
     .neu-btn.active {
+      cursor: pointer;
       background: var(--ink);
       color: var(--light);
       border-radius: 999px;
@@ -127,16 +128,16 @@
     .accordion-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.32s ease;
+      transition: max-height 0.34s ease;
     }
-    .accordion-item.open .accordion-content {
-      max-height: 520px;
+    .acc-item[data-open="true"] .accordion-content {
+      max-height: 600px;
     }
     .accordion-caret {
       transition: transform 0.24s ease;
       display: inline-block;
     }
-    .accordion-item.open .accordion-caret {
+    .acc-item[data-open="true"] .accordion-caret {
       transform: rotate(180deg);
     }
 
@@ -161,7 +162,11 @@
     }
 
     .prose-measure {
-      max-width: 60ch;
+      max-width: 62ch;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     /* View switching */
@@ -185,11 +190,6 @@
       color: var(--light);
     }
 
-    .placeholder-note {
-      color: var(--placeholder);
-      font-style: italic;
-    }
-
     @media (max-width: 1023px) {
       body {
         padding-bottom: 96px;
@@ -204,31 +204,31 @@
 </head>
 <body class="bg-clarte-canvas text-clarte-ink min-h-screen flex flex-col">
 
-  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION (DESKTOP) -->
+  <!-- STICKY FLOATING NEUMORPHIC PILL NAVIGATION -->
   <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
-    <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between">
-      <a href="#home" onclick="navigateTo('home'); return false;" class="font-serif text-2xl tracking-[0.24em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
-        CLARTÉ
-      </a>
+    <div class="max-w-5xl mx-auto neu-nav px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigate('home')" class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-clarte-ink hover:opacity-75 transition-opacity">
+        ACADICIA
+      </button>
 
-      <nav class="hidden lg:flex items-center gap-2 text-[11px] tracking-[0.16em] uppercase font-medium" aria-label="Main navigation">
-        <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Home</a>
-        <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">About</a>
-        <a href="#programmes" data-nav="programmes" onclick="navigateTo('programmes'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programmes</a>
-        <a href="#contact" data-nav="contact" onclick="navigateTo('contact'); return false;" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Contact</a>
+      <nav class="hidden lg:flex items-center gap-1.5 text-[11px] tracking-[0.15em] uppercase font-medium" aria-label="Primary Navigation">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link active px-4 py-2 rounded-full bg-clarte-ink text-clarte-light transition-colors">Home</button>
+        <button type="button" data-nav="about" onclick="navigate('about')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">About</button>
+        <button type="button" data-nav="our-work" onclick="navigate('our-work')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Our Work</button>
+        <button type="button" data-nav="programmes" onclick="navigate('programmes')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Programmes</button>
+        <button type="button" data-nav="contact" onclick="navigate('contact')" class="nav-link px-4 py-2 rounded-full text-clarte-muted hover:text-clarte-ink transition-colors">Contact</button>
       </nav>
 
-      <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-5 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
-        Programmes
+      <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-4 py-2 text-[11px] tracking-[0.14em] uppercase font-medium">
+        Attention Programme
       </button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
   <main class="flex-1">
 
     <!-- ========================================================= -->
-    <!-- 1. HOME VIEW                                              -->
+    <!-- 1. HOME                                                   -->
     <!-- ========================================================= -->
     <section id="view-home" class="page-view active" aria-label="Home">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12 sm:space-y-14">
@@ -236,104 +236,107 @@
         <!-- HERO -->
         <div class="neu-card p-8 sm:p-12 md:p-16">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">CLARTÉ</p>
+            <p class="text-[11px] tracking-[0.26em] uppercase text-clarte-muted font-medium mb-4">ACADICIA</p>
             <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.12] text-clarte-ink mb-6">
-              Develop the abilities that shape how you learn, think and move forward.
+              Developing the capabilities to learn, think and follow through.
             </h1>
-            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-9">
-              Clarté creates educational programmes that help people understand and deliberately develop important human capabilities. We bring clear explanations and structured learning experiences to subjects that influence how people learn, think and engage with the world.
+            <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed mb-4">
+              Acadicia is an independent education brand creating structured programmes and digital learning experiences that help people develop the capabilities behind attention, learning and intellectual growth, and self-regulation.
+            </p>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-9">
+              Our work begins with attention: an important part of how we engage with information, acquire knowledge and stay with the things we want to understand.
             </p>
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-              <button type="button" onclick="navigateTo('programmes')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
+              <button type="button" onclick="navigate('programmes')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium tracking-wide">
                 Explore our programmes
               </button>
-              <button type="button" onclick="navigateTo('about')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
-                Discover Clarté
+              <button type="button" onclick="navigate('about')" class="neu-btn px-7 py-3.5 text-sm font-medium tracking-wide">
+                Discover Acadicia
               </button>
             </div>
           </div>
         </div>
 
-        <!-- WHY CLARTÉ EXISTS -->
-        <div class="neu-card p-8 sm:p-12">
-          <div class="grid md:grid-cols-12 gap-8 items-start">
-            <div class="md:col-span-5">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Why Clarté exists</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-tight">
-                Important capabilities deserve clear, practical education.
-              </h2>
-            </div>
-            <div class="md:col-span-7 space-y-4 prose-measure">
-              <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed">
-                Many of the abilities that influence how we learn, understand information and approach challenges are rarely examined in a clear or practical way. They are often treated as fixed traits, reduced to general advice or discussed without showing people how to work with them.
-              </p>
-              <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-                Clarté exists to make these subjects easier to understand and more deliberate to develop. We create programmes that connect useful knowledge with guided activities, reflection and practical application.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- WHAT WE WORK ON -->
-        <div class="neu-card p-8 sm:p-11">
-          <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">What we work on</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">
-              Focused programmes across learning, thinking and capability development.
-            </h2>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              Our programmes explore different capabilities involved in learning, thinking and personal development. Each programme focuses on a defined subject and gives participants a structured way to understand and work with it. Clarté begins with attention, and over time will develop additional programmes where a clear subject and coherent learning experience exist.
-            </p>
-          </div>
-        </div>
-
-        <!-- OUR APPROACH: 5-Stage Grid -->
+        <!-- THREE AREAS PREVIEW -->
         <div class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-2">
             <div>
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Our approach</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Moving beyond information alone.</h2>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1.5">Three Connected Areas</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Education for personal capability development</h2>
             </div>
-            <button type="button" onclick="navigateTo('about')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
-              About our standards
+            <button type="button" onclick="navigate('our-work')" class="neu-btn px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-medium self-start sm:self-auto">
+              Explore our work
             </button>
           </div>
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
-              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">01</span>
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Understand</h3>
-                <p class="text-sm text-clarte-muted leading-relaxed">Build a clear understanding of the subject.</p>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">01</span>
+                <h3 class="font-serif text-2xl text-clarte-ink mb-2">Attention and concentration</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Learning to direct and sustain attention, manage distractions and engage deeply with demanding activities.
+                </p>
               </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-ink font-medium mt-6">Current flagship</p>
             </div>
-            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
-              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">02</span>
+
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Observe</h3>
-                <p class="text-sm text-clarte-muted leading-relaxed">Notice how it appears in everyday situations.</p>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">02</span>
+                <h3 class="font-serif text-2xl text-clarte-ink mb-2">Learning and intellectual capability</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Developing the ability to learn effectively, understand complex information, retain knowledge and think critically.
+                </p>
               </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
             </div>
-            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
-              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">03</span>
+
+            <div class="neu-card p-7 flex flex-col justify-between">
               <div>
-                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Practise</h3>
-                <p class="text-sm text-clarte-muted leading-relaxed">Work through activities connected to a defined objective.</p>
+                <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5 tabular-nums">03</span>
+                <h3 class="font-serif text-2xl text-clarte-ink mb-2">Self-regulation and consistency</h3>
+                <p class="text-sm text-clarte-muted leading-relaxed">
+                  Developing the ability to manage impulses, establish productive behaviours, sustain effort and follow through on important goals.
+                </p>
               </div>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-clarte-muted font-medium mt-6">Future territory</p>
             </div>
-            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px]">
-              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">04</span>
-              <div>
-                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Reflect</h3>
-                <p class="text-sm text-clarte-muted leading-relaxed">Examine what happened and what can be learned.</p>
-              </div>
+          </div>
+        </div>
+
+        <!-- LEARNING APPROACH -->
+        <div class="space-y-5">
+          <div class="px-2">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
+            <h2 class="font-serif text-3xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">01</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Understand</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Learn the ideas and principles behind the capability being explored.</p>
             </div>
-            <div class="neu-card p-7 flex flex-col justify-between min-h-[185px] sm:col-span-2 lg:col-span-2">
-              <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-5">05</span>
-              <div class="prose-measure">
-                <h3 class="font-serif text-2xl font-medium text-clarte-ink mb-2">Measure</h3>
-                <p class="text-sm text-clarte-muted leading-relaxed">Use appropriate indicators or personal records where meaningful, without treating them as more precise than they are.</p>
-              </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">02</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Observe</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Examine how those ideas appear in everyday experience.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">03</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Practise</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Work through structured activities connected to a clear objective.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">04</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Reflect</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Consider what happened and what can be learned from it.</p>
+            </div>
+            <div class="neu-card p-6">
+              <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-4 tabular-nums">05</span>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1.5">Measure</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Use appropriate indicators or personal records where meaningful, without treating them as more precise than they are.</p>
             </div>
           </div>
         </div>
@@ -342,143 +345,118 @@
         <div class="neu-card p-8 sm:p-11">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div class="prose-measure">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Featured programme</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Clarté Attention Project</h2>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Flagship Programme</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Acadicia Attention Programme</h2>
               <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-                A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+                Start with attention. Understand your patterns. Practise engaging more deliberately with reading and learning in a six-week guided educational programme for adults.
               </p>
             </div>
-            <button type="button" onclick="navigateTo('attention-project')" class="neu-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
-              Explore the programme
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-7 py-3.5 text-sm font-medium shrink-0 self-start md:self-center">
+              View programme
             </button>
           </div>
-        </div>
-
-        <!-- CLOSING CTA -->
-        <div class="neu-inset p-8 sm:p-12 text-center">
-          <p class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-snug mb-2">
-            Explore what Clarté is building.
-          </p>
-          <p class="text-sm text-clarte-muted mb-6">
-            Discover our educational approach and explore the programmes currently available.
-          </p>
-          <button type="button" onclick="navigateTo('programmes')" class="neu-btn-dark px-7 py-3 text-sm font-medium">
-            View all programmes
-          </button>
         </div>
 
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 2. ABOUT VIEW                                             -->
+    <!-- 2. ABOUT                                                  -->
     <!-- ========================================================= -->
-    <section id="view-about" class="page-view" aria-label="About Clarté">
+    <section id="view-about" class="page-view" aria-label="About Acadicia">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-12">
 
         <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure space-y-4">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">About Clarté</p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">About Acadicia</p>
             <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight">
-              An independent home for deliberate capability development.
+              One brand. Many programmes. One consistent educational standard.
             </h1>
             <p class="text-base sm:text-[17px] text-clarte-ink leading-relaxed">
-              Clarté is an educational brand concerned with the development of the human capabilities that shape how people learn, think and engage with the world.
+              Acadicia is an independent education company focused on the development of human capabilities that support learning, clear thinking and the practical use of knowledge.
             </p>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              We believe important capabilities deserve more than vague advice or information that is difficult to apply. They deserve to be understood clearly and approached through thoughtful education, deliberate practice and meaningful reflection.
+              We believe these capabilities deserve careful attention. They should not be reduced to vague advice or treated as qualities people either have or do not have. They can be explored, understood and developed through informed education and deliberate practice.
             </p>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              Our programmes focus on specific subjects and are designed to help people move from understanding an idea to working with it in their own lives. We draw on relevant research and established knowledge while keeping explanations accessible and expectations realistic.
+              Our work combines accessible explanations, relevant research and structured learning experiences. We aim to create programmes that are intellectually sound, practical to use and clear about what participants can reasonably expect.
             </p>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              Clarté is being developed as a home for educational programmes across different areas of human capability. We begin with attention, but our wider interest is in helping people understand and develop the abilities that support learning, thinking and purposeful action.
+              Our first programme, Acadicia Attention Programme, explores attention, behavioural patterns and cognitive engagement through guided learning and practice. It is the first expression of Acadicia’s wider interest in the capabilities that support learning.
             </p>
           </div>
         </div>
 
-        <!-- Brand Principles -->
+        <!-- PURPOSE, MISSION, VISION, PROMISE -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Purpose</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Make the development of important human capabilities more understandable, deliberate and practical through thoughtful education and structured learning experiences.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Mission</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Help people develop the capabilities needed to learn, think, understand information, develop skills and put knowledge into practice.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Vision</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">A world in which people better understand the abilities that shape their learning and thinking, and have meaningful opportunities to develop those abilities.</p>
+          </div>
+          <div class="neu-card p-7">
+            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-2">Promise</p>
+            <p class="text-sm text-clarte-ink leading-relaxed">Make complex subjects understandable, give learners purposeful ways to engage with them and communicate honestly about what a programme can and cannot deliver.</p>
+          </div>
+        </div>
+
+        <!-- PRINCIPLES -->
         <div class="space-y-5">
           <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">What guides our work</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Brand principles</h2>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Standards</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">What guides Acadicia</h2>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Clarity</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Explain ideas in language people can understand without making the subject simplistic.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Capability-focused</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Focus on the abilities that support learning and thinking, not just the information people consume.</p>
             </div>
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Intellectual honesty</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Distinguish established evidence, reasonable interpretation and uncertainty.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Research-informed</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Use relevant research and established knowledge, and explain limits and uncertainty clearly.</p>
             </div>
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Substance</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Prioritise useful understanding and meaningful practice over impressive presentation.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Structured learning</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Give each programme clear objectives, sequence, exercises and participant guidance.</p>
             </div>
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Deliberate development</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Connect what people learn with activities that help them apply and examine it.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Practical application</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Help participants connect concepts with activities and situations in their own lives.</p>
             </div>
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Respect for the learner</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Create experiences that are structured, accessible and free from unnecessary pressure.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Respectful technology</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Use digital tools to make learning more accessible and usable, not more distracting.</p>
             </div>
             <div class="neu-card p-6">
-              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Consistency</h3>
-              <p class="text-sm text-clarte-muted leading-relaxed">Maintain a recognisable standard across every programme and public-facing experience.</p>
+              <h3 class="font-serif text-2xl text-clarte-ink mb-2">Honest outcomes</h3>
+              <p class="text-sm text-clarte-muted leading-relaxed">Describe the work and intended learning without guaranteeing personal transformation.</p>
             </div>
           </div>
         </div>
 
-        <!-- Boundaries Accordion -->
-        <div class="space-y-4">
-          <div class="px-2">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Boundaries</p>
-            <h2 class="font-serif text-3xl font-normal text-clarte-ink">What Clarté is not</h2>
-          </div>
-
-          <div class="accordion-item neu-row px-6 py-1">
-            <button type="button" onclick="toggleAccordion(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between text-left gap-4">
-              <span class="text-sm sm:text-base font-medium text-clarte-ink">View what Clarté does not aim to be</span>
-              <span class="accordion-caret text-clarte-muted text-xs">▾</span>
-            </button>
-            <div class="accordion-content">
-              <div class="pb-5 space-y-3 text-sm text-clarte-muted leading-relaxed prose-measure">
-                <p>Clarté is not a personal influencer brand built around a founder, nor a general motivational platform promising success or transformation.</p>
-                <p>It is not a marketplace that lists unrelated courses, a social network, an entertainment feed, or a productivity app.</p>
-                <p>It is not a clinical or medical service unless a future offering is separately and appropriately qualified to provide one.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Structure Table -->
-        <div class="neu-card p-8 sm:p-10">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Structure</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">One brand, many distinct programmes.</h2>
-          <p class="text-sm sm:text-base text-clarte-muted leading-relaxed prose-measure mb-6">
-            Each Clarté programme is developed around its own subject, learning objectives and participant experience. Programmes share the same educational standards and brand identity, without forcing every subject into identical exercises, formats or durations.
-          </p>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-clarte-dark/50 text-[11px] tracking-[0.14em] uppercase text-clarte-muted">
-                  <th class="py-3 pr-4 font-semibold">Shared across Clarté</th>
-                  <th class="py-3 font-semibold">Defined per programme</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-clarte-dark/30 text-clarte-ink">
-                <tr><td class="py-3.5 pr-4">Clarté name and visual identity</td><td class="py-3.5 text-clarte-muted">Programme name and subject</td></tr>
-                <tr><td class="py-3.5 pr-4">Brand voice and writing standards</td><td class="py-3.5 text-clarte-muted">Intended participants and suitability</td></tr>
-                <tr><td class="py-3.5 pr-4">Commitment to clear, honest education</td><td class="py-3.5 text-clarte-muted">Learning objectives and expected work</td></tr>
-                <tr><td class="py-3.5 pr-4">Consistent public website navigation</td><td class="py-3.5 text-clarte-muted">Programme structure, duration and format</td></tr>
-                <tr><td class="py-3.5 pr-4">Common page and listing design system</td><td class="py-3.5 text-clarte-muted">Activities, materials and participant support</td></tr>
-                <tr><td class="py-3.5 pr-4">Privacy, accessibility and quality standards</td><td class="py-3.5 text-clarte-muted">Appropriate progress measures and completion criteria</td></tr>
-              </tbody>
-            </table>
+        <!-- BOUNDARIES ACCORDION -->
+        <div class="acc-item neu-row px-6 py-1" data-open="false">
+          <button type="button" onclick="toggleAcc(this)" aria-expanded="false" class="w-full py-4 flex items-center justify-between gap-4 text-left">
+            <span class="font-serif text-xl text-clarte-ink">What Acadicia is not</span>
+            <span class="accordion-caret text-clarte-muted text-xs">▾</span>
+          </button>
+          <div class="accordion-content">
+            <ul class="pb-6 space-y-2 text-sm text-clarte-muted leading-relaxed list-disc list-inside prose-measure">
+              <li>A founder-led influencer or personality brand.</li>
+              <li>A motivational coaching business promising success through mindset alone.</li>
+              <li>A general course marketplace listing unrelated subjects.</li>
+              <li>A social network, entertainment feed or generic productivity application.</li>
+              <li>A clinical, diagnostic or medical service.</li>
+              <li>A technology platform claiming advanced capabilities that have not been built and tested.</li>
+            </ul>
           </div>
         </div>
 
@@ -486,110 +464,164 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 3. PROGRAMMES DIRECTORY VIEW                              -->
+    <!-- 3. OUR WORK                                               -->
+    <!-- ========================================================= -->
+    <section id="view-our-work" class="page-view" aria-label="Our Work">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
+
+        <div class="neu-card p-8 sm:p-12">
+          <div class="prose-measure">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Capability Territory</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">
+              Three connected areas of personal capability development.
+            </h1>
+            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+              Acadicia is organised around three connected areas. Each programme belongs clearly to one primary area while sharing our educational standard: distinguishing knowing about a capability from being able to use it.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <article class="neu-card p-8 sm:p-10 space-y-3">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Area 01 · Current Flagship</p>
+              <span class="bg-clarte-ink text-clarte-light px-3.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase font-medium">Active Programme</span>
+            </div>
+            <h2 class="font-serif text-3xl text-clarte-ink">Attention and concentration</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+              Learning to direct and sustain attention, manage distractions and engage deeply with demanding activities—including attention, attentional awareness and focused reading and study.
+            </p>
+            <div class="pt-2">
+              <button type="button" onclick="navigate('programme-detail')" class="neu-btn px-5 py-2.5 text-xs uppercase tracking-wider font-medium">
+                Explore Acadicia Attention Programme
+              </button>
+            </div>
+          </article>
+
+          <article class="neu-card p-8 sm:p-10 space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Area 02 · Future Territory</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">Learning and intellectual capability</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+              Developing the ability to learn effectively, understand complex information, retain knowledge, read analytically and think critically.
+            </p>
+          </article>
+
+          <article class="neu-card p-8 sm:p-10 space-y-3">
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Area 03 · Future Territory</p>
+            <h2 class="font-serif text-3xl text-clarte-ink">Self-regulation and consistency</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
+              Developing the ability to manage impulses, establish productive behaviours, sustain effort and follow through on important goals—grounded in context and realistic design rather than willpower alone.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. PROGRAMMES DIRECTORY                                   -->
     <!-- ========================================================= -->
     <section id="view-programmes" class="page-view" aria-label="Programmes">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
         <div class="px-2 prose-measure">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Programmes Directory</p>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Our programmes</h1>
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Current Offer</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Programmes</h1>
           <p class="text-base text-clarte-muted leading-relaxed">
-            Clarté creates educational programmes focused on specific areas of learning, thinking and human capability. Each programme is designed to make its subject easier to understand and give participants a structured way to engage with it.
+            Acadicia lists programmes once their curriculum, format, access terms and support arrangements are ready.
           </p>
         </div>
 
         <article class="neu-card p-8 sm:p-12">
           <div class="prose-measure">
             <div class="flex flex-wrap items-center gap-3 mb-5">
-              <span class="bg-clarte-ink text-clarte-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">First Programme</span>
-              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-clarte-ink">Attention &amp; Learning</span>
+              <span class="bg-clarte-ink text-clarte-light px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium">Flagship Programme</span>
+              <span class="neu-inset px-4 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase text-clarte-ink">Six Weeks</span>
             </div>
-
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-4">Clarté Attention Project</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-3">Acadicia Attention Programme</h2>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-6">
-              A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+              A six-week guided educational programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
             </p>
-
-            <div class="neu-inset px-5 py-3.5 text-xs sm:text-sm text-clarte-ink font-medium mb-7 flex flex-wrap gap-x-4 gap-y-1">
-              <span><strong>Duration:</strong> Six weeks</span>
-              <span class="text-clarte-muted">|</span>
-              <span><strong>Format:</strong> Guided digital programme</span>
-              <span class="text-clarte-muted">|</span>
-              <span><strong>Status:</strong> <span class="placeholder-note">[Confirm availability]</span></span>
+            <div class="neu-inset px-5 py-3.5 text-xs sm:text-sm text-clarte-ink font-medium mb-7">
+              Format: Digital-first six-week guided programme <span class="text-clarte-muted mx-2">|</span> Delivery: Acadicia Learning Space (private participant environment)
             </div>
-
-            <button type="button" onclick="navigateTo('attention-project')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
+            <button type="button" onclick="navigate('programme-detail')" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
               View programme details
             </button>
           </div>
         </article>
 
-        <div class="neu-inset p-6 sm:p-8">
-          <p class="text-sm text-clarte-muted leading-relaxed prose-measure">
-            Additional programmes will be listed here only when their content, delivery format and enrolment details are ready.
-          </p>
-        </div>
-
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 4. INDIVIDUAL PROGRAMME VIEW                              -->
+    <!-- 5. PROGRAMME DETAIL                                       -->
     <!-- ========================================================= -->
-    <section id="view-attention-project" class="page-view" aria-label="Clarté Attention Project">
+    <section id="view-programme-detail" class="page-view" aria-label="Acadicia Attention Programme">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
 
         <div>
-          <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
-            ← Back to all programmes
+          <button type="button" onclick="navigate('programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
+            ← Back to programmes
           </button>
         </div>
 
         <div class="neu-card p-8 sm:p-12">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Clarté Programme · 01</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Clarté Attention Project</h1>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Acadicia · First Programme</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Acadicia Attention Programme</h1>
             <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
-              A six-week guided programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+              A six-week guided educational programme for adults who want to understand their attention and practise engaging more deliberately with reading and learning.
             </p>
           </div>
         </div>
 
-        <div class="neu-card p-8 sm:p-12 space-y-6">
-          <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Overview</p>
-            <h2 class="font-serif text-3xl font-normal text-clarte-ink mb-3">What this programme addresses</h2>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              This page uses Clarté’s reusable individual programme template. For the full approved curriculum, free exercise, FAQs and participant details of Clarté Attention Project, link directly to the dedicated programme website.
-            </p>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-4">
+        <div class="neu-card p-8 sm:p-10">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Progression</p>
+          <h2 class="font-serif text-3xl text-clarte-ink mb-6">Six-week structure</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="neu-inset p-5">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Focus</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">Sustained attention, behaviour awareness and active reading.</p>
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 1</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Understanding and baseline</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Foundational concepts, recurring patterns and initial reading observations.</p>
             </div>
             <div class="neu-inset p-5">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Format &amp; Duration</p>
-              <p class="text-sm text-clarte-ink leading-relaxed">Six-week guided digital sequence designed for mobile and desktop.</p>
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 2</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Attention awareness</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Deliberate recognition of shifts, lapses and contextual influences.</p>
             </div>
             <div class="neu-inset p-5">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1.5">Enrolment &amp; Dates</p>
-              <p class="text-sm text-clarte-ink leading-relaxed"><span class="placeholder-note">[Confirm price, currency, start date, access period and checkout link before publishing]</span></p>
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 3</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Deliberate practice</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Structured attention practice and engagement with reading or learning.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 4</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Behaviour and context</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Recurring cues, behaviours, consequences and practical responses.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 5</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Personal application</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Applying selected practices, reflecting on difficulties and consolidating an approach.</p>
+            </div>
+            <div class="neu-inset p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Week 6</p>
+              <h3 class="font-serif text-xl text-clarte-ink mb-1">Review and reassessment</h3>
+              <p class="text-xs text-clarte-muted leading-relaxed">Repeating selected assessment activities with unfamiliar material and preparing a personal report.</p>
             </div>
           </div>
         </div>
 
         <div class="neu-inset p-8 sm:p-10">
           <div class="prose-measure">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Important context</p>
-            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-clarte-ink mb-3">Educational scope</h2>
-            <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-6">
-              Clarté Attention Project is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic or personal outcome.
+            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-2">Scope &amp; Boundaries</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-clarte-ink mb-3">Educational disclaimer</h2>
+            <p class="text-sm text-clarte-muted leading-relaxed mb-6">
+              Acadicia Attention Programme is an educational programme. It does not provide medical diagnosis or treatment, does not replace professional care, and does not guarantee a particular learning, academic, professional or personal outcome. Personal records are observations, not clinical measurements.
             </p>
-            <button type="button" onclick="navigateTo('contact')" class="neu-btn px-6 py-3 text-sm font-medium">
-              Ask a question about this programme
+            <button type="button" onclick="navigate('contact')" class="neu-btn px-6 py-3 text-sm font-medium">
+              Ask about cohort dates &amp; enrolment
             </button>
           </div>
         </div>
@@ -598,7 +630,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 5. CONTACT VIEW                                           -->
+    <!-- 6. CONTACT                                                -->
     <!-- ========================================================= -->
     <section id="view-contact" class="page-view" aria-label="Contact">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-10">
@@ -608,30 +640,48 @@
             <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-3">Contact</p>
             <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink mb-4">Get in touch</h1>
             <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-              For questions about Clarté, our educational programmes, or institutional inquiries, send a note below.
+              For questions about Acadicia, the Attention Programme, or institutional inquiries, send a note below.
             </p>
           </div>
 
           <form id="contactForm" onsubmit="handleContactSubmit(event)" class="mt-8 space-y-5 prose-measure">
             <div>
-              <label for="contactName" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Name</label>
-              <input id="contactName" type="text" required placeholder="Your name" class="neu-input" />
+              <label for="cName" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Name</label>
+              <input id="cName" type="text" required placeholder="Your name" class="neu-input" />
             </div>
             <div>
-              <label for="contactEmail" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Email</label>
-              <input id="contactEmail" type="email" required placeholder="you@example.com" class="neu-input" />
+              <label for="cEmail" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Email</label>
+              <input id="cEmail" type="email" required placeholder="you@example.com" class="neu-input" />
             </div>
             <div>
-              <label for="contactMessage" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Message</label>
-              <textarea id="contactMessage" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
+              <label for="cMessage" class="block text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-2">Message</label>
+              <textarea id="cMessage" rows="4" required placeholder="How can we help?" class="neu-input"></textarea>
             </div>
-            <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">
-              Send inquiry
-            </button>
-            <p id="contactStatus" class="hidden text-sm text-clarte-ink font-medium pt-1">
-              Note recorded locally in this preview. Connect your backend or form endpoint before publishing.
+            <button type="submit" class="neu-btn-dark px-7 py-3.5 text-sm font-medium">Send inquiry</button>
+            <p id="cStatus" class="hidden text-sm text-clarte-ink font-medium pt-1">
+              Note recorded locally in this preview. Connect your support inbox or form endpoint before publishing.
             </p>
           </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. POLICIES                                               -->
+    <!-- ========================================================= -->
+    <section id="view-policies" class="page-view" aria-label="Policies">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 sm:pt-14 space-y-6">
+
+        <div class="neu-card p-8 sm:p-12 prose-measure space-y-4">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Policies</p>
+          <h1 class="font-serif text-4xl font-normal text-clarte-ink">Privacy, terms &amp; educational scope</h1>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Acadicia collects only information needed for enrolment, delivery and support, and does not collect or store card details directly. Programme reflections and personal records are treated as educational observations, not clinical assessments.
+          </p>
+          <p class="text-sm text-clarte-muted leading-relaxed">
+            Publish your confirmed pricing, refund/cancellation terms, data retention practices and support response expectations prior to opening enrolment.
+          </p>
         </div>
 
       </div>
@@ -643,48 +693,51 @@
   <footer class="px-4 sm:px-6 pb-8">
     <div class="max-w-5xl mx-auto neu-card p-8 sm:p-10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-clarte-dark/40">
-        <div>
-          <p class="font-serif text-xl tracking-[0.2em] uppercase text-clarte-ink">CLARTÉ</p>
-          <p class="text-xs text-clarte-muted mt-1">Educational programmes for human capabilities.</p>
+        <div class="prose-measure">
+          <p class="font-serif text-xl tracking-[0.22em] uppercase text-clarte-ink">ACADICIA</p>
+          <p class="text-xs text-clarte-muted mt-1">
+            Acadicia — An independent education company developing programmes and digital learning experiences around the capabilities behind learning and clear thinking.
+          </p>
         </div>
-        <div class="flex flex-wrap gap-3 text-xs">
-          <button type="button" onclick="navigateTo('home')" class="neu-btn px-4 py-2">Home</button>
-          <button type="button" onclick="navigateTo('about')" class="neu-btn px-4 py-2">About</button>
-          <button type="button" onclick="navigateTo('programmes')" class="neu-btn px-4 py-2">Programmes</button>
-          <button type="button" onclick="navigateTo('contact')" class="neu-btn px-4 py-2">Contact</button>
+        <div class="flex flex-wrap gap-2.5 text-xs">
+          <button type="button" onclick="navigate('home')" class="neu-btn px-4 py-2">Home</button>
+          <button type="button" onclick="navigate('about')" class="neu-btn px-4 py-2">About</button>
+          <button type="button" onclick="navigate('our-work')" class="neu-btn px-4 py-2">Our Work</button>
+          <button type="button" onclick="navigate('programmes')" class="neu-btn px-4 py-2">Programmes</button>
+          <button type="button" onclick="navigate('contact')" class="neu-btn px-4 py-2">Contact</button>
+          <button type="button" onclick="navigate('policies')" class="neu-btn px-4 py-2">Policies</button>
         </div>
       </div>
       <div class="pt-5 flex flex-wrap justify-between gap-3 text-xs text-clarte-muted">
-        <span>© Clarté</span>
-        <span>Cormorant Garamond · DM Sans · Warm Monochrome Soft UI</span>
+        <span>© Acadicia</span>
+        <span>Understand · Observe · Practise · Reflect · Measure</span>
       </div>
     </div>
   </footer>
 
   <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="lg:hidden fixed bottom-3 inset-x-4 z-40 neu-nav px-2 py-2 flex items-center justify-around text-[11px] font-medium" aria-label="Mobile navigation">
-    <button type="button" data-bnav="home" onclick="navigateTo('home')" class="bnav-btn active px-3.5 py-2">Home</button>
-    <button type="button" data-bnav="about" onclick="navigateTo('about')" class="bnav-btn px-3.5 py-2">About</button>
-    <button type="button" data-bnav="programmes" onclick="navigateTo('programmes')" class="bnav-btn px-3.5 py-2">Programmes</button>
-    <button type="button" data-bnav="contact" onclick="navigateTo('contact')" class="bnav-btn px-3.5 py-2">Contact</button>
+    <button type="button" data-bnav="home" onclick="navigate('home')" class="bnav-btn active px-3 py-2">Home</button>
+    <button type="button" data-bnav="about" onclick="navigate('about')" class="bnav-btn px-3 py-2">About</button>
+    <button type="button" data-bnav="our-work" onclick="navigate('our-work')" class="bnav-btn px-3 py-2">Work</button>
+    <button type="button" data-bnav="programmes" onclick="navigate('programmes')" class="bnav-btn px-3 py-2">Programmes</button>
+    <button type="button" data-bnav="contact" onclick="navigate('contact')" class="bnav-btn px-3 py-2">Contact</button>
   </nav>
 
   <script>
-    function navigateTo(view) {
-      const views = document.querySelectorAll('.page-view');
-      views.forEach(el => el.classList.remove('active'));
-
+    function navigate(view) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
       const target = document.getElementById('view-' + view) || document.getElementById('view-home');
       target.classList.add('active');
 
-      const navKey = view === 'attention-project' ? 'programmes' : view;
+      const navKey = view === 'programme-detail' ? 'programmes' : view;
 
-      document.querySelectorAll('.nav-link').forEach(link => {
-        const isActive = link.dataset.nav === navKey;
-        link.classList.toggle('active', isActive);
-        link.classList.toggle('bg-clarte-ink', isActive);
-        link.classList.toggle('text-clarte-light', isActive);
-        link.classList.toggle('text-clarte-muted', !isActive);
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === navKey;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('bg-clarte-ink', active);
+        btn.classList.toggle('text-clarte-light', active);
+        btn.classList.toggle('text-clarte-muted', !active);
       });
 
       document.querySelectorAll('.bnav-btn').forEach(btn => {
@@ -694,15 +747,17 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleAccordion(button) {
-      const item = button.closest('.accordion-item');
-      const isOpen = item.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(isOpen));
+    function toggleAcc(button) {
+      const item = button.closest('.acc-item');
+      const isOpen = item.dataset.open === 'true';
+      item.dataset.open = String(!isOpen);
+      item.classList.toggle('open', !isOpen);
+      button.setAttribute('aria-expanded', String(!isOpen));
     }
 
     function handleContactSubmit(event) {
       event.preventDefault();
-      document.getElementById('contactStatus').classList.remove('hidden');
+      document.getElementById('cStatus').classList.remove('hidden');
       event.target.reset();
     }
   </script>
