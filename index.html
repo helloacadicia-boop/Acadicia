@@ -157,15 +157,6 @@
     .neu-card-scroll.is-overflowing {
       justify-content: flex-start;
     }
-    @media (max-width: 639px) {
-      .neu-card-scroll .neu-lead-block {
-        --lead-lift: 0px;
-        --lead-opacity: 1;
-        transform: translate3d(0, var(--lead-lift), 0);
-        opacity: var(--lead-opacity);
-        will-change: transform, opacity;
-      }
-    }
     @media (min-width: 640px) {
       .neu-card-scroll {
         flex: 1;
@@ -545,7 +536,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4">
-                      <p class="neu-lead-block text-base sm:text-lg text-clarte-muted leading-relaxed">
+                      <p class="text-base sm:text-lg text-clarte-muted leading-relaxed">
                         Acadicia is an independent education initiative helping young people break the everyday habits that get in the way of concentrating, learning well and managing themselves.
                       </p>
                       <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
@@ -573,7 +564,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-6">
-                      <div class="neu-lead-block grid sm:grid-cols-2 gap-x-10 gap-y-5">
+                      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-5">
                         <div class="space-y-1.5">
                           <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Purpose</p>
                           <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">To help young people overcome the habits and obstacles that hold back their ability to learn, think and reach their potential.</p>
@@ -610,7 +601,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-6">
-                      <div class="neu-lead-block grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+                      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
                         <div class="space-y-1">
                           <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold tabular-nums">01</p>
                           <h3 class="font-serif text-2xl text-clarte-ink">Capability-focused</h3>
@@ -661,7 +652,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4 text-sm sm:text-base text-clarte-muted leading-relaxed">
-                      <p class="neu-lead-block">Acadicia is not a motivational platform, a source of generic self-improvement advice, or a provider of information with no practical application.</p>
+                      <p>Acadicia is not a motivational platform, a source of generic self-improvement advice, or a provider of information with no practical application.</p>
                       <p>We don't promise instant transformation or guaranteed results.</p>
                       <ul class="text-left space-y-2 category-divider pt-3 text-xs sm:text-sm text-clarte-ink">
                         <li><span class="font-semibold">Who should skip it:</span> Anyone seeking clinical assessment, therapy, crisis care or overnight habit cures.</li>
@@ -693,7 +684,7 @@
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What we focus on</h2>
                   </div>
                   <div class="neu-card-scroll">
-                    <div class="neu-lead-block grid md:grid-cols-3 gap-6">
+                    <div class="grid md:grid-cols-3 gap-6">
                       <div class="flex flex-col items-center justify-between">
                         <div class="flex flex-col items-center">
                           <span class="w-9 h-9 pill-sage rounded-full flex items-center justify-center text-[11px] font-semibold mb-3 tabular-nums">01</span>
@@ -738,7 +729,7 @@
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
                   </div>
                   <div class="neu-card-scroll">
-                    <div class="neu-lead-block grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">01</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Understand</h3>
@@ -785,7 +776,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-5">
-                      <p class="neu-lead-block text-sm sm:text-lg text-clarte-muted leading-relaxed prose-measure">
+                      <p class="text-sm sm:text-lg text-clarte-muted leading-relaxed prose-measure">
                         A six-week guided programme for adults whose phone habits interrupt concentration and the work they want to finish. Expect roughly 3–4 hours a week and a practical personal focus plan by week six.
                       </p>
                       <div>
@@ -820,7 +811,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-6 prose-measure">
-                      <p class="neu-lead-block text-sm sm:text-base text-clarte-muted leading-relaxed">
+                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
                         Published only when curriculum, access terms, pricing and support are ready.
                       </p>
 
@@ -865,7 +856,7 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-4 prose-measure">
-                      <p class="neu-lead-block text-xs sm:text-sm text-clarte-muted leading-relaxed">
+                      <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">
                         Enquiries about the programme, cohorts or support. Please omit sensitive medical records.
                       </p>
 
@@ -911,7 +902,7 @@
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Policies &amp; terms</h2>
                   </div>
                   <div id="contact-policies" class="neu-card-scroll">
-                    <div class="neu-lead-block grid sm:grid-cols-3 gap-8">
+                    <div class="grid sm:grid-cols-3 gap-8">
                       <div class="space-y-1.5">
                         <h3 class="font-serif text-xl text-clarte-ink">Educational scope</h3>
                         <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">Educational guidance only—not medical diagnosis, care or guaranteed outcomes.</p>
@@ -1064,36 +1055,6 @@
     let deltaX = 0;
     let lockedAxis = null;
 
-    function syncMobileLeadThreshold(scroller) {
-      const lead = scroller.querySelector('.neu-lead-block');
-      if (!lead) return;
-
-      if (window.innerWidth >= 640) {
-        lead.style.removeProperty('--lead-lift');
-        lead.style.removeProperty('--lead-opacity');
-        return;
-      }
-
-      const scrollerRect = scroller.getBoundingClientRect();
-      const leadRect = lead.getBoundingClientRect();
-      // Invisible top fade threshold inside the mobile scroll box (~7% down from the top edge)
-      const fadeLine = scrollerRect.top + scrollerRect.height * 0.075;
-      const band = Math.max(24, leadRect.height * 0.45);
-      const distancePastLine = fadeLine - leadRect.top;
-
-      if (distancePastLine <= 0) {
-        lead.style.setProperty('--lead-lift', '0px');
-        lead.style.setProperty('--lead-opacity', '1');
-        return;
-      }
-
-      const progress = Math.min(1, distancePastLine / band);
-      const lift = -(progress * 14);
-      const opacity = Math.max(0, 1 - Math.pow(progress, 1.35));
-      lead.style.setProperty('--lead-lift', `${lift.toFixed(1)}px`);
-      lead.style.setProperty('--lead-opacity', opacity.toFixed(3));
-    }
-
     function syncCardScrollHints() {
       document.querySelectorAll('.neu-card-frame').forEach((card) => {
         const scroller = card.querySelector('.neu-card-scroll');
@@ -1102,7 +1063,6 @@
         scroller.classList.toggle('is-overflowing', overflowing);
         const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
         card.classList.toggle('has-more', overflowing && !atBottom);
-        syncMobileLeadThreshold(scroller);
       });
     }
 
