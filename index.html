@@ -90,27 +90,39 @@
       overflow: visible;
     }
 
-    /* Fixed-height deck card matching the intro card proportions */
+    /* Card frame: stretched on mobile to span nav-to-slider, locked on desktop */
     .neu-card-frame {
-      height: min(440px, 56dvh);
-      min-height: 300px;
+      height: calc(100dvh - 9.25rem);
+      min-height: 420px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    @media (min-width: 640px) {
+      .neu-card-frame {
+        height: min(440px, 56dvh);
+        min-height: 300px;
+        padding: 1.75rem 2.25rem;
+      }
     }
 
+    /* Inner text-limit scroll region stays at its compact size and scrolls independently */
     .neu-card-scroll {
-      flex: 1;
-      min-height: 0;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-height: 260px;
       overflow-y: auto;
       overscroll-behavior: contain;
-      border-radius: 25px;
-      padding: 2rem 1.75rem 2.25rem;
+      padding: 0.75rem 0.65rem;
       scrollbar-width: thin;
       scrollbar-color: rgba(45, 44, 42, 0.22) transparent;
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
-        padding: 2.5rem 3rem 2.75rem;
+        max-height: 100%;
+        padding: 0.75rem 1rem;
       }
     }
     .neu-card-scroll::-webkit-scrollbar {
@@ -124,13 +136,22 @@
       border-radius: 999px;
     }
 
-    .neu-card-scroll--centered {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .neu-card-scroll--centered.is-overflowing {
-      justify-content: flex-start;
+    /* Soft vertical blend across the extra mobile card space above/below the text region */
+    .neu-card-blend {
+      pointer-events: none;
+      position: absolute;
+      inset: 1px;
+      border-radius: 25px;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        var(--surface-canvas) 0%,
+        rgba(228, 224, 215, 0.88) 16%,
+        rgba(228, 224, 215, 0) 32%,
+        rgba(228, 224, 215, 0) 68%,
+        rgba(228, 224, 215, 0.88) 84%,
+        var(--surface-canvas) 100%
+      );
     }
 
     .neu-card-fade {
@@ -139,6 +160,7 @@
       left: 1px;
       right: 1px;
       bottom: 1px;
+      z-index: 3;
       height: 44px;
       border-bottom-left-radius: 25px;
       border-bottom-right-radius: 25px;
@@ -280,7 +302,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.25rem 1rem 5.5rem;
+      padding: 3.4rem 0.75rem 4.65rem;
+    }
+    @media (min-width: 640px) {
+      .subdeck-slide {
+        padding: 4.25rem 1rem 5.5rem;
+      }
     }
 
     /* Ghost top nav with fade mask */
@@ -374,8 +401,8 @@
       background: var(--surface-canvas);
       color: var(--label-primary);
       border-radius: 16px;
-      padding: 0.72rem 1rem;
-      font-size: 0.925rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
       box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
       border: 1.5px solid transparent;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -405,7 +432,7 @@
 <body class="bg-clarte-canvas text-clarte-ink">
 
   <!-- TOP BAR: Ghost links with fade mask + compact labels -->
-  <header id="top-bar" class="ghost-header fixed top-0 inset-x-0 z-40 pt-4 pb-5 flex items-center justify-center pointer-events-none px-4">
+  <header id="top-bar" class="ghost-header fixed top-0 inset-x-0 z-40 pt-3.5 pb-4 flex items-center justify-center pointer-events-none px-4">
     <nav class="pointer-events-auto flex items-center gap-3 sm:gap-5" aria-label="Main pages">
       <button type="button" class="ghost-tab active" data-main="0" aria-current="page" onclick="goToSlide(0, 0)">Home</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
@@ -432,8 +459,8 @@
 
               <!-- Home 0: Welcome -->
               <div class="subdeck-slide">
-                <div class="w-full max-w-4xl space-y-5">
-                  <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight text-center">
+                <div class="w-full max-w-4xl space-y-3 sm:space-y-5">
+                  <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight text-center">
                     Welcome to
                     <span class="acadicia-wordmark" aria-label="Acadicia">
                       <span class="acadicia-letter acadicia-letter--silver">A</span>
@@ -448,7 +475,8 @@
                   </h1>
 
                   <div class="neu-card neu-card-frame">
-                    <div class="neu-card-scroll neu-card-scroll--centered">
+                    <div class="neu-card-blend" aria-hidden="true"></div>
+                    <div class="neu-card-scroll">
                       <div class="prose-measure space-y-5">
                         <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
                           Acadicia is an independent education initiative helping young people break the everyday habits that get in the way of concentrating, learning well and managing themselves.
@@ -469,6 +497,7 @@
               <!-- Home 1: Foundation -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-6">
                     <div class="text-center">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Foundation</p>
@@ -501,6 +530,7 @@
               <!-- Home 2: Our Principles -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-6">
                     <div class="text-center space-y-1">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Our Principles</p>
@@ -547,7 +577,8 @@
               <!-- Home 3: What Acadicia Is Not -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
-                  <div class="neu-card-scroll neu-card-scroll--centered space-y-5">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
+                  <div class="neu-card-scroll space-y-5">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Boundaries</p>
                     <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What Acadicia Is Not</h2>
                     <div class="prose-measure space-y-4 category-divider pt-5 text-sm sm:text-base text-clarte-muted leading-relaxed">
@@ -572,6 +603,7 @@
               <!-- Approach 0: Areas of Development -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-6">
                     <div class="text-center">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Areas of Development</p>
@@ -614,6 +646,7 @@
               <!-- Approach 1: Five Stages -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-6">
                     <div class="text-center">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
@@ -655,7 +688,8 @@
               <!-- Approach 2: Flagship & Boundaries -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
-                  <div class="neu-card-scroll neu-card-scroll--centered space-y-5">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
+                  <div class="neu-card-scroll space-y-5">
                     <div class="prose-measure space-y-2.5">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold">Flagship Programme</p>
                       <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
@@ -687,6 +721,7 @@
 
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-6">
                     <div class="prose-measure space-y-2">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Current Offer</p>
@@ -729,6 +764,7 @@
               <!-- Contact 0: Form -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-scroll space-y-5">
                     <div class="prose-measure">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Contact</p>
@@ -773,7 +809,8 @@
               <!-- Contact 1: Policies -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
-                  <div id="contact-policies" class="neu-card-scroll neu-card-scroll--centered space-y-6">
+                  <div class="neu-card-blend" aria-hidden="true"></div>
+                  <div id="contact-policies" class="neu-card-scroll space-y-6">
                     <div class="prose-measure space-y-1.5">
                       <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
                       <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Policies &amp; terms</h2>
@@ -885,7 +922,7 @@
   </main>
 
   <!-- BOTTOM BAR: Active sub-page label + ← [sub-page dots] → -->
-  <div id="bottom-nav" class="fixed bottom-4 inset-x-0 z-50 flex flex-col items-center gap-1.5 pointer-events-none px-4">
+  <div id="bottom-nav" class="fixed bottom-3.5 inset-x-0 z-50 flex flex-col items-center gap-1 pointer-events-none px-4">
     <span id="sub-label" class="text-[10px] tracking-[0.18em] uppercase text-clarte-muted font-medium">Welcome</span>
     <div class="flex items-center justify-center gap-3.5">
       <button type="button" id="btn-prev" class="nav-arrow pointer-events-auto" aria-label="Previous sub-page" onclick="stepSub(-1)">
@@ -937,7 +974,6 @@
         const scroller = card.querySelector('.neu-card-scroll');
         if (!scroller) return;
         const overflowing = scroller.scrollHeight > scroller.clientHeight + 2;
-        scroller.classList.toggle('is-overflowing', overflowing);
         const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
         card.classList.toggle('has-more', overflowing && !atBottom);
       });
