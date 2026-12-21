@@ -90,21 +90,21 @@
       overflow: visible;
     }
 
-    /* Card frame: stretched on mobile and desktop to span nav-to-slider */
+    /* Card frame: full-bleed pinned-header stack spanning nav-to-slider */
     .neu-card-frame {
       height: calc(100dvh - 9.25rem);
       min-height: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem 1rem;
+      justify-content: flex-start;
+      padding: 1.5rem 1rem 1.25rem;
     }
     @media (min-width: 640px) {
       .neu-card-frame {
         height: calc(100dvh - 10.75rem);
         min-height: 480px;
-        padding: 2rem 2.5rem;
+        padding: 1.85rem 2.5rem 1.5rem;
       }
     }
 
@@ -114,26 +114,57 @@
       z-index: 2;
       flex-shrink: 0;
       width: 100%;
-      padding-bottom: 1.15rem;
+      padding-bottom: 1.05rem;
       border-bottom: 1px solid var(--separator);
     }
 
-    /* Inner text-limit scroll region stays at its compact size and scrolls independently */
+    /* Inner text-limit scroll region with Option 2 (pinned stack), Option 3 (mask blend), Option 5 (clearance) */
     .neu-card-scroll {
       position: relative;
       z-index: 2;
+      flex: 1;
+      min-height: 0;
       width: 100%;
-      max-height: 240px;
+      max-height: 255px;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 1.15rem 0.65rem 0.75rem;
+      scroll-padding-bottom: 2.5rem;
+      padding: 1.15rem 0.65rem 3rem;
       scrollbar-width: thin;
       scrollbar-color: rgba(45, 44, 42, 0.22) transparent;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 5%,
+        #000 84%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 5%,
+        #000 84%,
+        transparent 100%
+      );
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
-        max-height: 280px;
-        padding: 1.25rem 1rem 0.75rem;
+        max-height: 300px;
+        padding: 1.25rem 1rem 3.25rem;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          #000 4%,
+          #000 88%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          #000 4%,
+          #000 88%,
+          transparent 100%
+        );
       }
     }
     .neu-card-scroll::-webkit-scrollbar {
@@ -147,7 +178,7 @@
       border-radius: 999px;
     }
 
-    /* Soft vertical blend across the extra card space above/below the text region */
+    /* Subtle edge blend without milky mid-card haze */
     .neu-card-blend {
       pointer-events: none;
       position: absolute;
@@ -157,12 +188,15 @@
       background: linear-gradient(
         to bottom,
         var(--surface-canvas) 0%,
-        rgba(228, 224, 215, 0.88) 16%,
-        rgba(228, 224, 215, 0) 32%,
-        rgba(228, 224, 215, 0) 68%,
-        rgba(228, 224, 215, 0.88) 84%,
+        rgba(228, 224, 215, 0) 14%,
+        rgba(228, 224, 215, 0) 86%,
         var(--surface-canvas) 100%
       );
+    }
+    @media (min-width: 640px) {
+      .neu-card-blend {
+        opacity: 0.35;
+      }
     }
 
     .neu-card-fade {
@@ -427,7 +461,7 @@
     }
 
     .category-divider { border-top: 1px solid var(--separator); }
-    .prose-measure { max-width: 60ch; margin-inline: auto; }
+    .prose-measure { max-width: 68ch; margin-inline: auto; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     .page-view {
@@ -468,12 +502,12 @@
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="0">
 
-              <!-- Home 0: Welcome -->
+              <!-- Home 0: Welcome (2b: Audience framing) -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-tight">
+                    <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight">
                       Welcome to
                       <span class="acadicia-wordmark" aria-label="Acadicia">
                         <span class="acadicia-letter acadicia-letter--silver">A</span>
@@ -489,11 +523,14 @@
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4">
-                      <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
+                      <p class="text-base sm:text-lg text-clarte-muted leading-relaxed">
                         Acadicia is an independent education initiative helping young people break the everyday habits that get in the way of concentrating, learning well and managing themselves.
                       </p>
                       <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
                         We create structured programmes that combine clear explanations, relevant research and guided practice, turning established knowledge into practical learning experiences you can use every day. We aim to keep them sound, practical and honest about what you can realistically expect.
+                      </p>
+                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                        It fits best for students and adults who are ready to rebuild focus through steady weekly work—rather than people looking for quick hacks, streaks or motivational noise.
                       </p>
                       <p class="text-sm sm:text-base text-clarte-ink font-medium pt-1">
                         We're glad you're here.
@@ -504,97 +541,112 @@
                 </div>
               </div>
 
-              <!-- Home 1: Foundation -->
+              <!-- Home 1: Foundation (3b: Tension/trade-off note) -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Foundation</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Why Acadicia exists</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Why Acadicia exists</h2>
                   </div>
                   <div class="neu-card-scroll">
-                    <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
-                      <div class="space-y-1.5">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Purpose</p>
-                        <p class="text-sm text-clarte-ink leading-relaxed">To help young people overcome the habits and obstacles that hold back their ability to learn, think and reach their potential.</p>
+                    <div class="space-y-6">
+                      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-5">
+                        <div class="space-y-1.5">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Purpose</p>
+                          <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">To help young people overcome the habits and obstacles that hold back their ability to learn, think and reach their potential.</p>
+                        </div>
+                        <div class="space-y-1.5">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold">Mission</p>
+                          <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">To create structured educational programmes that help young people strengthen attention, learning, intellectual growth and self-regulation.</p>
+                        </div>
+                        <div class="space-y-1.5">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Vision</p>
+                          <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">A world where young people have the knowledge, skills and opportunities to direct their own development and pursue goals that matter to them.</p>
+                        </div>
+                        <div class="space-y-1.5">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Promise</p>
+                          <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">To make personal development understandable and practical through research-informed education and honesty about what each programme can achieve.</p>
+                        </div>
                       </div>
-                      <div class="space-y-1.5">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold">Mission</p>
-                        <p class="text-sm text-clarte-ink leading-relaxed">To create structured educational programmes that help young people strengthen attention, learning, intellectual growth and self-regulation.</p>
-                      </div>
-                      <div class="space-y-1.5">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Vision</p>
-                        <p class="text-sm text-clarte-ink leading-relaxed">A world where young people have the knowledge, skills and opportunities to direct their own development and pursue goals that matter to them.</p>
-                      </div>
-                      <div class="space-y-1.5">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Promise</p>
-                        <p class="text-sm text-clarte-ink leading-relaxed">To make personal development understandable and practical through research-informed education and honesty about what each programme can achieve.</p>
-                      </div>
+                      <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed category-divider pt-4 prose-measure">
+                        Trade-off: candour about limits often competes with marketing polish, so we deliberately choose slower, more accurate framing over louder claims.
+                      </p>
                     </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
                 </div>
               </div>
 
-              <!-- Home 2: Our Principles -->
+              <!-- Home 2: Our Principles (3b: Tension/trade-off note) -->
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header space-y-1">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Our Principles</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What guides Acadicia</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What guides Acadicia</h2>
                   </div>
                   <div class="neu-card-scroll">
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold tabular-nums">01</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Capability-focused</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Build the abilities behind learning, deciding and acting—not just raw information.</p>
+                    <div class="space-y-6">
+                      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold tabular-nums">01</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Capability-focused</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">Build the abilities behind learning, deciding and acting—not just raw information.</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold tabular-nums">02</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Research-informed</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">Draw on established research with accuracy first and clear limits.</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">03</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Structured learning</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">Clear objectives, deliberate sequence and guided activities for steady progress.</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">04</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Practical application</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">Connect what you understand with what you can practise and observe daily.</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">05</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Thoughtful technology</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">Use digital tools for clarity and access without distraction or complexity.</p>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">06</p>
+                          <h3 class="font-serif text-2xl text-clarte-ink">Honest outcomes</h3>
+                          <p class="text-sm text-clarte-muted leading-relaxed">State what each programme can and cannot deliver—no unestablished promises.</p>
+                        </div>
                       </div>
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold tabular-nums">02</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Research-informed</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Draw on established research with accuracy first and clear limits.</p>
-                      </div>
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">03</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Structured learning</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Clear objectives, deliberate sequence and guided activities for steady progress.</p>
-                      </div>
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">04</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Practical application</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Connect what you understand with what you can practise and observe daily.</p>
-                      </div>
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">05</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Thoughtful technology</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Use digital tools for clarity and access without distraction or complexity.</p>
-                      </div>
-                      <div class="space-y-1">
-                        <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold tabular-nums">06</p>
-                        <h3 class="font-serif text-2xl text-clarte-ink">Honest outcomes</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">State what each programme can and cannot deliver—no unestablished promises.</p>
-                      </div>
+                      <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed category-divider pt-4 prose-measure">
+                        In tension: structured depth can feel slower than bite-sized feeds, and honesty about uncertainty can feel less reassuring than certainty.
+                      </p>
                     </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
                 </div>
               </div>
 
-              <!-- Home 3: What Acadicia Is Not -->
+              <!-- Home 3: What Acadicia Is Not (1b: Mini scope breakdown) -->
               <div class="subdeck-slide">
-                <div class="w-full max-w-4xl neu-card neu-card-frame">
+                <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Boundaries</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What Acadicia Is Not</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What Acadicia Is Not</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4 text-sm sm:text-base text-clarte-muted leading-relaxed">
                       <p>Acadicia is not a motivational platform, a source of generic self-improvement advice, or a provider of information with no practical application.</p>
                       <p>We don't promise instant transformation or guaranteed results.</p>
-                      <p class="text-clarte-ink">We are an education initiative that helps you understand and develop important human capabilities through structured, purposeful learning.</p>
+                      <ul class="text-left space-y-2 category-divider pt-3 text-xs sm:text-sm text-clarte-ink">
+                        <li><span class="font-semibold">Who should skip it:</span> Anyone seeking clinical assessment, therapy, crisis care or overnight habit cures.</li>
+                        <li><span class="font-semibold">What a cohort covers:</span> Guided explanations, habit observation prompts and weekly practice constraints.</li>
+                        <li><span class="font-semibold">How progress is noted:</span> Proportionate personal notes and friction reviews—never validated clinical proof.</li>
+                      </ul>
+                      <p class="text-clarte-ink pt-1">We are an education initiative that helps you understand and develop important human capabilities through structured, purposeful learning.</p>
                     </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
@@ -605,7 +657,7 @@
           </div>
         </section>
 
-        <!-- SLIDE 1: APPROACH (3 sub-pages) -->
+        <!-- SLIDE 1: APPROACH (3 sub-pages, 4a: Time & effort cues) -->
         <section id="view-our-approach" class="deck-slide" data-slide="1" aria-label="Approach">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="1">
@@ -616,7 +668,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Areas of Development</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What we focus on</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What we focus on</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="grid md:grid-cols-3 gap-6">
@@ -625,6 +677,7 @@
                           <span class="w-9 h-9 pill-sage rounded-full flex items-center justify-center text-[11px] font-semibold mb-3 tabular-nums">01</span>
                           <h3 class="font-serif text-2xl text-clarte-ink mb-1.5">Attention and concentration</h3>
                           <p class="text-sm text-clarte-muted leading-relaxed">Directing and sustaining attention across reading, study and meaningful work.</p>
+                          <p class="text-xs text-clarte-ink/80 mt-2">~3–4 hrs/wk · Output: trigger log &amp; focus blocks</p>
                         </div>
                         <span class="pill-sage px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase font-medium mt-4">Active</span>
                       </div>
@@ -634,6 +687,7 @@
                           <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-3 tabular-nums">02</span>
                           <h3 class="font-serif text-2xl text-clarte-ink mb-1.5">Learning and intellectual capability</h3>
                           <p class="text-sm text-clarte-muted leading-relaxed">Engaging deeply to understand, evaluate and use ideas with sound judgement.</p>
+                          <p class="text-xs text-clarte-muted mt-2">Planned cadence · Output: synthesis notes</p>
                         </div>
                         <span class="pill-neutral px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase font-medium mt-4">Future territory</span>
                       </div>
@@ -643,6 +697,7 @@
                           <span class="w-9 h-9 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-3 tabular-nums">03</span>
                           <h3 class="font-serif text-2xl text-clarte-ink mb-1.5">Self-regulation and consistency</h3>
                           <p class="text-sm text-clarte-muted leading-relaxed">Deliberate choices, routines and calm recovery—grounded in context, not willpower alone.</p>
+                          <p class="text-xs text-clarte-muted mt-2">Planned cadence · Output: recovery protocol</p>
                         </div>
                         <span class="pill-neutral px-3 py-1 rounded-full text-[10px] tracking-[0.14em] uppercase font-medium mt-4">Future territory</span>
                       </div>
@@ -658,7 +713,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -666,26 +721,31 @@
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">01</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Understand</h3>
                         <p class="text-xs text-clarte-muted leading-relaxed">Accurate concepts and evidence boundaries.</p>
+                        <p class="text-[11px] text-clarte-ink/80 mt-1.5">~25 min · Core brief</p>
                       </div>
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">02</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Observe</h3>
                         <p class="text-xs text-clarte-muted leading-relaxed">Notice cues and habits without judgement.</p>
+                        <p class="text-[11px] text-clarte-ink/80 mt-1.5">2–3 days · Cue log</p>
                       </div>
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">03</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Practise</h3>
                         <p class="text-xs text-clarte-muted leading-relaxed">Structured exercises with realistic expectations.</p>
+                        <p class="text-[11px] text-clarte-ink/80 mt-1.5">Daily blocks · Routine draft</p>
                       </div>
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">04</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Reflect</h3>
                         <p class="text-xs text-clarte-muted leading-relaxed">Review friction, lapses and real constraints.</p>
+                        <p class="text-[11px] text-clarte-ink/80 mt-1.5">~15 min/wk · Friction note</p>
                       </div>
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">05</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Measure</h3>
                         <p class="text-xs text-clarte-muted leading-relaxed">Proportionate notes—never clinical proof.</p>
+                        <p class="text-[11px] text-clarte-ink/80 mt-1.5">End of cycle · Summary sheet</p>
                       </div>
                     </div>
                   </div>
@@ -695,16 +755,16 @@
 
               <!-- Approach 2: Flagship & Boundaries -->
               <div class="subdeck-slide">
-                <div class="w-full max-w-4xl neu-card neu-card-frame">
+                <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Flagship Programme</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-5">
-                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed prose-measure">
-                        A six-week guided programme for adults whose phone habits interrupt concentration and the work they want to finish.
+                      <p class="text-sm sm:text-lg text-clarte-muted leading-relaxed prose-measure">
+                        A six-week guided programme for adults whose phone habits interrupt concentration and the work they want to finish. Expect roughly 3–4 hours a week and a practical personal focus plan by week six.
                       </p>
                       <div>
                         <button type="button" onclick="openProgrammeDetail()" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
@@ -724,17 +784,17 @@
           </div>
         </section>
 
-        <!-- SLIDE 2: PROGRAMMES (1 page) -->
+        <!-- SLIDE 2: PROGRAMMES (1 page, 4a: Time & effort cues) -->
         <section id="view-programmes" class="deck-slide" data-slide="2" aria-label="Programmes">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="2">
 
               <div class="subdeck-slide">
-                <div class="w-full max-w-4xl neu-card neu-card-frame">
+                <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Current Offer</p>
-                    <h1 class="font-serif text-4xl font-normal text-clarte-ink leading-tight">Programmes</h1>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-ink leading-tight">Programmes</h1>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-6 prose-measure">
@@ -745,11 +805,11 @@
                       <article class="category-divider pt-6">
                         <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
                           <span class="pill-sage px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold">Flagship Programme</span>
-                          <span class="pill-neutral px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase">Six Weeks</span>
+                          <span class="pill-neutral px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase">Six Weeks · ~3–4 hrs/wk</span>
                         </div>
                         <h2 class="font-serif text-3xl font-normal text-clarte-ink mb-2">Acadicia Attention Programme</h2>
-                        <p class="text-sm text-clarte-muted leading-relaxed mb-4">
-                          A six-week guided programme for adults whose phone habits interrupt concentration and meaningful work.
+                        <p class="text-sm sm:text-base text-clarte-muted leading-relaxed mb-4">
+                          A six-week guided programme for adults whose phone habits interrupt concentration and meaningful work. You leave with a written trigger log, calibrated study blocks and a maintenance review.
                         </p>
                         <div class="neu-inset px-4 py-2.5 text-xs text-clarte-ink font-medium mb-5">
                           Digital-first six-week programme <span class="text-clarte-muted mx-1.5">|</span> Acadicia Learning Space
@@ -775,11 +835,11 @@
 
               <!-- Contact 0: Form -->
               <div class="subdeck-slide">
-                <div class="w-full max-w-4xl neu-card neu-card-frame">
+                <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Contact</p>
-                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Get in touch</h1>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Get in touch</h1>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="space-y-4 prose-measure">
@@ -826,7 +886,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Governance</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Policies &amp; terms</h2>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Policies &amp; terms</h2>
                   </div>
                   <div id="contact-policies" class="neu-card-scroll">
                     <div class="grid sm:grid-cols-3 gap-8">
