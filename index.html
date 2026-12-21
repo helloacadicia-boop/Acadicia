@@ -218,35 +218,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.5rem 1rem 5.5rem;
+      padding: 4.5rem 1rem 6rem;
     }
 
-    /* Top Labeled Sub-Tabs */
-    .sub-tab {
+    /* Top Main-Page Nav Pills */
+    .main-tab {
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       font-weight: 500;
-      padding: 0.32rem 0.72rem;
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
       color: var(--label-secondary);
       background: transparent;
       border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .sub-tab:hover {
-      color: var(--label-primary);
-    }
-    .sub-tab.active {
-      background: var(--accent-sage-tint);
-      color: var(--accent-sage-strong);
-      border-color: rgba(98, 115, 95, 0.24);
+    .main-tab:hover { color: var(--label-primary); }
+    .main-tab.active {
+      background: var(--accent-bronze-tint);
+      color: var(--accent-bronze-strong);
+      border-color: rgba(184, 118, 75, 0.28);
     }
 
-    /* Main Bottom Pagination Dots & Arrow Buttons */
-    .deck-dot {
+    /* Bottom Sub-Section Dots & Arrows */
+    .sub-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
@@ -254,10 +252,10 @@
       border: 0;
       padding: 0;
       cursor: pointer;
-      transition: width 0.28s ease, background-color 0.28s ease;
+      transition: width 0.26s ease, background-color 0.26s ease;
     }
-    .deck-dot:hover { background: rgba(45, 44, 42, 0.48); }
-    .deck-dot.active { width: 24px; background: var(--accent-bronze); }
+    .sub-dot:hover { background: rgba(45, 44, 42, 0.48); }
+    .sub-dot.active { width: 22px; background: var(--accent-sage); }
 
     .nav-arrow {
       width: 30px;
@@ -274,17 +272,14 @@
       transition: transform 0.16s ease, opacity 0.2s ease, color 0.2s ease;
     }
     .nav-arrow:hover:not(:disabled) {
-      color: var(--accent-bronze-strong);
+      color: var(--accent-sage-strong);
       transform: translateY(-1px);
     }
     .nav-arrow:active:not(:disabled) {
       box-shadow: inset 2px 2px 5px var(--surface-shadow), inset -2px -2px 5px var(--surface-elevated);
       transform: translateY(0);
     }
-    .nav-arrow:disabled {
-      opacity: 0.32;
-      cursor: default;
-    }
+    .nav-arrow:disabled { opacity: 0.32; cursor: default; }
 
     .neu-input {
       width: 100%;
@@ -321,13 +316,14 @@
 </head>
 <body class="bg-clarte-canvas text-clarte-ink">
 
-  <!-- Top bar: current section label + labeled sub-page pills -->
+  <!-- TOP BAR: Main page labels -->
   <header id="top-bar" class="fixed top-4 inset-x-0 z-40 flex items-center justify-center pointer-events-none px-3">
-    <div class="pointer-events-auto flex items-center gap-2 max-w-full overflow-x-auto px-3 py-1.5 rounded-full bg-clarte-canvas/90 backdrop-blur-md border border-clarte-light/70 shadow-sm">
-      <span id="section-label" class="text-[10px] tracking-[0.2em] uppercase text-clarte-ink font-semibold px-1.5 shrink-0">Home</span>
-      <span id="sub-divider" class="w-px h-3.5 bg-clarte-ink/15 shrink-0" aria-hidden="true"></span>
-      <nav id="sub-tabs" class="flex items-center gap-1" aria-label="Section sub-pages"></nav>
-    </div>
+    <nav class="pointer-events-auto flex items-center gap-1 max-w-full overflow-x-auto px-2.5 py-1.5 rounded-full bg-clarte-canvas/90 backdrop-blur-md border border-clarte-light/70 shadow-sm" aria-label="Main pages">
+      <button type="button" class="main-tab active" data-main="0" aria-current="page" onclick="goToSlide(0, 0)">Home</button>
+      <button type="button" class="main-tab" data-main="1" onclick="goToSlide(1, 0)">Our Approach</button>
+      <button type="button" class="main-tab" data-main="2" onclick="goToSlide(2, 0)">Programmes</button>
+      <button type="button" class="main-tab" data-main="3" onclick="goToSlide(3, 0)">Contact</button>
+    </nav>
   </header>
 
   <main class="h-full">
@@ -339,7 +335,7 @@
       <div id="deck-track" class="deck-track">
 
         <!-- SLIDE 0: HOME (4 sub-pages) -->
-        <section id="view-home" class="deck-slide" data-slide="0" data-label="Home" aria-label="Home">
+        <section id="view-home" class="deck-slide" data-slide="0" aria-label="Home">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="0">
 
@@ -466,7 +462,7 @@
         </section>
 
         <!-- SLIDE 1: OUR APPROACH (3 sub-pages) -->
-        <section id="view-our-approach" class="deck-slide" data-slide="1" data-label="Our Approach" aria-label="Our Approach">
+        <section id="view-our-approach" class="deck-slide" data-slide="1" aria-label="Our Approach">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="1">
 
@@ -571,7 +567,7 @@
         </section>
 
         <!-- SLIDE 2: PROGRAMMES (1 page) -->
-        <section id="view-programmes" class="deck-slide" data-slide="2" data-label="Programmes" aria-label="Programmes">
+        <section id="view-programmes" class="deck-slide" data-slide="2" aria-label="Programmes">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="2">
 
@@ -609,7 +605,7 @@
         </section>
 
         <!-- SLIDE 3: CONTACT (2 sub-pages) -->
-        <section id="view-contact" class="deck-slide" data-slide="3" data-label="Contact" aria-label="Contact and Policies">
+        <section id="view-contact" class="deck-slide" data-slide="3" aria-label="Contact and Policies">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="3">
 
@@ -763,26 +759,24 @@
 
   </main>
 
-  <!-- FIXED BOTTOM CONTROLS: ← [4 main dots] → -->
-  <div id="bottom-nav" class="fixed bottom-5 inset-x-0 z-50 flex items-center justify-center gap-4 pointer-events-none">
-    <button type="button" id="btn-prev" class="nav-arrow pointer-events-auto" aria-label="Previous page" onclick="stepPage(-1)">
-      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M8.75 2.75L4.5 7L8.75 11.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
+  <!-- BOTTOM BAR: Active sub-page label + ← [sub-page dots] → -->
+  <div id="bottom-nav" class="fixed bottom-4 inset-x-0 z-50 flex flex-col items-center gap-1.5 pointer-events-none px-4">
+    <span id="sub-label" class="text-[10px] tracking-[0.18em] uppercase text-clarte-muted font-medium">Welcome</span>
+    <div class="flex items-center justify-center gap-3.5">
+      <button type="button" id="btn-prev" class="nav-arrow pointer-events-auto" aria-label="Previous sub-page" onclick="stepSub(-1)">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8.75 2.75L4.5 7L8.75 11.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
 
-    <div id="deck-dots" class="flex items-center gap-2 pointer-events-auto" role="tablist" aria-label="Main sections">
-      <button type="button" class="deck-dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Home" onclick="goToSlide(0)"></button>
-      <button type="button" class="deck-dot" data-dot="1" role="tab" aria-selected="false" aria-label="Our Approach" onclick="goToSlide(1)"></button>
-      <button type="button" class="deck-dot" data-dot="2" role="tab" aria-selected="false" aria-label="Programmes" onclick="goToSlide(2)"></button>
-      <button type="button" class="deck-dot" data-dot="3" role="tab" aria-selected="false" aria-label="Contact" onclick="goToSlide(3)"></button>
+      <div id="sub-dots" class="flex items-center gap-2 pointer-events-auto" role="tablist" aria-label="Pages in this section"></div>
+
+      <button type="button" id="btn-next" class="nav-arrow pointer-events-auto" aria-label="Next sub-page" onclick="stepSub(1)">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5.25 2.75L9.5 7L5.25 11.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
     </div>
-
-    <button type="button" id="btn-next" class="nav-arrow pointer-events-auto" aria-label="Next page" onclick="stepPage(1)">
-      <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M5.25 2.75L9.5 7L5.25 11.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
   </div>
 
   <script>
@@ -790,7 +784,7 @@
     const SUB_LABELS = [
       ['Welcome', 'Foundation', 'Principles', 'Limits'],
       ['Focus Areas', 'Five Stages', 'Flagship'],
-      [],
+      ['Current Offer'],
       ['Enquire', 'Policies']
     ];
     const SUB_COUNTS = [4, 3, 1, 2];
@@ -800,9 +794,9 @@
     const mainTrack = document.getElementById('deck-track');
     const detailView = document.getElementById('view-programme-detail');
     const topBar = document.getElementById('top-bar');
-    const sectionLabel = document.getElementById('section-label');
-    const subDivider = document.getElementById('sub-divider');
-    const subTabsEl = document.getElementById('sub-tabs');
+    const bottomNav = document.getElementById('bottom-nav');
+    const subLabelEl = document.getElementById('sub-label');
+    const subDotsEl = document.getElementById('sub-dots');
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
 
@@ -812,53 +806,38 @@
     let startY = 0;
     let deltaX = 0;
     let lockedAxis = null;
-    let dragMode = null;
 
     function getSubTrack(sec) {
       return document.querySelector(`.subdeck-track[data-subtrack="${sec}"]`);
     }
 
-    function renderSubTabs() {
-      const labels = SUB_LABELS[currentSlide];
-      sectionLabel.textContent = SECTION_LABELS[currentSlide];
-      subTabsEl.innerHTML = '';
+    function syncTopTabs() {
+      document.querySelectorAll('.main-tab').forEach((tab, i) => {
+        const active = i === currentSlide;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-current', active ? 'page' : 'false');
+      });
+    }
 
-      if (!labels.length) {
-        subDivider.style.display = 'none';
-        subTabsEl.style.display = 'none';
-        return;
-      }
+    function renderSubChrome() {
+      const count = SUB_COUNTS[currentSlide];
+      const cur = subIndex[currentSlide];
+      subLabelEl.textContent = SUB_LABELS[currentSlide][cur] || '';
 
-      subDivider.style.display = '';
-      subTabsEl.style.display = '';
-
-      labels.forEach((label, i) => {
+      subDotsEl.innerHTML = '';
+      for (let i = 0; i < count; i++) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'sub-tab' + (i === subIndex[currentSlide] ? ' active' : '');
-        btn.textContent = label;
-        btn.setAttribute('aria-current', i === subIndex[currentSlide] ? 'page' : 'false');
+        btn.className = 'sub-dot' + (i === cur ? ' active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(i === cur));
+        btn.setAttribute('aria-label', SUB_LABELS[currentSlide][i]);
         btn.onclick = () => goToSubSlide(currentSlide, i);
-        subTabsEl.appendChild(btn);
-      });
-    }
+        subDotsEl.appendChild(btn);
+      }
 
-    function updateArrows() {
-      const atStart = currentSlide === 0 && subIndex[0] === 0;
-      const last = SECTION_LABELS.length - 1;
-      const atEnd = currentSlide === last && subIndex[last] === SUB_COUNTS[last] - 1;
-      btnPrev.disabled = atStart;
-      btnNext.disabled = atEnd;
-    }
-
-    function syncChrome() {
-      document.querySelectorAll('.deck-dot').forEach((dot, i) => {
-        const active = i === currentSlide;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-selected', String(active));
-      });
-      renderSubTabs();
-      updateArrows();
+      btnPrev.disabled = cur === 0;
+      btnNext.disabled = cur >= count - 1;
     }
 
     function goToSubSlide(sec, idx) {
@@ -869,55 +848,40 @@
         st.classList.remove('dragging');
         st.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
       }
-      if (sec === currentSlide) {
-        renderSubTabs();
-        updateArrows();
-      }
+      if (sec === currentSlide) renderSubChrome();
     }
 
-    function goToSlide(index, targetSub = null) {
+    function goToSlide(index, targetSub = 0) {
       currentSlide = Math.max(0, Math.min(SECTION_LABELS.length - 1, index));
       detailView.classList.remove('active');
       viewport.style.display = '';
       topBar.style.display = '';
+      bottomNav.style.display = '';
       mainTrack.classList.remove('dragging');
       mainTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-      if (targetSub !== null) goToSubSlide(currentSlide, targetSub);
-      syncChrome();
+      goToSubSlide(currentSlide, targetSub);
+      syncTopTabs();
     }
 
-    function stepPage(dir) {
-      if (detailView.classList.contains('active')) {
-        closeProgrammeDetail();
-        return;
-      }
-      const curSub = subIndex[currentSlide];
-      const maxSub = SUB_COUNTS[currentSlide] - 1;
-
-      if (dir > 0) {
-        if (curSub < maxSub) goToSubSlide(currentSlide, curSub + 1);
-        else if (currentSlide < SECTION_LABELS.length - 1) goToSlide(currentSlide + 1, 0);
-      } else {
-        if (curSub > 0) goToSubSlide(currentSlide, curSub - 1);
-        else if (currentSlide > 0) goToSlide(currentSlide - 1, SUB_COUNTS[currentSlide - 1] - 1);
-      }
+    function stepSub(dir) {
+      goToSubSlide(currentSlide, subIndex[currentSlide] + dir);
     }
 
     function openProgrammeDetail() {
       viewport.style.display = 'none';
-      topBar.style.display = 'none';
+      bottomNav.style.display = 'none';
       detailView.classList.add('active');
       detailView.scrollTop = 0;
-      document.querySelectorAll('.deck-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === 2);
-        dot.setAttribute('aria-selected', String(i === 2));
+      document.querySelectorAll('.main-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === 2);
+        tab.setAttribute('aria-current', i === 2 ? 'page' : 'false');
       });
     }
 
     function closeProgrammeDetail() {
       detailView.classList.remove('active');
       viewport.style.display = '';
-      topBar.style.display = '';
+      bottomNav.style.display = '';
       goToSlide(2, 0);
     }
 
@@ -932,7 +896,6 @@
 
       isDragging = true;
       lockedAxis = null;
-      dragMode = null;
       startX = e.clientX;
       startY = e.clientY;
       deltaX = 0;
@@ -952,34 +915,13 @@
       const width = viewport.clientWidth || 1;
       const curSub = subIndex[currentSlide];
       const maxSub = SUB_COUNTS[currentSlide] - 1;
+      const st = getSubTrack(currentSlide);
+      if (!st) return;
 
-      const canSubLeft = dx > 0 && curSub > 0;
-      const canSubRight = dx < 0 && curSub < maxSub;
-
-      if (canSubLeft || canSubRight) {
-        dragMode = 'sub';
-        const st = getSubTrack(currentSlide);
-        mainTrack.classList.remove('dragging');
-        mainTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-        if (st) {
-          st.classList.add('dragging');
-          st.style.transform = `translate3d(${-curSub * width + dx}px, 0, 0)`;
-        }
-      } else {
-        dragMode = 'main';
-        const st = getSubTrack(currentSlide);
-        if (st) {
-          st.classList.remove('dragging');
-          st.style.transform = `translate3d(-${curSub * 100}%, 0, 0)`;
-        }
-        mainTrack.classList.add('dragging');
-        const resist =
-          (currentSlide === 0 && dx > 0) ||
-          (currentSlide === SECTION_LABELS.length - 1 && dx < 0)
-            ? 0.32
-            : 1;
-        mainTrack.style.transform = `translate3d(${-currentSlide * width + dx * resist}px, 0, 0)`;
-      }
+      const atEdge = (dx > 0 && curSub === 0) || (dx < 0 && curSub === maxSub);
+      const offset = atEdge ? dx * 0.25 : dx;
+      st.classList.add('dragging');
+      st.style.transform = `translate3d(${-curSub * width + offset}px, 0, 0)`;
     });
 
     function finishDrag() {
@@ -987,34 +929,20 @@
       isDragging = false;
       const st = getSubTrack(currentSlide);
       if (st) st.classList.remove('dragging');
-      mainTrack.classList.remove('dragging');
 
       const threshold = Math.min(90, (viewport.clientWidth || 300) * 0.16);
-
       if (lockedAxis === 'x') {
-        if (dragMode === 'sub') {
-          if (deltaX < -threshold && subIndex[currentSlide] < SUB_COUNTS[currentSlide] - 1) {
-            goToSubSlide(currentSlide, subIndex[currentSlide] + 1);
-            return;
-          }
-          if (deltaX > threshold && subIndex[currentSlide] > 0) {
-            goToSubSlide(currentSlide, subIndex[currentSlide] - 1);
-            return;
-          }
-        } else if (dragMode === 'main') {
-          if (deltaX < -threshold && currentSlide < SECTION_LABELS.length - 1) {
-            goToSlide(currentSlide + 1, 0);
-            return;
-          }
-          if (deltaX > threshold && currentSlide > 0) {
-            goToSlide(currentSlide - 1, SUB_COUNTS[currentSlide - 1] - 1);
-            return;
-          }
+        if (deltaX < -threshold && subIndex[currentSlide] < SUB_COUNTS[currentSlide] - 1) {
+          goToSubSlide(currentSlide, subIndex[currentSlide] + 1);
+          return;
+        }
+        if (deltaX > threshold && subIndex[currentSlide] > 0) {
+          goToSubSlide(currentSlide, subIndex[currentSlide] - 1);
+          return;
         }
       }
 
       if (st) st.style.transform = `translate3d(-${subIndex[currentSlide] * 100}%, 0, 0)`;
-      mainTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
     }
 
     window.addEventListener('pointerup', finishDrag);
@@ -1022,8 +950,8 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.target.closest('input, textarea, select')) return;
-      if (e.key === 'ArrowRight') stepPage(1);
-      if (e.key === 'ArrowLeft') stepPage(-1);
+      if (e.key === 'ArrowRight') stepSub(1);
+      if (e.key === 'ArrowLeft') stepSub(-1);
     });
 
     function handleContactSubmit(event) {
@@ -1034,7 +962,8 @@
       event.target.reset();
     }
 
-    syncChrome();
+    syncTopTabs();
+    renderSubChrome();
   </script>
 </body>
 </html>
