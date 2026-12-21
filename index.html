@@ -218,29 +218,55 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.5rem 1rem 6rem;
+      padding: 4.75rem 1rem 6rem;
     }
 
-    /* Top Main-Page Nav Pills */
-    .main-tab {
-      font-size: 11px;
-      letter-spacing: 0.1em;
+    /* Ghost top nav with fade mask */
+    .ghost-header {
+      background: linear-gradient(
+        to bottom,
+        var(--surface-canvas) 0%,
+        var(--surface-canvas) 62%,
+        rgba(228, 224, 215, 0) 100%
+      );
+    }
+
+    .ghost-tab {
+      position: relative;
+      font-size: 12px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       font-weight: 500;
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      color: var(--label-secondary);
+      padding: 0.35rem 0.25rem;
+      color: var(--label-tertiary);
       background: transparent;
-      border: 1px solid transparent;
+      border: 0;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease;
     }
-    .main-tab:hover { color: var(--label-primary); }
-    .main-tab.active {
-      background: var(--accent-bronze-tint);
+    .ghost-tab:hover { color: var(--label-primary); }
+    .ghost-tab.active {
       color: var(--accent-bronze-strong);
-      border-color: rgba(184, 118, 75, 0.28);
+      font-weight: 600;
+    }
+    .ghost-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: var(--accent-bronze);
+    }
+
+    .ghost-sep {
+      color: var(--label-tertiary);
+      opacity: 0.45;
+      font-size: 11px;
+      user-select: none;
     }
 
     /* Bottom Sub-Section Dots & Arrows */
@@ -316,20 +342,23 @@
 </head>
 <body class="bg-clarte-canvas text-clarte-ink">
 
-  <!-- TOP BAR: Main page labels -->
-  <header id="top-bar" class="fixed top-4 inset-x-0 z-40 flex items-center justify-center pointer-events-none px-3">
-    <nav class="pointer-events-auto flex items-center gap-1 max-w-full overflow-x-auto px-2.5 py-1.5 rounded-full bg-clarte-canvas/90 backdrop-blur-md border border-clarte-light/70 shadow-sm" aria-label="Main pages">
-      <button type="button" class="main-tab active" data-main="0" aria-current="page" onclick="goToSlide(0, 0)">Home</button>
-      <button type="button" class="main-tab" data-main="1" onclick="goToSlide(1, 0)">Our Approach</button>
-      <button type="button" class="main-tab" data-main="2" onclick="goToSlide(2, 0)">Programmes</button>
-      <button type="button" class="main-tab" data-main="3" onclick="goToSlide(3, 0)">Contact</button>
+  <!-- TOP BAR: Ghost links with fade mask + compact labels -->
+  <header id="top-bar" class="ghost-header fixed top-0 inset-x-0 z-40 pt-4 pb-5 flex items-center justify-center pointer-events-none px-4">
+    <nav class="pointer-events-auto flex items-center gap-3 sm:gap-5" aria-label="Main pages">
+      <button type="button" class="ghost-tab active" data-main="0" aria-current="page" onclick="goToSlide(0, 0)">Home</button>
+      <span class="ghost-sep" aria-hidden="true">·</span>
+      <button type="button" class="ghost-tab" data-main="1" onclick="goToSlide(1, 0)">Approach</button>
+      <span class="ghost-sep" aria-hidden="true">·</span>
+      <button type="button" class="ghost-tab" data-main="2" onclick="goToSlide(2, 0)">Programmes</button>
+      <span class="ghost-sep" aria-hidden="true">·</span>
+      <button type="button" class="ghost-tab" data-main="3" onclick="goToSlide(3, 0)">Contact</button>
     </nav>
   </header>
 
   <main class="h-full">
 
     <!-- ========================================================= -->
-    <!-- SWIPEABLE DECK: HOME, OUR APPROACH, PROGRAMMES, CONTACT   -->
+    <!-- SWIPEABLE DECK: HOME, APPROACH, PROGRAMMES, CONTACT       -->
     <!-- ========================================================= -->
     <div id="deck-viewport" class="deck-viewport" role="region" aria-label="Swipeable pages">
       <div id="deck-track" class="deck-track">
@@ -461,8 +490,8 @@
           </div>
         </section>
 
-        <!-- SLIDE 1: OUR APPROACH (3 sub-pages) -->
-        <section id="view-our-approach" class="deck-slide" data-slide="1" aria-label="Our Approach">
+        <!-- SLIDE 1: APPROACH (3 sub-pages) -->
+        <section id="view-our-approach" class="deck-slide" data-slide="1" aria-label="Approach">
           <div class="subdeck-viewport">
             <div class="subdeck-track" data-subtrack="1">
 
@@ -780,7 +809,7 @@
   </div>
 
   <script>
-    const SECTION_LABELS = ['Home', 'Our Approach', 'Programmes', 'Contact'];
+    const SECTION_LABELS = ['Home', 'Approach', 'Programmes', 'Contact'];
     const SUB_LABELS = [
       ['Welcome', 'Foundation', 'Principles', 'Limits'],
       ['Focus Areas', 'Five Stages', 'Flagship'],
@@ -812,7 +841,7 @@
     }
 
     function syncTopTabs() {
-      document.querySelectorAll('.main-tab').forEach((tab, i) => {
+      document.querySelectorAll('.ghost-tab').forEach((tab, i) => {
         const active = i === currentSlide;
         tab.classList.toggle('active', active);
         tab.setAttribute('aria-current', active ? 'page' : 'false');
@@ -872,7 +901,7 @@
       bottomNav.style.display = 'none';
       detailView.classList.add('active');
       detailView.scrollTop = 0;
-      document.querySelectorAll('.main-tab').forEach((tab, i) => {
+      document.querySelectorAll('.ghost-tab').forEach((tab, i) => {
         tab.classList.toggle('active', i === 2);
         tab.setAttribute('aria-current', i === 2 ? 'page' : 'false');
       });
