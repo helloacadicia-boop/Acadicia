@@ -90,7 +90,7 @@
       overflow: visible;
     }
 
-    /* Card frame: stretched on mobile to span nav-to-slider, locked on desktop */
+    /* Card frame: stretched on mobile and desktop to span nav-to-slider */
     .neu-card-frame {
       height: calc(100dvh - 9.25rem);
       min-height: 420px;
@@ -101,9 +101,9 @@
     }
     @media (min-width: 640px) {
       .neu-card-frame {
-        height: min(440px, 56dvh);
-        min-height: 300px;
-        padding: 1.75rem 2.25rem;
+        height: calc(100dvh - 10.75rem);
+        min-height: 480px;
+        padding: 2rem 2.5rem;
       }
     }
 
@@ -121,7 +121,7 @@
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
-        max-height: 100%;
+        max-height: 300px;
         padding: 0.75rem 1rem;
       }
     }
@@ -136,7 +136,7 @@
       border-radius: 999px;
     }
 
-    /* Soft vertical blend across the extra mobile card space above/below the text region */
+    /* Soft vertical blend across the extra card space above/below the text region */
     .neu-card-blend {
       pointer-events: none;
       position: absolute;
