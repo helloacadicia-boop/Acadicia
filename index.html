@@ -119,7 +119,7 @@
       border-bottom: 1px solid var(--separator);
     }
 
-    /* Mobile: balanced breathing room below header divider, clear at rest, crisp line-cut on scroll; Desktop: untouched */
+    /* Mobile: scroll box starts lower below heading divider, top cut sits right above first text, crisp line-cut on top & bottom; Desktop: untouched */
     .neu-card-scroll {
       position: relative;
       z-index: 2;
@@ -127,24 +127,27 @@
       min-height: 0;
       width: 100%;
       max-height: clamp(280px, 50dvh, 380px);
-      margin-block: 0;
+      margin-top: 1.45rem;
+      margin-bottom: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
       scroll-padding-bottom: 2.5rem;
-      padding: 1.85rem 0.65rem 3rem;
+      padding: 0 0.65rem 3rem;
       display: block;
       scrollbar-width: thin;
       scrollbar-color: rgba(45, 44, 42, 0.22) transparent;
       -webkit-mask-image: linear-gradient(
         to bottom,
-        #000 0%,
-        #000 84%,
+        transparent 0%,
+        #000 1.2%,
+        #000 97.5%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
-        #000 0%,
-        #000 84%,
+        transparent 0%,
+        #000 1.2%,
+        #000 97.5%,
         transparent 100%
       );
     }
@@ -182,19 +185,14 @@
       border-radius: 999px;
     }
 
-    /* Subtle edge blend without milky mid-card haze (disabled on mobile top edge for crisp line-cut) */
+    /* Subtle edge blend without milky mid-card haze (disabled on mobile for crisp top/bottom line-cuts) */
     .neu-card-blend {
       pointer-events: none;
       position: absolute;
       inset: 1px;
       border-radius: 25px;
       z-index: 1;
-      background: linear-gradient(
-        to bottom,
-        rgba(228, 224, 215, 0) 0%,
-        rgba(228, 224, 215, 0) 86%,
-        var(--surface-canvas) 100%
-      );
+      background: none;
     }
     @media (min-width: 640px) {
       .neu-card-blend {
@@ -222,6 +220,11 @@
       background: linear-gradient(to top, var(--surface-canvas) 10%, rgba(228, 224, 215, 0) 100%);
       opacity: 0;
       transition: opacity 0.2s ease;
+    }
+    @media (max-width: 639px) {
+      .neu-card-fade {
+        display: none;
+      }
     }
     .neu-card.has-more .neu-card-fade {
       opacity: 1;
