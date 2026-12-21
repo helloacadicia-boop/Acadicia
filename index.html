@@ -95,6 +95,7 @@
       height: calc(100dvh - 9.25rem);
       min-height: 420px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 1.5rem 1rem;
@@ -107,22 +108,32 @@
       }
     }
 
+    /* Pinned card heading stays immovable while inner body scrolls */
+    .neu-card-header {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 100%;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--separator);
+    }
+
     /* Inner text-limit scroll region stays at its compact size and scrolls independently */
     .neu-card-scroll {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-height: 260px;
+      max-height: 240px;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 0.75rem 0.65rem;
+      padding: 1.15rem 0.65rem 0.75rem;
       scrollbar-width: thin;
       scrollbar-color: rgba(45, 44, 42, 0.22) transparent;
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
-        max-height: 300px;
-        padding: 0.75rem 1rem;
+        max-height: 280px;
+        padding: 1.25rem 1rem 0.75rem;
       }
     }
     .neu-card-scroll::-webkit-scrollbar {
@@ -461,24 +472,23 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-5">
-                    <div class="text-center">
-                      <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-tight">
-                        Welcome to
-                        <span class="acadicia-wordmark" aria-label="Acadicia">
-                          <span class="acadicia-letter acadicia-letter--silver">A</span>
-                          <span class="acadicia-letter acadicia-letter--sage">c</span>
-                          <span class="acadicia-letter acadicia-letter--sand">a</span>
-                          <span class="acadicia-letter acadicia-letter--terracotta">d</span>
-                          <span class="acadicia-letter acadicia-letter--slate">i</span>
-                          <span class="acadicia-letter acadicia-letter--graphite">c</span>
-                          <span class="acadicia-letter acadicia-letter--copper">i</span>
-                          <span class="acadicia-letter acadicia-letter--silver">a</span>
-                        </span>
-                      </h1>
-                    </div>
-
-                    <div class="prose-measure space-y-4 category-divider pt-5">
+                  <div class="neu-card-header">
+                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink leading-tight">
+                      Welcome to
+                      <span class="acadicia-wordmark" aria-label="Acadicia">
+                        <span class="acadicia-letter acadicia-letter--silver">A</span>
+                        <span class="acadicia-letter acadicia-letter--sage">c</span>
+                        <span class="acadicia-letter acadicia-letter--sand">a</span>
+                        <span class="acadicia-letter acadicia-letter--terracotta">d</span>
+                        <span class="acadicia-letter acadicia-letter--slate">i</span>
+                        <span class="acadicia-letter acadicia-letter--graphite">c</span>
+                        <span class="acadicia-letter acadicia-letter--copper">i</span>
+                        <span class="acadicia-letter acadicia-letter--silver">a</span>
+                      </span>
+                    </h1>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="prose-measure space-y-4">
                       <p class="text-base sm:text-[17px] text-clarte-muted leading-relaxed">
                         Acadicia is an independent education initiative helping young people break the everyday habits that get in the way of concentrating, learning well and managing themselves.
                       </p>
@@ -498,13 +508,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-6">
-                    <div class="text-center">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Foundation</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Why Acadicia exists</h2>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6 category-divider pt-6">
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Foundation</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Why Acadicia exists</h2>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
                       <div class="space-y-1.5">
                         <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Purpose</p>
                         <p class="text-sm text-clarte-ink leading-relaxed">To help young people overcome the habits and obstacles that hold back their ability to learn, think and reach their potential.</p>
@@ -531,13 +540,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-6">
-                    <div class="text-center space-y-1">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Our Principles</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What guides Acadicia</h2>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 category-divider pt-6">
+                  <div class="neu-card-header space-y-1">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Our Principles</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What guides Acadicia</h2>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
                       <div class="space-y-1">
                         <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold tabular-nums">01</p>
                         <h3 class="font-serif text-2xl text-clarte-ink">Capability-focused</h3>
@@ -578,10 +586,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-5">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Boundaries</p>
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Boundaries</p>
                     <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What Acadicia Is Not</h2>
-                    <div class="prose-measure space-y-4 category-divider pt-5 text-sm sm:text-base text-clarte-muted leading-relaxed">
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="prose-measure space-y-4 text-sm sm:text-base text-clarte-muted leading-relaxed">
                       <p>Acadicia is not a motivational platform, a source of generic self-improvement advice, or a provider of information with no practical application.</p>
                       <p>We don't promise instant transformation or guaranteed results.</p>
                       <p class="text-clarte-ink">We are an education initiative that helps you understand and develop important human capabilities through structured, purposeful learning.</p>
@@ -604,13 +614,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-6">
-                    <div class="text-center">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Areas of Development</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What we focus on</h2>
-                    </div>
-
-                    <div class="grid md:grid-cols-3 gap-6 category-divider pt-6">
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Areas of Development</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">What we focus on</h2>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="grid md:grid-cols-3 gap-6">
                       <div class="flex flex-col items-center justify-between">
                         <div class="flex flex-col items-center">
                           <span class="w-9 h-9 pill-sage rounded-full flex items-center justify-center text-[11px] font-semibold mb-3 tabular-nums">01</span>
@@ -647,13 +656,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-6">
-                    <div class="text-center">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 category-divider pt-6">
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Our approach</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Five stages of deliberate learning</h2>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
                       <div class="flex flex-col items-center">
                         <span class="w-8 h-8 neu-inset rounded-full flex items-center justify-center text-[11px] font-semibold text-clarte-muted mb-2.5 tabular-nums">01</span>
                         <h3 class="font-serif text-xl text-clarte-ink mb-1">Understand</h3>
@@ -689,21 +697,23 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-5">
-                    <div class="prose-measure space-y-2.5">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold">Flagship Programme</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
-                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Flagship Programme</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Acadicia Attention Programme</h2>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="space-y-5">
+                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed prose-measure">
                         A six-week guided programme for adults whose phone habits interrupt concentration and the work they want to finish.
                       </p>
-                    </div>
-                    <div>
-                      <button type="button" onclick="openProgrammeDetail()" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
-                        View programme
-                      </button>
-                    </div>
-                    <div class="neu-inset p-4 text-xs sm:text-sm text-clarte-muted leading-relaxed prose-measure">
-                      Future areas are published only once curriculum, format and standards are ready.
+                      <div>
+                        <button type="button" onclick="openProgrammeDetail()" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
+                          View programme
+                        </button>
+                      </div>
+                      <div class="neu-inset p-4 text-xs sm:text-sm text-clarte-muted leading-relaxed prose-measure">
+                        Future areas are published only once curriculum, format and standards are ready.
+                      </div>
                     </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
@@ -722,31 +732,33 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-6">
-                    <div class="prose-measure space-y-2">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Current Offer</p>
-                      <h1 class="font-serif text-4xl font-normal text-clarte-ink leading-tight">Programmes</h1>
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Current Offer</p>
+                    <h1 class="font-serif text-4xl font-normal text-clarte-ink leading-tight">Programmes</h1>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="space-y-6 prose-measure">
                       <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
                         Published only when curriculum, access terms, pricing and support are ready.
                       </p>
-                    </div>
 
-                    <article class="category-divider pt-6 prose-measure">
-                      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
-                        <span class="pill-sage px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold">Flagship Programme</span>
-                        <span class="pill-neutral px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase">Six Weeks</span>
-                      </div>
-                      <h2 class="font-serif text-3xl font-normal text-clarte-ink mb-2">Acadicia Attention Programme</h2>
-                      <p class="text-sm text-clarte-muted leading-relaxed mb-4">
-                        A six-week guided programme for adults whose phone habits interrupt concentration and meaningful work.
-                      </p>
-                      <div class="neu-inset px-4 py-2.5 text-xs text-clarte-ink font-medium mb-5">
-                        Digital-first six-week programme <span class="text-clarte-muted mx-1.5">|</span> Acadicia Learning Space
-                      </div>
-                      <button type="button" onclick="openProgrammeDetail()" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
-                        View programme details
-                      </button>
-                    </article>
+                      <article class="category-divider pt-6">
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
+                          <span class="pill-sage px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold">Flagship Programme</span>
+                          <span class="pill-neutral px-3.5 py-1 rounded-full text-[11px] tracking-[0.16em] uppercase">Six Weeks</span>
+                        </div>
+                        <h2 class="font-serif text-3xl font-normal text-clarte-ink mb-2">Acadicia Attention Programme</h2>
+                        <p class="text-sm text-clarte-muted leading-relaxed mb-4">
+                          A six-week guided programme for adults whose phone habits interrupt concentration and meaningful work.
+                        </p>
+                        <div class="neu-inset px-4 py-2.5 text-xs text-clarte-ink font-medium mb-5">
+                          Digital-first six-week programme <span class="text-clarte-muted mx-1.5">|</span> Acadicia Learning Space
+                        </div>
+                        <button type="button" onclick="openProgrammeDetail()" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
+                          View programme details
+                        </button>
+                      </article>
+                    </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
                 </div>
@@ -765,42 +777,44 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-4xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div class="neu-card-scroll space-y-5">
-                    <div class="prose-measure">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Contact</p>
-                      <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink mb-1">Get in touch</h1>
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Contact</p>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Get in touch</h1>
+                  </div>
+                  <div class="neu-card-scroll">
+                    <div class="space-y-4 prose-measure">
                       <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">
                         Enquiries about the programme, cohorts or support. Please omit sensitive medical records.
                       </p>
-                    </div>
 
-                    <form onsubmit="handleContactSubmit(event)" class="space-y-3.5 prose-measure">
-                      <div class="grid sm:grid-cols-2 gap-3.5">
-                        <div>
-                          <label for="c-name" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
-                          <input id="c-name" type="text" required placeholder="Your name" class="neu-input" />
+                      <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+                        <div class="grid sm:grid-cols-2 gap-3.5">
+                          <div>
+                            <label for="c-name" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
+                            <input id="c-name" type="text" required placeholder="Your name" class="neu-input" />
+                          </div>
+                          <div>
+                            <label for="c-email" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
+                            <input id="c-email" type="email" required placeholder="you@example.com" class="neu-input" />
+                          </div>
                         </div>
                         <div>
-                          <label for="c-email" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
-                          <input id="c-email" type="email" required placeholder="you@example.com" class="neu-input" />
+                          <label for="c-topic" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Enquiry topic</label>
+                          <select id="c-topic" class="neu-input">
+                            <option value="attention-programme">Acadicia Attention Programme</option>
+                            <option value="cohort-dates">Cohort dates &amp; enrolment</option>
+                            <option value="support">Participant support</option>
+                            <option value="general">General / partnerships</option>
+                          </select>
                         </div>
-                      </div>
-                      <div>
-                        <label for="c-topic" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Enquiry topic</label>
-                        <select id="c-topic" class="neu-input">
-                          <option value="attention-programme">Acadicia Attention Programme</option>
-                          <option value="cohort-dates">Cohort dates &amp; enrolment</option>
-                          <option value="support">Participant support</option>
-                          <option value="general">General / partnerships</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label for="c-message" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Message</label>
-                        <textarea id="c-message" rows="2" required placeholder="How can we help?" class="neu-input"></textarea>
-                      </div>
-                      <button type="submit" class="neu-btn-bronze px-7 py-2.5 text-sm font-medium">Send enquiry</button>
-                      <p id="contact-status" class="text-sm text-acadicia-sage-dark font-medium hidden" role="status"></p>
-                    </form>
+                        <div>
+                          <label for="c-message" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Message</label>
+                          <textarea id="c-message" rows="2" required placeholder="How can we help?" class="neu-input"></textarea>
+                        </div>
+                        <button type="submit" class="neu-btn-bronze px-7 py-2.5 text-sm font-medium">Send enquiry</button>
+                        <p id="contact-status" class="text-sm text-acadicia-sage-dark font-medium hidden" role="status"></p>
+                      </form>
+                    </div>
                   </div>
                   <div class="neu-card-fade" aria-hidden="true"></div>
                 </div>
@@ -810,13 +824,12 @@
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
-                  <div id="contact-policies" class="neu-card-scroll space-y-6">
-                    <div class="prose-measure space-y-1.5">
-                      <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
-                      <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Policies &amp; terms</h2>
-                    </div>
-
-                    <div class="grid sm:grid-cols-3 gap-8 category-divider pt-6">
+                  <div class="neu-card-header">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Governance</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-clarte-ink">Policies &amp; terms</h2>
+                  </div>
+                  <div id="contact-policies" class="neu-card-scroll">
+                    <div class="grid sm:grid-cols-3 gap-8">
                       <div class="space-y-1.5">
                         <h3 class="font-serif text-xl text-clarte-ink">Educational scope</h3>
                         <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">Educational guidance only—not medical diagnosis, care or guaranteed outcomes.</p>
