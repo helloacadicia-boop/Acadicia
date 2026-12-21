@@ -90,10 +90,10 @@
       overflow: visible;
     }
 
-    /* Card frame: mobile-centered with taller scroll box; desktop untouched */
+    /* Card frame: trimmed on mobile for balanced framing; desktop untouched */
     .neu-card-frame {
-      height: calc(100dvh - 9.25rem);
-      min-height: 420px;
+      height: calc(100dvh - 11.5rem);
+      min-height: 380px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -119,18 +119,19 @@
       border-bottom: 1px solid var(--separator);
     }
 
-    /* Mobile: taller scroll area centered inside the card; Desktop: untouched */
+    /* Mobile: bounded scroll region centered inside the card; Desktop: untouched */
     .neu-card-scroll {
       position: relative;
       z-index: 2;
-      flex: 1;
+      flex: 0 1 auto;
       min-height: 0;
       width: 100%;
-      max-height: calc(100dvh - 16.5rem);
+      max-height: clamp(280px, 50dvh, 380px);
+      margin-block: auto;
       overflow-y: auto;
       overscroll-behavior: contain;
       scroll-padding-bottom: 2.5rem;
-      padding: 1.15rem 0.65rem 3rem;
+      padding: 1.5rem 0.65rem 3rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -156,6 +157,8 @@
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
+        flex: 1;
+        margin-block: 0;
         display: block;
         max-height: 300px;
         padding: 1.25rem 1rem 3.25rem;
