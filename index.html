@@ -119,7 +119,7 @@
       border-bottom: 1px solid var(--separator);
     }
 
-    /* Mobile: scroll box starts lower below heading divider, top cut sits right above first text, crisp line-cut on top & bottom; Desktop: untouched */
+    /* Mobile: scroll box nudged down slightly to trim bottom empty space, top cut right above first text, crisp line-cut on top & bottom; Desktop: untouched */
     .neu-card-scroll {
       position: relative;
       z-index: 2;
@@ -127,7 +127,7 @@
       min-height: 0;
       width: 100%;
       max-height: clamp(280px, 50dvh, 380px);
-      margin-top: 1.45rem;
+      margin-top: 2.1rem;
       margin-bottom: 0;
       overflow-y: auto;
       overscroll-behavior: contain;
