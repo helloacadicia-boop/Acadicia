@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACADICIA — The study and development of human focus</title>
-  <meta name="description" content="Acadicia is an independent online academy devoted to the study and development of human focus." />
+  <meta name="description" content="Acadicia is an independent online academy devoted to a single subject: human focus." />
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -122,8 +122,8 @@
       flex: 0 1 auto;
       min-height: 0;
       width: 100%;
-      max-height: clamp(280px, 50dvh, 380px);
-      margin-top: 1.65rem;
+      max-height: clamp(280px, 50dvh, 410px);
+      margin-top: 1.5rem;
       overflow-y: auto;
       overscroll-behavior: contain;
       scroll-padding-bottom: 2.5rem;
@@ -137,7 +137,7 @@
       .neu-card-scroll {
         flex: 1;
         margin-top: 0;
-        max-height: 310px;
+        max-height: 360px;
         padding: 1.25rem 1rem 3.25rem;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 88%, transparent 100%);
         mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 88%, transparent 100%);
@@ -179,15 +179,6 @@
     @media (max-width: 639px) { .neu-card-fade { display: none; } }
     .neu-card.has-more .neu-card-fade { opacity: 1; }
 
-    .neu-card-graphite {
-      background: linear-gradient(160deg, var(--material-graphite-elevated) 0%, var(--material-graphite) 100%);
-      color: var(--surface-elevated);
-      border-radius: 26px;
-      border: 1px solid rgba(251, 250, 247, 0.12);
-      box-shadow: 10px 10px 22px rgba(45, 44, 42, 0.24), -6px -6px 16px var(--surface-elevated);
-      text-align: center;
-    }
-
     .neu-inset {
       background: var(--surface-canvas);
       border-radius: 20px;
@@ -223,15 +214,26 @@
     .neu-btn-bronze:hover { background: var(--accent-bronze-strong); transform: translateY(-1px); }
     .neu-btn-bronze:active { transform: translateY(0); }
 
-    .pill-sage {
+    /* Interactive focus-interruption pills */
+    .interruption-pill {
+      cursor: pointer;
+      background: var(--surface-canvas);
+      color: var(--label-secondary);
+      border-radius: 999px;
+      border: 1px solid var(--hairline-light);
+      box-shadow: 4px 4px 9px var(--surface-shadow), -4px -4px 9px var(--surface-elevated);
+      transition: all 0.2s ease;
+    }
+    .interruption-pill:hover {
+      color: var(--label-primary);
+      transform: translateY(-1px);
+    }
+    .interruption-pill.active {
       background: var(--accent-sage-tint);
       color: var(--accent-sage-strong);
-      border: 1px solid rgba(98, 115, 95, 0.24);
-    }
-    .pill-neutral {
-      background: rgba(45, 44, 42, 0.06);
-      color: var(--label-secondary);
-      border: 1px solid var(--separator);
+      border-color: rgba(98, 115, 95, 0.34);
+      box-shadow: inset 3px 3px 7px rgba(75, 90, 73, 0.18), inset -3px -3px 7px var(--surface-elevated);
+      font-weight: 600;
     }
 
     .acadicia-wordmark {
@@ -410,13 +412,6 @@
     .prose-measure { max-width: 68ch; margin-inline: auto; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    .page-view {
-      display: none;
-      height: 100dvh;
-      overflow-y: auto;
-    }
-    .page-view.active { display: block; }
-
     :focus-visible { outline: 2px solid var(--accent-bronze); outline-offset: 2px; }
   </style>
 </head>
@@ -437,15 +432,15 @@
     <nav id="nav-rail" class="nav-rail pointer-events-auto flex items-center gap-1.5 sm:gap-3.5" aria-label="Main pages">
       <button type="button" class="ghost-tab active" data-route="#home" data-main="0" aria-current="page" onclick="navigateTo('#home')">Home</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-route="#academy" data-main="1" onclick="navigateTo('#academy')">The Academy</button>
+      <button type="button" class="ghost-tab" data-route="#focus" data-main="1" onclick="navigateTo('#focus')">Focus</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-route="#field-of-study" data-main="2" onclick="navigateTo('#field-of-study')">Field of Study</button>
+      <button type="button" class="ghost-tab" data-route="#programme" data-main="2" onclick="navigateTo('#programme')">Programme</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-route="#programmes" data-main="3" onclick="navigateTo('#programmes')">Programmes</button>
+      <button type="button" class="ghost-tab" data-route="#about" data-main="3" onclick="navigateTo('#about')">About</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-route="#admissions" data-main="4" onclick="navigateTo('#admissions')">Admissions</button>
+      <button type="button" class="ghost-tab" data-route="#questions" data-main="4" onclick="navigateTo('#questions')">Questions</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-route="#questions" data-main="5" onclick="navigateTo('#questions')">Questions</button>
+      <button type="button" class="ghost-tab" data-route="#register" data-main="5" onclick="navigateTo('#register')">Register</button>
     </nav>
   </header>
 
@@ -462,147 +457,70 @@
             <div class="neu-card-header">
               <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">HOME</p>
               <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight">
-                The study and development of human focus
+                Understand your focus. Learn to strengthen it.
               </h1>
             </div>
             <div class="neu-card-scroll">
-              <div class="prose-measure space-y-5">
-                <p class="text-base sm:text-lg text-clarte-muted leading-relaxed">
-                  Acadicia is an independent online academy devoted to the study and development of human focus.
-                </p>
-                <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-                  We run structured, six-week programmes for young adults ready to understand their habits and rebuild sustained attention without hacks, streaks or motivational noise.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                  <button type="button" onclick="navigateTo('#programmes')" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
+              <div class="prose-measure space-y-6">
+                <div class="space-y-4">
+                  <p class="text-base sm:text-lg text-clarte-muted leading-relaxed">
+                    The study and development of human focus.
+                  </p>
+                  <button type="button" onclick="navigateTo('#programme')" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
                     View the programme
                   </button>
-                  <button type="button" onclick="navigateTo('#admissions')" class="neu-btn px-6 py-2.5 text-sm font-medium">
-                    Admissions
-                  </button>
                 </div>
-              </div>
-            </div>
-            <div class="neu-card-fade" aria-hidden="true"></div>
-          </div>
-        </section>
 
-        <!-- 1: THE ACADEMY -->
-        <section id="view-academy" class="deck-slide" data-slide="1" aria-label="The Academy">
-          <div class="w-full max-w-5xl neu-card neu-card-frame">
-            <div class="neu-card-blend" aria-hidden="true"></div>
-            <div class="neu-card-header">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">THE ACADEMY</p>
-              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">One discipline</h2>
-            </div>
-            <div class="neu-card-scroll">
-              <div class="prose-measure space-y-5 text-left">
-                <p class="text-base sm:text-lg text-clarte-ink leading-relaxed text-center">
-                  Acadicia is an independent online academy dedicated to a single subject: human focus.
-                </p>
-                <div class="category-divider pt-4 space-y-1">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Our central question</p>
-                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">How can people understand, develop and manage their ability to focus?</p>
+                <!-- Interactive: What interrupts your focus? -->
+                <div class="category-divider pt-5 space-y-3">
+                  <h2 class="font-serif text-2xl sm:text-3xl text-clarte-ink">What interrupts your focus?</h2>
+                  <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Common interruptions">
+                    <button type="button" class="interruption-pill active px-4 py-1.5 text-xs sm:text-sm" data-key="phone" onclick="selectInterruption('phone')">My phone</button>
+                    <button type="button" class="interruption-pill px-4 py-1.5 text-xs sm:text-sm" data-key="studying" onclick="selectInterruption('studying')">Studying</button>
+                    <button type="button" class="interruption-pill px-4 py-1.5 text-xs sm:text-sm" data-key="work" onclick="selectInterruption('work')">Work</button>
+                    <button type="button" class="interruption-pill px-4 py-1.5 text-xs sm:text-sm" data-key="switching" onclick="selectInterruption('switching')">Switching tasks</button>
+                  </div>
+                  <div class="neu-inset px-5 py-3.5 max-w-xl mx-auto">
+                    <p id="interruption-text" class="text-sm sm:text-base text-clarte-ink leading-relaxed">
+                      You pick it up without quite deciding to.
+                    </p>
+                  </div>
                 </div>
-                <div class="category-divider pt-4 space-y-1">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold">Our standard</p>
-                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">We teach with clarity, ground our work in the science of attention, measure responsibly and communicate honestly about what each programme can and cannot deliver.</p>
-                </div>
-                <div class="category-divider pt-4 space-y-1">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Our scope</p>
-                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">Acadicia is not a clinical service, a productivity brand, a motivational platform or a digital detox. We make no promise of guaranteed outcomes.</p>
-                </div>
-              </div>
-            </div>
-            <div class="neu-card-fade" aria-hidden="true"></div>
-          </div>
-        </section>
 
-        <!-- 2: FIELD OF STUDY -->
-        <section id="view-field-of-study" class="deck-slide" data-slide="2" aria-label="Field of Study">
-          <div class="w-full max-w-5xl neu-card neu-card-frame">
-            <div class="neu-card-blend" aria-hidden="true"></div>
-            <div class="neu-card-header">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">FIELD OF STUDY</p>
-              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Human focus</h2>
-            </div>
-            <div class="neu-card-scroll">
-              <div class="prose-measure space-y-5">
-                <p class="text-base sm:text-lg text-clarte-ink leading-relaxed">
-                  Focus is goal-directed attention and sustained engagement. Its scientific foundation is the study of attention in psychology and cognitive science.
-                </p>
-                <div class="category-divider pt-4 space-y-2.5 text-left max-w-3xl mx-auto text-sm">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold text-center mb-2">Areas of study</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Foundations:</span> what focus is and why it matters.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Direction and selection:</span> choosing what receives attention and prioritising what is relevant.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Sustained focus:</span> remaining engaged over time.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Shifting:</span> moving between tasks and the cost of frequent switching.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Monitoring and recovery:</span> noticing distraction and returning deliberately.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Environment and habit:</span> the settings, devices, cues and routines that shape concentration.</p>
-                  <p class="text-clarte-ink"><span class="font-semibold">Development:</span> structured practice, reflection and proportionate measurement.</p>
+                <!-- Does this sound familiar? -->
+                <div class="category-divider pt-5 space-y-2.5">
+                  <h2 class="font-serif text-2xl sm:text-3xl text-clarte-ink">Does this sound familiar?</h2>
+                  <ul class="text-sm sm:text-base text-clarte-muted space-y-1.5 max-w-lg mx-auto text-left">
+                    <li>- Checking one message and staying far longer</li>
+                    <li>- Reaching for your phone when bored, stressed or tired</li>
+                    <li>- Struggling to return after an interruption</li>
+                  </ul>
                 </div>
-              </div>
-            </div>
-            <div class="neu-card-fade" aria-hidden="true"></div>
-          </div>
-        </section>
 
-        <!-- 3: PROGRAMMES -->
-        <section id="view-programmes" class="deck-slide" data-slide="3" aria-label="Programmes">
-          <div class="w-full max-w-5xl neu-card neu-card-frame">
-            <div class="neu-card-blend" aria-hidden="true"></div>
-            <div class="neu-card-header">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">PROGRAMMES</p>
-              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">The Acadicia Focus Programme</h2>
-            </div>
-            <div class="neu-card-scroll">
-              <div class="prose-measure space-y-5">
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                  <span class="pill-sage px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase font-semibold">Flagship Cohort</span>
-                  <span class="pill-neutral px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase tabular-nums">6 Weeks · ~3–4 hrs/wk</span>
-                </div>
-                <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">
-                  A six-week guided online programme addressing phone-related distraction. You finish with a written trigger log, calibrated study blocks and a maintenance plan.
-                </p>
+                <!-- How you learn -->
                 <div class="neu-inset p-4 space-y-1">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Method</p>
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">How you learn</p>
                   <p class="text-sm sm:text-base text-clarte-ink font-medium">Understand → Observe → Practise → Reflect → Measure</p>
                 </div>
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                  <button type="button" onclick="navigateTo('#syllabus')" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
-                    View six-week syllabus
-                  </button>
-                  <button type="button" onclick="navigateTo('#admissions')" class="neu-btn px-6 py-2.5 text-sm font-medium">
-                    Admissions
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="neu-card-fade" aria-hidden="true"></div>
-          </div>
-        </section>
 
-        <!-- 4: ADMISSIONS -->
-        <section id="view-admissions" class="deck-slide" data-slide="4" aria-label="Admissions">
-          <div class="w-full max-w-5xl neu-card neu-card-frame">
-            <div class="neu-card-blend" aria-hidden="true"></div>
-            <div class="neu-card-header">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">ADMISSIONS</p>
-              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Who may apply</h2>
-            </div>
-            <div class="neu-card-scroll">
-              <div class="prose-measure space-y-5 text-left">
-                <p class="text-sm sm:text-base text-clarte-ink leading-relaxed text-center">
-                  Young adults aged 18 to 30 who wish to focus more effectively but experience recurring distraction, whether in study, work or personal pursuits.
-                </p>
-                <div class="category-divider pt-4 space-y-1">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">No diagnosis required</p>
-                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">Applicants need only a wish to understand and develop their focus. The programme is educational and does not replace professional assessment or treatment.</p>
+                <!-- Programme summary -->
+                <div class="category-divider pt-5 space-y-3">
+                  <h2 class="font-serif text-2xl sm:text-3xl text-clarte-ink">The Acadicia Focus Programme</h2>
+                  <p class="text-sm sm:text-base text-clarte-muted">
+                    Six weeks of guided online learning for young adults aged 18 to 30.
+                  </p>
+                  <button type="button" onclick="navigateTo('#programme')" class="neu-btn px-6 py-2.5 text-sm font-medium">
+                    View the programme
+                  </button>
                 </div>
-                <div class="category-divider pt-4 space-y-3 text-center">
-                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold">How to apply</p>
-                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">Register your interest to receive dates, pricing and enrolment details for the next intake.</p>
-                  <button type="button" onclick="navigateTo('#interest')" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
+
+                <!-- About Acadicia summary -->
+                <div class="category-divider pt-5 space-y-3">
+                  <h2 class="font-serif text-2xl sm:text-3xl text-clarte-ink">About Acadicia</h2>
+                  <p class="text-sm sm:text-base text-clarte-muted">
+                    An independent online academy devoted to a single subject: human focus.
+                  </p>
+                  <button type="button" onclick="navigateTo('#register')" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
                     Register your interest
                   </button>
                 </div>
@@ -612,8 +530,105 @@
           </div>
         </section>
 
-        <!-- 5: QUESTIONS -->
-        <section id="view-questions" class="deck-slide" data-slide="5" aria-label="Questions">
+        <!-- 1: FOCUS -->
+        <section id="view-focus" class="deck-slide" data-slide="1" aria-label="Focus">
+          <div class="w-full max-w-5xl neu-card neu-card-frame">
+            <div class="neu-card-blend" aria-hidden="true"></div>
+            <div class="neu-card-header">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">FOCUS</p>
+              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What is focus?</h2>
+            </div>
+            <div class="neu-card-scroll">
+              <div class="prose-measure space-y-5">
+                <p class="text-base sm:text-lg text-clarte-ink leading-relaxed">
+                  Focus is directing attention to a chosen activity, staying with it and returning when distracted. Attention is its scientific foundation, studied in psychology and cognitive science.
+                </p>
+                <div class="category-divider pt-4 space-y-2.5 text-left max-w-3xl mx-auto text-sm sm:text-base">
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold text-center mb-2">Areas of study</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Foundations:</span> what focus is and why it matters.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Direction and selection:</span> choosing and prioritising what receives attention.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Sustained focus:</span> remaining engaged over time.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Shifting:</span> moving between tasks and the cost of frequent switching.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Monitoring and recovery:</span> noticing distraction and returning, including after lapses.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Environment and habit:</span> the devices, surroundings, cues and routines that shape concentration.</p>
+                  <p class="text-clarte-ink"><span class="font-semibold">Development:</span> practice, reflection and responsible measurement.</p>
+                </div>
+              </div>
+            </div>
+            <div class="neu-card-fade" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- 2: PROGRAMME -->
+        <section id="view-programme" class="deck-slide" data-slide="2" aria-label="Programme">
+          <div class="w-full max-w-5xl neu-card neu-card-frame">
+            <div class="neu-card-blend" aria-hidden="true"></div>
+            <div class="neu-card-header">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">PROGRAMME</p>
+              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">The Acadicia Focus Programme</h2>
+            </div>
+            <div class="neu-card-scroll">
+              <div class="prose-measure space-y-5 text-left">
+                <p class="text-base sm:text-lg text-clarte-ink leading-relaxed text-center">
+                  A six-week online programme for those whose phone habits interrupt concentration and compete with what matters to them.
+                </p>
+                <div class="category-divider pt-4 space-y-2 max-w-xl mx-auto">
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold text-center mb-2">What you will work towards</p>
+                  <ul class="space-y-1.5 text-sm sm:text-base text-clarte-muted">
+                    <li>- Understanding your focus and phone-use patterns</li>
+                    <li>- Recognising what prompts unintentional checking</li>
+                    <li>- Finding it easier to put the phone down when something important is waiting</li>
+                    <li>- Responding to urges more deliberately</li>
+                    <li>- Sustaining engagement in reading, study or work</li>
+                    <li>- Planning how to maintain your progress</li>
+                  </ul>
+                </div>
+                <div class="category-divider pt-4 space-y-1 text-center">
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-semibold">Who may join</p>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                    Young adults aged 18 to 30 who want to focus more effectively. No diagnosis is required. The programme is educational and does not replace professional assessment or treatment.
+                  </p>
+                </div>
+                <div class="pt-2 text-center">
+                  <button type="button" onclick="navigateTo('#register')" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
+                    Register your interest
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="neu-card-fade" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- 3: ABOUT -->
+        <section id="view-about" class="deck-slide" data-slide="3" aria-label="About">
+          <div class="w-full max-w-5xl neu-card neu-card-frame">
+            <div class="neu-card-blend" aria-hidden="true"></div>
+            <div class="neu-card-header">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">ABOUT</p>
+              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">One subject, studied seriously</h2>
+            </div>
+            <div class="neu-card-scroll">
+              <div class="prose-measure space-y-5 text-left">
+                <p class="text-base sm:text-lg text-clarte-ink leading-relaxed text-center">
+                  Acadicia is an independent online academy dedicated to the study and development of human focus.
+                </p>
+                <div class="category-divider pt-4 space-y-1">
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-sage-dark font-semibold">Our central question</p>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">How can people understand, develop and manage their ability to focus?</p>
+                </div>
+                <div class="category-divider pt-4 space-y-1">
+                  <p class="text-[11px] tracking-[0.2em] uppercase text-acadicia-bronze-dark font-semibold">Our standard</p>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">We teach clearly, ground our work in the science of attention and communicate honestly. We make no promise of guaranteed success.</p>
+                </div>
+              </div>
+            </div>
+            <div class="neu-card-fade" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- 4: QUESTIONS -->
+        <section id="view-questions" class="deck-slide" data-slide="4" aria-label="Questions">
           <div class="w-full max-w-5xl neu-card neu-card-frame">
             <div class="neu-card-blend" aria-hidden="true"></div>
             <div class="neu-card-header">
@@ -623,26 +638,68 @@
             <div class="neu-card-scroll">
               <div class="prose-measure space-y-4 text-left">
                 <div class="space-y-1">
-                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What will I study?</h3>
-                  <p class="text-sm text-clarte-muted leading-relaxed">Human focus, with particular attention to phone-related distraction.</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">How long is the programme?</h3>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">Six weeks.</p>
                 </div>
                 <div class="category-divider pt-3 space-y-1">
-                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">How long is it, and how much time does it take?</h3>
-                  <p class="text-sm text-clarte-muted leading-relaxed">Six weeks, online, at roughly 3–4 hours per week.</p>
-                </div>
-                <div class="category-divider pt-3 space-y-1">
-                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Is Acadicia an accredited institution?</h3>
-                  <p class="text-sm text-clarte-muted leading-relaxed">No. It is an independent online academy offering non-clinical education.</p>
+                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Where does it take place?</h3>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">Online.</p>
                 </div>
                 <div class="category-divider pt-3 space-y-1">
                   <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Must I give up my phone?</h3>
-                  <p class="text-sm text-clarte-muted leading-relaxed">No. The aim is deliberate, proportionate use.</p>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">No. The aim is deliberate use.</p>
                 </div>
-                <div class="category-divider pt-4 text-center">
-                  <button type="button" onclick="navigateTo('#policies')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
-                    View policies &amp; scope
-                  </button>
+                <div class="category-divider pt-3 space-y-1">
+                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Is this therapy or treatment?</h3>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">No. For persistent or serious difficulty concentrating, consult a health professional.</p>
                 </div>
+                <div class="category-divider pt-3 space-y-1">
+                  <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Is Acadicia an accredited institution?</h3>
+                  <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">No. It is an independent online academy.</p>
+                </div>
+              </div>
+            </div>
+            <div class="neu-card-fade" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- 5: REGISTER -->
+        <section id="view-register" class="deck-slide" data-slide="5" aria-label="Register">
+          <div class="w-full max-w-5xl neu-card neu-card-frame">
+            <div class="neu-card-blend" aria-hidden="true"></div>
+            <div class="neu-card-header">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">REGISTER</p>
+              <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Register your interest</h2>
+            </div>
+            <div class="neu-card-scroll">
+              <div class="prose-measure space-y-4">
+                <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
+                  Leave your details to hear about the next intake.
+                </p>
+                <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="r-name" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
+                      <input id="r-name" type="text" required placeholder="Your name" class="neu-input" />
+                    </div>
+                    <div>
+                      <label for="r-email" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
+                      <input id="r-email" type="email" required placeholder="you@example.com" class="neu-input" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="r-interruption" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">What interrupts your focus most?</label>
+                    <select id="r-interruption" class="neu-input">
+                      <option value="My phone">My phone</option>
+                      <option value="Studying">Studying</option>
+                      <option value="Work">Work</option>
+                      <option value="Switching tasks">Switching tasks</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="neu-btn-bronze px-8 py-3 text-sm font-medium">Submit</button>
+                  <p class="text-xs text-clarte-muted">We will use your details only to contact you about Acadicia.</p>
+                  <p id="register-status" class="text-sm text-acadicia-sage-dark font-medium hidden" role="status"></p>
+                </form>
               </div>
             </div>
             <div class="neu-card-fade" aria-hidden="true"></div>
@@ -652,147 +709,6 @@
       </div>
     </div>
 
-    <!-- SECONDARY VIEW: SIX-WEEK SYLLABUS -->
-    <section id="view-syllabus" class="page-view" aria-label="Six-week syllabus">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
-        <div class="text-center">
-          <button type="button" onclick="navigateTo('#programmes')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
-            ← Back to Programmes
-          </button>
-        </div>
-
-        <div class="neu-card-graphite p-8 sm:p-12 space-y-3">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze font-medium">Acadicia · Flagship Programme</p>
-          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-clarte-light">The Acadicia Focus Programme</h1>
-          <p class="text-base text-clarte-light/85 max-w-2xl mx-auto">
-            Six weeks · Online · ~3–4 hours per week. Structured lessons, cue observation, daily focus blocks and weekly friction reviews.
-          </p>
-        </div>
-
-        <div class="neu-card p-8 sm:p-12 space-y-8">
-          <div class="text-center">
-            <p class="text-[11px] tracking-[0.2em] uppercase text-clarte-muted font-medium mb-1">Curriculum Arc</p>
-            <h2 class="font-serif text-3xl text-clarte-ink">Six-week progression</h2>
-          </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 category-divider pt-8">
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-sage-dark font-semibold tabular-nums">Week 1</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Understand phone behaviour</h3>
-              <p class="text-xs text-clarte-muted">Map triggers and unintentional checking patterns.</p>
-            </div>
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold tabular-nums">Week 2</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Interrupt automatic use</h3>
-              <p class="text-xs text-clarte-muted">Introduce deliberate friction around high-frequency apps.</p>
-            </div>
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold tabular-nums">Week 3</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Rebuild sustained focus</h3>
-              <p class="text-xs text-clarte-muted">Calibrate reading, study and work blocks to your baseline.</p>
-            </div>
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold tabular-nums">Week 4</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Tolerate friction</h3>
-              <p class="text-xs text-clarte-muted">Notice boredom, urges and task-switching impulses calmly.</p>
-            </div>
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-clarte-muted font-semibold tabular-nums">Week 5</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Consistent routines</h3>
-              <p class="text-xs text-clarte-muted">Design environments that support focus without willpower alone.</p>
-            </div>
-            <div class="neu-inset p-5 space-y-1">
-              <p class="text-[11px] tracking-[0.16em] uppercase text-acadicia-bronze-dark font-semibold tabular-nums">Week 6</p>
-              <h3 class="font-serif text-xl text-clarte-ink">Review &amp; maintain</h3>
-              <p class="text-xs text-clarte-muted">Consolidate notes into a sustainable maintenance plan.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <button type="button" onclick="navigateTo('#interest')" class="neu-btn-bronze px-7 py-3 text-sm font-medium">
-            Register your interest
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECONDARY VIEW: POLICIES & GOVERNANCE -->
-    <section id="view-policies" class="page-view" aria-label="Policies and terms">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
-        <div class="text-center">
-          <button type="button" onclick="navigateTo('#questions')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
-            ← Back to Questions
-          </button>
-        </div>
-        <div class="neu-card p-8 sm:p-12 space-y-8">
-          <div class="space-y-1">
-            <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium">Governance</p>
-            <h1 class="font-serif text-4xl font-normal text-clarte-ink">Policies &amp; scope</h1>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-8 category-divider pt-8">
-            <div class="space-y-1.5">
-              <h2 class="font-serif text-xl text-clarte-ink">Educational scope</h2>
-              <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">Educational guidance only, not medical diagnosis, therapy or guaranteed outcomes.</p>
-            </div>
-            <div class="space-y-1.5">
-              <h2 class="font-serif text-xl text-clarte-ink">Privacy</h2>
-              <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">Minimal data collected for enrolment and delivery, with clear retention and deletion terms.</p>
-            </div>
-            <div class="space-y-1.5">
-              <h2 class="font-serif text-xl text-clarte-ink">Enrolment &amp; refunds</h2>
-              <p class="text-xs sm:text-sm text-clarte-muted leading-relaxed">Pricing, cohort dates, access period and refund terms are published before each intake opens.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECONDARY VIEW: REGISTER YOUR INTEREST -->
-    <section id="view-interest" class="page-view" aria-label="Register your interest">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-8">
-        <div class="text-center">
-          <button type="button" onclick="navigateTo('#admissions')" class="neu-btn px-5 py-2 text-xs tracking-[0.12em] uppercase font-medium">
-            ← Back to Admissions
-          </button>
-        </div>
-
-        <div class="neu-card-graphite p-8 sm:p-10 space-y-2">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze font-medium">ADMISSIONS</p>
-          <h1 class="font-serif text-4xl font-normal text-clarte-light">Register your interest</h1>
-          <p class="text-sm sm:text-base text-clarte-light/85">Receive details of dates, pricing and enrolment for the next intake.</p>
-        </div>
-
-        <div class="neu-card p-8 sm:p-10">
-          <form onsubmit="handleInterestSubmit(event)" class="space-y-4 prose-measure">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="r-name" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
-                <input id="r-name" type="text" required placeholder="Your name" class="neu-input" />
-              </div>
-              <div>
-                <label for="r-email" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
-                <input id="r-email" type="email" required placeholder="you@example.com" class="neu-input" />
-              </div>
-            </div>
-            <div>
-              <label for="r-topic" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Enquiry focus</label>
-              <select id="r-topic" class="neu-input">
-                <option value="next-intake">Next cohort intake (18–30)</option>
-                <option value="syllabus">Questions about the syllabus</option>
-                <option value="general">General enquiry</option>
-              </select>
-            </div>
-            <div>
-              <label for="r-note" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Optional note</label>
-              <textarea id="r-note" rows="2" placeholder="Anything you would like to share about cohort timing" class="neu-input"></textarea>
-            </div>
-            <button type="submit" class="neu-btn-bronze px-7 py-3 text-sm font-medium">Register your interest</button>
-            <p id="interest-status" class="text-sm text-acadicia-sage-dark font-medium hidden" role="status"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- BOTTOM BAR: Slide label + page counter + disclaimer + arrows & dots -->
@@ -801,7 +717,7 @@
       <span id="sub-label">Acadicia · The study and development of human focus</span>
       <span id="slide-counter" class="tabular-nums opacity-70">1 / 6</span>
     </div>
-    <span class="text-[9px] tracking-[0.12em] text-clarte-muted/80">Acadicia is an independent online academy. It is not an accredited academic institution.</span>
+    <span class="text-[9px] tracking-[0.12em] text-clarte-muted/80">An independent online academy. Not an accredited academic institution.</span>
     <div class="flex items-center justify-center gap-3">
       <button type="button" id="btn-prev" class="nav-arrow pointer-events-auto" aria-label="Previous page" onclick="stepSlide(-1)">
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -822,22 +738,32 @@
   <script>
     const SLIDES = [
       { hash: '#home', label: 'Home', caption: 'Acadicia · The study and development of human focus' },
-      { hash: '#academy', label: 'The Academy', caption: 'One discipline' },
-      { hash: '#field-of-study', label: 'Field of Study', caption: 'Human focus' },
-      { hash: '#programmes', label: 'Programmes', caption: 'The Acadicia Focus Programme · 6 Weeks' },
-      { hash: '#admissions', label: 'Admissions', caption: 'Who may apply' },
-      { hash: '#questions', label: 'Questions', caption: 'Questions & Policies' }
+      { hash: '#focus', label: 'Focus', caption: 'What is focus?' },
+      { hash: '#programme', label: 'Programme', caption: 'The Acadicia Focus Programme' },
+      { hash: '#about', label: 'About', caption: 'One subject, studied seriously' },
+      { hash: '#questions', label: 'Questions', caption: 'Questions' },
+      { hash: '#register', label: 'Register', caption: 'Register your interest' }
     ];
 
-    const SUB_VIEWS = {
-      '#syllabus': { id: 'view-syllabus', parentIndex: 3 },
-      '#interest': { id: 'view-interest', parentIndex: 4 },
-      '#policies': { id: 'view-policies', parentIndex: 5 }
+    const INTERRUPTIONS = {
+      phone: 'You pick it up without quite deciding to.',
+      studying: 'You read the page, but your mind is elsewhere.',
+      work: 'You begin with intention, then drift.',
+      switching: 'Much gets started and little gets finished.'
     };
+
+    function selectInterruption(key) {
+      const textEl = document.getElementById('interruption-text');
+      if (textEl && INTERRUPTIONS[key]) {
+        textEl.textContent = INTERRUPTIONS[key];
+      }
+      document.querySelectorAll('.interruption-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.key === key);
+      });
+    }
 
     const viewport = document.getElementById('deck-viewport');
     const mainTrack = document.getElementById('deck-track');
-    const bottomNav = document.getElementById('bottom-nav');
     const navRail = document.getElementById('nav-rail');
     const subLabelEl = document.getElementById('sub-label');
     const slideCounterEl = document.getElementById('slide-counter');
@@ -846,7 +772,6 @@
     const btnNext = document.getElementById('btn-next');
 
     let currentSlide = 0;
-    let activeSubView = null;
     let isDragging = false;
     let startX = 0;
     let startY = 0;
@@ -868,9 +793,9 @@
       scroller.addEventListener('pointerdown', (e) => e.stopPropagation());
     });
 
-    function syncChrome(highlightIndex) {
+    function syncChrome() {
       document.querySelectorAll('.ghost-tab').forEach((tab, i) => {
-        const active = i === highlightIndex;
+        const active = i === currentSlide;
         tab.classList.toggle('active', active);
         tab.setAttribute('aria-current', active ? 'page' : 'false');
         if (active && navRail) {
@@ -901,33 +826,11 @@
 
     function applyRoute(hash) {
       const normalized = (hash || '#home').toLowerCase();
-
-      // Secondary full-page views
-      if (SUB_VIEWS[normalized]) {
-        const cfg = SUB_VIEWS[normalized];
-        activeSubView = normalized;
-        currentSlide = cfg.parentIndex;
-        document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active'));
-        viewport.style.display = 'none';
-        bottomNav.style.display = 'none';
-        const el = document.getElementById(cfg.id);
-        el.classList.add('active');
-        el.scrollTop = 0;
-        syncChrome(cfg.parentIndex);
-        return;
-      }
-
-      // Main deck slides
       const slideIdx = SLIDES.findIndex((s) => s.hash === normalized);
       currentSlide = slideIdx >= 0 ? slideIdx : 0;
-      activeSubView = null;
-
-      document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active'));
-      viewport.style.display = '';
-      bottomNav.style.display = '';
       mainTrack.classList.remove('dragging');
       mainTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-      syncChrome(currentSlide);
+      syncChrome();
       requestAnimationFrame(syncCardScrollHints);
     }
 
@@ -947,7 +850,6 @@
     window.addEventListener('hashchange', () => applyRoute(window.location.hash));
 
     viewport.addEventListener('pointerdown', (e) => {
-      if (activeSubView) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('button, a, input, select, textarea, label')) return;
 
@@ -1000,21 +902,15 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.target.closest('input, textarea, select')) return;
-      if (e.key === 'Escape' && activeSubView) {
-        const parent = SUB_VIEWS[activeSubView].parentIndex;
-        navigateTo(SLIDES[parent].hash);
-        return;
-      }
-      if (activeSubView) return;
       if (e.key === 'ArrowRight') stepSlide(1);
       if (e.key === 'ArrowLeft') stepSlide(-1);
     });
 
     window.addEventListener('resize', syncCardScrollHints);
 
-    function handleInterestSubmit(event) {
+    function handleRegisterSubmit(event) {
       event.preventDefault();
-      const status = document.getElementById('interest-status');
+      const status = document.getElementById('register-status');
       status.textContent = 'Interest noted locally in this preview. Connect your form handler before launch.';
       status.classList.remove('hidden');
       event.target.reset();
