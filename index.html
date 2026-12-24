@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — The study and development of human focus.</title>
-  <meta name="description" content="Acadicia is an independent online academy for the study and development of human focus. We help you understand what pulls your attention away, then practise ways of bringing it back." />
+  <title>ACADICIA — Welcome to Acadicia</title>
+  <meta name="description" content="Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back." />
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -230,23 +230,6 @@
       opacity: 1;
     }
 
-    .neu-card-graphite {
-      background: linear-gradient(160deg, var(--material-graphite-elevated) 0%, var(--material-graphite) 100%);
-      color: var(--surface-elevated);
-      border-radius: 26px;
-      border: 1px solid rgba(251, 250, 247, 0.12);
-      box-shadow: 10px 10px 22px rgba(45, 44, 42, 0.24), -6px -6px 16px var(--surface-elevated);
-      text-align: center;
-    }
-
-    .neu-inset {
-      background: var(--surface-canvas);
-      border-radius: 20px;
-      border: 1px solid var(--separator);
-      box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
-      text-align: center;
-    }
-
     .neu-btn {
       cursor: pointer;
       background: var(--surface-canvas);
@@ -273,39 +256,6 @@
     }
     .neu-btn-bronze:hover { background: var(--accent-bronze-strong); transform: translateY(-1px); }
     .neu-btn-bronze:active { transform: translateY(0); }
-
-    .pill-sage {
-      background: var(--accent-sage-tint);
-      color: var(--accent-sage-strong);
-      border: 1px solid rgba(98, 115, 95, 0.24);
-    }
-    .pill-neutral {
-      background: rgba(45, 44, 42, 0.06);
-      color: var(--label-secondary);
-      border: 1px solid var(--separator);
-    }
-
-    .acadicia-wordmark {
-      display: inline-flex;
-      align-items: baseline;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-    .acadicia-letter {
-      display: inline-block;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1.5px 1px rgba(45, 44, 42, 0.24));
-    }
-    .acadicia-letter--silver { background-image: linear-gradient(165deg, #d7d8d5 0%, #aeb0ad 52%, #858784 100%); }
-    .acadicia-letter--sage { background-image: linear-gradient(165deg, #98a895 0%, #6f806c 55%, #51604f 100%); }
-    .acadicia-letter--sand { background-image: linear-gradient(165deg, #cfc2ad 0%, #a89880 55%, #847560 100%); }
-    .acadicia-letter--terracotta { background-image: linear-gradient(165deg, #d69d83 0%, #b47358 55%, #8c533c 100%); }
-    .acadicia-letter--slate { background-image: linear-gradient(165deg, #747775 0%, #555856 58%, #3c3f3d 100%); }
-    .acadicia-letter--graphite { background-image: linear-gradient(165deg, #686b68 0%, #484b48 58%, #313331 100%); }
-    .acadicia-letter--copper { background-image: linear-gradient(165deg, #d89b79 0%, #b57350 55%, #8c5336 100%); }
 
     /* Top-level Horizontal Deck */
     .deck-viewport {
@@ -350,7 +300,6 @@
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    .subdeck-track.dragging { transition: none; }
     .subdeck-slide {
       flex: 0 0 100%;
       width: 100%;
@@ -475,7 +424,6 @@
 
     .category-divider { border-top: 1px solid var(--separator); }
     .prose-measure { max-width: 68ch; margin-inline: auto; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
 
     .ghost-footer {
       background: linear-gradient(
@@ -526,31 +474,19 @@
                   <div class="neu-card-header">
                     <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Home</p>
                     <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight">
-                      Understand your focus. Learn to strengthen it.
+                      Welcome to Acadicia
                     </h1>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
-                      <div class="space-y-3 text-center">
-                        <p class="text-base sm:text-lg text-clarte-ink leading-relaxed">
-                          You sit down to do one thing. A few minutes later, your phone is in your hand and you are somewhere else.
-                        </p>
-                        <p class="text-sm sm:text-base text-clarte-muted leading-relaxed">
-                          Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back.
-                        </p>
-                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                          <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
-                            Explore the programme
-                          </button>
-                          <button type="button" onclick="goToSlide(1)" class="neu-btn px-6 py-2.5 text-sm font-medium">
-                            What is focus?
-                          </button>
-                        </div>
-                      </div>
+                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed text-center">
+                        Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back.
+                      </p>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h2 class="font-serif text-2xl text-clarte-ink">Does this sound familiar?</h2>
                         <ul class="space-y-1.5 text-sm text-clarte-muted">
+                          <li>You sit down to do one thing. A few minutes later, your phone is in your hand and you are somewhere else.</li>
                           <li>You check your phone without deciding to.</li>
                           <li>You open it for a minute and stay far longer.</li>
                           <li>You reach for it when a task gets boring or hard.</li>
@@ -559,51 +495,9 @@
                         </ul>
                       </div>
 
-                      <div class="category-divider pt-5 space-y-2">
-                        <h2 class="font-serif text-2xl text-clarte-ink">What Acadicia is</h2>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
-                          Acadicia is an independent online academy for the study and development of human focus. Knowing why you get distracted is useful. Changing what you do next takes practice, and our teaching is built around that practice.
-                        </p>
-                      </div>
-
-                      <div class="category-divider pt-5 space-y-3">
-                        <h2 class="font-serif text-2xl text-clarte-ink">How it works</h2>
-                        <div class="overflow-x-auto">
-                          <table class="w-full text-left text-sm border-collapse">
-                            <thead>
-                              <tr class="border-b border-[var(--separator)] text-[11px] uppercase tracking-[0.14em] text-clarte-muted">
-                                <th class="py-2 pr-4 font-semibold">Step</th>
-                                <th class="py-2 font-semibold">What you do</th>
-                              </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[var(--separator)] text-clarte-muted">
-                              <tr><td class="py-2 pr-4 font-medium text-clarte-ink">Notice</td><td class="py-2">See what actually happens with your phone</td></tr>
-                              <tr><td class="py-2 pr-4 font-medium text-clarte-ink">Understand</td><td class="py-2">Find what sets off the checking</td></tr>
-                              <tr><td class="py-2 pr-4 font-medium text-clarte-ink">Change</td><td class="py-2">Adjust your phone and surroundings</td></tr>
-                              <tr><td class="py-2 pr-4 font-medium text-clarte-ink">Practise</td><td class="py-2">Pause, choose and return in daily life</td></tr>
-                              <tr><td class="py-2 pr-4 font-medium text-clarte-ink">Keep</td><td class="py-2">Compare your results and make your own plan</td></tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-
-                      <div class="category-divider pt-5 space-y-3">
-                        <h2 class="font-serif text-2xl text-clarte-ink">Our programme: Focus and Phone Use</h2>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
-                          Six weeks to notice, change and keep control of your phone habits. For ages 18 to 30, wherever you are. US$12, paid once.
-                        </p>
-                        <button type="button" onclick="goToSlide(2)" class="neu-btn px-5 py-2 text-xs tracking-[0.1em] uppercase font-medium">
-                          See the six weeks
-                        </button>
-                      </div>
-
-                      <div class="category-divider pt-5 space-y-3">
-                        <h2 class="font-serif text-2xl text-clarte-ink">Our commitment</h2>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
-                          Do the daily practice. If your unplanned phone checking has not fallen by week 6, you can repeat the programme free.
-                        </p>
-                        <button type="button" onclick="goToSlide(5)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
-                          Register
+                      <div class="text-center pt-2">
+                        <button type="button" onclick="goToSlide(1)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
+                          What is focus?
                         </button>
                       </div>
                     </div>
@@ -673,8 +567,8 @@
                         <p class="text-sm text-clarte-muted leading-relaxed">
                           “Just be disciplined” does not tell you what to do. It helps to change what surrounds you, plan your response in advance and practise returning.
                         </p>
-                        <button type="button" onclick="goToSlide(2)" class="neu-btn px-5 py-2 text-xs tracking-[0.1em] uppercase font-medium">
-                          See how the programme does this
+                        <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
+                          See the programme
                         </button>
                       </div>
                     </div>
@@ -782,7 +676,7 @@
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
                       <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">
-                        Acadicia studies one thing: human focus. We teach how it works and help people develop it in ordinary life.
+                        Acadicia studies one thing: human focus. We teach how it works and help people develop it in ordinary life. Knowing why you get distracted is useful. Changing what you do next takes practice, and our teaching is built around that practice.
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
@@ -810,11 +704,14 @@
                         </p>
                       </div>
 
-                      <div class="category-divider pt-5 space-y-2">
+                      <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">What we are not</h3>
                         <p class="text-sm text-clarte-muted leading-relaxed">
                           Acadicia is not an official or accredited institution, and completing a programme does not give a qualification. It does not diagnose or treat any condition.
                         </p>
+                        <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
+                          See the programme
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -866,9 +763,12 @@
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What happens to my information?</h3>
                         <p class="text-sm text-clarte-muted leading-relaxed">We collect only what is needed to run the programme and measure progress. See the privacy policy.</p>
                       </div>
-                      <div class="category-divider pt-3 space-y-1">
+                      <div class="category-divider pt-3 space-y-3">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Can I get a refund?</h3>
                         <p class="text-sm text-clarte-muted leading-relaxed">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
+                        <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
+                          See the programme
+                        </button>
                       </div>
                     </div>
                   </div>
