@@ -6,10 +6,10 @@
   <title>ACADICIA — Welcome to Acadicia</title>
   <meta name="description" content="Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back." />
 
-  <!-- Google Fonts: Newsreader (editorial display) & Inter (crisp UI/body) -->
+  <!-- Google Fonts: Barlow Condensed (tall, thin display) & Inter (crisp UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,7 +35,7 @@
             }
           },
           fontFamily: {
-            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            serif: ['"Barlow Condensed"', 'sans-serif'],
             sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
@@ -72,7 +72,6 @@
       color: var(--label-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
-      font-optical-sizing: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -82,6 +81,18 @@
       background-color: var(--surface-canvas);
       overflow: hidden;
       height: 100dvh;
+    }
+
+    /* Match the tall, thin lock-screen display look for headings */
+    h1.font-serif, h2.font-serif {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.015em;
+    }
+    h3.font-serif {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.02em;
     }
 
     .neu-card {
@@ -478,7 +489,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Home</p>
-                    <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight">
+                    <h1 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">
                       Welcome to Acadicia
                     </h1>
                   </div>
@@ -489,7 +500,7 @@
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
-                        <h2 class="font-serif text-2xl text-clarte-ink">Does this sound familiar?</h2>
+                        <h2 class="font-serif text-3xl text-clarte-ink">Does this sound familiar?</h2>
                         <ul class="space-y-1.5 text-[15px] text-clarte-muted leading-relaxed">
                           <li>You sit down to do one thing. A few minutes later, your phone is in your hand and you are somewhere else.</li>
                           <li>You check your phone without deciding to.</li>
@@ -523,7 +534,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Focus</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What is focus?</h2>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">What is focus?</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
@@ -594,7 +605,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Programme</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Focus and Phone Use</h2>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">Focus and Phone Use</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
@@ -676,7 +687,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">About</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">One subject</h2>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">One subject</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
@@ -736,40 +747,40 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Questions</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Questions</h2>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">Questions</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4 text-left">
                       <div class="space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Do I have to delete social media or stop using my phone?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Do I have to delete social media or stop using my phone?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">No. You choose the changes, and calls and essential tools stay available.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Will it definitely work for me?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Will it definitely work for me?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">No programme can promise that. Your results depend partly on practice and circumstances, which is why you measure your own change.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Is this treatment for phone addiction or ADHD?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Is this treatment for phone addiction or ADHD?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">No. It is an educational programme. If concentration, sleep or mood is seriously affecting your life, speak to a qualified health professional.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Are there live classes?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Are there live classes?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">There is no required live class. Optional check-ins may be offered.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Can I join from any country?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Can I join from any country?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">Yes, if you are aged 18 to 30 and are an adult where you live.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What do I need?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">What do I need?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">A phone, internet access and a few minutes each day.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What happens to my information?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">What happens to my information?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">We collect only what is needed to run the programme and measure progress. See the privacy policy.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-3">
-                        <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Can I get a refund?</h3>
+                        <h3 class="font-serif text-2xl text-clarte-ink">Can I get a refund?</h3>
                         <p class="text-[15px] text-clarte-muted leading-relaxed">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
                           See the programme
@@ -793,7 +804,7 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="text-xs tracking-[0.16em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Register</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Join Focus and Phone Use</h2>
+                    <h2 class="font-serif text-4xl sm:text-6xl text-clarte-ink leading-none">Join Focus and Phone Use</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4">
