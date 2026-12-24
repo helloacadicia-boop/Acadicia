@@ -6,10 +6,10 @@
   <title>ACADICIA — Welcome to Acadicia</title>
   <meta name="description" content="Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back." />
 
-  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <!-- Google Fonts: Newsreader (editorial display) & Inter (crisp UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,8 +35,8 @@
             }
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
@@ -70,8 +70,12 @@
       scroll-behavior: smooth;
       background-color: var(--surface-canvas);
       color: var(--label-primary);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-optical-sizing: auto;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     body {
@@ -329,8 +333,8 @@
 
     .ghost-tab {
       position: relative;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       font-weight: 500;
       padding: 0.3rem 0.2rem;
@@ -409,7 +413,7 @@
       color: var(--label-primary);
       border-radius: 16px;
       padding: 0.65rem 0.9rem;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
       border: 1.5px solid transparent;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -424,6 +428,7 @@
 
     .category-divider { border-top: 1px solid var(--separator); }
     .prose-measure { max-width: 68ch; margin-inline: auto; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
     .ghost-footer {
       background: linear-gradient(
@@ -472,20 +477,20 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Home</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Home</p>
                     <h1 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink leading-tight">
                       Welcome to Acadicia
                     </h1>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
-                      <p class="text-sm sm:text-base text-clarte-muted leading-relaxed text-center">
+                      <p class="text-base sm:text-lg text-clarte-muted leading-relaxed text-center">
                         Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back.
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h2 class="font-serif text-2xl text-clarte-ink">Does this sound familiar?</h2>
-                        <ul class="space-y-1.5 text-sm text-clarte-muted">
+                        <ul class="space-y-1.5 text-[15px] text-clarte-muted leading-relaxed">
                           <li>You sit down to do one thing. A few minutes later, your phone is in your hand and you are somewhere else.</li>
                           <li>You check your phone without deciding to.</li>
                           <li>You open it for a minute and stay far longer.</li>
@@ -517,21 +522,21 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Focus</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Focus</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">What is focus?</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
-                      <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">
+                      <p class="text-[15px] sm:text-base text-clarte-ink leading-relaxed">
                         Focus is directing your attention to something you have chosen, staying with it and coming back when you drift. Scientists study this under the broader subject of attention. Focus is not one single switch in the brain.
                       </p>
 
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">What focus involves</h3>
                         <div class="overflow-x-auto">
-                          <table class="w-full text-left text-sm border-collapse">
+                          <table class="w-full text-left text-[15px] border-collapse">
                             <thead>
-                              <tr class="border-b border-[var(--separator)] text-[11px] uppercase tracking-[0.14em] text-clarte-muted">
+                              <tr class="border-b border-[var(--separator)] text-xs uppercase tracking-[0.12em] text-clarte-muted">
                                 <th class="py-2 pr-4 font-semibold">Part</th>
                                 <th class="py-2 font-semibold">In everyday life</th>
                               </tr>
@@ -550,21 +555,21 @@
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">Why it becomes difficult</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           Attention is affected by the task, the surroundings, habits, sleep, stress and health. A buzz can pull it away. So can boredom, worry or not knowing the next step.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">Why your phone matters</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           A phone holds messages, work, entertainment and news in one place, always within reach. Checking can become a habit that starts before you have decided anything. That is a pattern you can observe and work on. It is not proof that something is wrong with you.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">More than willpower</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           “Just be disciplined” does not tell you what to do. It helps to change what surrounds you, plan your response in advance and practise returning.
                         </p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
@@ -588,18 +593,18 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Programme</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Programme</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Focus and Phone Use</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
-                      <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">
+                      <p class="text-[15px] sm:text-base text-clarte-ink leading-relaxed">
                         A six-week guided online programme for adults who want their phone to stop taking over what they meant to do. You do not have to give up your phone. The aim is to use it on purpose.
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">Who it is for</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           Adults aged 18 to 30 who check automatically, scroll longer than intended, interrupt important activities or use their phone to escape boredom or difficulty.
                         </p>
                       </div>
@@ -607,21 +612,21 @@
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">The six weeks</h3>
                         <div class="overflow-x-auto">
-                          <table class="w-full text-left text-sm border-collapse">
+                          <table class="w-full text-left text-[15px] border-collapse">
                             <thead>
-                              <tr class="border-b border-[var(--separator)] text-[11px] uppercase tracking-[0.14em] text-clarte-muted">
+                              <tr class="border-b border-[var(--separator)] text-xs uppercase tracking-[0.12em] text-clarte-muted">
                                 <th class="py-2 pr-3 font-semibold">Week</th>
                                 <th class="py-2 pr-3 font-semibold">Focus of the week</th>
                                 <th class="py-2 font-semibold">What you come away with</th>
                               </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--separator)] text-clarte-muted">
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">1. Notice</td><td class="py-2 pr-3">Your real starting point</td><td class="py-2">A record of your checking</td></tr>
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">2. Understand</td><td class="py-2 pr-3">Your pattern</td><td class="py-2">The cue and need behind it</td></tr>
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">3. Choose</td><td class="py-2 pr-3">One clear target</td><td class="py-2">A phone and space set up to help</td></tr>
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">4. Practise</td><td class="py-2 pr-3">The pause</td><td class="py-2">Plans for moments of urge</td></tr>
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">5. Return</td><td class="py-2 pr-3">Lapses and interruptions</td><td class="py-2">A way back</td></tr>
-                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink">6. Keep</td><td class="py-2 pr-3">Your results</td><td class="py-2">A personal focus plan</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">1. Notice</td><td class="py-2 pr-3">Your real starting point</td><td class="py-2">A record of your checking</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">2. Understand</td><td class="py-2 pr-3">Your pattern</td><td class="py-2">The cue and need behind it</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">3. Choose</td><td class="py-2 pr-3">One clear target</td><td class="py-2">A phone and space set up to help</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">4. Practise</td><td class="py-2 pr-3">The pause</td><td class="py-2">Plans for moments of urge</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">5. Return</td><td class="py-2 pr-3">Lapses and interruptions</td><td class="py-2">A way back</td></tr>
+                              <tr><td class="py-2 pr-3 font-medium text-clarte-ink tabular-nums">6. Keep</td><td class="py-2 pr-3">Your results</td><td class="py-2">A personal focus plan</td></tr>
                             </tbody>
                           </table>
                         </div>
@@ -629,24 +634,24 @@
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">What it asks of you</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           About two to three hours a week, plus a two-minute daily record. You follow the lessons at your own pace within a shared group schedule. Group check-ins are optional. Teaching is in English.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">How you will know it is helping</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           You compare yourself only with your own start: unplanned checks during a chosen activity, your focus rating and whether the change is worth keeping. You check again four and twelve weeks later.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">Price and commitment</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           US$12, paid once. No subscription. If you complete the daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free.
                         </p>
-                        <p class="text-sm text-clarte-ink font-medium">
+                        <p class="text-[15px] text-clarte-ink font-medium">
                           Next group starts: [date]. Registration closes: [date].
                         </p>
                         <button type="button" onclick="goToSlide(5)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
@@ -670,25 +675,25 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">About</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">About</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">One subject</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
-                      <p class="text-sm sm:text-base text-clarte-ink leading-relaxed">
+                      <p class="text-[15px] sm:text-base text-clarte-ink leading-relaxed">
                         Acadicia studies one thing: human focus. We teach how it works and help people develop it in ordinary life. Knowing why you get distracted is useful. Changing what you do next takes practice, and our teaching is built around that practice.
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">Why we exist</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           Many people want to give their attention to study, work, rest and each other, yet keep being pulled away. Advice often stops at “try harder”. Acadicia exists to turn understanding into practice.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">What we value</h3>
-                        <ul class="space-y-1.5 text-sm text-clarte-muted">
+                        <ul class="space-y-1.5 text-[15px] text-clarte-muted leading-relaxed">
                           <li><span class="font-medium text-clarte-ink">Accuracy:</span> we say what is known and what is not.</li>
                           <li><span class="font-medium text-clarte-ink">Practice:</span> every lesson leads to something you do.</li>
                           <li><span class="font-medium text-clarte-ink">Respect:</span> no shame and no labels.</li>
@@ -699,14 +704,14 @@
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="font-serif text-2xl text-clarte-ink">Where we are going</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           Focus and Phone Use is our first programme. Three more pathways are planned: Focus in Studying, Focus at Work, and Distraction and Task Switching. They are not yet open.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="font-serif text-2xl text-clarte-ink">What we are not</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">
                           Acadicia is not an official or accredited institution, and completing a programme does not give a qualification. It does not diagnose or treat any condition.
                         </p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
@@ -730,42 +735,42 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-clarte-muted font-medium mb-1">Questions</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-clarte-muted font-medium mb-1">Questions</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Questions</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4 text-left">
                       <div class="space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Do I have to delete social media or stop using my phone?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">No. You choose the changes, and calls and essential tools stay available.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">No. You choose the changes, and calls and essential tools stay available.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Will it definitely work for me?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">No programme can promise that. Your results depend partly on practice and circumstances, which is why you measure your own change.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">No programme can promise that. Your results depend partly on practice and circumstances, which is why you measure your own change.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Is this treatment for phone addiction or ADHD?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">No. It is an educational programme. If concentration, sleep or mood is seriously affecting your life, speak to a qualified health professional.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">No. It is an educational programme. If concentration, sleep or mood is seriously affecting your life, speak to a qualified health professional.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Are there live classes?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">There is no required live class. Optional check-ins may be offered.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">There is no required live class. Optional check-ins may be offered.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Can I join from any country?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">Yes, if you are aged 18 to 30 and are an adult where you live.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">Yes, if you are aged 18 to 30 and are an adult where you live.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What do I need?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">A phone, internet access and a few minutes each day.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">A phone, internet access and a few minutes each day.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">What happens to my information?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">We collect only what is needed to run the programme and measure progress. See the privacy policy.</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">We collect only what is needed to run the programme and measure progress. See the privacy policy.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-3">
                         <h3 class="font-serif text-xl sm:text-2xl text-clarte-ink">Can I get a refund?</h3>
-                        <p class="text-sm text-clarte-muted leading-relaxed">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
+                        <p class="text-[15px] text-clarte-muted leading-relaxed">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm font-medium">
                           See the programme
                         </button>
@@ -787,43 +792,43 @@
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="text-[11px] tracking-[0.22em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Register</p>
+                    <p class="text-xs tracking-[0.16em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Register</p>
                     <h2 class="font-serif text-3xl sm:text-5xl font-normal text-clarte-ink">Join Focus and Phone Use</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4">
-                      <p class="text-sm sm:text-base text-clarte-muted">
+                      <p class="text-[15px] sm:text-base text-clarte-muted">
                         US$12 · six weeks · next group starts [date]
                       </p>
 
                       <form onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-left">
                         <div class="grid sm:grid-cols-2 gap-3.5">
                           <div>
-                            <label for="r-name" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
+                            <label for="r-name" class="block text-xs tracking-[0.1em] uppercase text-clarte-muted font-semibold mb-1">Name</label>
                             <input id="r-name" type="text" required placeholder="Your name" class="neu-input" />
                           </div>
                           <div>
-                            <label for="r-email" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
+                            <label for="r-email" class="block text-xs tracking-[0.1em] uppercase text-clarte-muted font-semibold mb-1">Email</label>
                             <input id="r-email" type="email" required placeholder="you@example.com" class="neu-input" />
                           </div>
                         </div>
 
                         <div>
-                          <label for="r-country" class="block text-[10px] tracking-[0.16em] uppercase text-clarte-muted font-semibold mb-1">Country — For timing and legal requirements</label>
+                          <label for="r-country" class="block text-xs tracking-[0.1em] uppercase text-clarte-muted font-semibold mb-1">Country — For timing and legal requirements</label>
                           <input id="r-country" type="text" required placeholder="Country" class="neu-input" />
                         </div>
 
-                        <label class="flex items-start gap-2.5 text-xs sm:text-sm text-clarte-ink cursor-pointer pt-1">
+                        <label class="flex items-start gap-2.5 text-sm text-clarte-ink cursor-pointer pt-1">
                           <input id="r-age" type="checkbox" required class="mt-0.5 accent-[var(--accent-bronze)]" />
                           <span>“I am 18 to 30 and an adult where I live”</span>
                         </label>
 
-                        <label class="flex items-start gap-2.5 text-xs sm:text-sm text-clarte-ink cursor-pointer">
+                        <label class="flex items-start gap-2.5 text-sm text-clarte-ink cursor-pointer">
                           <input id="r-agree" type="checkbox" required class="mt-0.5 accent-[var(--accent-bronze)]" />
                           <span>Terms, privacy policy and programme limits, unticked by default</span>
                         </label>
 
-                        <label class="flex items-start gap-2.5 text-xs sm:text-sm text-clarte-muted cursor-pointer">
+                        <label class="flex items-start gap-2.5 text-sm text-clarte-muted cursor-pointer">
                           <input id="r-marketing" type="checkbox" class="mt-0.5 accent-[var(--accent-sage)]" />
                           <span>Marketing emails — Separate, optional and unticked</span>
                         </label>
@@ -867,13 +872,13 @@
         </svg>
       </button>
     </div>
-    <p class="text-[10px] tracking-[0.12em] text-clarte-ink/85 font-medium">
+    <p class="text-[11px] tracking-[0.08em] text-clarte-ink/85 font-medium">
       Acadicia · The study and development of human focus.
     </p>
-    <p class="text-[10px] text-clarte-muted">
+    <p class="text-[11px] text-clarte-muted">
       Privacy policy · Terms and refunds · Contact: [email address]
     </p>
-    <p class="text-[9px] text-clarte-muted/85">
+    <p class="text-[10px] text-clarte-muted/85">
       An independent online academy. Not an accredited institution.
     </p>
   </footer>
