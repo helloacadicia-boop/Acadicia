@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — Welcome to Acadicia</title>
-  <meta name="description" content="Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back." />
+  <title>ACADICIA — Understand your focus. Learn to strengthen it.</title>
+  <meta name="description" content="Acadicia is an online academy devoted to human focus. Choose the problem that sounds most like you." />
 
   <!-- Google Fonts: Barlow Condensed (sharp, crisp display) & Inter (sharp UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +84,6 @@
       font-family: var(--font-lock-ui);
     }
 
-    /* Crisp, high-contrast condensed display headings */
     .lock-display {
       font-family: var(--font-lock-display);
       font-weight: 400;
@@ -101,7 +100,6 @@
       color: var(--label-primary);
     }
 
-    /* Sharp, legible UI typography */
     .lock-ui {
       font-family: var(--font-lock-ui);
       font-weight: 500;
@@ -161,20 +159,8 @@
       display: block;
       scrollbar-width: thin;
       scrollbar-color: rgba(31, 30, 28, 0.28) transparent;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000 1.2%,
-        #000 97.5%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000 1.2%,
-        #000 97.5%,
-        transparent 100%
-      );
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 1.2%, #000 97.5%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 1.2%, #000 97.5%, transparent 100%);
     }
     @media (min-width: 640px) {
       .neu-card-scroll {
@@ -183,20 +169,8 @@
         display: block;
         max-height: 300px;
         padding: 1.25rem 1rem 3.25rem;
-        -webkit-mask-image: linear-gradient(
-          to bottom,
-          transparent 0%,
-          #000 4%,
-          #000 88%,
-          transparent 100%
-        );
-        mask-image: linear-gradient(
-          to bottom,
-          transparent 0%,
-          #000 4%,
-          #000 88%,
-          transparent 100%
-        );
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 4%, #000 88%, transparent 100%);
       }
     }
     .neu-card-scroll::-webkit-scrollbar { width: 6px; }
@@ -216,13 +190,7 @@
     }
     @media (min-width: 640px) {
       .neu-card-blend {
-        background: linear-gradient(
-          to bottom,
-          var(--surface-canvas) 0%,
-          rgba(228, 224, 215, 0) 14%,
-          rgba(228, 224, 215, 0) 86%,
-          var(--surface-canvas) 100%
-        );
+        background: linear-gradient(to bottom, var(--surface-canvas) 0%, rgba(228, 224, 215, 0) 14%, rgba(228, 224, 215, 0) 86%, var(--surface-canvas) 100%);
         opacity: 0.25;
       }
     }
@@ -243,22 +211,6 @@
     }
     @media (max-width: 639px) { .neu-card-fade { display: none; } }
     .neu-card.has-more .neu-card-fade { opacity: 1; }
-
-    .neu-btn {
-      cursor: pointer;
-      background: var(--surface-canvas);
-      color: var(--label-primary);
-      border-radius: 999px;
-      border: 1px solid var(--hairline-light);
-      box-shadow: 5px 5px 11px var(--surface-shadow), -5px -5px 11px var(--surface-elevated);
-      transition: box-shadow 0.2s ease, transform 0.16s ease, color 0.2s ease, border-color 0.2s ease;
-      font-family: var(--font-lock-ui);
-    }
-    .neu-btn:hover { transform: translateY(-1px); border-color: rgba(31, 30, 28, 0.24); }
-    .neu-btn:active {
-      box-shadow: inset 4px 4px 9px var(--surface-shadow), inset -4px -4px 9px var(--surface-elevated);
-      transform: translateY(0);
-    }
 
     .neu-btn-bronze {
       cursor: pointer;
@@ -331,12 +283,7 @@
     }
 
     .ghost-header {
-      background: linear-gradient(
-        to bottom,
-        var(--surface-canvas) 0%,
-        var(--surface-canvas) 68%,
-        rgba(228, 224, 215, 0) 100%
-      );
+      background: linear-gradient(to bottom, var(--surface-canvas) 0%, var(--surface-canvas) 68%, rgba(228, 224, 215, 0) 100%);
     }
 
     .ghost-tab {
@@ -438,12 +385,7 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     .ghost-footer {
-      background: linear-gradient(
-        to top,
-        var(--surface-canvas) 0%,
-        var(--surface-canvas) 80%,
-        rgba(228, 224, 215, 0) 100%
-      );
+      background: linear-gradient(to top, var(--surface-canvas) 0%, var(--surface-canvas) 80%, rgba(228, 224, 215, 0) 100%);
     }
 
     :focus-visible { outline: 2px solid var(--accent-bronze); outline-offset: 2px; }
@@ -458,7 +400,7 @@
       <span class="ghost-sep" aria-hidden="true">·</span>
       <button type="button" class="ghost-tab" data-main="1" onclick="goToSlide(1)">Focus</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
-      <button type="button" class="ghost-tab" data-main="2" onclick="goToSlide(2)">Programme</button>
+      <button type="button" class="ghost-tab" data-main="2" onclick="goToSlide(2)">Programmes</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
       <button type="button" class="ghost-tab" data-main="3" onclick="goToSlide(3)">About</button>
       <span class="ghost-sep" aria-hidden="true">·</span>
@@ -482,31 +424,36 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="lock-ui text-xs tracking-[0.12em] uppercase text-[var(--label-secondary)] font-semibold mb-1">Home</p>
-                    <h1 class="lock-display text-5xl sm:text-7xl">
-                      Welcome to Acadicia
+                    <h1 class="lock-display text-4xl sm:text-6xl">
+                      Understand your focus. Learn to strengthen it.
                     </h1>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
                       <p class="text-base sm:text-lg text-[var(--label-primary)] leading-relaxed text-center font-normal">
-                        Acadicia is an online academy devoted to human focus. We help you understand what pulls your attention away, then practise ways of bringing it back.
+                        Acadicia is an online academy devoted to human focus. Choose the problem that sounds most like you.
                       </p>
 
-                      <div class="category-divider pt-5 space-y-2">
-                        <h2 class="lock-display-sub text-3xl sm:text-4xl">Does this sound familiar?</h2>
-                        <ul class="space-y-1.5 text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          <li>You sit down to do one thing. A few minutes later, your phone is in your hand and you are somewhere else.</li>
-                          <li>You check your phone without deciding to.</li>
-                          <li>You open it for a minute and stay far longer.</li>
-                          <li>You reach for it when a task gets boring or hard.</li>
-                          <li>You lose your place and struggle to return.</li>
-                          <li>Your phone follows you into the night.</li>
-                        </ul>
+                      <div class="category-divider pt-5 overflow-x-auto">
+                        <table class="w-full text-left text-[15px] border-collapse">
+                          <thead>
+                            <tr class="border-b border-[var(--separator)] lock-ui text-xs uppercase tracking-[0.08em] text-[var(--label-secondary)]">
+                              <th class="py-2 pr-4 font-semibold">If you say…</th>
+                              <th class="py-2 font-semibold">Your programme</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-[var(--separator)] text-[var(--label-secondary)]">
+                            <tr><td class="py-2.5 pr-4">“I pick up my phone without meaning to.”</td><td class="py-2.5 font-semibold text-[var(--label-primary)]">Focus and Phone Use</td></tr>
+                            <tr><td class="py-2.5 pr-4">“I sit down to study and drift.”</td><td class="py-2.5 font-semibold text-[var(--label-primary)]">Focus in Studying</td></tr>
+                            <tr><td class="py-2.5 pr-4">“My day gets broken into pieces.”</td><td class="py-2.5 font-semibold text-[var(--label-primary)]">Focus at Work</td></tr>
+                            <tr><td class="py-2.5 pr-4">“I keep jumping between things.”</td><td class="py-2.5 font-semibold text-[var(--label-primary)]">Distraction and Task Switching</td></tr>
+                          </tbody>
+                        </table>
                       </div>
 
                       <div class="text-center pt-2">
-                        <button type="button" onclick="goToSlide(1)" class="neu-btn-bronze px-6 py-2.5 text-sm">
-                          What is focus?
+                        <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm">
+                          Find your programme
                         </button>
                       </div>
                     </div>
@@ -565,10 +512,13 @@
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
-                        <h3 class="lock-display-sub text-3xl">Why your phone matters</h3>
-                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          A phone holds messages, work, entertainment and news in one place, always within reach. Checking can become a habit that starts before you have decided anything. That is a pattern you can observe and work on. It is not proof that something is wrong with you.
-                        </p>
+                        <h3 class="lock-display-sub text-3xl">Where it shows up</h3>
+                        <ul class="space-y-1.5 text-[15px] text-[var(--label-secondary)] leading-relaxed">
+                          <li><span class="font-semibold text-[var(--label-primary)]">Phone:</span> checking can start before you have decided anything.</li>
+                          <li><span class="font-semibold text-[var(--label-primary)]">Study:</span> a vague or difficult task is easy to put off or drift from.</li>
+                          <li><span class="font-semibold text-[var(--label-primary)]">Work:</span> interruptions and unclear priorities break up the day.</li>
+                          <li><span class="font-semibold text-[var(--label-primary)]">Task switching:</span> moving between things can leave little finished.</li>
+                        </ul>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
@@ -577,7 +527,7 @@
                           “Just be disciplined” does not tell you what to do. It helps to change what surrounds you, plan your response in advance and practise returning.
                         </p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm">
-                          See the programme
+                          See the programmes
                         </button>
                       </div>
                     </div>
@@ -589,28 +539,55 @@
           </div>
         </section>
 
-        <!-- 2: PROGRAMME -->
-        <section id="view-programme" class="deck-slide" data-slide="2" aria-label="Programme">
+        <!-- 2: PROGRAMMES -->
+        <section id="view-programmes" class="deck-slide" data-slide="2" aria-label="Programmes">
           <div class="subdeck-viewport">
             <div class="subdeck-track">
               <div class="subdeck-slide">
                 <div class="w-full max-w-5xl neu-card neu-card-frame">
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
-                    <p class="lock-ui text-xs tracking-[0.12em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Programme</p>
-                    <h2 class="lock-display text-5xl sm:text-7xl">Focus and Phone Use</h2>
+                    <p class="lock-ui text-xs tracking-[0.12em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Programmes</p>
+                    <h2 class="lock-display text-4xl sm:text-6xl">Four programmes. Start with one.</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
                       <p class="text-[15px] sm:text-base text-[var(--label-primary)] leading-relaxed">
-                        A six-week guided online programme for adults who want their phone to stop taking over what they meant to do. You do not have to give up your phone. The aim is to use it on purpose.
+                        Each is a six-week guided online programme with its own exercises and measures. If more than one problem applies, start with the one that disrupts your daily life most.
                       </p>
 
-                      <div class="category-divider pt-5 space-y-2">
-                        <h3 class="lock-display-sub text-3xl">Who it is for</h3>
-                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          Adults aged 18 to 30 who check automatically, scroll longer than intended, interrupt important activities or use their phone to escape boredom or difficulty.
-                        </p>
+                      <div class="category-divider pt-5 overflow-x-auto">
+                        <table class="w-full text-left text-[15px] border-collapse">
+                          <thead>
+                            <tr class="border-b border-[var(--separator)] lock-ui text-xs uppercase tracking-[0.08em] text-[var(--label-secondary)]">
+                              <th class="py-2 pr-3 font-semibold">Programme</th>
+                              <th class="py-2 pr-3 font-semibold">What you practise</th>
+                              <th class="py-2 font-semibold">Main measure</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-[var(--separator)] text-[var(--label-secondary)]">
+                            <tr>
+                              <td class="py-2.5 pr-3 font-semibold text-[var(--label-primary)]">Focus and Phone Use</td>
+                              <td class="py-2.5 pr-3">Pausing before you check and using your phone on purpose</td>
+                              <td class="py-2.5">Unplanned phone checks</td>
+                            </tr>
+                            <tr>
+                              <td class="py-2.5 pr-3 font-semibold text-[var(--label-primary)]">Focus in Studying</td>
+                              <td class="py-2.5 pr-3">Starting with a clear task, staying involved and returning</td>
+                              <td class="py-2.5">Planned study sessions completed</td>
+                            </tr>
+                            <tr>
+                              <td class="py-2.5 pr-3 font-semibold text-[var(--label-primary)]">Focus at Work</td>
+                              <td class="py-2.5 pr-3">Protecting focus periods and resuming after interruptions</td>
+                              <td class="py-2.5">Protected focus periods kept</td>
+                            </tr>
+                            <tr>
+                              <td class="py-2.5 pr-3 font-semibold text-[var(--label-primary)]">Distraction and Task Switching</td>
+                              <td class="py-2.5 pr-3">Switching by decision and finishing what matters</td>
+                              <td class="py-2.5">Unplanned switches</td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
@@ -619,18 +596,17 @@
                           <table class="w-full text-left text-[15px] border-collapse">
                             <thead>
                               <tr class="border-b border-[var(--separator)] lock-ui text-xs uppercase tracking-[0.08em] text-[var(--label-secondary)]">
-                                <th class="py-2 pr-3 font-semibold">Week</th>
-                                <th class="py-2 pr-3 font-semibold">Focus of the week</th>
+                                <th class="py-2 pr-4 font-semibold">Week</th>
                                 <th class="py-2 font-semibold">What you come away with</th>
                               </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--separator)] text-[var(--label-secondary)]">
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">1. Notice</td><td class="py-2 pr-3">Your real starting point</td><td class="py-2">A record of your checking</td></tr>
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">2. Understand</td><td class="py-2 pr-3">Your pattern</td><td class="py-2">The cue and need behind it</td></tr>
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">3. Choose</td><td class="py-2 pr-3">One clear target</td><td class="py-2">A phone and space set up to help</td></tr>
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">4. Practise</td><td class="py-2 pr-3">The pause</td><td class="py-2">Plans for moments of urge</td></tr>
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">5. Return</td><td class="py-2 pr-3">Lapses and interruptions</td><td class="py-2">A way back</td></tr>
-                              <tr><td class="py-2 pr-3 font-semibold text-[var(--label-primary)] tabular-nums">6. Keep</td><td class="py-2 pr-3">Your results</td><td class="py-2">A personal focus plan</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">1. Notice</td><td class="py-2">A record of your starting point</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">2. Understand</td><td class="py-2">A map of your pattern</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">3. Choose</td><td class="py-2">One clear behaviour to work on</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">4. Practise</td><td class="py-2">Changes to your surroundings and if-then plans</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">5. Return</td><td class="py-2">A way back after a lapse</td></tr>
+                              <tr><td class="py-2 pr-4 font-semibold text-[var(--label-primary)] tabular-nums">6. Review</td><td class="py-2">Your results and a personal focus plan</td></tr>
                             </tbody>
                           </table>
                         </div>
@@ -639,24 +615,31 @@
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="lock-display-sub text-3xl">What it asks of you</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          About two to three hours a week, plus a two-minute daily record. You follow the lessons at your own pace within a shared group schedule. Group check-ins are optional. Teaching is in English.
+                          About two to three hours a week, plus a short daily record. You follow the lessons at your own pace within a shared group schedule. Group check-ins are optional. Teaching is in English.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
                         <h3 class="lock-display-sub text-3xl">How you will know it is helping</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          You compare yourself only with your own start: unplanned checks during a chosen activity, your focus rating and whether the change is worth keeping. You check again four and twelve weeks later.
+                          You compare yourself only with your own start, using your programme’s main measure, a focus rating and whether the change still feels worthwhile. You check again four weeks later. No result is guaranteed.
+                        </p>
+                      </div>
+
+                      <div class="category-divider pt-5 space-y-2">
+                        <h3 class="lock-display-sub text-3xl">Completion record</h3>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
+                          You receive one if you complete the daily records on at least five days each week, compare week 6 with week 1 and write your focus plan. It is not a qualification.
                         </p>
                       </div>
 
                       <div class="category-divider pt-5 space-y-3">
                         <h3 class="lock-display-sub text-3xl">Price and commitment</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          US$12, paid once. No subscription. If you complete the daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free.
+                          US$12 per programme, paid once. No subscription. If you complete the daily records on at least five days each week and your main measure has not improved by week 6, you can repeat that programme free.
                         </p>
                         <p class="text-[15px] text-[var(--label-primary)] font-semibold">
-                          Next group starts: [date]. Registration closes: [date].
+                          Not ready to pay? Start with the free three-day Notice challenge.
                         </p>
                         <button type="button" onclick="goToSlide(5)" class="neu-btn-bronze px-6 py-2.5 text-sm">
                           Register
@@ -685,7 +668,7 @@
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-6 text-left">
                       <p class="text-[15px] sm:text-base text-[var(--label-primary)] leading-relaxed">
-                        Acadicia studies one thing: human focus. We teach how it works and help people develop it in ordinary life. Knowing why you get distracted is useful. Changing what you do next takes practice, and our teaching is built around that practice.
+                        Acadicia studies one thing: human focus. We teach how it works and help people practise it in ordinary life.
                       </p>
 
                       <div class="category-divider pt-5 space-y-2">
@@ -702,14 +685,14 @@
                           <li><span class="font-semibold text-[var(--label-primary)]">Practice:</span> every lesson leads to something you do.</li>
                           <li><span class="font-semibold text-[var(--label-primary)]">Respect:</span> no shame and no labels.</li>
                           <li><span class="font-semibold text-[var(--label-primary)]">Honesty:</span> no promise of guaranteed success.</li>
-                          <li><span class="font-semibold text-[var(--label-primary)]">Calm:</span> our site does not compete for your attention.</li>
+                          <li><span class="font-semibold text-[var(--label-primary)]">Calm:</span> we do not compete for your attention.</li>
                         </ul>
                       </div>
 
                       <div class="category-divider pt-5 space-y-2">
-                        <h3 class="lock-display-sub text-3xl">Where we are going</h3>
+                        <h3 class="lock-display-sub text-3xl">Our results</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">
-                          Focus and Phone Use is our first programme. Three more pathways are planned: Focus in Studying, Focus at Work, and Distraction and Task Switching. They are not yet open.
+                          We are new and have no results to report yet. When we have enough, we will share combined, anonymous figures, including where nothing changed and how many left early.
                         </p>
                       </div>
 
@@ -719,7 +702,7 @@
                           Acadicia is not an official or accredited institution, and completing a programme does not give a qualification. It does not diagnose or treat any condition.
                         </p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm">
-                          See the programme
+                          See the programmes
                         </button>
                       </div>
                     </div>
@@ -745,20 +728,28 @@
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4 text-left">
                       <div class="space-y-1">
-                        <h3 class="lock-display-sub text-3xl">Do I have to delete social media or stop using my phone?</h3>
+                        <h3 class="lock-display-sub text-3xl">Which programme should I choose?</h3>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">The one matching the problem that disrupts your daily life most. You can take another later.</p>
+                      </div>
+                      <div class="category-divider pt-3 space-y-1">
+                        <h3 class="lock-display-sub text-3xl">Do I have to stop using my phone?</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">No. You choose the changes, and calls and essential tools stay available.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="lock-display-sub text-3xl">Will it definitely work for me?</h3>
-                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">No programme can promise that. Your results depend partly on practice and circumstances, which is why you measure your own change.</p>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">No programme can promise that. Results depend partly on practice and circumstances.</p>
+                      </div>
+                      <div class="category-divider pt-3 space-y-1">
+                        <h3 class="lock-display-sub text-3xl">Will it improve my grades or career?</h3>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">We make no promise of grades, academic success or career progress.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="lock-display-sub text-3xl">Is this treatment for phone addiction or ADHD?</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">No. It is an educational programme. If concentration, sleep or mood is seriously affecting your life, speak to a qualified health professional.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
-                        <h3 class="lock-display-sub text-3xl">Are there live classes?</h3>
-                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">There is no required live class. Optional check-ins may be offered.</p>
+                        <h3 class="lock-display-sub text-3xl">Will I get individual feedback?</h3>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">We do not promise individual feedback. There are no required live classes, and group check-ins are optional.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="lock-display-sub text-3xl">Can I join from any country?</h3>
@@ -766,7 +757,7 @@
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="lock-display-sub text-3xl">What do I need?</h3>
-                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">A phone, internet access and a few minutes each day.</p>
+                        <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">A phone or computer, internet access and two to three hours a week.</p>
                       </div>
                       <div class="category-divider pt-3 space-y-1">
                         <h3 class="lock-display-sub text-3xl">What happens to my information?</h3>
@@ -776,7 +767,7 @@
                         <h3 class="lock-display-sub text-3xl">Can I get a refund?</h3>
                         <p class="text-[15px] text-[var(--label-secondary)] leading-relaxed">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
                         <button type="button" onclick="goToSlide(2)" class="neu-btn-bronze px-6 py-2.5 text-sm">
-                          See the programme
+                          Find your programme
                         </button>
                       </div>
                     </div>
@@ -797,12 +788,12 @@
                   <div class="neu-card-blend" aria-hidden="true"></div>
                   <div class="neu-card-header">
                     <p class="lock-ui text-xs tracking-[0.12em] uppercase text-acadicia-bronze-dark font-semibold mb-1">Register</p>
-                    <h2 class="lock-display text-5xl sm:text-7xl">Join Focus and Phone Use</h2>
+                    <h2 class="lock-display text-5xl sm:text-7xl">Join a programme</h2>
                   </div>
                   <div class="neu-card-scroll">
                     <div class="prose-measure space-y-4">
                       <p class="text-[15px] sm:text-base text-[var(--label-secondary)] font-medium">
-                        US$12 · six weeks · next group starts [date]
+                        Start with the free three-day Notice challenge, or join a six-week programme for US$12. Next group starts: [date]. Registration closes: [date].
                       </p>
 
                       <form onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-left">
@@ -817,9 +808,28 @@
                           </div>
                         </div>
 
+                        <div class="grid sm:grid-cols-2 gap-3.5">
+                          <div>
+                            <label for="r-country" class="lock-ui block text-xs tracking-[0.08em] uppercase text-[var(--label-secondary)] font-semibold mb-1">Country — For timing and legal requirements</label>
+                            <input id="r-country" type="text" required placeholder="Country" class="neu-input" />
+                          </div>
+                          <div>
+                            <label for="r-programme" class="lock-ui block text-xs tracking-[0.08em] uppercase text-[var(--label-secondary)] font-semibold mb-1">Programme — Choose one of the four</label>
+                            <select id="r-programme" required class="neu-input">
+                              <option value="Focus and Phone Use">Focus and Phone Use</option>
+                              <option value="Focus in Studying">Focus in Studying</option>
+                              <option value="Focus at Work">Focus at Work</option>
+                              <option value="Distraction and Task Switching">Distraction and Task Switching</option>
+                            </select>
+                          </div>
+                        </div>
+
                         <div>
-                          <label for="r-country" class="lock-ui block text-xs tracking-[0.08em] uppercase text-[var(--label-secondary)] font-semibold mb-1">Country — For timing and legal requirements</label>
-                          <input id="r-country" type="text" required placeholder="Country" class="neu-input" />
+                          <label for="r-start" class="lock-ui block text-xs tracking-[0.08em] uppercase text-[var(--label-secondary)] font-semibold mb-1">Start with</label>
+                          <select id="r-start" required class="neu-input">
+                            <option value="free">Free three-day challenge</option>
+                            <option value="full">Full programme (US$12)</option>
+                          </select>
                         </div>
 
                         <label class="flex items-start gap-2.5 text-sm text-[var(--label-primary)] cursor-pointer pt-1">
@@ -828,8 +838,23 @@
                         </label>
 
                         <label class="flex items-start gap-2.5 text-sm text-[var(--label-primary)] cursor-pointer">
+                          <input id="r-problem" type="checkbox" required class="mt-0.5 accent-[var(--accent-bronze)]" />
+                          <span>“I have this focus problem and want to change it”</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-sm text-[var(--label-primary)] cursor-pointer">
+                          <input id="r-time" type="checkbox" class="mt-0.5 accent-[var(--accent-bronze)]" />
+                          <span>“I can give two to three hours a week” (full programme)</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-sm text-[var(--label-primary)] cursor-pointer">
+                          <input id="r-not-treatment" type="checkbox" required class="mt-0.5 accent-[var(--accent-bronze)]" />
+                          <span>“I understand this is education, not treatment”</span>
+                        </label>
+
+                        <label class="flex items-start gap-2.5 text-sm text-[var(--label-primary)] cursor-pointer">
                           <input id="r-agree" type="checkbox" required class="mt-0.5 accent-[var(--accent-bronze)]" />
-                          <span>Terms, privacy policy and programme limits, unticked by default</span>
+                          <span>Terms and privacy policy, unticked by default</span>
                         </label>
 
                         <label class="flex items-start gap-2.5 text-sm text-[var(--label-secondary)] cursor-pointer">
@@ -839,7 +864,7 @@
 
                         <div class="text-center pt-2">
                           <button type="submit" class="neu-btn-bronze px-7 py-3 text-sm">
-                            Register and pay
+                            Continue
                           </button>
                         </div>
 
@@ -888,7 +913,7 @@
   </footer>
 
   <script>
-    const SECTIONS = ['Home', 'Focus', 'Programme', 'About', 'Questions', 'Register'];
+    const SECTIONS = ['Home', 'Focus', 'Programmes', 'About', 'Questions', 'Register'];
 
     const viewport = document.getElementById('deck-viewport');
     const mainTrack = document.getElementById('deck-track');
@@ -1023,7 +1048,7 @@
     function handleRegisterSubmit(event) {
       event.preventDefault();
       const status = document.getElementById('register-status');
-      status.textContent = 'You are registered. Check your email for your start date and next step.';
+      status.textContent = 'Check your email for your start date and next step.';
       status.classList.remove('hidden');
       event.target.reset();
     }
