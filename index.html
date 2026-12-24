@@ -13,23 +13,34 @@
 
   <style>
     :root {
-      /* Apple-calibrated warm stone & alabaster materials */
-      --bg: #e9e5dc;
-      --surface: rgba(251, 249, 245, 0.78);
-      --surface-elevated: rgba(255, 254, 251, 0.92);
-      --surface-grouped: rgba(242, 238, 230, 0.72);
-      --ink: #1d1d1f;
-      --ink-secondary: #4a4845;
-      --ink-muted: #6e6a63;
-      --line: rgba(29, 29, 31, 0.1);
-      --hairline-bright: rgba(255, 255, 255, 0.88);
-      --pill-dark: #1d1d1f;
-      --pill-dark-ink: #fbfaf7;
+      /* Apple-grade tactile stone neumorphism */
+      --bg: #e6e1d7;
+      --surface: #ece7de;
+      --surface-raised: #f2eee6;
+      --surface-recessed: #dfd9ce;
+
+      --ink: #1c1b19;
+      --ink-secondary: #4a4641;
+      --ink-muted: #6c6760;
+
+      /* Dual-light tactile shadows (calibrated for warm stone, never muddy) */
+      --neu-light: rgba(255, 253, 249, 0.88);
+      --neu-dark: rgba(166, 159, 146, 0.42);
+      --neu-hairline: rgba(255, 254, 250, 0.72);
+      --line: rgba(28, 27, 25, 0.11);
+
+      --pill-dark: #1f1e1c;
+      --pill-dark-ink: #faf7f2;
       --accent-bronze: #995e37;
       --accent-bronze-hover: #824e2c;
-      --focus-ring: rgba(153, 94, 55, 0.35);
-      --shadow-ambient: 0 24px 60px rgba(38, 34, 28, 0.08), 0 4px 16px rgba(38, 34, 28, 0.04);
-      --shadow-card: 0 10px 28px rgba(38, 34, 28, 0.055), 0 1px 3px rgba(38, 34, 28, 0.04);
+      --focus-ring: rgba(153, 94, 55, 0.36);
+
+      /* Precision radii */
+      --r-sheet: 30px;
+      --r-card: 22px;
+      --r-input: 14px;
+      --r-pill: 999px;
+
       --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
       --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
     }
@@ -52,8 +63,8 @@
       margin: 0;
       min-height: 100dvh;
       background:
-        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255, 255, 255, 0.72), transparent 65%),
-        radial-gradient(circle at 85% 95%, rgba(196, 188, 173, 0.28), transparent 50%),
+        radial-gradient(ellipse 85% 48% at 50% -8%, rgba(255, 254, 250, 0.72), transparent 64%),
+        radial-gradient(circle at 88% 96%, rgba(182, 174, 159, 0.28), transparent 48%),
         var(--bg);
       color: var(--ink);
     }
@@ -65,7 +76,7 @@
       padding: 0 1.25rem;
     }
 
-    /* Apple-style frosted floating dock */
+    /* Tactile frosted dock */
     .dock-wrap {
       position: sticky;
       top: 0.85rem;
@@ -82,15 +93,16 @@
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      padding: 0.55rem 0.65rem 0.55rem 1.15rem;
-      border-radius: 999px;
-      background: rgba(250, 248, 244, 0.76);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid var(--hairline-bright);
+      padding: 0.55rem 0.65rem 0.55rem 1.2rem;
+      border-radius: var(--r-pill);
+      background: rgba(240, 236, 228, 0.84);
+      backdrop-filter: saturate(170%) blur(20px);
+      -webkit-backdrop-filter: saturate(170%) blur(20px);
+      border: 1px solid var(--neu-hairline);
       box-shadow:
-        0 8px 30px rgba(29, 29, 31, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        10px 10px 24px var(--neu-dark),
+        -8px -8px 20px var(--neu-light),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .brand {
@@ -107,7 +119,7 @@
     .nav-pills {
       display: flex;
       align-items: center;
-      gap: 0.15rem;
+      gap: 0.18rem;
       flex-wrap: wrap;
     }
 
@@ -120,55 +132,62 @@
       font-size: 0.8125rem;
       font-weight: 500;
       letter-spacing: -0.005em;
-      padding: 0.42rem 0.82rem;
-      border-radius: 999px;
+      padding: 0.44rem 0.84rem;
+      border-radius: var(--r-pill);
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.22s cubic-bezier(0.25, 1, 0.5, 1), color 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .nav-pill:hover {
       color: var(--ink);
-      background: rgba(29, 29, 31, 0.05);
+      background: rgba(255, 254, 250, 0.55);
     }
 
     .nav-pill.active {
       background: var(--pill-dark);
       color: var(--pill-dark-ink);
-      box-shadow: 0 2px 8px rgba(29, 29, 31, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 4px 10px rgba(28, 27, 25, 0.2);
     }
 
     .ghost-action {
       appearance: none;
-      border: 1px solid rgba(29, 29, 31, 0.12);
-      background: var(--surface-elevated);
+      border: 1px solid var(--neu-hairline);
+      background: var(--surface-raised);
       color: var(--ink);
       font-family: var(--font-ui);
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      padding: 0.48rem 0.95rem;
-      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--r-pill);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease;
+      box-shadow:
+        4px 4px 10px rgba(166, 159, 146, 0.34),
+        -4px -4px 10px var(--neu-light);
+      transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.18s ease;
     }
 
-    .ghost-action:hover {
-      background: #ffffff;
-      transform: scale(1.02);
+    .ghost-action:hover { transform: translateY(-1px); }
+    .ghost-action:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 3px 3px 7px rgba(166, 159, 146, 0.38),
+        inset -3px -3px 7px var(--neu-light);
     }
 
-    /* Reference sheet cards upgraded to Apple translucency & hairline depth */
+    /* Primary neumorphic sheet */
     .sheet {
       background: var(--surface);
-      backdrop-filter: saturate(150%) blur(18px);
-      -webkit-backdrop-filter: saturate(150%) blur(18px);
-      border-radius: 28px;
-      border: 1px solid var(--hairline-bright);
+      border-radius: var(--r-sheet);
+      border: 1px solid var(--neu-hairline);
       box-shadow:
-        var(--shadow-ambient),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        16px 16px 36px var(--neu-dark),
+        -14px -14px 32px var(--neu-light),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
       padding: 2.5rem 2.5rem;
     }
 
@@ -221,7 +240,7 @@
 
     .lead {
       font-size: 1.03125rem;
-      line-height: 1.6;
+      line-height: 1.62;
       letter-spacing: -0.01em;
       color: var(--ink-secondary);
       margin: 0 0 0.95rem;
@@ -241,44 +260,65 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.45rem;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
     }
 
     .pill-btn {
       appearance: none;
-      border: 1px solid rgba(29, 29, 31, 0.12);
-      border-radius: 999px;
-      padding: 0.72rem 1.4rem;
+      border: 1px solid var(--neu-hairline);
+      border-radius: var(--r-pill);
+      padding: 0.74rem 1.45rem;
       font-family: var(--font-ui);
       font-size: 0.9rem;
       font-weight: 500;
       letter-spacing: -0.008em;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
     .pill-btn:hover { transform: translateY(-1px); }
-    .pill-btn:active { transform: scale(0.98); }
 
     .pill-btn.primary {
       background: var(--pill-dark);
       color: var(--pill-dark-ink);
-      border-color: var(--pill-dark);
-      box-shadow: 0 6px 18px rgba(29, 29, 31, 0.16);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        7px 7px 16px rgba(132, 125, 113, 0.36),
+        -5px -5px 14px var(--neu-light),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .pill-btn.primary:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 3px 3px 8px rgba(0, 0, 0, 0.35),
+        inset -2px -2px 6px rgba(255, 255, 255, 0.08);
     }
 
     .pill-btn.secondary {
-      background: var(--surface-elevated);
+      background: var(--surface-raised);
       color: var(--ink);
+      box-shadow:
+        7px 7px 16px rgba(166, 159, 146, 0.36),
+        -7px -7px 16px var(--neu-light);
+    }
+
+    .pill-btn.secondary:active {
+      transform: translateY(0);
+      box-shadow:
+        inset 4px 4px 9px rgba(166, 159, 146, 0.38),
+        inset -4px -4px 9px var(--neu-light);
     }
 
     .pill-btn.bronze {
       background: var(--accent-bronze);
       color: #ffffff;
-      border-color: var(--accent-bronze);
-      box-shadow: 0 6px 18px rgba(153, 94, 55, 0.24);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow:
+        7px 7px 16px rgba(128, 76, 42, 0.28),
+        -5px -5px 14px var(--neu-light);
     }
 
     .pill-btn.bronze:hover { background: var(--accent-bronze-hover); }
@@ -286,21 +326,21 @@
     .page-stack {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.65rem;
       padding-bottom: 3.5rem;
     }
 
     .strip-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.95rem;
       margin-top: 1.15rem;
     }
 
     .strip-grid-6 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.95rem;
       margin-top: 1.15rem;
     }
 
@@ -314,27 +354,28 @@
       .strip-grid-6 { grid-template-columns: 1fr; }
     }
 
+    /* Raised tactile sub-cards */
     .mini-card {
-      background: var(--surface-elevated);
-      border-radius: 20px;
-      border: 1px solid var(--hairline-bright);
-      box-shadow: var(--shadow-card);
+      background: var(--surface-raised);
+      border-radius: var(--r-card);
+      border: 1px solid var(--neu-hairline);
+      box-shadow:
+        8px 8px 18px rgba(166, 159, 146, 0.34),
+        -8px -8px 18px var(--neu-light);
       padding: 1.2rem 1.2rem 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-      transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
-    .mini-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(38, 34, 28, 0.085), 0 2px 6px rgba(38, 34, 28, 0.04);
-    }
+    .mini-card:hover { transform: translateY(-2px); }
 
+    /* Recessed well badge */
     .step-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--r-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -342,8 +383,10 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--ink-secondary);
-      background: rgba(29, 29, 31, 0.05);
-      border: 1px solid var(--line);
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 2px 2px 5px rgba(154, 146, 132, 0.42),
+        inset -2px -2px 5px rgba(255, 254, 250, 0.85);
     }
 
     .mini-title {
@@ -382,13 +425,8 @@
       .split-sheet { grid-template-columns: 1fr; }
     }
 
-    .split-col {
-      padding: 2.2rem 2.3rem;
-    }
-
-    .split-col + .split-col {
-      border-left: 1px solid var(--line);
-    }
+    .split-col { padding: 2.2rem 2.3rem; }
+    .split-col + .split-col { border-left: 1px solid var(--line); }
 
     @media (max-width: 760px) {
       .split-col { padding: 1.55rem 1.25rem; }
@@ -423,10 +461,21 @@
       color: var(--accent-bronze);
     }
 
+    /* Recessed table well */
+    .table-well {
+      margin-top: 0.9rem;
+      padding: 0.35rem 1.05rem;
+      border-radius: 20px;
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 4px 4px 10px rgba(154, 146, 132, 0.34),
+        inset -4px -4px 10px rgba(255, 254, 250, 0.78);
+      overflow-x: auto;
+    }
+
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 0.9rem;
       font-size: 0.93rem;
     }
 
@@ -437,7 +486,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      padding: 0.6rem 0.8rem 0.6rem 0;
+      padding: 0.75rem 0.8rem 0.65rem 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -448,15 +497,13 @@
       vertical-align: top;
     }
 
-    .data-table td:first-child {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table td:first-child { color: var(--ink); font-weight: 600; }
 
     .qa-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.95rem;
       margin-top: 1rem;
     }
 
@@ -465,10 +512,12 @@
     }
 
     .qa-item {
-      background: var(--surface-elevated);
-      border-radius: 20px;
-      border: 1px solid var(--hairline-bright);
-      box-shadow: var(--shadow-card);
+      background: var(--surface-raised);
+      border-radius: var(--r-card);
+      border: 1px solid var(--neu-hairline);
+      box-shadow:
+        7px 7px 16px rgba(166, 159, 146, 0.3),
+        -7px -7px 16px var(--neu-light);
       padding: 1.15rem 1.25rem;
     }
 
@@ -512,14 +561,16 @@
     .field input,
     .field select {
       width: 100%;
-      border: 1px solid rgba(29, 29, 31, 0.14);
-      border-radius: 12px;
-      background: var(--surface-elevated);
+      border: 1px solid rgba(28, 27, 25, 0.08);
+      border-radius: var(--r-input);
+      background: var(--surface-recessed);
       color: var(--ink);
       font-family: var(--font-ui);
       font-size: 0.95rem;
-      padding: 0.74rem 0.95rem;
-      box-shadow: inset 0 1px 2px rgba(29, 29, 31, 0.05);
+      padding: 0.76rem 0.95rem;
+      box-shadow:
+        inset 4px 4px 9px rgba(154, 146, 132, 0.42),
+        inset -4px -4px 9px rgba(255, 254, 250, 0.85);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -527,7 +578,10 @@
     .field select:focus {
       outline: none;
       border-color: var(--accent-bronze);
-      box-shadow: 0 0 0 3.5px var(--focus-ring);
+      box-shadow:
+        inset 4px 4px 9px rgba(154, 146, 132, 0.36),
+        inset -4px -4px 9px rgba(255, 254, 250, 0.85),
+        0 0 0 3.5px var(--focus-ring);
     }
 
     .checks {
@@ -554,10 +608,12 @@
 
     .status-box {
       margin-top: 1.1rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 14px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--line);
+      padding: 0.92rem 1.15rem;
+      border-radius: var(--r-input);
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 3px 3px 8px rgba(154, 146, 132, 0.38),
+        inset -3px -3px 8px rgba(255, 254, 250, 0.85);
       font-size: 0.92rem;
       color: var(--ink);
       font-weight: 500;
@@ -579,7 +635,7 @@
 </head>
 <body>
 
-  <!-- Apple-style frosted floating dock -->
+  <!-- Tactile frosted dock -->
   <div class="dock-wrap">
     <header class="dock" role="navigation" aria-label="Main navigation">
       <a class="brand" href="#home">ACADICIA</a>
@@ -720,37 +776,39 @@
         Each is a six-week guided online programme with its own exercises and measures. If more than one problem applies, start with the one that disrupts your daily life most.
       </p>
 
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Programme</th>
-            <th>What you practise</th>
-            <th>Main measure</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Focus and Phone Use</td>
-            <td>Pausing before you check and using your phone on purpose</td>
-            <td>Unplanned phone checks</td>
-          </tr>
-          <tr>
-            <td>Focus in Studying</td>
-            <td>Starting with a clear task, staying involved and returning</td>
-            <td>Planned study sessions completed</td>
-          </tr>
-          <tr>
-            <td>Focus at Work</td>
-            <td>Protecting focus periods and resuming after interruptions</td>
-            <td>Protected focus periods kept</td>
-          </tr>
-          <tr>
-            <td>Distraction and Task Switching</td>
-            <td>Switching by decision and finishing what matters</td>
-            <td>Unplanned switches</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-well">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Programme</th>
+              <th>What you practise</th>
+              <th>Main measure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Focus and Phone Use</td>
+              <td>Pausing before you check and using your phone on purpose</td>
+              <td>Unplanned phone checks</td>
+            </tr>
+            <tr>
+              <td>Focus in Studying</td>
+              <td>Starting with a clear task, staying involved and returning</td>
+              <td>Planned study sessions completed</td>
+            </tr>
+            <tr>
+              <td>Focus at Work</td>
+              <td>Protecting focus periods and resuming after interruptions</td>
+              <td>Protected focus periods kept</td>
+            </tr>
+            <tr>
+              <td>Distraction and Task Switching</td>
+              <td>Switching by decision and finishing what matters</td>
+              <td>Unplanned switches</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <p class="eyebrow" style="margin-top: 1.95rem;">The six weeks</p>
       <div class="strip-grid-6">
@@ -786,7 +844,7 @@
         </div>
       </div>
 
-      <div class="split-sheet" style="margin-top: 1.75rem; border-radius: 22px; background: var(--surface-grouped);">
+      <div class="split-sheet" style="margin-top: 1.75rem; border-radius: 22px; background: var(--surface-recessed); box-shadow: inset 4px 4px 10px rgba(154, 146, 132, 0.28), inset -4px -4px 10px rgba(255, 254, 250, 0.72);">
         <div class="split-col">
           <h3 class="sub-title">What it asks of you</h3>
           <p class="mini-copy">
