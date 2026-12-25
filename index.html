@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — Focus and Phone Use</title>
+  <title>ACADICIA — An academy for focus and phone use</title>
   <meta name="description" content="Acadicia is an independent online academy for the study of focus and phone use, using The Return System." />
 
   <!-- Editorial serif + clean sans-serif -->
@@ -60,6 +60,8 @@
     body {
       margin: 0;
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       background:
         radial-gradient(ellipse 85% 48% at 50% -8%, rgba(255, 254, 250, 0.72), transparent 64%),
         radial-gradient(circle at 88% 96%, rgba(182, 174, 159, 0.28), transparent 48%),
@@ -150,32 +152,26 @@
         0 4px 10px rgba(28, 27, 25, 0.2);
     }
 
-    .ghost-action {
-      appearance: none;
-      border: 1px solid var(--neu-hairline);
-      background: var(--surface-raised);
-      color: var(--ink);
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.5rem 1rem;
-      border-radius: var(--r-pill);
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow:
-        4px 4px 10px rgba(166, 159, 146, 0.34),
-        -4px -4px 10px var(--neu-light);
-      transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.18s ease;
+    /* Separate page views */
+    main.container {
+      flex: 1 0 auto;
+      padding-bottom: 2.25rem;
     }
 
-    .ghost-action:hover { transform: translateY(-1px); }
-    .ghost-action:active {
-      transform: translateY(0);
-      box-shadow:
-        inset 3px 3px 7px rgba(166, 159, 146, 0.38),
-        inset -3px -3px 7px var(--neu-light);
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: pageIn 0.24s ease;
+    }
+
+    .page-view.active {
+      display: flex;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .sheet {
@@ -213,8 +209,16 @@
       line-height: 1.08;
       letter-spacing: -0.012em;
       color: var(--ink);
-      margin: 0 0 1.1rem;
+      margin: 0 0 0.55rem;
       max-width: 24ch;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      color: var(--accent-bronze);
+      margin: 0 0 1.1rem;
     }
 
     .section-title {
@@ -288,6 +292,14 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
+    .pill-btn.secondary {
+      background: var(--surface-raised);
+      color: var(--ink);
+      box-shadow:
+        6px 6px 14px rgba(166, 159, 146, 0.34),
+        -6px -6px 14px var(--neu-light);
+    }
+
     .pill-btn.bronze {
       background: var(--accent-bronze);
       color: #ffffff;
@@ -298,13 +310,6 @@
     }
 
     .pill-btn.bronze:hover { background: var(--accent-bronze-hover); }
-
-    .page-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.65rem;
-      padding-bottom: 3.5rem;
-    }
 
     .strip-grid-3 {
       display: grid;
@@ -430,6 +435,116 @@
       left: 0.1rem;
       font-weight: 700;
       color: var(--accent-bronze);
+    }
+
+    /* Click-to-reveal resources & references (closed by default) */
+    .ref-disclosure {
+      margin-top: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+    }
+
+    .ref-trigger {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.68rem 1rem;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--neu-hairline);
+      background: var(--surface-raised);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        5px 5px 12px rgba(166, 159, 146, 0.32),
+        -5px -5px 12px var(--neu-light);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ref-trigger:hover { transform: translateY(-1px); }
+
+    .ref-trigger[aria-expanded="true"] {
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 3px 3px 8px rgba(154, 146, 132, 0.38),
+        inset -3px -3px 8px rgba(255, 254, 250, 0.85);
+    }
+
+    .ref-chevron {
+      font-size: 0.85rem;
+      color: var(--accent-bronze);
+      transition: transform 0.22s ease;
+    }
+
+    .ref-trigger[aria-expanded="true"] .ref-chevron {
+      transform: rotate(180deg);
+    }
+
+    .ref-panel {
+      margin-top: 0.75rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 18px;
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 3px 3px 8px rgba(154, 146, 132, 0.34),
+        inset -3px -3px 8px rgba(255, 254, 250, 0.82);
+    }
+
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .ref-item {
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ref-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .ref-summary {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ref-full {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
+    .ref-toggle-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0.15rem 0 0;
+      color: var(--accent-bronze);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .table-well {
@@ -576,28 +691,47 @@
 
     .status-box {
       margin-top: 1.1rem;
-      padding: 0.9rem 1.15rem;
+      padding: 0.95rem 1.15rem;
       border-radius: var(--r-input);
       background: var(--surface-recessed);
       box-shadow:
         inset 3px 3px 8px rgba(154, 146, 132, 0.38),
         inset -3px -3px 8px rgba(255, 254, 250, 0.85);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--ink);
-      font-weight: 500;
     }
 
-    .ref-link {
+    .summary-well {
+      margin-top: 1rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 18px;
+      background: var(--surface-recessed);
+      box-shadow:
+        inset 3px 3px 8px rgba(154, 146, 132, 0.34),
+        inset -3px -3px 8px rgba(255, 254, 250, 0.82);
+      font-size: 0.92rem;
+      line-height: 1.6;
       color: var(--ink-secondary);
-      word-break: break-word;
     }
 
     .site-footer {
       text-align: center;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.4rem 1rem 2.6rem;
       font-size: 0.8125rem;
       line-height: 1.75;
       color: var(--ink-muted);
+    }
+
+    .footer-link {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-bronze);
     }
 
     :focus-visible {
@@ -608,27 +742,27 @@
 </head>
 <body>
 
-  <!-- Menu: Home · Phone and Focus · Programme · Questions -->
+  <!-- Menu on every page: Home · Phone and Focus · Programme · Questions -->
   <div class="dock-wrap">
     <header class="dock" role="navigation" aria-label="Main navigation">
       <a class="brand" href="#home">ACADICIA</a>
       <nav class="nav-pills" aria-label="Pages">
-        <a class="nav-pill active" href="#home" data-nav="home">Home</a>
-        <a class="nav-pill" href="#phone-and-focus" data-nav="phone-and-focus">Phone and Focus</a>
-        <a class="nav-pill" href="#programme" data-nav="programme">Programme</a>
-        <a class="nav-pill" href="#questions" data-nav="questions">Questions</a>
+        <a class="nav-pill" href="#home" data-route="home">Home</a>
+        <a class="nav-pill" href="#phone-and-focus" data-route="phone-and-focus">Phone and Focus</a>
+        <a class="nav-pill" href="#programme" data-route="programme">Programme</a>
+        <a class="nav-pill" href="#questions" data-route="questions">Questions</a>
       </nav>
-      <a class="ghost-action" href="#register">Register</a>
     </header>
   </div>
 
-  <main class="container page-stack">
+  <main class="container">
 
-    <!-- HOME -->
-    <section id="home" class="page-stack" style="padding-bottom: 0;" aria-label="Home">
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view" aria-label="Home">
       <div class="sheet">
-        <p class="eyebrow">Story-first edition · 25 December 2026</p>
+        <p class="eyebrow">ACADICIA · An academy for focus and phone use</p>
         <h1 class="hero-title">Phone use and the challenge of focus</h1>
+        <p class="hero-tagline">Understand the pull. Practise the return.</p>
         <p class="lead">
           Studying, working and resting well all depend on being able to stay with what you have chosen to do. The smartphone places messages, news and entertainment within constant reach, and many young people find it difficult to manage.
         </p>
@@ -649,8 +783,6 @@
         <p class="lead">
           Acadicia is an independent online academy for the study of focus and phone use. We explain what research shows and teach a structured way to practise more deliberate phone habits.
         </p>
-
-        <p class="note-strip">Items in [square brackets] need your details.</p>
 
         <div class="strip-grid-3">
           <div class="mini-card">
@@ -676,11 +808,11 @@
       </div>
     </section>
 
-    <!-- PHONE AND FOCUS -->
-    <section id="phone-and-focus" class="page-stack" style="padding-bottom: 0;" aria-label="Phone and Focus">
+    <!-- PAGE 2: PHONE AND FOCUS -->
+    <section id="page-phone-and-focus" class="page-view" aria-label="Phone and Focus">
       <div class="sheet">
         <p class="eyebrow">Phone and Focus</p>
-        <h2 class="section-title">Common patterns</h2>
+        <h1 class="section-title">Common patterns</h1>
         <div class="strip-grid-4">
           <div class="mini-card">
             <span class="step-badge">01</span>
@@ -704,7 +836,7 @@
       <div class="sheet split-sheet">
         <div class="split-col">
           <p class="eyebrow">Why it happens</p>
-          <h3 class="sub-title">Cues and repetition</h3>
+          <h2 class="sub-title">Cues and repetition</h2>
           <p class="mini-copy">
             A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
           </p>
@@ -713,17 +845,42 @@
             <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
             <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
           </ul>
-          <p class="note-strip">
-            <strong>Sources:</strong>
-            Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.
-            Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.
-            Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. <span class="ref-link">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</span>
-            Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). <span class="ref-link">https://www.sciencedirect.com/science/article/pii/S2666915323001816</span>
-          </p>
+
+          <div class="ref-disclosure">
+            <button type="button" class="ref-trigger" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
+              <span>Sources (4)</span>
+              <span class="ref-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="sources-panel" class="ref-panel" hidden>
+              <ul class="ref-list">
+                <li class="ref-item">
+                  <div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div>
+                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Parry (2024)</div>
+                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Sohn et al. (2019)</div>
+                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">University student review (2023)</div>
+                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). https://www.sciencedirect.com/science/article/pii/S2666915323001816</div>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
+
         <div class="split-col">
           <p class="eyebrow">A short exercise</p>
-          <h3 class="sub-title">25-minute check</h3>
+          <h2 class="sub-title">25-minute check</h2>
           <ol class="step-list">
             <li>Choose a task that takes 25 minutes.</li>
             <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
@@ -740,16 +897,16 @@
       </div>
     </section>
 
-    <!-- PROGRAMME -->
-    <section id="programme" class="page-stack" style="padding-bottom: 0;" aria-label="Programme">
+    <!-- PAGE 3: PROGRAMME -->
+    <section id="page-programme" class="page-view" aria-label="Programme">
       <div class="sheet">
         <p class="eyebrow">Programme</p>
-        <h2 class="section-title">Focus and Phone Use</h2>
+        <h1 class="section-title">Focus and Phone Use</h1>
         <p class="lead">
           A six-week programme by Acadicia, using The Return System. You can use what you have read on your own. For those who would like structure, this programme guides you through The Return System.
         </p>
 
-        <h3 class="sub-title" style="margin-top: 1.15rem;">Academic approach</h3>
+        <h2 class="sub-title" style="margin-top: 1.15rem;">Academic approach</h2>
         <p class="lead">
           The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
         </p>
@@ -793,19 +950,45 @@
           </table>
         </div>
 
-        <p class="note-strip">
-          <strong>References for The Return System:</strong>
-          Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. <span class="ref-link">https://doi.org/10.17615/bn4v-nt33</span> ·
-          Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>. ·
-          Castelo N and colleagues (2025). <em>PNAS Nexus</em>. <span class="ref-link">https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</span> ·
-          Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement. ·
-          Leroy S (2018). <em>Organization Science</em>. <span class="ref-link">https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html</span> ·
-          Self-compassion and lapses, diet study. <span class="ref-link">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</span>
-        </p>
+        <div class="ref-disclosure">
+          <button type="button" class="ref-trigger" aria-expanded="false" aria-controls="return-refs-panel" onclick="togglePanel(this, 'return-refs-panel')">
+            <span>References for The Return System (5)</span>
+            <span class="ref-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="return-refs-panel" class="ref-panel" hidden>
+            <ul class="ref-list">
+              <li class="ref-item">
+                <div class="ref-summary">Harkin et al. (2016)</div>
+                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. https://doi.org/10.17615/bn4v-nt33</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Michie, van Stralen &amp; West (2011)</div>
+                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>.</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Castelo et al. (2025)</div>
+                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Castelo N and colleagues (2025). <em>PNAS Nexus</em>. https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Gollwitzer &amp; Sheeran (2006)</div>
+                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement.</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Leroy (2018) &amp; lapse/self-compassion study</div>
+                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Leroy S (2018). <em>Organization Science</em>. https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html · Self-compassion and lapses, diet study: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</div>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <div class="split-sheet" style="margin-top: 1.5rem; border-radius: 22px; background: var(--surface-recessed); box-shadow: inset 4px 4px 10px rgba(154, 146, 132, 0.28), inset -4px -4px 10px rgba(255, 254, 250, 0.72);">
           <div class="split-col">
-            <h3 class="sub-title">Learning objectives</h3>
+            <h2 class="sub-title">Learning objectives</h2>
             <p class="mini-copy">By the end of week 6, you should be able to:</p>
             <ul class="clean-list">
               <li>identify what prompts your unplanned phone checks</li>
@@ -816,7 +999,7 @@
             </ul>
           </div>
           <div class="split-col">
-            <h3 class="sub-title">Assessment</h3>
+            <h2 class="sub-title">Assessment</h2>
             <p class="mini-copy">
               There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
             </p>
@@ -826,7 +1009,7 @@
           </div>
         </div>
 
-        <h3 class="sub-title" style="margin-top: 1.65rem;">Curriculum</h3>
+        <h2 class="sub-title" style="margin-top: 1.65rem;">Curriculum</h2>
         <div class="table-well">
           <table class="data-table">
             <thead>
@@ -839,8 +1022,8 @@
             <tbody>
               <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
               <tr><td>2. Understand</td><td>Cues, urges and what checking gives you</td><td>Map your pattern</td></tr>
-              <tr><td>3. Choose</td><td>How to define one clear behaviour</td><td>Set a target and how to count it</td></tr>
-              <tr><td>4. Practise</td><td>Environment changes and if-then plans</td><td>Adjust your phone and rehearse a pause</td></tr>
+              <tr><td>3. Change</td><td>How your surroundings shape checking</td><td>Set one target and adjust your phone</td></tr>
+              <tr><td>4. Practise</td><td>Pausing and if-then plans</td><td>Rehearse a pause when you want to check</td></tr>
               <tr><td>5. Return</td><td>Why slips are part of practice</td><td>Write your plan for getting back</td></tr>
               <tr><td>6. Review</td><td>How to read your own results</td><td>Compare records and write your focus plan</td></tr>
             </tbody>
@@ -857,118 +1040,262 @@
       </div>
     </section>
 
-    <!-- QUESTIONS -->
-    <section id="questions" class="sheet" aria-label="Questions">
-      <p class="eyebrow">Questions</p>
-      <h2 class="section-title">Questions</h2>
+    <!-- PAGE 4: QUESTIONS -->
+    <section id="page-questions" class="page-view" aria-label="Questions">
+      <div class="sheet">
+        <p class="eyebrow">Questions</p>
+        <h1 class="section-title">Questions</h1>
 
-      <div class="qa-grid">
-        <div class="qa-item">
-          <h3 class="qa-q">Do I have to pay to learn?</h3>
-          <p class="qa-a">No. Our explanations and the short exercise are free.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Is this phone addiction treatment?</h3>
-          <p class="qa-a">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Do I have to delete social media?</h3>
-          <p class="qa-a">No. You choose what to change.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Does it help with study and work?</h3>
-          <p class="qa-a">It covers times when your phone interrupts them. It does not promise better grades or work results.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Will it work for me?</h3>
-          <p class="qa-a">We cannot promise that. You compare your results with your own starting point.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Can I get a refund?</h3>
-          <p class="qa-a">[State your refund terms.]</p>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <a class="pill-btn primary" href="#programme">About the guided programme</a>
-      </div>
-    </section>
-
-    <!-- REGISTRATION FORM (reached from Programme) -->
-    <section id="register" class="sheet" aria-label="Registration form">
-      <p class="eyebrow">Registration form · Reached from Programme</p>
-      <h2 class="section-title">Register</h2>
-      <p class="lead">
-        Next group starts: [date]. Registration closes: [date].
-      </p>
-
-      <form onsubmit="handleRegister(event)">
-        <div class="form-grid">
-          <div class="field">
-            <label for="r-name">Name</label>
-            <input id="r-name" type="text" required placeholder="Your name" />
+        <div class="qa-grid">
+          <div class="qa-item">
+            <h2 class="qa-q">Do I have to pay to learn?</h2>
+            <p class="qa-a">No. Our explanations and the short exercise are free.</p>
           </div>
-          <div class="field">
-            <label for="r-email">Email</label>
-            <input id="r-email" type="email" required placeholder="you@example.com" />
+          <div class="qa-item">
+            <h2 class="qa-q">Is this phone addiction treatment?</h2>
+            <p class="qa-a">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p>
           </div>
-          <div class="field" style="grid-column: 1 / -1;">
-            <label for="r-country">Country</label>
-            <input id="r-country" type="text" required placeholder="Country" />
+          <div class="qa-item">
+            <h2 class="qa-q">Do I have to delete social media?</h2>
+            <p class="qa-a">No. You choose what to change.</p>
           </div>
-        </div>
-
-        <div class="checks">
-          <label class="check-row">
-            <input type="checkbox" required />
-            <span><strong>Confirm:</strong> Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" required />
-            <span><strong>Agreement:</strong> Terms and privacy policy, unticked</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" />
-            <span><strong>Marketing emails:</strong> Optional, unticked</span>
-          </label>
+          <div class="qa-item">
+            <h2 class="qa-q">Does it help with study and work?</h2>
+            <p class="qa-a">It covers times when your phone interrupts them. It does not promise better grades or work results.</p>
+          </div>
+          <div class="qa-item">
+            <h2 class="qa-q">Will it work for me?</h2>
+            <p class="qa-a">We cannot promise that. You compare your results with your own starting point.</p>
+          </div>
+          <div class="qa-item">
+            <h2 class="qa-q">Can I get a refund?</h2>
+            <p class="qa-a">[State your refund terms.]</p>
+          </div>
         </div>
 
         <div class="btn-row">
-          <button class="pill-btn primary" type="submit">Continue</button>
+          <a class="pill-btn primary" href="#programme">About the guided programme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: REGISTRATION (not in menu; reached from Programme) -->
+    <section id="page-register" class="page-view" aria-label="Registration">
+      <div class="sheet">
+        <p class="eyebrow">Focus and Phone Use · Registration</p>
+        <h1 class="section-title">Register</h1>
+        <p class="lead">
+          Next group starts: [date]. Registration closes: [date].
+        </p>
+
+        <form onsubmit="handleRegisterContinue(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="r-name">Name</label>
+              <input id="r-name" type="text" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="r-email">Email</label>
+              <input id="r-email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="r-country">Country</label>
+              <input id="r-country" type="text" required placeholder="Country" />
+            </div>
+          </div>
+
+          <div class="checks">
+            <label class="check-row">
+              <input type="checkbox" required />
+              <span>Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" required />
+              <span>Terms and privacy policy</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" />
+              <span>Marketing emails (optional)</span>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="pill-btn primary" type="submit">Continue</button>
+            <a class="pill-btn secondary" href="#programme">Back to Programme</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 6: PAYMENT STEP -->
+    <section id="page-payment" class="page-view" aria-label="Payment">
+      <div class="sheet">
+        <p class="eyebrow">Focus and Phone Use · Step 2 of 2</p>
+        <h1 class="section-title">Payment</h1>
+        <p class="lead">
+          Review your registration details and complete the one-time fee of <strong>US$12</strong> to join the next group.
+        </p>
+
+        <div id="payment-summary" class="summary-well">
+          No registration details entered yet. Please return to the registration form first.
         </div>
 
-        <div id="reg-status" class="status-box" hidden role="status"></div>
-      </form>
+        <p class="note-strip">
+          If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="pill-btn bronze" onclick="completePayment()">Complete payment (US$12)</button>
+          <a class="pill-btn secondary" href="#register">Edit details</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CONFIRMATION -->
+    <section id="page-confirmation" class="page-view" aria-label="Confirmation">
+      <div class="sheet">
+        <p class="eyebrow">Registration complete</p>
+        <h1 class="section-title">You are registered</h1>
+        <div id="confirmation-message" class="status-box">
+          Thank you for registering for Focus and Phone Use. Check your email for your start date and next step.
+        </div>
+        <div class="btn-row">
+          <a class="pill-btn primary" href="#home">Return to Home</a>
+          <a class="pill-btn secondary" href="#phone-and-focus">Phone and Focus</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: PRIVACY POLICY (footer link) -->
+    <section id="page-privacy-policy" class="page-view" aria-label="Privacy policy">
+      <div class="sheet">
+        <p class="eyebrow">Legal</p>
+        <h1 class="section-title">Privacy policy</h1>
+        <p class="lead">[Privacy policy content still needs to be written.]</p>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#home">Return to Home</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: TERMS AND REFUNDS (footer link) -->
+    <section id="page-terms-and-refunds" class="page-view" aria-label="Terms and refunds">
+      <div class="sheet">
+        <p class="eyebrow">Legal</p>
+        <h1 class="section-title">Terms and refunds</h1>
+        <p class="lead">[Terms and refunds content still needs to be written.]</p>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#home">Return to Home</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
   <footer class="site-footer container">
-    <div>Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice. Privacy policy · Terms and refunds · Contact: [email address]</div>
+    <div>
+      Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
+      <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
+      <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
+      Contact: [email address]
+    </div>
     <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
   </footer>
 
   <script>
-    const navLinks = Array.from(document.querySelectorAll('.nav-pill'));
-    const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
+    const ROUTES = [
+      'home',
+      'phone-and-focus',
+      'programme',
+      'questions',
+      'register',
+      'payment',
+      'confirmation',
+      'privacy-policy',
+      'terms-and-refunds'
+    ];
 
-    function setActiveNav() {
-      const scrollY = window.scrollY + 140;
-      let current = sections[0]?.id || 'home';
-      for (const sec of sections) {
-        if (sec.offsetTop <= scrollY) current = sec.id;
-      }
-      navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === current));
+    const NAV_LINKS = Array.from(document.querySelectorAll('.nav-pill'));
+    let registrationData = null;
+
+    function getCurrentRoute() {
+      const hash = window.location.hash.replace(/^#/, '').trim();
+      return ROUTES.includes(hash) ? hash : 'home';
     }
 
-    window.addEventListener('scroll', setActiveNav, { passive: true });
+    function renderRoute() {
+      const route = getCurrentRoute();
 
-    function handleRegister(event) {
+      ROUTES.forEach((name) => {
+        const el = document.getElementById('page-' + name);
+        if (el) el.classList.toggle('active', name === route);
+      });
+
+      NAV_LINKS.forEach((link) => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+
+      // Open every new page at the top
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+
+    function togglePanel(button, panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+    }
+
+    function toggleCitation(button) {
+      const full = button.nextElementSibling;
+      if (!full) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      full.hidden = expanded;
+      button.textContent = expanded ? 'Show full reference' : 'Hide full reference';
+    }
+
+    function handleRegisterContinue(event) {
       event.preventDefault();
-      const box = document.getElementById('reg-status');
-      box.textContent = 'Check your email for your start date and next step.';
-      box.hidden = false;
-      event.target.reset();
+      const name = document.getElementById('r-name').value.trim();
+      const email = document.getElementById('r-email').value.trim();
+      const country = document.getElementById('r-country').value.trim();
+
+      registrationData = { name, email, country };
+
+      const summary = document.getElementById('payment-summary');
+      summary.innerHTML =
+        '<strong>Name:</strong> ' + escapeHtml(name) + '<br>' +
+        '<strong>Email:</strong> ' + escapeHtml(email) + '<br>' +
+        '<strong>Country:</strong> ' + escapeHtml(country) + '<br>' +
+        '<strong>Programme:</strong> Focus and Phone Use (US$12, paid once)';
+
+      window.location.hash = 'payment';
+    }
+
+    function completePayment() {
+      const msg = document.getElementById('confirmation-message');
+      if (registrationData && registrationData.email) {
+        msg.textContent =
+          'Thank you, ' + registrationData.name + '. Check ' + registrationData.email + ' for your start date and next step.';
+      } else {
+        msg.textContent =
+          'Thank you for registering for Focus and Phone Use. Check your email for your start date and next step.';
+      }
+      window.location.hash = 'confirmation';
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
   </script>
 </body>
