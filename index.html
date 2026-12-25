@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acadicia — Focus and Phone Use</title>
   <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
+  <link rel="preload" as="image" href="acadicia-emblem.jpeg" fetchpriority="high" />
 
   <style>
     :root {
@@ -49,7 +50,7 @@
       color: var(--ink);
     }
 
-    /* Splash */
+    /* Splash: solid, immediate, no fade-in delay */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -60,12 +61,10 @@
       justify-content: center;
       gap: 1.25rem;
       padding: 2rem;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      background: #ffffff;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.45s ease;
+      transition: opacity 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.35s ease;
     }
 
     .splash-overlay.is-hidden {
@@ -92,6 +91,9 @@
       object-fit: contain;
       border-radius: 24px;
       display: block;
+      opacity: 1;
+      transition: none;
+      transform: translateZ(0);
     }
 
     .splash-skip {
@@ -616,13 +618,17 @@
 </head>
 <body>
 
-  <!-- Splash -->
+  <!-- Splash: image loads immediately and starts the 5s countdown only after decode/load -->
   <div id="emblem-splash" class="splash-overlay" role="dialog" aria-label="Acadicia emblem">
     <div class="splash-frame">
       <img
+        id="splash-img"
         src="acadicia-emblem.jpeg"
         alt="ACADICIA — An Academy for Focus and Phone Use"
-        onerror="this.style.display='none'; document.getElementById('splash-fallback').hidden=false;"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        onerror="handleSplashError()"
       />
       <div id="splash-fallback" hidden style="text-align:center; padding:1rem;">
         <div style="font-size:1.5rem; font-weight:600; letter-spacing:0.18em;">ACADICIA</div>
@@ -1422,21 +1428,66 @@
     ];
     const NAV_LINKS = Array.from(document.querySelectorAll('.nav-link'));
     const splashEl = document.getElementById('emblem-splash');
+    const splashImg = document.getElementById('splash-img');
+    const splashFallback = document.getElementById('splash-fallback');
     let splashTimer = null;
+    let splashDismissed = false;
+
+    function clearSplashTimer() {
+      if (splashTimer) {
+        clearTimeout(splashTimer);
+        splashTimer = null;
+      }
+    }
 
     function dismissSplash() {
-      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      splashDismissed = true;
+      clearSplashTimer();
       splashEl.classList.add('is-hidden');
     }
 
-    function showSplash() {
-      const fallback = document.getElementById('splash-fallback');
-      const img = splashEl.querySelector('img');
-      if (fallback) fallback.hidden = true;
-      if (img) img.style.display = 'block';
-      splashEl.classList.remove('is-hidden');
-      if (splashTimer) clearTimeout(splashTimer);
+    function startCountdownWhenReady() {
+      if (splashDismissed || splashEl.classList.contains('is-hidden')) return;
+      clearSplashTimer();
+
+      const beginTimer = () => {
+        if (splashDismissed || splashEl.classList.contains('is-hidden')) return;
+        splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
+      };
+
+      if (splashImg && splashImg.complete && splashImg.naturalWidth > 0) {
+        if (typeof splashImg.decode === 'function') {
+          splashImg.decode().then(beginTimer).catch(beginTimer);
+        } else {
+          requestAnimationFrame(beginTimer);
+        }
+      } else if (splashImg) {
+        splashImg.addEventListener('load', () => {
+          if (typeof splashImg.decode === 'function') {
+            splashImg.decode().then(beginTimer).catch(beginTimer);
+          } else {
+            beginTimer();
+          }
+        }, { once: true });
+      }
+    }
+
+    function handleSplashError() {
+      if (splashImg) splashImg.style.display = 'none';
+      if (splashFallback) splashFallback.hidden = false;
+      clearSplashTimer();
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
+    }
+
+    function showSplash() {
+      splashDismissed = false;
+      if (splashFallback) splashFallback.hidden = true;
+      if (splashImg) {
+        splashImg.style.display = 'block';
+        splashImg.src = 'acadicia-emblem.jpeg?v=' + Date.now();
+      }
+      splashEl.classList.remove('is-hidden');
+      startCountdownWhenReady();
     }
 
     function getCurrentRoute() {
@@ -1460,7 +1511,12 @@
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
 
-    if (getCurrentRoute() === 'home') { showSplash(); } else { splashEl.classList.add('is-hidden'); }
+    if (getCurrentRoute() === 'home') {
+      startCountdownWhenReady();
+    } else {
+      splashDismissed = true;
+      splashEl.classList.add('is-hidden');
+    }
 
     function togglePanel(button, panelId) {
       const panel = document.getElementById(panelId);
