@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — Focus and phone habits</title>
-  <meta name="description" content="Acadicia is an independent online academy for the study of focus and phone use, founded by medical students." />
+  <title>ACADICIA — Focus and Phone Use</title>
+  <meta name="description" content="Acadicia is an independent online academy for the study of focus and phone use, using The Return System." />
 
   <!-- Editorial serif + clean sans-serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -206,7 +206,6 @@
       margin: 0 0 0.7rem;
     }
 
-    /* Balanced responsive display scale */
     .hero-title {
       font-family: var(--font-display);
       font-size: clamp(1.95rem, 3.6vw, 3.1rem);
@@ -243,7 +242,7 @@
       letter-spacing: -0.008em;
       color: var(--ink-secondary);
       margin: 0 0 0.85rem;
-      max-width: 64ch;
+      max-width: 66ch;
     }
 
     .note-strip {
@@ -253,7 +252,7 @@
       padding-top: 0.9rem;
       border-top: 1px solid var(--line);
       margin-top: 0.95rem;
-      max-width: 66ch;
+      max-width: 72ch;
     }
 
     .btn-row {
@@ -289,14 +288,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    .pill-btn.secondary {
-      background: var(--surface-raised);
-      color: var(--ink);
-      box-shadow:
-        7px 7px 16px rgba(166, 159, 146, 0.36),
-        -7px -7px 16px var(--neu-light);
-    }
-
     .pill-btn.bronze {
       background: var(--accent-bronze);
       color: #ffffff;
@@ -315,6 +306,13 @@
       padding-bottom: 3.5rem;
     }
 
+    .strip-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin-top: 1.1rem;
+    }
+
     .strip-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -322,24 +320,14 @@
       margin-top: 1.1rem;
     }
 
-    .strip-grid-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.1rem;
-    }
-
-    @media (max-width: 960px) {
-      .strip-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
     @media (max-width: 900px) {
+      .strip-grid-3,
       .strip-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 560px) {
-      .strip-grid-4,
-      .strip-grid-5 { grid-template-columns: 1fr; }
+      .strip-grid-3,
+      .strip-grid-4 { grid-template-columns: 1fr; }
     }
 
     .mini-card {
@@ -349,10 +337,10 @@
       box-shadow:
         8px 8px 18px rgba(166, 159, 146, 0.34),
         -8px -8px 18px var(--neu-light);
-      padding: 1.15rem 1.15rem 1.2rem;
+      padding: 1.15rem 1.2rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.4rem;
       transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
@@ -373,6 +361,15 @@
       box-shadow:
         inset 2px 2px 5px rgba(154, 146, 132, 0.42),
         inset -2px -2px 5px rgba(255, 254, 250, 0.85);
+    }
+
+    .mini-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0.1rem 0 0;
     }
 
     .mini-copy {
@@ -449,7 +446,7 @@
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
     .data-table th {
@@ -459,12 +456,12 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      padding: 0.72rem 0.8rem 0.62rem 0;
+      padding: 0.72rem 0.85rem 0.62rem 0;
       border-bottom: 1px solid var(--line);
     }
 
     .data-table td {
-      padding: 0.74rem 0.8rem 0.74rem 0;
+      padding: 0.74rem 0.85rem 0.74rem 0;
       border-bottom: 1px solid var(--line);
       color: var(--ink-secondary);
       vertical-align: top;
@@ -590,6 +587,11 @@
       font-weight: 500;
     }
 
+    .ref-link {
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
     .site-footer {
       text-align: center;
       padding: 1.5rem 1rem 3rem;
@@ -626,45 +628,50 @@
     <section id="home" class="page-stack" style="padding-bottom: 0;" aria-label="Home">
       <div class="sheet">
         <p class="eyebrow">Story-first edition · 25 December 2026</p>
-        <h1 class="hero-title">About Acadicia</h1>
+        <h1 class="hero-title">Phone use and the challenge of focus</h1>
         <p class="lead">
-          Acadicia is an independent online academy for the study of focus and phone use. It was founded by a group of medical students.
+          Studying, working and resting well all depend on being able to stay with what you have chosen to do. The smartphone places messages, news and entertainment within constant reach, and many young people find it difficult to manage.
         </p>
-        <p class="lead">
-          <strong>How it began:</strong> Our studies demanded long periods of concentration, and we found that our phones repeatedly interrupted them. We tried blocking and minimalist apps. These limited access to our phones but did not, on their own, help us sustain attention. We then developed a structured approach of our own, which we call the Return System.
-        </p>
-        <p class="note-strip">
-          <strong>Why we share it:</strong> This approach helped us, and we wish we had had it earlier. It may not suit everyone, so we encourage you to test it and judge the results for yourself. Items in [square brackets] need your details.
-        </p>
-        <div class="btn-row">
-          <a class="pill-btn primary" href="#phone-and-focus">Read about phone use and focus</a>
-        </div>
-      </div>
 
-      <div class="sheet">
-        <p class="eyebrow">The Return System</p>
-        <h2 class="section-title">Five steps for everyday interruptions</h2>
-        <div class="strip-grid-5">
+        <h2 class="sub-title" style="margin-top: 1.15rem;">How common is it?</h2>
+        <ul class="clean-list">
+          <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
+          <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
+          <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+        </ul>
+
+        <h2 class="sub-title" style="margin-top: 1.15rem;">Why it matters</h2>
+        <p class="lead">
+          Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
+        </p>
+
+        <h2 class="sub-title" style="margin-top: 1.15rem;">What Acadicia does</h2>
+        <p class="lead">
+          Acadicia is an independent online academy for the study of focus and phone use. We explain what research shows and teach a structured way to practise more deliberate phone habits.
+        </p>
+
+        <p class="note-strip">Items in [square brackets] need your details.</p>
+
+        <div class="strip-grid-3">
           <div class="mini-card">
             <span class="step-badge">01</span>
-            <p class="mini-copy">Notice when and why you reach for your phone.</p>
+            <h3 class="mini-title">Acadicia</h3>
+            <p class="mini-copy">The academy: where you learn about focus and phone use</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">02</span>
-            <p class="mini-copy">Understand what prompts the behaviour.</p>
+            <h3 class="mini-title">Focus and Phone Use</h3>
+            <p class="mini-copy">The programme: six weeks of guided practice</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">03</span>
-            <p class="mini-copy">Change your phone settings and surroundings.</p>
+            <h3 class="mini-title">The Return System</h3>
+            <p class="mini-copy">The method: notice, understand, change, practise and return</p>
           </div>
-          <div class="mini-card">
-            <span class="step-badge">04</span>
-            <p class="mini-copy">Practise pausing before you check.</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">05</span>
-            <p class="mini-copy">Return to your task after an interruption.</p>
-          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="pill-btn primary" href="#phone-and-focus">Understand phone use and focus</a>
         </div>
       </div>
     </section>
@@ -707,12 +714,16 @@
             <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
           </ul>
           <p class="note-strip">
-            <strong>Sources:</strong> Stothart and colleagues (2015), phone notifications. Parry (2024), meta-analysis of smartphone presence.
+            <strong>Sources:</strong>
+            Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.
+            Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.
+            Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. <span class="ref-link">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</span>
+            Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). <span class="ref-link">https://www.sciencedirect.com/science/article/pii/S2666915323001816</span>
           </p>
         </div>
         <div class="split-col">
           <p class="eyebrow">A short exercise</p>
-          <h3 class="sub-title">25-minute practice</h3>
+          <h3 class="sub-title">25-minute check</h3>
           <ol class="step-list">
             <li>Choose a task that takes 25 minutes.</li>
             <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
@@ -730,40 +741,119 @@
     </section>
 
     <!-- PROGRAMME -->
-    <section id="programme" class="sheet" aria-label="Programme">
-      <p class="eyebrow">Programme</p>
-      <h2 class="section-title">Focus and Phone Use</h2>
-      <p class="lead">
-        You can use what you have read on your own. For those who would like structure, this six-week programme guides you through the Return System.
-      </p>
+    <section id="programme" class="page-stack" style="padding-bottom: 0;" aria-label="Programme">
+      <div class="sheet">
+        <p class="eyebrow">Programme</p>
+        <h2 class="section-title">Focus and Phone Use</h2>
+        <p class="lead">
+          A six-week programme by Acadicia, using The Return System. You can use what you have read on your own. For those who would like structure, this programme guides you through The Return System.
+        </p>
 
-      <div class="table-well">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Week</th>
-              <th>What you do</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1. Notice</td><td>Record when and why you check</td></tr>
-            <tr><td>2. Understand</td><td>Find your main cues and what checking gives you</td></tr>
-            <tr><td>3. Choose</td><td>Pick one behaviour to change</td></tr>
-            <tr><td>4. Practise</td><td>Set up your phone and surroundings; make if-then plans</td></tr>
-            <tr><td>5. Return</td><td>Plan how to restart after a slip</td></tr>
-            <tr><td>6. Review</td><td>Compare with week 1 and write your own focus plan</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <h3 class="sub-title" style="margin-top: 1.15rem;">Academic approach</h3>
+        <p class="lead">
+          The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
+        </p>
 
-      <p class="lead" style="margin-top: 1.25rem;">
-        For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Group check-ins are optional.
-      </p>
-      <p class="note-strip">
-        US$12, paid once. If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
-      </p>
-      <div class="btn-row">
-        <a class="pill-btn bronze" href="#register">Register</a>
+        <div class="table-well">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Research it draws on</th>
+                <th>How direct the support is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Notice</td>
+                <td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td>
+                <td>Good for monitoring goals in general; not specific to phones</td>
+              </tr>
+              <tr>
+                <td>Understand</td>
+                <td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td>
+                <td>A guiding model, not proof that this step works</td>
+              </tr>
+              <tr>
+                <td>Change</td>
+                <td>Blocking mobile internet for two weeks gave a small average gain in sustained attention (Castelo and colleagues, 2025).</td>
+                <td>One trial of one kind of change</td>
+              </tr>
+              <tr>
+                <td>Practise</td>
+                <td>If-then plans often help people act on intentions (Gollwitzer and Sheeran, 2006).</td>
+                <td>Good in general; benefits vary</td>
+              </tr>
+              <tr>
+                <td>Return</td>
+                <td>A short plan for resuming work reduced attention residue (Leroy, 2018). Responding kindly to lapses may help people persist.</td>
+                <td>Indirect; the least tested for phone use</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note-strip">
+          <strong>References for The Return System:</strong>
+          Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. <span class="ref-link">https://doi.org/10.17615/bn4v-nt33</span> ·
+          Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>. ·
+          Castelo N and colleagues (2025). <em>PNAS Nexus</em>. <span class="ref-link">https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</span> ·
+          Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement. ·
+          Leroy S (2018). <em>Organization Science</em>. <span class="ref-link">https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html</span> ·
+          Self-compassion and lapses, diet study. <span class="ref-link">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</span>
+        </p>
+
+        <div class="split-sheet" style="margin-top: 1.5rem; border-radius: 22px; background: var(--surface-recessed); box-shadow: inset 4px 4px 10px rgba(154, 146, 132, 0.28), inset -4px -4px 10px rgba(255, 254, 250, 0.72);">
+          <div class="split-col">
+            <h3 class="sub-title">Learning objectives</h3>
+            <p class="mini-copy">By the end of week 6, you should be able to:</p>
+            <ul class="clean-list">
+              <li>identify what prompts your unplanned phone checks</li>
+              <li>change your phone settings and surroundings to suit a task</li>
+              <li>use an if-then plan when you want to check</li>
+              <li>return to a task after an interruption</li>
+              <li>review your records and write a personal focus plan</li>
+            </ul>
+          </div>
+          <div class="split-col">
+            <h3 class="sub-title">Assessment</h3>
+            <p class="mini-copy">
+              There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
+            </p>
+            <p class="mini-copy" style="margin-top: 0.85rem;">
+              For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Group check-ins are optional.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-title" style="margin-top: 1.65rem;">Curriculum</h3>
+        <div class="table-well">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>You learn</th>
+                <th>You do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
+              <tr><td>2. Understand</td><td>Cues, urges and what checking gives you</td><td>Map your pattern</td></tr>
+              <tr><td>3. Choose</td><td>How to define one clear behaviour</td><td>Set a target and how to count it</td></tr>
+              <tr><td>4. Practise</td><td>Environment changes and if-then plans</td><td>Adjust your phone and rehearse a pause</td></tr>
+              <tr><td>5. Return</td><td>Why slips are part of practice</td><td>Write your plan for getting back</td></tr>
+              <tr><td>6. Review</td><td>How to read your own results</td><td>Compare records and write your focus plan</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note-strip">
+          US$12, paid once. If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
+        </p>
+
+        <div class="btn-row">
+          <a class="pill-btn bronze" href="#register">Register</a>
+        </div>
       </div>
     </section>
 
@@ -854,7 +944,8 @@
   </main>
 
   <footer class="site-footer container">
-    <div>Acadicia · Focus and phone habits. Student-created education, not medical advice. Privacy policy · Terms and refunds · Contact: [email address]</div>
+    <div>Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice. Privacy policy · Terms and refunds · Contact: [email address]</div>
+    <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
   </footer>
 
   <script>
