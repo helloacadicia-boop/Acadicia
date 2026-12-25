@@ -3,61 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — An academy for focus and phone use</title>
-  <meta name="description" content="Acadicia is an independent online academy for the study of focus and phone use, using The Return System." />
-
-  <!-- Editorial serif + clean sans-serif -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Acadicia — Focus and Phone Use</title>
+  <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
 
   <style>
     :root {
-      /* Palette sampled from ACADICIA emblem: chalk-alabaster, pewter-silver, charcoal-slate, sage-moss, warm copper, terracotta */
-      --bg: #ecebe8;
-      --surface: #f2f1ee;
-      --surface-raised: #f8f7f5;
-      --surface-recessed: #e3e1dc;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-elevated: rgba(255, 255, 255, 0.82);
+      --ink: #1d1d1f;
+      --ink-secondary: #424245;
+      --ink-muted: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --focus-ring: rgba(0, 113, 227, 0.28);
 
-      --ink: #2c2d2c;
-      --ink-secondary: #4e504d;
-      --ink-muted: #6c6e6a;
+      --r-card: 20px;
+      --r-panel: 28px;
+      --r-input: 12px;
+      --r-pill: 980px;
 
-      --neu-light: rgba(255, 255, 254, 0.94);
-      --neu-dark: rgba(164, 162, 156, 0.42);
-      --neu-hairline: rgba(255, 255, 254, 0.85);
-      --line: rgba(44, 45, 44, 0.12);
-
-      --pill-dark: #383937;
-      --pill-dark-ink: #f8f7f5;
-      --accent-copper: #b67e5e;
-      --accent-copper-hover: #9e6849;
-      --accent-terracotta: #a96d55;
-      --accent-sage: #6c7a66;
-      --accent-pewter: #9ea1a0;
-      --focus-ring: rgba(182, 126, 94, 0.36);
-
-      --r-sheet: 30px;
-      --r-card: 22px;
-      --r-input: 14px;
-      --r-pill: 999px;
-
-      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     html {
-      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-ui);
-      font-size: 16px;
+      font-family: var(--font-sans);
+      font-size: 17px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
-      font-synthesis-weight: none;
     }
 
     body {
@@ -65,29 +45,27 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(ellipse 88% 48% at 50% -8%, rgba(255, 255, 254, 0.88), transparent 64%),
-        radial-gradient(circle at 14% 88%, rgba(108, 122, 102, 0.12), transparent 46%),
-        radial-gradient(circle at 90% 94%, rgba(182, 126, 94, 0.13), transparent 48%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
     }
 
-    /* 5-second emblem splash on first Home load */
+    /* Splash */
     .splash-overlay {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.15rem;
-      padding: 1.5rem;
-      background: var(--surface-raised);
+      gap: 1.25rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.45s ease;
     }
 
     .splash-overlay.is-hidden {
@@ -97,16 +75,12 @@
     }
 
     .splash-frame {
-      width: min(360px, 82vw);
+      width: min(320px, 76vw);
       aspect-ratio: 1 / 1;
-      border-radius: 32px;
-      padding: 1.15rem;
+      border-radius: 36px;
+      padding: 1.25rem;
       background: var(--surface);
-      border: 1px solid var(--neu-hairline);
-      box-shadow:
-        18px 18px 40px var(--neu-dark),
-        -16px -16px 36px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 254, 0.92);
+      border: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -116,7 +90,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 22px;
+      border-radius: 24px;
       display: block;
     }
 
@@ -125,477 +99,392 @@
       border: 0;
       background: transparent;
       color: var(--ink-muted);
-      font-family: var(--font-ui);
-      font-size: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8235rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      padding: 0.35rem 0.75rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--r-pill);
     }
 
-    .splash-skip:hover { color: var(--ink); }
+    .splash-skip:hover { color: var(--ink); background: var(--surface); }
 
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Tactile frosted dock */
-    .dock-wrap {
+    /* Global frosted nav bar */
+    .topbar {
       position: sticky;
-      top: 0.85rem;
-      z-index: 40;
-      padding: 0 1rem;
-      margin-bottom: 1.75rem;
+      top: 0;
+      z-index: 50;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-elevated);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .dock {
-      max-width: 1040px;
+    .topbar-inner {
+      width: 100%;
+      max-width: 980px;
       margin: 0 auto;
+      padding: 0 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      padding: 0.55rem 0.65rem 0.55rem 1.35rem;
-      border-radius: var(--r-pill);
-      background: rgba(246, 245, 242, 0.86);
-      backdrop-filter: saturate(165%) blur(20px);
-      -webkit-backdrop-filter: saturate(165%) blur(20px);
-      border: 1px solid var(--neu-hairline);
-      box-shadow:
-        10px 10px 24px var(--neu-dark),
-        -8px -8px 20px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 254, 0.92);
+      gap: 1rem;
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
+      font-size: 0.8823rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
       white-space: nowrap;
     }
 
-    .brand-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent-sage) 0%, var(--accent-copper) 60%, var(--pill-dark) 100%);
-      box-shadow: 0 0 0 2px rgba(255, 255, 254, 0.9), 0 1px 3px rgba(44, 45, 44, 0.25);
-      flex-shrink: 0;
-    }
-
-    .nav-pills {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.18rem;
-      flex-wrap: wrap;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .nav-pill {
-      appearance: none;
-      border: 0;
-      background: transparent;
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
       color: var(--ink-secondary);
-      font-family: var(--font-ui);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      padding: 0.44rem 0.88rem;
-      border-radius: var(--r-pill);
-      cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.8235rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      padding: 0.35rem 0.72rem;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      transition: color 0.18s ease, background-color 0.18s ease;
     }
 
-    .nav-pill:hover {
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-link.active {
       color: var(--ink);
-      background: rgba(255, 255, 254, 0.72);
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.06);
     }
 
-    .nav-pill.active {
-      background: linear-gradient(180deg, #434442 0%, var(--pill-dark) 100%);
-      color: var(--pill-dark-ink);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 254, 0.22),
-        0 4px 10px rgba(44, 45, 44, 0.22);
-    }
-
-    /* Separate page views */
+    /* Layout */
     main.container {
       flex: 1 0 auto;
-      padding-bottom: 2.25rem;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 4.5rem;
+    }
+
+    @media (max-width: 640px) {
+      main.container { padding: 2rem 1.15rem 3.5rem; }
     }
 
     .page-view {
       display: none;
       flex-direction: column;
-      gap: 1.5rem;
-      animation: pageIn 0.24s ease;
+      gap: 2rem;
+      animation: fadeView 0.26s ease;
     }
 
-    .page-view.active {
-      display: flex;
-    }
+    .page-view.active { display: flex; }
 
-    @keyframes pageIn {
+    @keyframes fadeView {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .sheet {
+    .panel {
       background: var(--surface);
-      border-radius: var(--r-sheet);
-      border: 1px solid var(--neu-hairline);
-      box-shadow:
-        16px 16px 36px var(--neu-dark),
-        -14px -14px 32px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 254, 0.85);
-      padding: 2.35rem 2.45rem;
+      border-radius: var(--r-panel);
+      padding: 3rem 3.25rem;
+    }
+
+    .panel.white {
+      background: var(--bg);
+      border: 1px solid var(--hairline);
     }
 
     @media (max-width: 640px) {
-      .sheet {
-        padding: 1.5rem 1.25rem;
-        border-radius: 24px;
-      }
+      .panel { padding: 1.85rem 1.35rem; border-radius: 22px; }
     }
 
     .eyebrow {
-      font-family: var(--font-ui);
-      font-size: 0.6875rem;
+      font-size: 0.7647rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent-sage);
-      margin: 0 0 0.7rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.65rem;
     }
 
     .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.012em;
-      color: var(--ink);
-      margin: 0 0 0.55rem;
-      max-width: 24ch;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
     }
 
-    .hero-tagline {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-      color: var(--accent-terracotta);
-      margin: 0 0 1.1rem;
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      color: var(--ink-secondary);
+      margin: 0 0 1.35rem;
     }
 
     .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-      font-weight: 400;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 600;
       line-height: 1.12;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin: 0 0 0.6rem;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.85rem;
     }
 
     .sub-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 1.8vw, 1.45rem);
-      font-weight: 500;
-      line-height: 1.18;
-      color: var(--ink);
-      margin: 0 0 0.45rem;
+      font-size: 1.176rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 1.75rem 0 0.5rem;
     }
 
-    .lead {
-      font-size: clamp(0.95rem, 1.1vw, 1.02rem);
-      line-height: 1.65;
-      letter-spacing: -0.008em;
+    .sub-title:first-child { margin-top: 0; }
+
+    .body-copy {
+      font-size: 1rem;
+      line-height: 1.62;
+      letter-spacing: -0.012em;
       color: var(--ink-secondary);
-      margin: 0 0 0.85rem;
-      max-width: 68ch;
+      margin: 0 0 0.9rem;
+      max-width: 64ch;
     }
 
-    .note-strip {
-      font-size: 0.875rem;
+    .muted-note {
+      font-size: 0.8823rem;
       line-height: 1.55;
       color: var(--ink-muted);
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--line);
-      margin-top: 0.95rem;
-      max-width: 74ch;
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--hairline);
     }
 
-    .btn-row {
+    /* Buttons */
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.4rem;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
     }
 
-    .pill-btn {
+    .btn {
       appearance: none;
-      border: 1px solid var(--neu-hairline);
-      border-radius: var(--r-pill);
-      padding: 0.72rem 1.4rem;
-      font-family: var(--font-ui);
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .pill-btn:hover { transform: translateY(-1px); }
-
-    .pill-btn.primary {
-      background: linear-gradient(180deg, #434442 0%, var(--pill-dark) 100%);
-      color: var(--pill-dark-ink);
-      border-color: rgba(255, 255, 254, 0.18);
-      box-shadow:
-        7px 7px 16px rgba(132, 131, 126, 0.34),
-        -5px -5px 14px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 254, 0.18);
-    }
-
-    .pill-btn.secondary {
-      background: var(--surface-raised);
-      color: var(--ink);
-      box-shadow:
-        6px 6px 14px rgba(164, 162, 156, 0.34),
-        -6px -6px 14px var(--neu-light);
-    }
-
-    .pill-btn.copper {
-      background: linear-gradient(180deg, #c48d6d 0%, var(--accent-copper) 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 254, 0.32);
-      box-shadow:
-        7px 7px 16px rgba(138, 96, 71, 0.28),
-        -5px -5px 14px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 254, 0.26);
-    }
-
-    .pill-btn.copper:hover { background: var(--accent-copper-hover); }
-
-    .strip-grid-2,
-    .strip-grid-3,
-    .strip-grid-4 {
-      display: grid;
-      gap: 0.95rem;
-      margin-top: 1.05rem;
-    }
-
-    .strip-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .strip-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .strip-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-    @media (max-width: 900px) {
-      .strip-grid-3,
-      .strip-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 600px) {
-      .strip-grid-2,
-      .strip-grid-3,
-      .strip-grid-4 { grid-template-columns: 1fr; }
-    }
-
-    .mini-card {
-      background: var(--surface-raised);
-      border-radius: var(--r-card);
-      border: 1px solid var(--neu-hairline);
-      box-shadow:
-        8px 8px 18px rgba(164, 162, 156, 0.34),
-        -8px -8px 18px var(--neu-light);
-      padding: 1.15rem 1.2rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-      transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .mini-card:hover { transform: translateY(-2px); }
-
-    .step-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: var(--r-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 2px 2px 5px rgba(154, 152, 146, 0.42),
-        inset -2px -2px 5px rgba(255, 255, 254, 0.9);
-    }
-
-    .mini-title {
-      font-family: var(--font-display);
-      font-size: 1.32rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--r-pill);
+      font-family: var(--font-sans);
+      font-size: 0.8823rem;
       font-weight: 500;
-      line-height: 1.12;
-      color: var(--ink);
-      margin: 0.1rem 0 0;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, transform 0.15s ease;
     }
 
-    .mini-copy {
-      font-size: 0.9rem;
-      line-height: 1.56;
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover { background: rgba(0, 0, 0, 0.09); }
+
+    .btn-link {
+      background: transparent;
+      color: var(--accent);
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+
+    .btn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Grids & cards */
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .panel.white .card { background: var(--surface); border-color: transparent; }
+
+    .card-kicker {
+      font-size: 0.7647rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-size: 1.1176rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .card-copy {
+      font-size: 0.9117rem;
+      line-height: 1.52;
       color: var(--ink-secondary);
       margin: 0;
     }
 
-    .lesson-card-link {
+    .card-action {
       margin-top: auto;
-      padding-top: 0.45rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-terracotta);
+      padding-top: 0.75rem;
+      font-size: 0.8823rem;
+      font-weight: 500;
+      color: var(--accent);
       text-decoration: none;
     }
 
-    .lesson-card-link:hover { text-decoration: underline; }
+    .card-action:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    .split-sheet {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    @media (max-width: 760px) {
-      .split-sheet { grid-template-columns: 1fr; }
-    }
-
-    .split-col { padding: 2.15rem 2.25rem; }
-    .split-col + .split-col { border-left: 1px solid var(--line); }
-
-    @media (max-width: 760px) {
-      .split-col { padding: 1.5rem 1.25rem; }
-      .split-col + .split-col {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
-    }
-
-    .clean-list,
-    .step-list {
+    /* Lists */
+    .list-clean, .list-steps {
+      margin: 0.65rem 0 0;
       padding-left: 1.25rem;
-      margin: 0.75rem 0 0;
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
       color: var(--ink-secondary);
-      font-size: 0.92rem;
+      font-size: 0.9411rem;
       line-height: 1.58;
     }
 
-    .clean-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .clean-list li {
-      position: relative;
-      padding-left: 1.1rem;
-    }
-
-    .clean-list li::before {
-      content: '·';
-      position: absolute;
-      left: 0.1rem;
-      font-weight: 700;
-      color: var(--accent-copper);
-    }
-
-    .quote-box {
-      margin-top: 0.85rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 18px;
-      border-left: 3px solid var(--accent-copper);
-      background: var(--surface-recessed);
-      font-size: 0.9rem;
-      line-height: 1.56;
+    .callout {
+      margin-top: 1.15rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      font-size: 0.9117rem;
+      line-height: 1.55;
       color: var(--ink-secondary);
     }
 
-    /* Click-to-reveal resources & references (closed by default) */
-    .ref-disclosure {
-      margin-top: 1rem;
-      border-top: 1px solid var(--line);
-      padding-top: 0.85rem;
+    /* Tables */
+    .table-wrap {
+      margin-top: 0.85rem;
+      overflow-x: auto;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
     }
 
-    .ref-trigger {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8823rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.735rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    td {
+      padding: 0.82rem 1rem;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--ink); font-weight: 500; }
+
+    /* Disclosures */
+    .disclosure {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--hairline);
+      padding-top: 1rem;
+    }
+
+    .disclosure-btn {
       appearance: none;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.68rem 1rem;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--neu-hairline);
-      background: var(--surface-raised);
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-ui);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-size: 0.8823rem;
+      font-weight: 500;
       cursor: pointer;
-      box-shadow:
-        5px 5px 12px rgba(164, 162, 156, 0.32),
-        -5px -5px 12px var(--neu-light);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .ref-trigger:hover { transform: translateY(-1px); }
-
-    .ref-trigger[aria-expanded="true"] {
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 3px 3px 8px rgba(154, 152, 146, 0.38),
-        inset -3px -3px 8px rgba(255, 255, 254, 0.9);
-    }
-
-    .ref-chevron {
-      font-size: 0.85rem;
-      color: var(--accent-sage);
-      transition: transform 0.22s ease;
-    }
-
-    .ref-trigger[aria-expanded="true"] .ref-chevron {
-      transform: rotate(180deg);
-    }
-
-    .ref-panel {
-      margin-top: 0.75rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 18px;
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 3px 3px 8px rgba(154, 152, 146, 0.34),
-        inset -3px -3px 8px rgba(255, 255, 254, 0.88);
+    .disclosure-panel {
+      margin-top: 0.65rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
     }
 
     .ref-list {
@@ -604,531 +493,388 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: var(--ink-secondary);
+      gap: 0.75rem;
+      font-size: 0.8529rem;
+      line-height: 1.52;
     }
 
-    .ref-item {
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .ref-item:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
+    .ref-item { padding-bottom: 0.65rem; border-bottom: 1px solid var(--hairline); }
+    .ref-item:last-child { padding-bottom: 0; border-bottom: 0; }
     .ref-summary { font-weight: 500; color: var(--ink); }
+    .ref-full { margin-top: 0.3rem; color: var(--ink-secondary); word-break: break-word; }
 
-    .ref-full {
-      margin-top: 0.35rem;
-      font-size: 0.82rem;
-      color: var(--ink-secondary);
-      word-break: break-word;
-    }
-
-    .ref-toggle-btn {
+    .ref-toggle {
       appearance: none;
       border: 0;
       background: transparent;
-      padding: 0.15rem 0 0;
-      color: var(--accent-terracotta);
-      font-family: var(--font-ui);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .table-well {
-      margin-top: 0.85rem;
-      padding: 0.35rem 1.1rem;
-      border-radius: 20px;
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 4px 4px 10px rgba(154, 152, 146, 0.34),
-        inset -4px -4px 10px rgba(255, 255, 254, 0.85);
-      overflow-x: auto;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    .data-table th {
-      text-align: left;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-sage);
-      padding: 0.72rem 0.85rem 0.62rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .data-table td {
-      padding: 0.72rem 0.85rem 0.72rem 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink-secondary);
-      vertical-align: top;
-    }
-
-    .data-table tr:last-child td { border-bottom: 0; }
-    .data-table td:first-child { color: var(--ink); font-weight: 600; }
-
-    .qa-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-      margin-top: 1rem;
-    }
-
-    @media (max-width: 720px) {
-      .qa-grid { grid-template-columns: 1fr; }
-    }
-
-    .qa-item {
-      background: var(--surface-raised);
-      border-radius: var(--r-card);
-      border: 1px solid var(--neu-hairline);
-      box-shadow:
-        7px 7px 16px rgba(164, 162, 156, 0.3),
-        -7px -7px 16px var(--neu-light);
-      padding: 1.15rem 1.25rem;
-    }
-
-    .qa-q {
-      font-family: var(--font-display);
-      font-size: clamp(1.2rem, 1.6vw, 1.35rem);
+      padding: 0.2rem 0 0;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.794rem;
       font-weight: 500;
-      color: var(--ink);
-      margin: 0 0 0.35rem;
-      line-height: 1.16;
+      cursor: pointer;
     }
 
-    .qa-a {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
+    /* Form */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1.05rem;
+      gap: 1.05rem;
+      margin-top: 1.2rem;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
     }
 
     .field label {
       display: block;
-      font-size: 0.71875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 0.42rem;
+      font-size: 0.794rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 0.4rem;
     }
 
     .field input,
     .field textarea {
       width: 100%;
-      border: 1px solid rgba(44, 45, 44, 0.09);
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--r-input);
-      background: var(--surface-recessed);
+      background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-ui);
-      font-size: 0.94rem;
-      padding: 0.74rem 0.95rem;
-      box-shadow:
-        inset 4px 4px 9px rgba(154, 152, 146, 0.42),
-        inset -4px -4px 9px rgba(255, 255, 254, 0.9);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: var(--font-sans);
+      font-size: 0.9411rem;
+      padding: 0.75rem 0.9rem;
     }
 
-    .field textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
+    .field textarea { min-height: 88px; resize: vertical; }
 
     .field input:focus,
     .field textarea:focus {
       outline: none;
-      border-color: var(--accent-copper);
-      box-shadow:
-        inset 4px 4px 9px rgba(154, 152, 146, 0.36),
-        inset -4px -4px 9px rgba(255, 255, 254, 0.9),
-        0 0 0 3.5px var(--focus-ring);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
 
     .checks {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      margin-top: 1.15rem;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
     }
 
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
-      font-size: 0.9rem;
+      font-size: 0.8823rem;
       line-height: 1.48;
       color: var(--ink-secondary);
       cursor: pointer;
     }
 
-    .check-row input {
-      margin-top: 0.22rem;
-      accent-color: var(--accent-copper);
-    }
+    .check-row input { margin-top: 0.22rem; accent-color: var(--accent); }
 
     .status-box {
-      margin-top: 1.1rem;
+      margin-top: 1.25rem;
       padding: 1rem 1.2rem;
       border-radius: var(--r-input);
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 3px 3px 8px rgba(154, 152, 146, 0.38),
-        inset -3px -3px 8px rgba(255, 255, 254, 0.9);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      font-size: 0.9117rem;
+      line-height: 1.55;
       color: var(--ink);
     }
 
-    .site-footer {
-      text-align: center;
-      padding: 1.4rem 1rem 2.6rem;
-      font-size: 0.8125rem;
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 2.25rem 1.5rem 2.75rem;
+      font-size: 0.794rem;
       line-height: 1.75;
       color: var(--ink-muted);
     }
 
-    .footer-link {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
     }
 
-    .footer-link:hover { color: var(--accent-copper); }
+    .footer-link {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     :focus-visible {
-      outline: 2px solid var(--accent-copper);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   </style>
 </head>
 <body>
 
-  <!-- 5-second emblem splash on first Home load -->
+  <!-- Splash -->
   <div id="emblem-splash" class="splash-overlay" role="dialog" aria-label="Acadicia emblem">
     <div class="splash-frame">
-      <img src="acadicia-emblem.jpg" alt="ACADICIA — An Academy for Focus and Phone Use" />
+      <img
+        src="acadicia-emblem.jpeg"
+        alt="ACADICIA — An Academy for Focus and Phone Use"
+        onerror="this.style.display='none'; document.getElementById('splash-fallback').hidden=false;"
+      />
+      <div id="splash-fallback" hidden style="text-align:center; padding:1rem;">
+        <div style="font-size:1.5rem; font-weight:600; letter-spacing:0.18em;">ACADICIA</div>
+        <div style="font-size:0.85rem; color:var(--ink-muted); margin-top:0.4rem;">
+          Place <code>acadicia-emblem.jpeg</code> next to this HTML file.
+        </div>
+      </div>
     </div>
-    <button type="button" class="splash-skip" onclick="dismissSplash()">Enter site</button>
+    <button type="button" class="splash-skip" onclick="dismissSplash()">Continue</button>
   </div>
 
-  <!-- Menu on every page: Home · Phone and Focus · Free lessons · Programme · Questions -->
-  <div class="dock-wrap">
-    <header class="dock" role="navigation" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-swatch" aria-hidden="true"></span>ACADICIA</a>
-      <nav class="nav-pills" aria-label="Pages">
-        <a class="nav-pill" href="#home" data-route="home">Home</a>
-        <a class="nav-pill" href="#phone-and-focus" data-route="phone-and-focus">Phone and Focus</a>
-        <a class="nav-pill" href="#free-lessons" data-route="free-lessons">Free lessons</a>
-        <a class="nav-pill" href="#programme" data-route="programme">Programme</a>
-        <a class="nav-pill" href="#questions" data-route="questions">Questions</a>
+  <!-- Global Navigation -->
+  <header class="topbar" role="navigation" aria-label="Main navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">Acadicia</a>
+      <nav class="nav-links" aria-label="Pages">
+        <a class="nav-link" href="#home" data-route="home">Home</a>
+        <a class="nav-link" href="#phone-and-focus" data-route="phone-and-focus">Phone and Focus</a>
+        <a class="nav-link" href="#free-lessons" data-route="free-lessons">Free lessons</a>
+        <a class="nav-link" href="#programme" data-route="programme">Programme</a>
+        <a class="nav-link" href="#questions" data-route="questions">Questions</a>
       </nav>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <main class="container">
 
     <!-- HOME -->
     <section id="page-home" class="page-view" aria-label="Home">
-      <div class="sheet">
-        <p class="eyebrow">ACADICIA · An academy for focus and phone use</p>
-        <h1 class="hero-title">Phone use and the challenge of focus</h1>
-        <p class="hero-tagline">Understand the pull. Practise the return.</p>
-        <p class="lead">
+      <div class="panel">
+        <p class="eyebrow">Acadicia</p>
+        <h1 class="hero-title">Phone use and the challenge of focus.</h1>
+        <p class="hero-subtitle">Understand the pull. Practise the return.</p>
+        <p class="body-copy">
           Studying, working and resting well all depend on being able to stay with what you have chosen to do. The smartphone places messages, news and entertainment within constant reach, and many young people find it difficult to manage.
         </p>
 
-        <div class="strip-grid-2">
-          <div class="mini-card">
-            <span class="step-badge">From</span>
-            <p class="mini-copy">Picking up your phone without planning to, and losing your place.</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">Towards</span>
-            <p class="mini-copy">Knowing what prompts the check, having a plan for it and knowing how to restart. Results differ from person to person.</p>
-          </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#phone-and-focus">Understand phone use and focus</a>
+          <button type="button" class="btn btn-secondary" onclick="showSplash()">Replay emblem</button>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.25rem;">How common is it?</h2>
-        <ul class="clean-list">
+        <div class="grid-2" style="margin-top: 2rem;">
+          <div class="card">
+            <span class="card-kicker">From</span>
+            <p class="card-copy">Picking up your phone without planning to, and losing your place.</p>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Towards</span>
+            <p class="card-copy">Knowing what prompts the check, having a plan for it and knowing how to restart. Results differ from person to person.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel white">
+        <h2 class="section-title">How common is it?</h2>
+        <ul class="list-clean">
           <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
           <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
           <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
         </ul>
 
-        <h2 class="sub-title" style="margin-top: 1.15rem;">Why it matters</h2>
-        <p class="lead">
+        <h2 class="sub-title">Why it matters</h2>
+        <p class="body-copy">
           Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
         </p>
 
-        <h2 class="sub-title" style="margin-top: 1.15rem;">What Acadicia does</h2>
-        <p class="lead">
+        <h2 class="sub-title">What Acadicia does</h2>
+        <p class="body-copy">
           Acadicia is an independent online academy for the study of focus and phone use. Our lessons are free. You pay only if you want feedback and support while you put them into practice.
         </p>
 
-        <div class="strip-grid-3">
-          <div class="mini-card">
-            <span class="step-badge">01</span>
-            <h3 class="mini-title">Acadicia</h3>
-            <p class="mini-copy">The academy: where you learn about focus and phone use</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-kicker">Academy</span>
+            <h3 class="card-title">Acadicia</h3>
+            <p class="card-copy">Where you learn about focus and phone use.</p>
           </div>
-          <div class="mini-card">
-            <span class="step-badge">02</span>
-            <h3 class="mini-title">Focus and Phone Use</h3>
-            <p class="mini-copy">The programme: six weeks of practice with weekly feedback</p>
+          <div class="card">
+            <span class="card-kicker">Programme</span>
+            <h3 class="card-title">Focus and Phone Use</h3>
+            <p class="card-copy">Six weeks of practice with weekly feedback.</p>
           </div>
-          <div class="mini-card">
-            <span class="step-badge">03</span>
-            <h3 class="mini-title">The Return System</h3>
-            <p class="mini-copy">The method: notice, understand, change, practise and return</p>
+          <div class="card">
+            <span class="card-kicker">Method</span>
+            <h3 class="card-title">The Return System</h3>
+            <p class="card-copy">Notice, understand, change, practise and return.</p>
           </div>
-        </div>
-
-        <div class="btn-row">
-          <a class="pill-btn primary" href="#phone-and-focus">Understand phone use and focus</a>
-          <button type="button" class="pill-btn secondary" onclick="showSplash()">Replay emblem</button>
         </div>
       </div>
     </section>
 
     <!-- PHONE AND FOCUS -->
     <section id="page-phone-and-focus" class="page-view" aria-label="Phone and Focus">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Phone and Focus</p>
         <h1 class="section-title">Common patterns</h1>
-        <div class="strip-grid-4">
-          <div class="mini-card"><span class="step-badge">01</span><p class="mini-copy">Checking without a deliberate decision.</p></div>
-          <div class="mini-card"><span class="step-badge">02</span><p class="mini-copy">Using the phone for longer than intended.</p></div>
-          <div class="mini-card"><span class="step-badge">03</span><p class="mini-copy">Reaching for it when study or work becomes difficult.</p></div>
-          <div class="mini-card"><span class="step-badge">04</span><p class="mini-copy">Difficulty returning to the previous task.</p></div>
+        <div class="grid-4">
+          <div class="card"><span class="card-kicker">01</span><p class="card-copy">Checking without a deliberate decision.</p></div>
+          <div class="card"><span class="card-kicker">02</span><p class="card-copy">Using the phone for longer than intended.</p></div>
+          <div class="card"><span class="card-kicker">03</span><p class="card-copy">Reaching for it when study or work becomes difficult.</p></div>
+          <div class="card"><span class="card-kicker">04</span><p class="card-copy">Difficulty returning to the previous task.</p></div>
         </div>
       </div>
 
-      <div class="sheet split-sheet">
-        <div class="split-col">
-          <p class="eyebrow">Why it happens</p>
-          <h2 class="sub-title">Cues and repetition</h2>
-          <p class="mini-copy">
-            A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
-          </p>
-          <p class="eyebrow" style="margin-top: 1.35rem;">What the research shows</p>
-          <ul class="clean-list">
-            <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
-            <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
-          </ul>
+      <div class="panel white">
+        <h2 class="sub-title">Why it happens</h2>
+        <p class="body-copy">
+          A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
+        </p>
 
-          <div class="ref-disclosure">
-            <button type="button" class="ref-trigger" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
-              <span>Sources (4)</span>
-              <span class="ref-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div id="sources-panel" class="ref-panel" hidden>
-              <ul class="ref-list">
-                <li class="ref-item">
-                  <div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div>
-                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                  <div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div>
-                </li>
-                <li class="ref-item">
-                  <div class="ref-summary">Parry (2024)</div>
-                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                  <div class="ref-full" hidden>Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.</div>
-                </li>
-                <li class="ref-item">
-                  <div class="ref-summary">Sohn et al. (2019)</div>
-                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                  <div class="ref-full" hidden>Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</div>
-                </li>
-                <li class="ref-item">
-                  <div class="ref-summary">University student review (2023)</div>
-                  <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                  <div class="ref-full" hidden>Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). https://www.sciencedirect.com/science/article/pii/S2666915323001816</div>
-                </li>
-              </ul>
-            </div>
+        <h2 class="sub-title">What the research shows</h2>
+        <ul class="list-clean">
+          <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
+          <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
+        </ul>
+
+        <h2 class="sub-title">A short exercise</h2>
+        <ol class="list-steps">
+          <li>Choose a task that takes 25 minutes.</li>
+          <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
+          <li>Each time you want to check it, note what you were doing or feeling.</li>
+          <li>Return to the step where you stopped.</li>
+        </ol>
+        <p class="body-copy" style="margin-top: 0.9rem;">
+          Review your notes for a pattern. Urges at difficult moments suggest you need a plan for getting stuck. Fewer urges without alerts suggest checking notifications at set times. No change means something else may be driving it.
+        </p>
+
+        <div class="disclosure">
+          <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
+            <span>Sources</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="sources-panel" class="disclosure-panel" hidden>
+            <ul class="ref-list">
+              <li class="ref-item">
+                <div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Parry (2024)</div>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">Sohn et al. (2019)</div>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</div>
+              </li>
+              <li class="ref-item">
+                <div class="ref-summary">University student review (2023)</div>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <div class="ref-full" hidden>Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). https://www.sciencedirect.com/science/article/pii/S2666915323001816</div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div class="split-col">
-          <p class="eyebrow">A short exercise</p>
-          <h2 class="sub-title">25-minute check</h2>
-          <ol class="step-list">
-            <li>Choose a task that takes 25 minutes.</li>
-            <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
-            <li>Each time you want to check it, note what you were doing or feeling.</li>
-            <li>Return to the step where you stopped.</li>
-          </ol>
-          <p class="mini-copy" style="margin-top: 0.9rem;">
-            Review your notes for a pattern. Urges at difficult moments suggest you need a plan for getting stuck. Fewer urges without alerts suggest checking notifications at set times. No change means something else may be driving it.
-          </p>
-          <div class="btn-row">
-            <a class="pill-btn primary" href="#programme">About the guided programme</a>
-          </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#programme">About the guided programme</a>
         </div>
       </div>
     </section>
 
     <!-- FREE LESSONS HUB -->
     <section id="page-free-lessons" class="page-view" aria-label="Free lessons">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · No account or payment needed</p>
-        <h1 class="section-title">Free lessons</h1>
-        <p class="lead">
-          All six weeks, free to read and use. No account needed.
+      <div class="panel">
+        <p class="eyebrow">Free lessons</p>
+        <h1 class="section-title">All six weeks, free to read and use.</h1>
+        <p class="body-copy">No account or payment needed.</p>
+
+        <div class="grid-3">
+          <div class="card"><span class="card-kicker">Week 1</span><h2 class="card-title">Notice without judging</h2><p class="card-copy">Your honest starting number and automatic pickup tallies.</p><a class="card-action" href="#week-1">Open Week 1 →</a></div>
+          <div class="card"><span class="card-kicker">Week 2</span><h2 class="card-title">Map the trigger</h2><p class="card-copy">The six-part episode, COM-B questions and patterns.</p><a class="card-action" href="#week-2">Open Week 2 →</a></div>
+          <div class="card"><span class="card-kicker">Week 3</span><h2 class="card-title">Change your environment</h2><p class="card-copy">One clear target, phone settings, friction, fuel and replacement.</p><a class="card-action" href="#week-3">Open Week 3 →</a></div>
+          <div class="card"><span class="card-kicker">Week 4</span><h2 class="card-title">Practise the pause</h2><p class="card-copy">Riding the wave, the 10-second pause and two if-then plans.</p><a class="card-action" href="#week-4">Open Week 4 →</a></div>
+          <div class="card"><span class="card-kicker">Week 5</span><h2 class="card-title">Return after a slip</h2><p class="card-copy">Stopping the “what the hell” effect and your bounce-back script.</p><a class="card-action" href="#week-5">Open Week 5 →</a></div>
+          <div class="card"><span class="card-kicker">Week 6</span><h2 class="card-title">Review and keep</h2><p class="card-copy">Compare week 1 with week 6 and write your personal focus plan.</p><a class="card-action" href="#week-6">Open Week 6 →</a></div>
+        </div>
+      </div>
+
+      <div class="panel white">
+        <h2 class="sub-title">Try it first: the free three-day Notice challenge</h2>
+        <ul class="list-clean">
+          <li><strong>Day 1:</strong> choose one activity and mark each unplanned check during a 25-minute block.</li>
+          <li><strong>Day 2:</strong> repeat, and write what happened just before each check.</li>
+          <li><strong>Day 3:</strong> move your phone out of reach, repeat, and compare your notes.</li>
+        </ul>
+        <p class="muted-note">Keep your phone within reach if you need it for safety, care or urgent calls. No account or email needed.</p>
+
+        <h2 class="sub-title">Before you begin</h2>
+        <ul class="list-clean">
+          <li><strong>Educational programme:</strong> this builds everyday focus habits and is not medical or psychological treatment. If phone use is severely affecting your sleep, mood, safety or daily life, please see a qualified health professional.</li>
+          <li><strong>Keep essentials available:</strong> emergency calls, family contacts, medication reminders and essential work tools.</li>
+          <li><strong>Safety first:</strong> never do a phone exercise while driving, walking in traffic or operating machinery.</li>
+          <li><strong>Your pace:</strong> you may skip any reflection question.</li>
+        </ul>
+
+        <h2 class="sub-title">Your 15-minute set-up</h2>
+        <ul class="list-clean">
+          <li>Pick one focus activity to protect: study, work, reading, prayer or meditation, family meals or winding down for sleep. My activity: ______</li>
+          <li>Write why it matters. When I protect this time, I gain: ______</li>
+          <li>Get a notebook or sticky notes and a pen. Keep them where you do your activity. Don’t track on your phone.</li>
+          <li>Optional: pick an accountability partner, someone kind who only needs to receive one message a week.</li>
+          <li>Set a two-minute evening anchor, such as after brushing your teeth, for your daily check-in.</li>
+        </ul>
+        <div class="callout">
+          “I’m doing a six-week programme to change automatic phone habits. Can I send you one short update every Sunday? You don’t need to give advice, just a thumbs up, encouragement or one question.”
+        </div>
+        <p class="body-copy" style="margin-top: 0.85rem;">
+          Sign your plan. Write: “For six weeks I will practise protecting [activity]. I will record on at least five days a week. If I miss a day, I will start again.” Read it, then add your name and the date. It is a promise to yourself, and you may change or stop it.
         </p>
 
-        <div class="strip-grid-3">
-          <div class="mini-card">
-            <span class="step-badge">W1</span>
-            <h2 class="mini-title">Week 1: Notice without judging</h2>
-            <p class="mini-copy">Your honest starting number and automatic pickup tallies.</p>
-            <a class="lesson-card-link" href="#week-1">Open Week 1 →</a>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">W2</span>
-            <h2 class="mini-title">Week 2: Map the trigger</h2>
-            <p class="mini-copy">The six-part episode, COM-B questions and patterns.</p>
-            <a class="lesson-card-link" href="#week-2">Open Week 2 →</a>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">W3</span>
-            <h2 class="mini-title">Week 3: Change your environment</h2>
-            <p class="mini-copy">One clear target, phone settings, friction, fuel and replacement.</p>
-            <a class="lesson-card-link" href="#week-3">Open Week 3 →</a>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">W4</span>
-            <h2 class="mini-title">Week 4: Practise the pause</h2>
-            <p class="mini-copy">Riding the wave, the 10-second pause and two if-then plans.</p>
-            <a class="lesson-card-link" href="#week-4">Open Week 4 →</a>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">W5</span>
-            <h2 class="mini-title">Week 5: Return after a slip</h2>
-            <p class="mini-copy">Stopping the “what the hell” effect and your bounce-back script.</p>
-            <a class="lesson-card-link" href="#week-5">Open Week 5 →</a>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">W6</span>
-            <h2 class="mini-title">Week 6: Review and keep</h2>
-            <p class="mini-copy">Compare week 1 with week 6 and write your personal focus plan.</p>
-            <a class="lesson-card-link" href="#week-6">Open Week 6 →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="sheet split-sheet">
-        <div class="split-col">
-          <p class="eyebrow">Try it first</p>
-          <h2 class="sub-title">The free three-day Notice challenge</h2>
-          <ul class="clean-list">
-            <li><strong>Day 1:</strong> choose one activity and mark each unplanned check during a 25-minute block.</li>
-            <li><strong>Day 2:</strong> repeat, and write what happened just before each check.</li>
-            <li><strong>Day 3:</strong> move your phone out of reach, repeat, and compare your notes.</li>
-          </ul>
-          <p class="note-strip">
-            Keep your phone within reach if you need it for safety, care or urgent calls. No account or email needed.
-          </p>
-          <p class="eyebrow" style="margin-top: 1.25rem;">Before you begin</p>
-          <ul class="clean-list">
-            <li><strong>Educational programme:</strong> this builds everyday focus habits and is not medical or psychological treatment. If phone use is severely affecting your sleep, mood, safety or daily life, please see a qualified health professional.</li>
-            <li><strong>Keep essentials available:</strong> emergency calls, family contacts, medication reminders and essential work tools.</li>
-            <li><strong>Safety first:</strong> never do a phone exercise while driving, walking in traffic or operating machinery.</li>
-            <li><strong>Your pace:</strong> you may skip any reflection question.</li>
-          </ul>
+        <h2 class="sub-title">Tool 1: the 60-second check-in</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Prompt</th><th>Your quick answer</th></tr></thead>
+            <tbody>
+              <tr><td>Did I do my focus activity today?</td><td>Yes / Partly / No</td></tr>
+              <tr><td>Biggest pull to my phone (boredom, buzz, stuck, tired)</td><td></td></tr>
+              <tr><td>Did a phone session run longer than I meant?</td><td>Yes / No</td></tr>
+              <tr><td>Focus score, 0 to 10</td><td>___ / 10</td></tr>
+              <tr><td>One thing that helped or tripped me up</td><td></td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class="split-col">
-          <p class="eyebrow">Your 15-minute set-up</p>
-          <h2 class="sub-title">Prepare your notebook</h2>
-          <ul class="clean-list">
-            <li>Pick one focus activity to protect: study, work, reading, prayer or meditation, family meals or winding down for sleep. My activity: ______</li>
-            <li>Write why it matters. When I protect this time, I gain: ______</li>
-            <li>Get a notebook or sticky notes and a pen. Keep them where you do your activity. Don’t track on your phone.</li>
-            <li>Optional: pick an accountability partner, someone kind who only needs to receive one message a week.</li>
-            <li>Set a two-minute evening anchor, such as after brushing your teeth, for your daily check-in.</li>
-          </ul>
-          <div class="quote-box">
-            “I’m doing a six-week programme to change automatic phone habits. Can I send you one short update every Sunday? You don’t need to give advice, just a thumbs up, encouragement or one question.”
-          </div>
-          <p class="mini-copy" style="margin-top: 0.75rem;">
-            Sign your plan. Write: “For six weeks I will practise protecting [activity]. I will record on at least five days a week. If I miss a day, I will start again.” Read it, then add your name and the date. It is a promise to yourself, and you may change or stop it.
-          </p>
-        </div>
-      </div>
-
-      <div class="sheet split-sheet">
-        <div class="split-col">
-          <p class="eyebrow">Tool 1</p>
-          <h2 class="sub-title">The 60-second check-in</h2>
-          <div class="table-well">
-            <table class="data-table">
-              <thead><tr><th>Prompt</th><th>Your quick answer</th></tr></thead>
-              <tbody>
-                <tr><td>Did I do my focus activity today?</td><td>Yes / Partly / No</td></tr>
-                <tr><td>Biggest pull to my phone (boredom, buzz, stuck, tired)</td><td></td></tr>
-                <tr><td>Did a phone session run longer than I meant?</td><td>Yes / No</td></tr>
-                <tr><td>Focus score, 0 to 10</td><td>___ / 10</td></tr>
-                <tr><td>One thing that helped or tripped me up</td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="split-col">
-          <p class="eyebrow">Tool 2</p>
-          <h2 class="sub-title">The focus block</h2>
-          <ul class="clean-list">
-            <li>Set a timer for 20 to 30 minutes. Keep the same length in weeks 1 and 6. If your activity is sleep, use the time before you intend to sleep.</li>
-            <li>Put your phone where you normally keep it in weeks 1 and 2, and in your new set-up from week 3.</li>
-            <li>Each time you check, unlock or touch your phone without having planned to, make one tally mark on paper.</li>
-            <li>Don’t count turning off the timer or urgent calls you must take.</li>
-          </ul>
-        </div>
+        <h2 class="sub-title">Tool 2: the focus block</h2>
+        <ul class="list-clean">
+          <li>Set a timer for 20 to 30 minutes. Keep the same length in weeks 1 and 6. If your activity is sleep, use the time before you intend to sleep.</li>
+          <li>Put your phone where you normally keep it in weeks 1 and 2, and in your new set-up from week 3.</li>
+          <li>Each time you check, unlock or touch your phone without having planned to, make one tally mark on paper.</li>
+          <li>Don’t count turning off the timer or urgent calls you must take.</li>
+        </ul>
       </div>
     </section>
 
     <!-- WEEK 1 -->
     <section id="page-week-1" class="page-view" aria-label="Week 1">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 1 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 1</p>
         <h1 class="section-title">Week 1: Notice without judging</h1>
-        <p class="lead"><strong>This week’s win:</strong> your honest starting number. You cannot change a reflex you haven’t caught in the act.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> your honest starting number. You cannot change a reflex you haven’t caught in the act.</p>
         <h2 class="sub-title">Why this works: the automatic pickup</h2>
-        <p class="lead">Did you decide to unlock your phone last time, or find it already in your hand? Much checking happens before we decide. Repeating an action in the same place can make it automatic, so advice to “use it less” often arrives too late.</p>
-        <p class="lead">This week you are collecting data. Don’t try to fix anything yet. If watching yourself makes you check less, write that down too.</p>
-        <div class="quote-box"><strong>Example:</strong> Ada planned to read for 30 minutes. She expected two checks and made seven marks. Nothing went wrong. She now had an honest starting line.</div>
+        <p class="body-copy">Did you decide to unlock your phone last time, or find it already in your hand? Much checking happens before we decide. Repeating an action in the same place can make it automatic, so advice to “use it less” often arrives too late.</p>
+        <p class="body-copy">This week you are collecting data. Don’t try to fix anything yet. If watching yourself makes you check less, write that down too.</p>
+        <div class="callout"><strong>Example:</strong> Ada planned to read for 30 minutes. She expected two checks and made seven marks. Nothing went wrong. She now had an honest starting line.</div>
 
-        <h2 class="sub-title" style="margin-top: 1.25rem;">Your week 1 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Your week 1 actions</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th><th>Write down</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Finish set-up and message your partner, if you have one</td><td>Your activity and why it matters</td></tr>
@@ -1141,22 +887,22 @@
             </tbody>
           </table>
         </div>
-        <p class="note-strip"><strong>Check-out:</strong> When did I check most? What surprised me? Track your progress on paper: draw 42 boxes, seven for each week, and shade one each day you record. A missed box stays blank. Nothing is taken away.</p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn primary" href="#week-2">Next: Week 2 →</a>
+        <p class="muted-note">Check-out: When did I check most? What surprised me? Track your progress on paper: draw 42 boxes, seven for each week, and shade one each day you record. A missed box stays blank. Nothing is taken away.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#week-2">Next: Week 2</a>
         </div>
       </div>
     </section>
 
     <!-- WEEK 2 -->
     <section id="page-week-2" class="page-view" aria-label="Week 2">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 2 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 2</p>
         <h1 class="section-title">Week 2: Map the trigger</h1>
-        <p class="lead"><strong>This week’s win:</strong> knowing why you reach for your phone, and your pattern. Many checks are solving a small discomfort.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> knowing why you reach for your phone, and your pattern. Many checks are solving a small discomfort.</p>
         <h2 class="sub-title">Why this works: the six-part episode</h2>
-        <ul class="clean-list">
+        <ul class="list-clean">
           <li><strong>Situation:</strong> where you are.</li>
           <li><strong>Cue:</strong> what sparked it, outside (a buzz) or inside (boredom, worry, loneliness, not knowing the next step).</li>
           <li><strong>Urge:</strong> the pull to check, 0 to 10.</li>
@@ -1164,18 +910,18 @@
           <li><strong>Instant payoff:</strong> relief, novelty, distraction or connection.</li>
           <li><strong>Later cost:</strong> lost time, guilt, late sleep or unfinished work.</li>
         </ul>
-        <p class="lead" style="margin-top: 0.85rem;">The payoff arrives at once and the cost arrives later. When you see the need behind a check, you can meet it another way.</p>
+        <p class="body-copy" style="margin-top:0.85rem;">The payoff arrives at once and the cost arrives later. When you see the need behind a check, you can meet it another way.</p>
 
         <h2 class="sub-title">Three questions to ask about each episode</h2>
-        <ul class="clean-list">
+        <ul class="list-clean">
           <li><strong>Capability:</strong> did I know what to do next, and did I have the energy to do it?</li>
           <li><strong>Opportunity:</strong> what around me made checking easy or focusing hard?</li>
           <li><strong>Motivation:</strong> what did I want in that moment?</li>
         </ul>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Map three real episodes</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Map three real episodes</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Part</th><th>Example</th><th>Episode 1</th><th>Episode 2</th><th>Episode 3</th></tr></thead>
             <tbody>
               <tr><td>Situation</td><td>Evening study</td><td></td><td></td><td></td></tr>
@@ -1188,9 +934,9 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Find your pattern (circle one or two)</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Find your pattern (circle one or two)</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>If this sounds like you</th><th>Your pattern</th></tr></thead>
             <tbody>
               <tr><td>Buzzes start most sessions</td><td>Alert puller</td></tr>
@@ -1202,9 +948,9 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 2 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Your week 2 actions</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Map episode 1 soon after it happens</td></tr>
@@ -1217,25 +963,25 @@
             </tbody>
           </table>
         </div>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#week-1">← Week 1</a>
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn primary" href="#week-3">Next: Week 3 →</a>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#week-1">Week 1</a>
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#week-3">Next: Week 3</a>
         </div>
       </div>
     </section>
 
     <!-- WEEK 3 -->
     <section id="page-week-3" class="page-view" aria-label="Week 3">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 3 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 3</p>
         <h1 class="section-title">Week 3: Change your environment</h1>
-        <p class="lead"><strong>This week’s win:</strong> one clear target and a phone set-up that does the heavy lifting. Don’t just resist temptation. Move it out of arm’s reach.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> one clear target and a phone set-up that does the heavy lifting. Don’t just resist temptation. Move it out of arm’s reach.</p>
         <h2 class="sub-title">Why this works: make it visible and easy</h2>
-        <p class="lead">“I will use my phone less” is a wish. A target names a situation, action and time: “While working at my desk, my phone stays in my bag on Do Not Disturb until the 30-minute timer rings.”</p>
+        <p class="body-copy">“I will use my phone less” is a wish. A target names a situation, action and time: “While working at my desk, my phone stays in my bag on Do Not Disturb until the 30-minute timer rings.”</p>
 
-        <div class="table-well">
-          <table class="data-table">
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Prompt</th><th>Your one clear target</th></tr></thead>
             <tbody>
               <tr><td>In this situation</td><td></td></tr>
@@ -1245,12 +991,12 @@
             </tbody>
           </table>
         </div>
-        <p class="mini-copy" style="margin-top: 0.75rem;">Test your change: does it make focusing easy, and is it in place before the moment you usually check? If not, make it smaller or set it up earlier.</p>
+        <p class="body-copy" style="margin-top:0.85rem;">Test your change: does it make focusing easy, and is it in place before the moment you usually check? If not, make it smaller or set it up earlier.</p>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Change your phone to match your pattern</h2>
-        <p class="mini-copy">Search your phone’s settings for Notifications, Focus or Do Not Disturb, and Screen Time or Digital Wellbeing.</p>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Change your phone to match your pattern</h2>
+        <p class="body-copy">Search your phone’s settings for Notifications, Focus or Do Not Disturb, and Screen Time or Digital Wellbeing.</p>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Pattern</th><th>First change</th></tr></thead>
             <tbody>
               <tr><td>Alert puller</td><td>Turn off non-essential alerts; allow urgent callers</td></tr>
@@ -1262,24 +1008,24 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Add friction and fuel</h2>
-        <ul class="clean-list">
+        <h2 class="sub-title">Add friction and fuel</h2>
+        <ul class="list-clean">
           <li><strong>Friction</strong> slows the check: leave the phone in your bag, or sign out of the app.</li>
           <li><strong>Less friction</strong> helps the task: set out your book or open your work before you start.</li>
           <li><strong>Fuel</strong> makes the task more appealing: pair it with something you enjoy, such as a favourite seat or a drink, or a short break afterwards.</li>
         </ul>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Pick a replacement action</h2>
-        <ul class="clean-list">
+        <h2 class="sub-title">Pick a replacement action</h2>
+        <ul class="list-clean">
           <li><strong>Stuck or needing relief:</strong> write the next tiny step, or stand and stretch.</li>
           <li><strong>Needing a break:</strong> look out of a window, drink water or doodle.</li>
           <li><strong>Needing connection:</strong> plan one message to a friend for later, or talk to someone nearby.</li>
         </ul>
-        <p class="mini-copy" style="margin-top: 0.5rem;">My main replacement action: ______</p>
+        <p class="body-copy" style="margin-top:0.65rem;">My main replacement action: ______</p>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 3 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Your week 3 actions</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Write your target</td></tr>
@@ -1292,34 +1038,33 @@
             </tbody>
           </table>
         </div>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#week-2">← Week 2</a>
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn primary" href="#week-4">Next: Week 4 →</a>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#week-2">Week 2</a>
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#week-4">Next: Week 4</a>
         </div>
       </div>
     </section>
 
     <!-- WEEK 4 -->
     <section id="page-week-4" class="page-view" aria-label="Week 4">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 4 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 4</p>
         <h1 class="section-title">Week 4: Practise the pause</h1>
-        <p class="lead"><strong>This week’s win:</strong> if-then plans tested for tired or stressful moments. An urge is a weather report, not an order.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> if-then plans tested for tired or stressful moments. An urge is a weather report, not an order.</p>
         <h2 class="sub-title">Why this works: riding the wave</h2>
-        <p class="lead">An urge can feel as if it will not stop until you obey. Often it rises and falls if you do something else. Try it and see what happens for you.</p>
+        <p class="body-copy">An urge can feel as if it will not stop until you obey. Often it rises and falls if you do something else. Try it and see what happens for you.</p>
         <h2 class="sub-title">The 10-second pause</h2>
-        <ol class="step-list">
+        <ol class="list-steps">
           <li>Freeze your hand before it reaches the phone.</li>
           <li>Label it: “That’s an urge to check.”</li>
           <li>Ask: “What was I doing?”</li>
           <li>Choose: return to the task, use your replacement or check on purpose with a timer.</li>
         </ol>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Build two if-then plans</h2>
-        <p class="mini-copy">Deciding ahead of time means less to work out in the moment.</p>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Build two if-then plans</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>If this happens</th><th>Then I will</th><th>Did it work?</th></tr></thead>
             <tbody>
               <tr><td>Example: I get stuck on a report</td><td>Write one question on paper and stay seated</td><td>Yes</td></tr>
@@ -1329,9 +1074,9 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 4 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Your week 4 actions</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Write both plans and read them aloud</td></tr>
@@ -1344,28 +1089,28 @@
             </tbody>
           </table>
         </div>
-        <p class="note-strip">Optional challenge: block distracting apps for one hour a day, keeping essentials open. Stop if it creates real work or safety difficulty.</p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#week-3">← Week 3</a>
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn primary" href="#week-5">Next: Week 5 →</a>
+        <p class="muted-note">Optional challenge: block distracting apps for one hour a day, keeping essentials open. Stop if it creates real work or safety difficulty.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#week-3">Week 3</a>
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#week-5">Next: Week 5</a>
         </div>
       </div>
     </section>
 
     <!-- WEEK 5 -->
     <section id="page-week-5" class="page-view" aria-label="Week 5">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 5 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 5</p>
         <h1 class="section-title">Week 5: Return after a slip</h1>
-        <p class="lead"><strong>This week’s win:</strong> a bounce-back plan so one bad day does not become a bad week. The skill is not never slipping. It is coming back.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> a bounce-back plan so one bad day does not become a bad week. The skill is not never slipping. It is coming back.</p>
         <h2 class="sub-title">Why this works: stopping the “what the hell” effect</h2>
-        <p class="lead">Everyone drifts. After an hour of scrolling, the risk is the thought “I blew it, I’ll start again next Monday.” Treat a lapse like a missed exit and take the next turn back.</p>
-        <p class="lead">Try never to miss twice. Missing a day is normal. Make the next day your restart. If you miss more, simply begin again.</p>
+        <p class="body-copy">Everyone drifts. After an hour of scrolling, the risk is the thought “I blew it, I’ll start again next Monday.” Treat a lapse like a missed exit and take the next turn back.</p>
+        <p class="body-copy">Try never to miss twice. Missing a day is normal. Make the next day your restart. If you miss more, simply begin again.</p>
 
         <h2 class="sub-title">Your bounce-back script</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Prompt</th><th>Your plan</th></tr></thead>
             <tbody>
               <tr><td>How I’ll spot a slip</td><td></td></tr>
@@ -1376,9 +1121,9 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 5 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">Your week 5 actions</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Before one expected interruption, write your next step</td></tr>
@@ -1391,26 +1136,26 @@
             </tbody>
           </table>
         </div>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#week-4">← Week 4</a>
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn primary" href="#week-6">Next: Week 6 →</a>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#week-4">Week 4</a>
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#week-6">Next: Week 6</a>
         </div>
       </div>
     </section>
 
     <!-- WEEK 6 -->
     <section id="page-week-6" class="page-view" aria-label="Week 6">
-      <div class="sheet">
-        <p class="eyebrow">Free lessons · Week 6 of 6</p>
+      <div class="panel">
+        <p class="eyebrow">Free lessons · Week 6</p>
         <h1 class="section-title">Week 6: Review and keep</h1>
-        <p class="lead"><strong>This week’s win:</strong> your results and a simple plan to maintain them. Keep only what earns its place in your life.</p>
+        <p class="body-copy"><strong>This week’s win:</strong> your results and a simple plan to maintain them. Keep only what earns its place in your life.</p>
         <h2 class="sub-title">Why this works: reviewing your own results</h2>
-        <p class="lead">Compare yourself only with your week 1 self. Note any exams, illness or travel in either week.</p>
+        <p class="body-copy">Compare yourself only with your week 1 self. Note any exams, illness or travel in either week.</p>
 
         <h2 class="sub-title">Your week 6 actions</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Day</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>Final focus block 1, same length as week 1, with your new set-up</td></tr>
@@ -1424,9 +1169,9 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">My results</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">My results</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Measure</th><th>Week 1</th><th>Week 6</th><th>Change</th></tr></thead>
             <tbody>
               <tr><td>Average unplanned checks per block</td><td></td><td></td><td></td></tr>
@@ -1435,11 +1180,11 @@
             </tbody>
           </table>
         </div>
-        <p class="mini-copy" style="margin-top: 0.65rem;">Percentage fall in checks: (week 1 − week 6) ÷ week 1 × 100. Eight falling to four is a 50% fall. If week 1 was two or fewer, judge by your focus score and long sessions.</p>
+        <p class="body-copy" style="margin-top:0.65rem;">Percentage fall in checks: (week 1 − week 6) ÷ week 1 × 100. Eight falling to four is a 50% fall. If week 1 was two or fewer, judge by your focus score and long sessions.</p>
 
-        <h2 class="sub-title" style="margin-top: 1.2rem;">My personal focus plan</h2>
-        <div class="table-well">
-          <table class="data-table">
+        <h2 class="sub-title">My personal focus plan</h2>
+        <div class="table-wrap">
+          <table>
             <thead><tr><th>Prompt</th><th>Your answer</th></tr></thead>
             <tbody>
               <tr><td>The activity I protect</td><td></td></tr>
@@ -1452,50 +1197,45 @@
             </tbody>
           </table>
         </div>
-        <p class="note-strip">
-          Start the next round: choose one check you still want to change, or a second activity you want to protect, and go back to Notice. How to read your results: your records show your own change. Exams, illness, travel and the act of tracking can affect them, so they cannot prove that the programme caused it.
-        </p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#week-5">← Week 5</a>
-          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
-          <a class="pill-btn copper" href="#programme">About the guided programme</a>
+        <p class="muted-note">Start the next round: choose one check you still want to change, or a second activity you want to protect, and go back to Notice. How to read your results: your records show your own change. Exams, illness, travel and the act of tracking can affect them, so they cannot prove that the programme caused it.</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href="#week-5">Week 5</a>
+          <a class="btn btn-secondary" href="#free-lessons">All free lessons</a>
+          <a class="btn btn-primary" href="#programme">About the guided programme</a>
         </div>
       </div>
     </section>
 
     <!-- PROGRAMME -->
     <section id="page-programme" class="page-view" aria-label="Programme">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Programme</p>
         <h1 class="section-title">Focus and Phone Use</h1>
-        <p class="lead">
+        <p class="body-copy">
           A six-week guided programme by Acadicia, using The Return System. All six weeks of lessons are free. The paid programme helps you carry them out: a written response to your records each week, and a weekly group check-in led by the Acadicia team (optional). We are students, not clinicians.
         </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#apply">Apply</a>
+        </div>
+      </div>
 
-        <h2 class="sub-title" style="margin-top: 1.15rem;">The Return System in two minutes</h2>
-        <p class="lead">Start at Notice. Each step answers one question, and the last one leads back to the first.</p>
-        <ul class="clean-list">
+      <div class="panel white">
+        <h2 class="sub-title">The Return System in two minutes</h2>
+        <ul class="list-clean">
           <li><strong>Notice:</strong> when do I check without planning to?</li>
           <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
           <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
           <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
           <li><strong>Return:</strong> how will I restart after a slip?</li>
         </ul>
-        <p class="mini-copy" style="margin-top: 0.65rem;">Then notice again. Your new habit is the starting point for the next round, and you can use the same loop for study, work, meals or sleep.</p>
 
-        <h2 class="sub-title" style="margin-top: 1.25rem;">Academic approach</h2>
-        <p class="lead">
+        <h2 class="sub-title">Academic approach</h2>
+        <p class="body-copy">
           The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
         </p>
-        <div class="table-well">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Research it draws on</th>
-                <th>How direct the support is</th>
-              </tr>
-            </thead>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Research it draws on</th><th>How direct the support is</th></tr></thead>
             <tbody>
               <tr><td>Notice</td><td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td><td>Good for monitoring goals in general; not specific to phones</td></tr>
               <tr><td>Understand</td><td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td><td>A guiding model, not proof that this step works</td></tr>
@@ -1506,88 +1246,55 @@
           </table>
         </div>
 
-        <div class="ref-disclosure">
-          <button type="button" class="ref-trigger" aria-expanded="false" aria-controls="return-refs-panel" onclick="togglePanel(this, 'return-refs-panel')">
-            <span>References for The Return System (5)</span>
-            <span class="ref-chevron" aria-hidden="true">▾</span>
+        <div class="disclosure">
+          <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="return-refs-panel" onclick="togglePanel(this, 'return-refs-panel')">
+            <span>References for The Return System</span>
+            <span aria-hidden="true">▾</span>
           </button>
-          <div id="return-refs-panel" class="ref-panel" hidden>
+          <div id="return-refs-panel" class="disclosure-panel" hidden>
             <ul class="ref-list">
               <li class="ref-item">
                 <div class="ref-summary">Harkin et al. (2016)</div>
-                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
                 <div class="ref-full" hidden>Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. https://doi.org/10.17615/bn4v-nt33</div>
               </li>
               <li class="ref-item">
                 <div class="ref-summary">Michie, van Stralen &amp; West (2011)</div>
-                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
                 <div class="ref-full" hidden>Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>.</div>
               </li>
               <li class="ref-item">
                 <div class="ref-summary">Castelo et al. (2025)</div>
-                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
                 <div class="ref-full" hidden>Castelo N and colleagues (2025). <em>PNAS Nexus</em>. https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</div>
               </li>
               <li class="ref-item">
                 <div class="ref-summary">Gollwitzer &amp; Sheeran (2006)</div>
-                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
                 <div class="ref-full" hidden>Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement.</div>
               </li>
               <li class="ref-item">
                 <div class="ref-summary">Leroy (2018) &amp; lapse/self-compassion study</div>
-                <button type="button" class="ref-toggle-btn" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
                 <div class="ref-full" hidden>Leroy S (2018). <em>Organization Science</em>. https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html · Self-compassion and lapses, diet study: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</div>
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="split-sheet" style="margin-top: 1.5rem; border-radius: 22px; background: var(--surface-recessed); box-shadow: inset 4px 4px 10px rgba(154, 152, 146, 0.28), inset -4px -4px 10px rgba(255, 255, 254, 0.82);">
-          <div class="split-col">
-            <h2 class="sub-title">Learning objectives</h2>
-            <p class="mini-copy">By the end of week 6, you should be able to:</p>
-            <ul class="clean-list">
-              <li>identify what prompts your unplanned phone checks</li>
-              <li>change your phone settings and surroundings to suit a task</li>
-              <li>use an if-then plan when you want to check</li>
-              <li>return to a task after an interruption</li>
-              <li>review your records and write a personal focus plan</li>
-            </ul>
-            <h2 class="sub-title" style="margin-top: 1.25rem;">Who we accept</h2>
-            <p class="mini-copy">We read every application and do not accept everyone. We look for people who:</p>
-            <ul class="clean-list">
-              <li>are aged 18 to 30 and an adult where they live</li>
-              <li>have a particular activity they want to protect and a phone habit that interrupts it</li>
-              <li>can give two to three hours a week and keep a record on at least five days</li>
-              <li>understand that this is education, not treatment</li>
-            </ul>
-            <p class="mini-copy" style="margin-top: 0.65rem;">If the programme is not a good fit, we will say so. The free lessons remain open to you.</p>
-          </div>
-          <div class="split-col">
-            <h2 class="sub-title">Assessment</h2>
-            <p class="mini-copy">
-              There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
-            </p>
-            <p class="mini-copy" style="margin-top: 0.75rem;">
-              For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Places per group: [number]. Each group has a set weekly check-in time and one reminder. You can change the reminder, turn it off or skip the check-in. Accepted learners start with a short welcome check-in. At weeks 3 and 6 we ask what helped, what was hard and what we should change.
-            </p>
-            <h2 class="sub-title" style="margin-top: 1.25rem;">Completion record</h2>
-            <p class="mini-copy">
-              Paying does not earn a completion record. You receive one if you log at least five days each week, compare week 6 with week 1 and write your focus plan. It recognises the work done, not how low your number is, and it is not a qualification.
-            </p>
-          </div>
-        </div>
+        <h2 class="sub-title">Learning objectives</h2>
+        <ul class="list-clean">
+          <li>Identify what prompts your unplanned phone checks</li>
+          <li>Change your phone settings and surroundings to suit a task</li>
+          <li>Use an if-then plan when you want to check</li>
+          <li>Return to a task after an interruption</li>
+          <li>Review your records and write a personal focus plan</li>
+        </ul>
 
-        <h2 class="sub-title" style="margin-top: 1.65rem;">Curriculum</h2>
-        <div class="table-well">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Week</th>
-                <th>You learn</th>
-                <th>You do</th>
-              </tr>
-            </thead>
+        <h2 class="sub-title">Curriculum</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Week</th><th>You learn</th><th>You do</th></tr></thead>
             <tbody>
               <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
               <tr><td>2. Understand</td><td>Cues, urges and what checking gives you</td><td>Map your pattern</td></tr>
@@ -1599,129 +1306,74 @@
           </table>
         </div>
 
-        <h2 class="sub-title" style="margin-top: 1.4rem;">Our results</h2>
-        <p class="lead">
-          We have no results to report yet. After each group we will publish: how many people applied, were accepted, started and completed; the average and median change in unplanned checks from week 1 to week 6, and how many people had a fall, no change or a rise; follow-up results at four and twelve weeks; and how many records are missing, including from people who stopped. These are self-reports and do not prove the programme caused any change. We publish only group figures, from people who agreed to share them.
+        <h2 class="sub-title">Who we accept &amp; completion record</h2>
+        <p class="body-copy">
+          For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Places per group: [number]. Paying does not earn a completion record; you receive one if you log at least five days each week, compare week 6 with week 1 and write your focus plan.
         </p>
-
-        <p class="note-strip">
+        <p class="body-copy">
+          Our results: we have no results to report yet. After each group we will publish group figures from people who agreed to share them.
+        </p>
+        <p class="muted-note">
           US$12, paid once, after acceptance. If you are accepted and complete daily records on at least five days each week, and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
         </p>
 
-        <div class="btn-row">
-          <a class="pill-btn copper" href="#apply">Apply</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="#apply">Apply</a>
         </div>
       </div>
     </section>
 
     <!-- QUESTIONS -->
     <section id="page-questions" class="page-view" aria-label="Questions">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Questions</p>
-        <h1 class="section-title">Questions</h1>
+        <h1 class="section-title">Answers</h1>
 
-        <div class="qa-grid">
-          <div class="qa-item">
-            <h2 class="qa-q">Do I have to pay to learn?</h2>
-            <p class="qa-a">No. All six weeks of lessons and the short exercise are free. The US$12 is for feedback and support.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Is this phone addiction treatment?</h2>
-            <p class="qa-a">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Do I have to delete social media?</h2>
-            <p class="qa-a">No. You choose what to change.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Does it help with study and work?</h2>
-            <p class="qa-a">It covers times when your phone interrupts them. It does not promise better grades or work results.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Will it work for me?</h2>
-            <p class="qa-a">We cannot promise that. You compare your results with your own starting point.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Will I be accepted if I pay?</h2>
-            <p class="qa-a">You do not pay to apply. We review your application first and request payment only if we accept you.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Does paying guarantee a completion record?</h2>
-            <p class="qa-a">No. You receive it only if you complete the required work.</p>
-          </div>
-          <div class="qa-item">
-            <h2 class="qa-q">Can I get a refund?</h2>
-            <p class="qa-a">[State your refund terms.]</p>
-          </div>
+        <div class="grid-2">
+          <div class="card"><h2 class="card-title">Do I have to pay to learn?</h2><p class="card-copy">No. All six weeks of lessons and the short exercise are free. The US$12 is for feedback and support.</p></div>
+          <div class="card"><h2 class="card-title">Is this phone addiction treatment?</h2><p class="card-copy">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p></div>
+          <div class="card"><h2 class="card-title">Do I have to delete social media?</h2><p class="card-copy">No. You choose what to change.</p></div>
+          <div class="card"><h2 class="card-title">Does it help with study and work?</h2><p class="card-copy">It covers times when your phone interrupts them. It does not promise better grades or work results.</p></div>
+          <div class="card"><h2 class="card-title">Will it work for me?</h2><p class="card-copy">We cannot promise that. You compare your results with your own starting point.</p></div>
+          <div class="card"><h2 class="card-title">Will I be accepted if I pay?</h2><p class="card-copy">You do not pay to apply. We review your application first and request payment only if we accept you.</p></div>
+          <div class="card"><h2 class="card-title">Does paying guarantee a completion record?</h2><p class="card-copy">No. You receive it only if you complete the required work.</p></div>
+          <div class="card"><h2 class="card-title">Can I get a refund?</h2><p class="card-copy">[State your refund terms.]</p></div>
         </div>
 
-        <div class="btn-row">
-          <a class="pill-btn primary" href="#programme">About the guided programme</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="#programme">About the guided programme</a>
         </div>
       </div>
     </section>
 
-    <!-- APPLICATION FORM (not in menu; reached from Programme) -->
+    <!-- APPLICATION FORM -->
     <section id="page-apply" class="page-view" aria-label="Application form">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Focus and Phone Use · Application</p>
         <h1 class="section-title">Apply</h1>
-        <p class="lead">
-          Next group starts: [date]. Applications close: [date]. We reply by: [date].
-        </p>
+        <p class="body-copy">Next group starts: [date]. Applications close: [date]. We reply by: [date].</p>
 
         <form onsubmit="handleApplicationSubmit(event)">
           <div class="form-grid">
-            <div class="field">
-              <label for="a-name">Name</label>
-              <input id="a-name" type="text" required placeholder="Your name" />
-            </div>
-            <div class="field">
-              <label for="a-email">Email</label>
-              <input id="a-email" type="email" required placeholder="you@example.com" />
-            </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="a-country">Country</label>
-              <input id="a-country" type="text" required placeholder="Country" />
-            </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="a-activity">Activity you want to protect</label>
-              <input id="a-activity" type="text" required placeholder="Short answer" />
-            </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="a-phone">What happens with your phone during it?</label>
-              <textarea id="a-phone" required placeholder="Short answer"></textarea>
-            </div>
-            <div class="field" style="grid-column: 1 / -1;">
-              <label for="a-why">Why do you want to change this now?</label>
-              <textarea id="a-why" required placeholder="Short answer"></textarea>
-            </div>
+            <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
+            <div class="field" style="grid-column: 1 / -1;"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
+            <div class="field" style="grid-column: 1 / -1;"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required /></div>
+            <div class="field" style="grid-column: 1 / -1;"><label for="a-phone">What happens with your phone during it?</label><textarea id="a-phone" required></textarea></div>
+            <div class="field" style="grid-column: 1 / -1;"><label for="a-why">Why do you want to change this now?</label><textarea id="a-why" required></textarea></div>
           </div>
 
           <div class="checks">
-            <label class="check-row">
-              <input type="checkbox" required />
-              <span>Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" required />
-              <span>Terms and privacy policy</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" />
-              <span>Marketing emails (optional)</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" />
-              <span>Share my results in group figures (optional; does not affect acceptance)</span>
-            </label>
+            <label class="check-row"><input type="checkbox" required /><span>Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span></label>
+            <label class="check-row"><input type="checkbox" required /><span>Terms and privacy policy</span></label>
+            <label class="check-row"><input type="checkbox" /><span>Marketing emails (optional)</span></label>
+            <label class="check-row"><input type="checkbox" /><span>Share my results in group figures (optional; does not affect acceptance)</span></label>
           </div>
 
-          <div class="btn-row">
-            <button class="pill-btn copper" type="submit">Send application</button>
-            <a class="pill-btn secondary" href="#programme">Back to Programme</a>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Send application</button>
+            <a class="btn btn-secondary" href="#programme">Back to Programme</a>
           </div>
-
           <div id="apply-status" class="status-box" hidden role="status"></div>
         </form>
       </div>
@@ -1729,72 +1381,59 @@
 
     <!-- PRIVACY POLICY -->
     <section id="page-privacy-policy" class="page-view" aria-label="Privacy policy">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Legal</p>
         <h1 class="section-title">Privacy policy</h1>
-        <p class="lead">[Privacy policy content still needs to be written.]</p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#home">Return to Home</a>
-        </div>
+        <p class="body-copy">[Privacy policy content still needs to be written.]</p>
+        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
       </div>
     </section>
 
     <!-- TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="page-view" aria-label="Terms and refunds">
-      <div class="sheet">
+      <div class="panel">
         <p class="eyebrow">Legal</p>
         <h1 class="section-title">Terms and refunds</h1>
-        <p class="lead">[Terms and refunds content still needs to be written.]</p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#home">Return to Home</a>
-        </div>
+        <p class="body-copy">[Terms and refunds content still needs to be written.]</p>
+        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer container">
-    <div>
-      Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-      <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-      <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-      Contact: [email address]
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
+        <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
+        <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
+        Contact: [email address]
+      </div>
+      <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
     </div>
-    <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
   </footer>
 
   <script>
     const SPLASH_DURATION_MS = 5000;
     const ROUTES = [
-      'home',
-      'phone-and-focus',
-      'free-lessons',
-      'week-1',
-      'week-2',
-      'week-3',
-      'week-4',
-      'week-5',
-      'week-6',
-      'programme',
-      'questions',
-      'apply',
-      'privacy-policy',
-      'terms-and-refunds'
+      'home', 'phone-and-focus', 'free-lessons',
+      'week-1', 'week-2', 'week-3', 'week-4', 'week-5', 'week-6',
+      'programme', 'questions', 'apply', 'privacy-policy', 'terms-and-refunds'
     ];
-
-    const NAV_LINKS = Array.from(document.querySelectorAll('.nav-pill'));
+    const NAV_LINKS = Array.from(document.querySelectorAll('.nav-link'));
     const splashEl = document.getElementById('emblem-splash');
     let splashTimer = null;
 
     function dismissSplash() {
-      if (splashTimer) {
-        clearTimeout(splashTimer);
-        splashTimer = null;
-      }
+      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
       splashEl.classList.add('is-hidden');
     }
 
     function showSplash() {
+      const fallback = document.getElementById('splash-fallback');
+      const img = splashEl.querySelector('img');
+      if (fallback) fallback.hidden = true;
+      if (img) img.style.display = 'block';
       splashEl.classList.remove('is-hidden');
       if (splashTimer) clearTimeout(splashTimer);
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
@@ -1807,29 +1446,21 @@
 
     function renderRoute() {
       const route = getCurrentRoute();
-
       ROUTES.forEach((name) => {
         const el = document.getElementById('page-' + name);
         if (el) el.classList.toggle('active', name === route);
       });
-
       const activeMenuRoute = route.startsWith('week-') ? 'free-lessons' : route;
       NAV_LINKS.forEach((link) => {
         link.classList.toggle('active', link.dataset.route === activeMenuRoute);
       });
-
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
 
-    if (getCurrentRoute() === 'home' && !sessionStorage.getItem('acadiciaSplashSeen')) {
-      sessionStorage.setItem('acadiciaSplashSeen', '1');
-      splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
-    } else {
-      splashEl.classList.add('is-hidden');
-    }
+    if (getCurrentRoute() === 'home') { showSplash(); } else { splashEl.classList.add('is-hidden'); }
 
     function togglePanel(button, panelId) {
       const panel = document.getElementById(panelId);
