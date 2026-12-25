@@ -106,7 +106,7 @@
       box-shadow:
         18px 18px 40px var(--neu-dark),
         -16px -16px 36px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        inset 0 1px 0 rgba(255, 255, 254, 0.92);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -169,7 +169,7 @@
       box-shadow:
         10px 10px 24px var(--neu-dark),
         -8px -8px 20px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        inset 0 1px 0 rgba(255, 255, 254, 0.92);
     }
 
     .brand {
@@ -191,7 +191,7 @@
       height: 10px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--accent-sage) 0%, var(--accent-copper) 60%, var(--pill-dark) 100%);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(44, 45, 44, 0.25);
+      box-shadow: 0 0 0 2px rgba(255, 255, 254, 0.9), 0 1px 3px rgba(44, 45, 44, 0.25);
       flex-shrink: 0;
     }
 
@@ -227,7 +227,7 @@
       background: linear-gradient(180deg, #434442 0%, var(--pill-dark) 100%);
       color: var(--pill-dark-ink);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 254, 0.22),
         0 4px 10px rgba(44, 45, 44, 0.22);
     }
 
@@ -260,7 +260,7 @@
       box-shadow:
         16px 16px 36px var(--neu-dark),
         -14px -14px 32px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        inset 0 1px 0 rgba(255, 255, 254, 0.85);
       padding: 2.35rem 2.45rem;
     }
 
@@ -325,7 +325,7 @@
       letter-spacing: -0.008em;
       color: var(--ink-secondary);
       margin: 0 0 0.85rem;
-      max-width: 66ch;
+      max-width: 68ch;
     }
 
     .note-strip {
@@ -335,7 +335,7 @@
       padding-top: 0.9rem;
       border-top: 1px solid var(--line);
       margin-top: 0.95rem;
-      max-width: 72ch;
+      max-width: 74ch;
     }
 
     .btn-row {
@@ -368,7 +368,7 @@
       box-shadow:
         7px 7px 16px rgba(132, 131, 126, 0.34),
         -5px -5px 14px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        inset 0 1px 0 rgba(255, 255, 254, 0.18);
     }
 
     .pill-btn.secondary {
@@ -386,31 +386,30 @@
       box-shadow:
         7px 7px 16px rgba(138, 96, 71, 0.28),
         -5px -5px 14px var(--neu-light),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        inset 0 1px 0 rgba(255, 255, 254, 0.26);
     }
 
     .pill-btn.copper:hover { background: var(--accent-copper-hover); }
 
-    .strip-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.95rem;
-      margin-top: 1.1rem;
-    }
-
+    .strip-grid-2,
+    .strip-grid-3,
     .strip-grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.95rem;
-      margin-top: 1.1rem;
+      margin-top: 1.05rem;
     }
+
+    .strip-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .strip-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .strip-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     @media (max-width: 900px) {
       .strip-grid-3,
       .strip-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
+      .strip-grid-2,
       .strip-grid-3,
       .strip-grid-4 { grid-template-columns: 1fr; }
     }
@@ -425,7 +424,7 @@
       padding: 1.15rem 1.2rem 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.42rem;
       transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
@@ -448,10 +447,6 @@
         inset -2px -2px 5px rgba(255, 255, 254, 0.9);
     }
 
-    .strip-grid-3 .mini-card:nth-child(1) .step-badge { color: var(--pill-dark); }
-    .strip-grid-3 .mini-card:nth-child(2) .step-badge { color: var(--accent-copper); }
-    .strip-grid-3 .mini-card:nth-child(3) .step-badge { color: var(--accent-sage); }
-
     .mini-title {
       font-family: var(--font-display);
       font-size: 1.32rem;
@@ -467,6 +462,17 @@
       color: var(--ink-secondary);
       margin: 0;
     }
+
+    .lesson-card-link {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      text-decoration: none;
+    }
+
+    .lesson-card-link:hover { text-decoration: underline; }
 
     .split-sheet {
       display: grid;
@@ -494,10 +500,10 @@
     .clean-list,
     .step-list {
       padding-left: 1.25rem;
-      margin: 0.8rem 0 0;
+      margin: 0.75rem 0 0;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
       color: var(--ink-secondary);
       font-size: 0.92rem;
       line-height: 1.58;
@@ -519,6 +525,17 @@
       left: 0.1rem;
       font-weight: 700;
       color: var(--accent-copper);
+    }
+
+    .quote-box {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 18px;
+      border-left: 3px solid var(--accent-copper);
+      background: var(--surface-recessed);
+      font-size: 0.9rem;
+      line-height: 1.56;
+      color: var(--ink-secondary);
     }
 
     /* Click-to-reveal resources & references (closed by default) */
@@ -603,10 +620,7 @@
       border-bottom: 0;
     }
 
-    .ref-summary {
-      font-weight: 500;
-      color: var(--ink);
-    }
+    .ref-summary { font-weight: 500; color: var(--ink); }
 
     .ref-full {
       margin-top: 0.35rem;
@@ -632,7 +646,7 @@
     }
 
     .table-well {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       padding: 0.35rem 1.1rem;
       border-radius: 20px;
       background: var(--surface-recessed);
@@ -645,7 +659,7 @@
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
 
     .data-table th {
@@ -660,7 +674,7 @@
     }
 
     .data-table td {
-      padding: 0.74rem 0.85rem 0.74rem 0;
+      padding: 0.72rem 0.85rem 0.72rem 0;
       border-bottom: 1px solid var(--line);
       color: var(--ink-secondary);
       vertical-align: top;
@@ -727,7 +741,8 @@
       margin-bottom: 0.42rem;
     }
 
-    .field input {
+    .field input,
+    .field textarea {
       width: 100%;
       border: 1px solid rgba(44, 45, 44, 0.09);
       border-radius: var(--r-input);
@@ -742,7 +757,13 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .field input:focus {
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
       outline: none;
       border-color: var(--accent-copper);
       box-shadow:
@@ -775,28 +796,15 @@
 
     .status-box {
       margin-top: 1.1rem;
-      padding: 0.95rem 1.15rem;
+      padding: 1rem 1.2rem;
       border-radius: var(--r-input);
       background: var(--surface-recessed);
       box-shadow:
         inset 3px 3px 8px rgba(154, 152, 146, 0.38),
         inset -3px -3px 8px rgba(255, 255, 254, 0.9);
       font-size: 0.92rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-
-    .summary-well {
-      margin-top: 1rem;
-      padding: 1.15rem 1.25rem;
-      border-radius: 18px;
-      background: var(--surface-recessed);
-      box-shadow:
-        inset 3px 3px 8px rgba(154, 152, 146, 0.34),
-        inset -3px -3px 8px rgba(255, 255, 254, 0.88);
-      font-size: 0.92rem;
       line-height: 1.6;
-      color: var(--ink-secondary);
+      color: var(--ink);
     }
 
     .site-footer {
@@ -814,9 +822,7 @@
       cursor: pointer;
     }
 
-    .footer-link:hover {
-      color: var(--accent-copper);
-    }
+    .footer-link:hover { color: var(--accent-copper); }
 
     :focus-visible {
       outline: 2px solid var(--accent-copper);
@@ -834,13 +840,14 @@
     <button type="button" class="splash-skip" onclick="dismissSplash()">Enter site</button>
   </div>
 
-  <!-- Menu on every page: Home · Phone and Focus · Programme · Questions -->
+  <!-- Menu on every page: Home · Phone and Focus · Free lessons · Programme · Questions -->
   <div class="dock-wrap">
     <header class="dock" role="navigation" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="brand-swatch" aria-hidden="true"></span>ACADICIA</a>
       <nav class="nav-pills" aria-label="Pages">
         <a class="nav-pill" href="#home" data-route="home">Home</a>
         <a class="nav-pill" href="#phone-and-focus" data-route="phone-and-focus">Phone and Focus</a>
+        <a class="nav-pill" href="#free-lessons" data-route="free-lessons">Free lessons</a>
         <a class="nav-pill" href="#programme" data-route="programme">Programme</a>
         <a class="nav-pill" href="#questions" data-route="questions">Questions</a>
       </nav>
@@ -849,7 +856,7 @@
 
   <main class="container">
 
-    <!-- PAGE 1: HOME -->
+    <!-- HOME -->
     <section id="page-home" class="page-view" aria-label="Home">
       <div class="sheet">
         <p class="eyebrow">ACADICIA · An academy for focus and phone use</p>
@@ -859,7 +866,18 @@
           Studying, working and resting well all depend on being able to stay with what you have chosen to do. The smartphone places messages, news and entertainment within constant reach, and many young people find it difficult to manage.
         </p>
 
-        <h2 class="sub-title" style="margin-top: 1.15rem;">How common is it?</h2>
+        <div class="strip-grid-2">
+          <div class="mini-card">
+            <span class="step-badge">From</span>
+            <p class="mini-copy">Picking up your phone without planning to, and losing your place.</p>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">Towards</span>
+            <p class="mini-copy">Knowing what prompts the check, having a plan for it and knowing how to restart. Results differ from person to person.</p>
+          </div>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.25rem;">How common is it?</h2>
         <ul class="clean-list">
           <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
           <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
@@ -873,7 +891,7 @@
 
         <h2 class="sub-title" style="margin-top: 1.15rem;">What Acadicia does</h2>
         <p class="lead">
-          Acadicia is an independent online academy for the study of focus and phone use. We explain what research shows and teach a structured way to practise more deliberate phone habits.
+          Acadicia is an independent online academy for the study of focus and phone use. Our lessons are free. You pay only if you want feedback and support while you put them into practice.
         </p>
 
         <div class="strip-grid-3">
@@ -885,7 +903,7 @@
           <div class="mini-card">
             <span class="step-badge">02</span>
             <h3 class="mini-title">Focus and Phone Use</h3>
-            <p class="mini-copy">The programme: six weeks of guided practice</p>
+            <p class="mini-copy">The programme: six weeks of practice with weekly feedback</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">03</span>
@@ -901,28 +919,16 @@
       </div>
     </section>
 
-    <!-- PAGE 2: PHONE AND FOCUS -->
+    <!-- PHONE AND FOCUS -->
     <section id="page-phone-and-focus" class="page-view" aria-label="Phone and Focus">
       <div class="sheet">
         <p class="eyebrow">Phone and Focus</p>
         <h1 class="section-title">Common patterns</h1>
         <div class="strip-grid-4">
-          <div class="mini-card">
-            <span class="step-badge">01</span>
-            <p class="mini-copy">Checking without a deliberate decision.</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">02</span>
-            <p class="mini-copy">Using the phone for longer than intended.</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">03</span>
-            <p class="mini-copy">Reaching for it when study or work becomes difficult.</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">04</span>
-            <p class="mini-copy">Difficulty returning to the previous task.</p>
-          </div>
+          <div class="mini-card"><span class="step-badge">01</span><p class="mini-copy">Checking without a deliberate decision.</p></div>
+          <div class="mini-card"><span class="step-badge">02</span><p class="mini-copy">Using the phone for longer than intended.</p></div>
+          <div class="mini-card"><span class="step-badge">03</span><p class="mini-copy">Reaching for it when study or work becomes difficult.</p></div>
+          <div class="mini-card"><span class="step-badge">04</span><p class="mini-copy">Difficulty returning to the previous task.</p></div>
         </div>
       </div>
 
@@ -990,20 +996,497 @@
       </div>
     </section>
 
-    <!-- PAGE 3: PROGRAMME -->
+    <!-- FREE LESSONS HUB -->
+    <section id="page-free-lessons" class="page-view" aria-label="Free lessons">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · No account or payment needed</p>
+        <h1 class="section-title">Free lessons</h1>
+        <p class="lead">
+          All six weeks, free to read and use. No account needed.
+        </p>
+
+        <div class="strip-grid-3">
+          <div class="mini-card">
+            <span class="step-badge">W1</span>
+            <h2 class="mini-title">Week 1: Notice without judging</h2>
+            <p class="mini-copy">Your honest starting number and automatic pickup tallies.</p>
+            <a class="lesson-card-link" href="#week-1">Open Week 1 →</a>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">W2</span>
+            <h2 class="mini-title">Week 2: Map the trigger</h2>
+            <p class="mini-copy">The six-part episode, COM-B questions and patterns.</p>
+            <a class="lesson-card-link" href="#week-2">Open Week 2 →</a>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">W3</span>
+            <h2 class="mini-title">Week 3: Change your environment</h2>
+            <p class="mini-copy">One clear target, phone settings, friction, fuel and replacement.</p>
+            <a class="lesson-card-link" href="#week-3">Open Week 3 →</a>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">W4</span>
+            <h2 class="mini-title">Week 4: Practise the pause</h2>
+            <p class="mini-copy">Riding the wave, the 10-second pause and two if-then plans.</p>
+            <a class="lesson-card-link" href="#week-4">Open Week 4 →</a>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">W5</span>
+            <h2 class="mini-title">Week 5: Return after a slip</h2>
+            <p class="mini-copy">Stopping the “what the hell” effect and your bounce-back script.</p>
+            <a class="lesson-card-link" href="#week-5">Open Week 5 →</a>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">W6</span>
+            <h2 class="mini-title">Week 6: Review and keep</h2>
+            <p class="mini-copy">Compare week 1 with week 6 and write your personal focus plan.</p>
+            <a class="lesson-card-link" href="#week-6">Open Week 6 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet split-sheet">
+        <div class="split-col">
+          <p class="eyebrow">Try it first</p>
+          <h2 class="sub-title">The free three-day Notice challenge</h2>
+          <ul class="clean-list">
+            <li><strong>Day 1:</strong> choose one activity and mark each unplanned check during a 25-minute block.</li>
+            <li><strong>Day 2:</strong> repeat, and write what happened just before each check.</li>
+            <li><strong>Day 3:</strong> move your phone out of reach, repeat, and compare your notes.</li>
+          </ul>
+          <p class="note-strip">
+            Keep your phone within reach if you need it for safety, care or urgent calls. No account or email needed.
+          </p>
+          <p class="eyebrow" style="margin-top: 1.25rem;">Before you begin</p>
+          <ul class="clean-list">
+            <li><strong>Educational programme:</strong> this builds everyday focus habits and is not medical or psychological treatment. If phone use is severely affecting your sleep, mood, safety or daily life, please see a qualified health professional.</li>
+            <li><strong>Keep essentials available:</strong> emergency calls, family contacts, medication reminders and essential work tools.</li>
+            <li><strong>Safety first:</strong> never do a phone exercise while driving, walking in traffic or operating machinery.</li>
+            <li><strong>Your pace:</strong> you may skip any reflection question.</li>
+          </ul>
+        </div>
+
+        <div class="split-col">
+          <p class="eyebrow">Your 15-minute set-up</p>
+          <h2 class="sub-title">Prepare your notebook</h2>
+          <ul class="clean-list">
+            <li>Pick one focus activity to protect: study, work, reading, prayer or meditation, family meals or winding down for sleep. My activity: ______</li>
+            <li>Write why it matters. When I protect this time, I gain: ______</li>
+            <li>Get a notebook or sticky notes and a pen. Keep them where you do your activity. Don’t track on your phone.</li>
+            <li>Optional: pick an accountability partner, someone kind who only needs to receive one message a week.</li>
+            <li>Set a two-minute evening anchor, such as after brushing your teeth, for your daily check-in.</li>
+          </ul>
+          <div class="quote-box">
+            “I’m doing a six-week programme to change automatic phone habits. Can I send you one short update every Sunday? You don’t need to give advice, just a thumbs up, encouragement or one question.”
+          </div>
+          <p class="mini-copy" style="margin-top: 0.75rem;">
+            Sign your plan. Write: “For six weeks I will practise protecting [activity]. I will record on at least five days a week. If I miss a day, I will start again.” Read it, then add your name and the date. It is a promise to yourself, and you may change or stop it.
+          </p>
+        </div>
+      </div>
+
+      <div class="sheet split-sheet">
+        <div class="split-col">
+          <p class="eyebrow">Tool 1</p>
+          <h2 class="sub-title">The 60-second check-in</h2>
+          <div class="table-well">
+            <table class="data-table">
+              <thead><tr><th>Prompt</th><th>Your quick answer</th></tr></thead>
+              <tbody>
+                <tr><td>Did I do my focus activity today?</td><td>Yes / Partly / No</td></tr>
+                <tr><td>Biggest pull to my phone (boredom, buzz, stuck, tired)</td><td></td></tr>
+                <tr><td>Did a phone session run longer than I meant?</td><td>Yes / No</td></tr>
+                <tr><td>Focus score, 0 to 10</td><td>___ / 10</td></tr>
+                <tr><td>One thing that helped or tripped me up</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="split-col">
+          <p class="eyebrow">Tool 2</p>
+          <h2 class="sub-title">The focus block</h2>
+          <ul class="clean-list">
+            <li>Set a timer for 20 to 30 minutes. Keep the same length in weeks 1 and 6. If your activity is sleep, use the time before you intend to sleep.</li>
+            <li>Put your phone where you normally keep it in weeks 1 and 2, and in your new set-up from week 3.</li>
+            <li>Each time you check, unlock or touch your phone without having planned to, make one tally mark on paper.</li>
+            <li>Don’t count turning off the timer or urgent calls you must take.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 1 -->
+    <section id="page-week-1" class="page-view" aria-label="Week 1">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 1 of 6</p>
+        <h1 class="section-title">Week 1: Notice without judging</h1>
+        <p class="lead"><strong>This week’s win:</strong> your honest starting number. You cannot change a reflex you haven’t caught in the act.</p>
+        <h2 class="sub-title">Why this works: the automatic pickup</h2>
+        <p class="lead">Did you decide to unlock your phone last time, or find it already in your hand? Much checking happens before we decide. Repeating an action in the same place can make it automatic, so advice to “use it less” often arrives too late.</p>
+        <p class="lead">This week you are collecting data. Don’t try to fix anything yet. If watching yourself makes you check less, write that down too.</p>
+        <div class="quote-box"><strong>Example:</strong> Ada planned to read for 30 minutes. She expected two checks and made seven marks. Nothing went wrong. She now had an honest starting line.</div>
+
+        <h2 class="sub-title" style="margin-top: 1.25rem;">Your week 1 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th><th>Write down</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Finish set-up and message your partner, if you have one</td><td>Your activity and why it matters</td></tr>
+              <tr><td>2</td><td>Focus block 1, usual phone spot</td><td>Marks and minutes</td></tr>
+              <tr><td>3</td><td>Notice your first and last phone use</td><td>What you opened and why</td></tr>
+              <tr><td>4</td><td>Focus block 2, usual phone spot</td><td>Marks and the biggest pull</td></tr>
+              <tr><td>5</td><td>At three pickups ask, “What am I hoping to find?”</td><td>Three honest answers</td></tr>
+              <tr><td>6</td><td>Focus block 3, usual phone spot</td><td>Marks and the hardest moment</td></tr>
+              <tr><td>7</td><td>Average your blocks: (1 + 2 + 3) ÷ 3</td><td>Record your starting number; share it if you wish</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-strip"><strong>Check-out:</strong> When did I check most? What surprised me? Track your progress on paper: draw 42 boxes, seven for each week, and shade one each day you record. A missed box stays blank. Nothing is taken away.</p>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn primary" href="#week-2">Next: Week 2 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 2 -->
+    <section id="page-week-2" class="page-view" aria-label="Week 2">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 2 of 6</p>
+        <h1 class="section-title">Week 2: Map the trigger</h1>
+        <p class="lead"><strong>This week’s win:</strong> knowing why you reach for your phone, and your pattern. Many checks are solving a small discomfort.</p>
+        <h2 class="sub-title">Why this works: the six-part episode</h2>
+        <ul class="clean-list">
+          <li><strong>Situation:</strong> where you are.</li>
+          <li><strong>Cue:</strong> what sparked it, outside (a buzz) or inside (boredom, worry, loneliness, not knowing the next step).</li>
+          <li><strong>Urge:</strong> the pull to check, 0 to 10.</li>
+          <li><strong>Action:</strong> unlocking or opening an app.</li>
+          <li><strong>Instant payoff:</strong> relief, novelty, distraction or connection.</li>
+          <li><strong>Later cost:</strong> lost time, guilt, late sleep or unfinished work.</li>
+        </ul>
+        <p class="lead" style="margin-top: 0.85rem;">The payoff arrives at once and the cost arrives later. When you see the need behind a check, you can meet it another way.</p>
+
+        <h2 class="sub-title">Three questions to ask about each episode</h2>
+        <ul class="clean-list">
+          <li><strong>Capability:</strong> did I know what to do next, and did I have the energy to do it?</li>
+          <li><strong>Opportunity:</strong> what around me made checking easy or focusing hard?</li>
+          <li><strong>Motivation:</strong> what did I want in that moment?</li>
+        </ul>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Map three real episodes</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Part</th><th>Example</th><th>Episode 1</th><th>Episode 2</th><th>Episode 3</th></tr></thead>
+            <tbody>
+              <tr><td>Situation</td><td>Evening study</td><td></td><td></td><td></td></tr>
+              <tr><td>Cue</td><td>Stuck on a hard problem</td><td></td><td></td><td></td></tr>
+              <tr><td>Urge, 0 to 10</td><td>7</td><td></td><td></td><td></td></tr>
+              <tr><td>Action</td><td>Opened YouTube</td><td></td><td></td><td></td></tr>
+              <tr><td>Instant payoff</td><td>Relief from feeling stuck</td><td></td><td></td><td></td></tr>
+              <tr><td>Later cost</td><td>Went to bed frustrated</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Find your pattern (circle one or two)</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>If this sounds like you</th><th>Your pattern</th></tr></thead>
+            <tbody>
+              <tr><td>Buzzes start most sessions</td><td>Alert puller</td></tr>
+              <tr><td>You unlock with no clear reason</td><td>Reflex checker</td></tr>
+              <tr><td>You open for two minutes and lose forty</td><td>Endless scroller</td></tr>
+              <tr><td>You reach for it when a task feels hard or dull</td><td>Escaper</td></tr>
+              <tr><td>It takes your sleep or your first waking minutes</td><td>Night or morning user</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 2 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Map episode 1 soon after it happens</td></tr>
+              <tr><td>2</td><td>Map episode 2 at a different time of day</td></tr>
+              <tr><td>3</td><td>Urge test: wait 90 seconds on one urge, rating it before and after</td></tr>
+              <tr><td>4</td><td>Map episode 3</td></tr>
+              <tr><td>5</td><td>Circle the repeated cue and name the need: rest, relief, novelty or connection</td></tr>
+              <tr><td>6</td><td>Circle your main pattern</td></tr>
+              <tr><td>7</td><td>Write, and share if you wish: “When [cue], I reach for my phone to [need].”</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#week-1">← Week 1</a>
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn primary" href="#week-3">Next: Week 3 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 3 -->
+    <section id="page-week-3" class="page-view" aria-label="Week 3">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 3 of 6</p>
+        <h1 class="section-title">Week 3: Change your environment</h1>
+        <p class="lead"><strong>This week’s win:</strong> one clear target and a phone set-up that does the heavy lifting. Don’t just resist temptation. Move it out of arm’s reach.</p>
+        <h2 class="sub-title">Why this works: make it visible and easy</h2>
+        <p class="lead">“I will use my phone less” is a wish. A target names a situation, action and time: “While working at my desk, my phone stays in my bag on Do Not Disturb until the 30-minute timer rings.”</p>
+
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Prompt</th><th>Your one clear target</th></tr></thead>
+            <tbody>
+              <tr><td>In this situation</td><td></td></tr>
+              <tr><td>I will</td><td></td></tr>
+              <tr><td>For this long</td><td></td></tr>
+              <tr><td>One thing that could get in the way</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini-copy" style="margin-top: 0.75rem;">Test your change: does it make focusing easy, and is it in place before the moment you usually check? If not, make it smaller or set it up earlier.</p>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Change your phone to match your pattern</h2>
+        <p class="mini-copy">Search your phone’s settings for Notifications, Focus or Do Not Disturb, and Screen Time or Digital Wellbeing.</p>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Pattern</th><th>First change</th></tr></thead>
+            <tbody>
+              <tr><td>Alert puller</td><td>Turn off non-essential alerts; allow urgent callers</td></tr>
+              <tr><td>Reflex checker</td><td>Move tempting apps off the first screen or sign out of one</td></tr>
+              <tr><td>Endless scroller</td><td>Turn off autoplay where possible; set an app timer or greyscale</td></tr>
+              <tr><td>Escaper</td><td>Keep a paper “stuck list” for what feels hard</td></tr>
+              <tr><td>Night or morning user</td><td>Charge the phone out of reach of your bed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Add friction and fuel</h2>
+        <ul class="clean-list">
+          <li><strong>Friction</strong> slows the check: leave the phone in your bag, or sign out of the app.</li>
+          <li><strong>Less friction</strong> helps the task: set out your book or open your work before you start.</li>
+          <li><strong>Fuel</strong> makes the task more appealing: pair it with something you enjoy, such as a favourite seat or a drink, or a short break afterwards.</li>
+        </ul>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Pick a replacement action</h2>
+        <ul class="clean-list">
+          <li><strong>Stuck or needing relief:</strong> write the next tiny step, or stand and stretch.</li>
+          <li><strong>Needing a break:</strong> look out of a window, drink water or doodle.</li>
+          <li><strong>Needing connection:</strong> plan one message to a friend for later, or talk to someone nearby.</li>
+        </ul>
+        <p class="mini-copy" style="margin-top: 0.5rem;">My main replacement action: ______</p>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 3 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Write your target</td></tr>
+              <tr><td>2</td><td>Change notification or Focus settings</td></tr>
+              <tr><td>3</td><td>Rearrange your home screen and sign out of one tempting app</td></tr>
+              <tr><td>4</td><td>Pick a parking spot for your phone during your activity</td></tr>
+              <tr><td>5</td><td>Write your replacement action on a sticky note</td></tr>
+              <tr><td>6</td><td>Test your full target once</td></tr>
+              <tr><td>7</td><td>Adjust what felt hard and note one set-up win</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#week-2">← Week 2</a>
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn primary" href="#week-4">Next: Week 4 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 4 -->
+    <section id="page-week-4" class="page-view" aria-label="Week 4">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 4 of 6</p>
+        <h1 class="section-title">Week 4: Practise the pause</h1>
+        <p class="lead"><strong>This week’s win:</strong> if-then plans tested for tired or stressful moments. An urge is a weather report, not an order.</p>
+        <h2 class="sub-title">Why this works: riding the wave</h2>
+        <p class="lead">An urge can feel as if it will not stop until you obey. Often it rises and falls if you do something else. Try it and see what happens for you.</p>
+        <h2 class="sub-title">The 10-second pause</h2>
+        <ol class="step-list">
+          <li>Freeze your hand before it reaches the phone.</li>
+          <li>Label it: “That’s an urge to check.”</li>
+          <li>Ask: “What was I doing?”</li>
+          <li>Choose: return to the task, use your replacement or check on purpose with a timer.</li>
+        </ol>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Build two if-then plans</h2>
+        <p class="mini-copy">Deciding ahead of time means less to work out in the moment.</p>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>If this happens</th><th>Then I will</th><th>Did it work?</th></tr></thead>
+            <tbody>
+              <tr><td>Example: I get stuck on a report</td><td>Write one question on paper and stay seated</td><td>Yes</td></tr>
+              <tr><td>Plan 1:</td><td></td><td></td></tr>
+              <tr><td>Plan 2:</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 4 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Write both plans and read them aloud</td></tr>
+              <tr><td>2</td><td>Focus block with your set-up and the pause</td></tr>
+              <tr><td>3</td><td>When an urge hits, wait two minutes before deciding</td></tr>
+              <tr><td>4</td><td>Focus block; tally every urge you let pass</td></tr>
+              <tr><td>5</td><td>Add a delay or daily limit to your hardest app</td></tr>
+              <tr><td>6</td><td>Focus block; add five minutes only if day 4 felt comfortable</td></tr>
+              <tr><td>7</td><td>Keep or adjust your plans and note which helped most</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-strip">Optional challenge: block distracting apps for one hour a day, keeping essentials open. Stop if it creates real work or safety difficulty.</p>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#week-3">← Week 3</a>
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn primary" href="#week-5">Next: Week 5 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 5 -->
+    <section id="page-week-5" class="page-view" aria-label="Week 5">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 5 of 6</p>
+        <h1 class="section-title">Week 5: Return after a slip</h1>
+        <p class="lead"><strong>This week’s win:</strong> a bounce-back plan so one bad day does not become a bad week. The skill is not never slipping. It is coming back.</p>
+        <h2 class="sub-title">Why this works: stopping the “what the hell” effect</h2>
+        <p class="lead">Everyone drifts. After an hour of scrolling, the risk is the thought “I blew it, I’ll start again next Monday.” Treat a lapse like a missed exit and take the next turn back.</p>
+        <p class="lead">Try never to miss twice. Missing a day is normal. Make the next day your restart. If you miss more, simply begin again.</p>
+
+        <h2 class="sub-title">Your bounce-back script</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Prompt</th><th>Your plan</th></tr></thead>
+            <tbody>
+              <tr><td>How I’ll spot a slip</td><td></td></tr>
+              <tr><td>My smallest restart, under five minutes</td><td></td></tr>
+              <tr><td>What I’ll tell myself, such as “Resetting now counts”</td><td></td></tr>
+              <tr><td>My next step, written before an interruption</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">Your week 5 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Before one expected interruption, write your next step</td></tr>
+              <tr><td>2</td><td>Complete your bounce-back script</td></tr>
+              <tr><td>3</td><td>Plan a five-minute interruption and practise restarting</td></tr>
+              <tr><td>4</td><td>Use your target in a second situation, such as meals or bedtime</td></tr>
+              <tr><td>5</td><td>Enjoy one offline reward</td></tr>
+              <tr><td>6</td><td>Prepare for your riskiest day by putting the phone away early</td></tr>
+              <tr><td>7</td><td>Note a slip or rehearsal and how you returned</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#week-4">← Week 4</a>
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn primary" href="#week-6">Next: Week 6 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 6 -->
+    <section id="page-week-6" class="page-view" aria-label="Week 6">
+      <div class="sheet">
+        <p class="eyebrow">Free lessons · Week 6 of 6</p>
+        <h1 class="section-title">Week 6: Review and keep</h1>
+        <p class="lead"><strong>This week’s win:</strong> your results and a simple plan to maintain them. Keep only what earns its place in your life.</p>
+        <h2 class="sub-title">Why this works: reviewing your own results</h2>
+        <p class="lead">Compare yourself only with your week 1 self. Note any exams, illness or travel in either week.</p>
+
+        <h2 class="sub-title">Your week 6 actions</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Final focus block 1, same length as week 1, with your new set-up</td></tr>
+              <tr><td>2</td><td>Sort each change into keep, adjust or drop</td></tr>
+              <tr><td>3</td><td>Final focus block 2</td></tr>
+              <tr><td>4</td><td>Fill in your personal focus plan</td></tr>
+              <tr><td>5</td><td>Final focus block 3</td></tr>
+              <tr><td>6</td><td>Compare week 1 with week 6</td></tr>
+              <tr><td>7</td><td>Set your check-in dates; share your result if you wish</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">My results</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Measure</th><th>Week 1</th><th>Week 6</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td>Average unplanned checks per block</td><td></td><td></td><td></td></tr>
+              <tr><td>Average focus score, 0 to 10</td><td></td><td></td><td></td></tr>
+              <tr><td>Days a session ran longer than meant</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini-copy" style="margin-top: 0.65rem;">Percentage fall in checks: (week 1 − week 6) ÷ week 1 × 100. Eight falling to four is a 50% fall. If week 1 was two or fewer, judge by your focus score and long sessions.</p>
+
+        <h2 class="sub-title" style="margin-top: 1.2rem;">My personal focus plan</h2>
+        <div class="table-well">
+          <table class="data-table">
+            <thead><tr><th>Prompt</th><th>Your answer</th></tr></thead>
+            <tbody>
+              <tr><td>The activity I protect</td><td></td></tr>
+              <tr><td>My pattern and main cue</td><td></td></tr>
+              <tr><td>The two or three changes I’m keeping</td><td></td></tr>
+              <tr><td>My main if-then plan</td><td></td></tr>
+              <tr><td>My smallest restart after a slip</td><td></td></tr>
+              <tr><td>My partner</td><td></td></tr>
+              <tr><td>My four-week check-in date (and optional twelve-week date)</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-strip">
+          Start the next round: choose one check you still want to change, or a second activity you want to protect, and go back to Notice. How to read your results: your records show your own change. Exams, illness, travel and the act of tracking can affect them, so they cannot prove that the programme caused it.
+        </p>
+        <div class="btn-row">
+          <a class="pill-btn secondary" href="#week-5">← Week 5</a>
+          <a class="pill-btn secondary" href="#free-lessons">All free lessons</a>
+          <a class="pill-btn copper" href="#programme">About the guided programme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMME -->
     <section id="page-programme" class="page-view" aria-label="Programme">
       <div class="sheet">
         <p class="eyebrow">Programme</p>
         <h1 class="section-title">Focus and Phone Use</h1>
         <p class="lead">
-          A six-week programme by Acadicia, using The Return System. You can use what you have read on your own. For those who would like structure, this programme guides you through The Return System.
+          A six-week guided programme by Acadicia, using The Return System. All six weeks of lessons are free. The paid programme helps you carry them out: a written response to your records each week, and a weekly group check-in led by the Acadicia team (optional). We are students, not clinicians.
         </p>
 
-        <h2 class="sub-title" style="margin-top: 1.15rem;">Academic approach</h2>
+        <h2 class="sub-title" style="margin-top: 1.15rem;">The Return System in two minutes</h2>
+        <p class="lead">Start at Notice. Each step answers one question, and the last one leads back to the first.</p>
+        <ul class="clean-list">
+          <li><strong>Notice:</strong> when do I check without planning to?</li>
+          <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
+          <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
+          <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
+          <li><strong>Return:</strong> how will I restart after a slip?</li>
+        </ul>
+        <p class="mini-copy" style="margin-top: 0.65rem;">Then notice again. Your new habit is the starting point for the next round, and you can use the same loop for study, work, meals or sleep.</p>
+
+        <h2 class="sub-title" style="margin-top: 1.25rem;">Academic approach</h2>
         <p class="lead">
           The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
         </p>
-
         <div class="table-well">
           <table class="data-table">
             <thead>
@@ -1014,31 +1497,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Notice</td>
-                <td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td>
-                <td>Good for monitoring goals in general; not specific to phones</td>
-              </tr>
-              <tr>
-                <td>Understand</td>
-                <td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td>
-                <td>A guiding model, not proof that this step works</td>
-              </tr>
-              <tr>
-                <td>Change</td>
-                <td>Blocking mobile internet for two weeks gave a small average gain in sustained attention (Castelo and colleagues, 2025).</td>
-                <td>One trial of one kind of change</td>
-              </tr>
-              <tr>
-                <td>Practise</td>
-                <td>If-then plans often help people act on intentions (Gollwitzer and Sheeran, 2006).</td>
-                <td>Good in general; benefits vary</td>
-              </tr>
-              <tr>
-                <td>Return</td>
-                <td>A short plan for resuming work reduced attention residue (Leroy, 2018). Responding kindly to lapses may help people persist.</td>
-                <td>Indirect; the least tested for phone use</td>
-              </tr>
+              <tr><td>Notice</td><td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td><td>Good for monitoring goals in general; not specific to phones</td></tr>
+              <tr><td>Understand</td><td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td><td>A guiding model, not proof that this step works</td></tr>
+              <tr><td>Change</td><td>Blocking mobile internet for two weeks gave a small average gain in sustained attention (Castelo and colleagues, 2025).</td><td>One trial of one kind of change</td></tr>
+              <tr><td>Practise</td><td>If-then plans often help people act on intentions (Gollwitzer and Sheeran, 2006).</td><td>Good in general; benefits vary</td></tr>
+              <tr><td>Return</td><td>A short plan for resuming work reduced attention residue (Leroy, 2018). Responding kindly to lapses may help people persist.</td><td>Indirect; the least tested for phone use</td></tr>
             </tbody>
           </table>
         </div>
@@ -1090,14 +1553,27 @@
               <li>return to a task after an interruption</li>
               <li>review your records and write a personal focus plan</li>
             </ul>
+            <h2 class="sub-title" style="margin-top: 1.25rem;">Who we accept</h2>
+            <p class="mini-copy">We read every application and do not accept everyone. We look for people who:</p>
+            <ul class="clean-list">
+              <li>are aged 18 to 30 and an adult where they live</li>
+              <li>have a particular activity they want to protect and a phone habit that interrupts it</li>
+              <li>can give two to three hours a week and keep a record on at least five days</li>
+              <li>understand that this is education, not treatment</li>
+            </ul>
+            <p class="mini-copy" style="margin-top: 0.65rem;">If the programme is not a good fit, we will say so. The free lessons remain open to you.</p>
           </div>
           <div class="split-col">
             <h2 class="sub-title">Assessment</h2>
             <p class="mini-copy">
               There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
             </p>
-            <p class="mini-copy" style="margin-top: 0.85rem;">
-              For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Group check-ins are optional.
+            <p class="mini-copy" style="margin-top: 0.75rem;">
+              For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Places per group: [number]. Each group has a set weekly check-in time and one reminder. You can change the reminder, turn it off or skip the check-in. Accepted learners start with a short welcome check-in. At weeks 3 and 6 we ask what helped, what was hard and what we should change.
+            </p>
+            <h2 class="sub-title" style="margin-top: 1.25rem;">Completion record</h2>
+            <p class="mini-copy">
+              Paying does not earn a completion record. You receive one if you log at least five days each week, compare week 6 with week 1 and write your focus plan. It recognises the work done, not how low your number is, and it is not a qualification.
             </p>
           </div>
         </div>
@@ -1123,17 +1599,22 @@
           </table>
         </div>
 
+        <h2 class="sub-title" style="margin-top: 1.4rem;">Our results</h2>
+        <p class="lead">
+          We have no results to report yet. After each group we will publish: how many people applied, were accepted, started and completed; the average and median change in unplanned checks from week 1 to week 6, and how many people had a fall, no change or a rise; follow-up results at four and twelve weeks; and how many records are missing, including from people who stopped. These are self-reports and do not prove the programme caused any change. We publish only group figures, from people who agreed to share them.
+        </p>
+
         <p class="note-strip">
-          US$12, paid once. If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
+          US$12, paid once, after acceptance. If you are accepted and complete daily records on at least five days each week, and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
         </p>
 
         <div class="btn-row">
-          <a class="pill-btn copper" href="#register">Register</a>
+          <a class="pill-btn copper" href="#apply">Apply</a>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 4: QUESTIONS -->
+    <!-- QUESTIONS -->
     <section id="page-questions" class="page-view" aria-label="Questions">
       <div class="sheet">
         <p class="eyebrow">Questions</p>
@@ -1142,7 +1623,7 @@
         <div class="qa-grid">
           <div class="qa-item">
             <h2 class="qa-q">Do I have to pay to learn?</h2>
-            <p class="qa-a">No. Our explanations and the short exercise are free.</p>
+            <p class="qa-a">No. All six weeks of lessons and the short exercise are free. The US$12 is for feedback and support.</p>
           </div>
           <div class="qa-item">
             <h2 class="qa-q">Is this phone addiction treatment?</h2>
@@ -1161,6 +1642,14 @@
             <p class="qa-a">We cannot promise that. You compare your results with your own starting point.</p>
           </div>
           <div class="qa-item">
+            <h2 class="qa-q">Will I be accepted if I pay?</h2>
+            <p class="qa-a">You do not pay to apply. We review your application first and request payment only if we accept you.</p>
+          </div>
+          <div class="qa-item">
+            <h2 class="qa-q">Does paying guarantee a completion record?</h2>
+            <p class="qa-a">No. You receive it only if you complete the required work.</p>
+          </div>
+          <div class="qa-item">
             <h2 class="qa-q">Can I get a refund?</h2>
             <p class="qa-a">[State your refund terms.]</p>
           </div>
@@ -1172,28 +1661,40 @@
       </div>
     </section>
 
-    <!-- PAGE 5: REGISTRATION (not in menu; reached from Programme) -->
-    <section id="page-register" class="page-view" aria-label="Registration">
+    <!-- APPLICATION FORM (not in menu; reached from Programme) -->
+    <section id="page-apply" class="page-view" aria-label="Application form">
       <div class="sheet">
-        <p class="eyebrow">Focus and Phone Use · Registration</p>
-        <h1 class="section-title">Register</h1>
+        <p class="eyebrow">Focus and Phone Use · Application</p>
+        <h1 class="section-title">Apply</h1>
         <p class="lead">
-          Next group starts: [date]. Registration closes: [date].
+          Next group starts: [date]. Applications close: [date]. We reply by: [date].
         </p>
 
-        <form onsubmit="handleRegisterContinue(event)">
+        <form onsubmit="handleApplicationSubmit(event)">
           <div class="form-grid">
             <div class="field">
-              <label for="r-name">Name</label>
-              <input id="r-name" type="text" required placeholder="Your name" />
+              <label for="a-name">Name</label>
+              <input id="a-name" type="text" required placeholder="Your name" />
             </div>
             <div class="field">
-              <label for="r-email">Email</label>
-              <input id="r-email" type="email" required placeholder="you@example.com" />
+              <label for="a-email">Email</label>
+              <input id="a-email" type="email" required placeholder="you@example.com" />
             </div>
             <div class="field" style="grid-column: 1 / -1;">
-              <label for="r-country">Country</label>
-              <input id="r-country" type="text" required placeholder="Country" />
+              <label for="a-country">Country</label>
+              <input id="a-country" type="text" required placeholder="Country" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="a-activity">Activity you want to protect</label>
+              <input id="a-activity" type="text" required placeholder="Short answer" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="a-phone">What happens with your phone during it?</label>
+              <textarea id="a-phone" required placeholder="Short answer"></textarea>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="a-why">Why do you want to change this now?</label>
+              <textarea id="a-why" required placeholder="Short answer"></textarea>
             </div>
           </div>
 
@@ -1210,56 +1711,23 @@
               <input type="checkbox" />
               <span>Marketing emails (optional)</span>
             </label>
+            <label class="check-row">
+              <input type="checkbox" />
+              <span>Share my results in group figures (optional; does not affect acceptance)</span>
+            </label>
           </div>
 
           <div class="btn-row">
-            <button class="pill-btn primary" type="submit">Continue</button>
+            <button class="pill-btn copper" type="submit">Send application</button>
             <a class="pill-btn secondary" href="#programme">Back to Programme</a>
           </div>
+
+          <div id="apply-status" class="status-box" hidden role="status"></div>
         </form>
       </div>
     </section>
 
-    <!-- PAGE 6: PAYMENT STEP -->
-    <section id="page-payment" class="page-view" aria-label="Payment">
-      <div class="sheet">
-        <p class="eyebrow">Focus and Phone Use · Step 2 of 2</p>
-        <h1 class="section-title">Payment</h1>
-        <p class="lead">
-          Review your registration details and complete the one-time fee of <strong>US$12</strong> to join the next group.
-        </p>
-
-        <div id="payment-summary" class="summary-well">
-          No registration details entered yet. Please return to the registration form first.
-        </div>
-
-        <p class="note-strip">
-          If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free.
-        </p>
-
-        <div class="btn-row">
-          <button type="button" class="pill-btn copper" onclick="completePayment()">Complete payment (US$12)</button>
-          <a class="pill-btn secondary" href="#register">Edit details</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 7: CONFIRMATION -->
-    <section id="page-confirmation" class="page-view" aria-label="Confirmation">
-      <div class="sheet">
-        <p class="eyebrow">Registration complete</p>
-        <h1 class="section-title">You are registered</h1>
-        <div id="confirmation-message" class="status-box">
-          Thank you for registering for Focus and Phone Use. Check your email for your start date and next step.
-        </div>
-        <div class="btn-row">
-          <a class="pill-btn primary" href="#home">Return to Home</a>
-          <a class="pill-btn secondary" href="#phone-and-focus">Phone and Focus</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 8: PRIVACY POLICY (footer link) -->
+    <!-- PRIVACY POLICY -->
     <section id="page-privacy-policy" class="page-view" aria-label="Privacy policy">
       <div class="sheet">
         <p class="eyebrow">Legal</p>
@@ -1271,7 +1739,7 @@
       </div>
     </section>
 
-    <!-- PAGE 9: TERMS AND REFUNDS (footer link) -->
+    <!-- TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="page-view" aria-label="Terms and refunds">
       <div class="sheet">
         <p class="eyebrow">Legal</p>
@@ -1300,11 +1768,16 @@
     const ROUTES = [
       'home',
       'phone-and-focus',
+      'free-lessons',
+      'week-1',
+      'week-2',
+      'week-3',
+      'week-4',
+      'week-5',
+      'week-6',
       'programme',
       'questions',
-      'register',
-      'payment',
-      'confirmation',
+      'apply',
       'privacy-policy',
       'terms-and-refunds'
     ];
@@ -1312,7 +1785,6 @@
     const NAV_LINKS = Array.from(document.querySelectorAll('.nav-pill'));
     const splashEl = document.getElementById('emblem-splash');
     let splashTimer = null;
-    let registrationData = null;
 
     function dismissSplash() {
       if (splashTimer) {
@@ -1341,8 +1813,9 @@
         if (el) el.classList.toggle('active', name === route);
       });
 
+      const activeMenuRoute = route.startsWith('week-') ? 'free-lessons' : route;
       NAV_LINKS.forEach((link) => {
-        link.classList.toggle('active', link.dataset.route === route);
+        link.classList.toggle('active', link.dataset.route === activeMenuRoute);
       });
 
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1351,7 +1824,6 @@
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
 
-    // Show emblem for 5 seconds on initial Home visit
     if (getCurrentRoute() === 'home' && !sessionStorage.getItem('acadiciaSplashSeen')) {
       sessionStorage.setItem('acadiciaSplashSeen', '1');
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
@@ -1376,43 +1848,16 @@
       button.textContent = expanded ? 'Show full reference' : 'Hide full reference';
     }
 
-    function handleRegisterContinue(event) {
+    function handleApplicationSubmit(event) {
       event.preventDefault();
-      const name = document.getElementById('r-name').value.trim();
-      const email = document.getElementById('r-email').value.trim();
-      const country = document.getElementById('r-country').value.trim();
-
-      registrationData = { name, email, country };
-
-      const summary = document.getElementById('payment-summary');
-      summary.innerHTML =
-        '<strong>Name:</strong> ' + escapeHtml(name) + '<br>' +
-        '<strong>Email:</strong> ' + escapeHtml(email) + '<br>' +
-        '<strong>Country:</strong> ' + escapeHtml(country) + '<br>' +
-        '<strong>Programme:</strong> Focus and Phone Use (US$12, paid once)';
-
-      window.location.hash = 'payment';
-    }
-
-    function completePayment() {
-      const msg = document.getElementById('confirmation-message');
-      if (registrationData && registrationData.email) {
-        msg.textContent =
-          'Thank you, ' + registrationData.name + '. Check ' + registrationData.email + ' for your start date and next step.';
-      } else {
-        msg.textContent =
-          'Thank you for registering for Focus and Phone Use. Check your email for your start date and next step.';
-      }
-      window.location.hash = 'confirmation';
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      const name = document.getElementById('a-name').value.trim();
+      const email = document.getElementById('a-email').value.trim();
+      const box = document.getElementById('apply-status');
+      box.textContent =
+        'Your application has been received, ' + name + '. We will reply to ' + email +
+        ' by [date]. Payment is requested later, only from accepted applicants.';
+      box.hidden = false;
+      event.target.reset();
     }
   </script>
 </body>
