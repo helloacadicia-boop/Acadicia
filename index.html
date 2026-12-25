@@ -73,7 +73,7 @@
       color: var(--ink);
     }
 
-    /* 3-second emblem splash on first Home load */
+    /* 5-second emblem splash on first Home load */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -826,7 +826,7 @@
 </head>
 <body>
 
-  <!-- 3-second emblem splash on first Home load -->
+  <!-- 5-second emblem splash on first Home load -->
   <div id="emblem-splash" class="splash-overlay" role="dialog" aria-label="Acadicia emblem">
     <div class="splash-frame">
       <img src="acadicia-emblem.jpg" alt="ACADICIA — An Academy for Focus and Phone Use" />
@@ -1296,6 +1296,7 @@
   </footer>
 
   <script>
+    const SPLASH_DURATION_MS = 5000;
     const ROUTES = [
       'home',
       'phone-and-focus',
@@ -1324,7 +1325,7 @@
     function showSplash() {
       splashEl.classList.remove('is-hidden');
       if (splashTimer) clearTimeout(splashTimer);
-      splashTimer = setTimeout(dismissSplash, 3000);
+      splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
     }
 
     function getCurrentRoute() {
@@ -1350,10 +1351,10 @@
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
 
-    // Show emblem for 3 seconds on initial Home visit
+    // Show emblem for 5 seconds on initial Home visit
     if (getCurrentRoute() === 'home' && !sessionStorage.getItem('acadiciaSplashSeen')) {
       sessionStorage.setItem('acadiciaSplashSeen', '1');
-      splashTimer = setTimeout(dismissSplash, 3000);
+      splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
     } else {
       splashEl.classList.add('is-hidden');
     }
