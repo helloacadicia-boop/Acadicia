@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACADICIA — Understand your focus. Learn to strengthen it.</title>
-  <meta name="description" content="Acadicia is an online academy devoted to human focus. Choose the problem that sounds most like you." />
+  <title>ACADICIA — Focus and phone habits</title>
+  <meta name="description" content="Acadicia studies focus and phone habits. Understand what draws you to your phone and try a different response." />
 
-  <!-- Fonts matched to image_f11852.png: Cormorant Garamond (editorial serif) + Inter (clean sans-serif) -->
+  <!-- Editorial serif + clean sans-serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -23,7 +23,6 @@
       --ink-secondary: #4a4641;
       --ink-muted: #6c6760;
 
-      /* Dual-light tactile shadows (calibrated for warm stone, never muddy) */
       --neu-light: rgba(255, 253, 249, 0.88);
       --neu-dark: rgba(166, 159, 146, 0.42);
       --neu-hairline: rgba(255, 254, 250, 0.72);
@@ -35,7 +34,6 @@
       --accent-bronze-hover: #824e2c;
       --focus-ring: rgba(153, 94, 55, 0.36);
 
-      /* Precision radii */
       --r-sheet: 30px;
       --r-card: 22px;
       --r-input: 14px;
@@ -132,7 +130,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
       letter-spacing: -0.005em;
-      padding: 0.44rem 0.84rem;
+      padding: 0.44rem 0.88rem;
       border-radius: var(--r-pill);
       cursor: pointer;
       text-decoration: none;
@@ -180,7 +178,6 @@
         inset -3px -3px 7px var(--neu-light);
     }
 
-    /* Primary neumorphic sheet */
     .sheet {
       background: var(--surface);
       border-radius: var(--r-sheet);
@@ -211,13 +208,13 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      font-size: clamp(2.85rem, 5.8vw, 4.65rem);
       font-weight: 400;
       line-height: 1.03;
       letter-spacing: -0.015em;
       color: var(--ink);
       margin: 0 0 1.25rem;
-      max-width: 17ch;
+      max-width: 19ch;
     }
 
     .section-title {
@@ -244,8 +241,8 @@
       line-height: 1.65;
       letter-spacing: -0.008em;
       color: var(--ink-secondary);
-      margin: 0 0 0.95rem;
-      max-width: 62ch;
+      margin: 0 0 0.9rem;
+      max-width: 64ch;
     }
 
     .note-strip {
@@ -255,7 +252,7 @@
       padding-top: 0.95rem;
       border-top: 1px solid var(--line);
       margin-top: 1rem;
-      max-width: 64ch;
+      max-width: 66ch;
     }
 
     .btn-row {
@@ -291,26 +288,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    .pill-btn.primary:active {
-      transform: translateY(0);
-      box-shadow:
-        inset 3px 3px 8px rgba(0, 0, 0, 0.35),
-        inset -2px -2px 6px rgba(255, 255, 255, 0.08);
-    }
-
     .pill-btn.secondary {
       background: var(--surface-raised);
       color: var(--ink);
       box-shadow:
         7px 7px 16px rgba(166, 159, 146, 0.36),
         -7px -7px 16px var(--neu-light);
-    }
-
-    .pill-btn.secondary:active {
-      transform: translateY(0);
-      box-shadow:
-        inset 4px 4px 9px rgba(166, 159, 146, 0.38),
-        inset -4px -4px 9px var(--neu-light);
     }
 
     .pill-btn.bronze {
@@ -355,7 +338,6 @@
       .strip-grid-6 { grid-template-columns: 1fr; }
     }
 
-    /* Raised tactile sub-cards */
     .mini-card {
       background: var(--surface-raised);
       border-radius: var(--r-card);
@@ -372,7 +354,6 @@
 
     .mini-card:hover { transform: translateY(-2px); }
 
-    /* Recessed well badge */
     .step-badge {
       width: 28px;
       height: 28px;
@@ -400,18 +381,10 @@
     }
 
     .mini-copy {
-      font-size: 0.89rem;
-      line-height: 1.55;
+      font-size: 0.9rem;
+      line-height: 1.56;
       color: var(--ink-secondary);
       margin: 0;
-    }
-
-    .mini-meta {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: auto;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--line);
     }
 
     .split-sheet {
@@ -437,21 +410,26 @@
       }
     }
 
-    .clean-list {
-      list-style: none;
-      padding: 0;
+    .clean-list,
+    .step-list {
+      padding-left: 1.25rem;
       margin: 0.85rem 0 0;
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+
+    .clean-list {
+      list-style: none;
+      padding-left: 0;
     }
 
     .clean-list li {
       position: relative;
       padding-left: 1.1rem;
-      font-size: 0.9375rem;
-      line-height: 1.55;
-      color: var(--ink-secondary);
     }
 
     .clean-list li::before {
@@ -462,10 +440,9 @@
       color: var(--accent-bronze);
     }
 
-    /* Recessed table well */
     .table-well {
-      margin-top: 0.9rem;
-      padding: 0.35rem 1.05rem;
+      margin-top: 0.95rem;
+      padding: 0.35rem 1.1rem;
       border-radius: 20px;
       background: var(--surface-recessed);
       box-shadow:
@@ -559,8 +536,7 @@
       margin-bottom: 0.42rem;
     }
 
-    .field input,
-    .field select {
+    .field input {
       width: 100%;
       border: 1px solid rgba(28, 27, 25, 0.08);
       border-radius: var(--r-input);
@@ -575,8 +551,7 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .field input:focus,
-    .field select:focus {
+    .field input:focus {
       outline: none;
       border-color: var(--accent-bronze);
       box-shadow:
@@ -588,7 +563,7 @@
     .checks {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.7rem;
       margin-top: 1.2rem;
     }
 
@@ -636,19 +611,18 @@
 </head>
 <body>
 
-  <!-- Tactile frosted dock -->
+  <!-- Menu: Home · Our Story · Phone and Focus · Programme · Questions -->
   <div class="dock-wrap">
     <header class="dock" role="navigation" aria-label="Main navigation">
       <a class="brand" href="#home">ACADICIA</a>
       <nav class="nav-pills" aria-label="Pages">
         <a class="nav-pill active" href="#home" data-nav="home">Home</a>
-        <a class="nav-pill" href="#focus" data-nav="focus">Focus</a>
-        <a class="nav-pill" href="#programmes" data-nav="programmes">Programmes</a>
-        <a class="nav-pill" href="#about" data-nav="about">About</a>
+        <a class="nav-pill" href="#our-story" data-nav="our-story">Our Story</a>
+        <a class="nav-pill" href="#phone-and-focus" data-nav="phone-and-focus">Phone and Focus</a>
+        <a class="nav-pill" href="#programme" data-nav="programme">Programme</a>
         <a class="nav-pill" href="#questions" data-nav="questions">Questions</a>
-        <a class="nav-pill" href="#register" data-nav="register">Register</a>
       </nav>
-      <a class="ghost-action" href="#register">Start Free</a>
+      <a class="ghost-action" href="#register">Register</a>
     </header>
   </div>
 
@@ -656,256 +630,148 @@
 
     <!-- HOME -->
     <section id="home" class="sheet" aria-label="Home">
-      <p class="eyebrow">Home · Acadicia Online Academy</p>
-      <h1 class="hero-title">Understand your focus. Learn to strengthen it.</h1>
+      <p class="eyebrow">Phone habits edition · 25 December 2026</p>
+      <h1 class="hero-title">You picked up your phone for a moment. Where did the time go?</h1>
       <p class="lead">
-        Acadicia is an online academy devoted to human focus. Choose the problem that sounds most like you.
+        You meant to reply to one message. Then came a notification, a video and another scroll. The task you sat down to do is still waiting.
+      </p>
+      <p class="lead">
+        Acadicia studies focus and phone habits. We help you see what draws you to your phone and try a different response.
       </p>
       <p class="note-strip">
-        Items in [square brackets] need your details before publishing. Lessons and exercises stay on the workbook site.
+        Knowing you’re distracted is easy. Changing it is the hard part. Items in [square brackets] need your details.
       </p>
-
       <div class="btn-row">
-        <a class="pill-btn primary" href="#programmes">Find your programme</a>
-        <a class="pill-btn secondary" href="#focus">What is focus?</a>
-        <a class="pill-btn secondary" href="#register">Register</a>
-      </div>
-
-      <div class="strip-grid-4" style="margin-top: 1.75rem;">
-        <article class="mini-card">
-          <span class="step-badge">01</span>
-          <h2 class="mini-title">Focus and Phone Use</h2>
-          <p class="mini-copy">“I pick up my phone without meaning to.”</p>
-          <p class="mini-meta">Measure: Unplanned phone checks</p>
-        </article>
-        <article class="mini-card">
-          <span class="step-badge">02</span>
-          <h2 class="mini-title">Focus in Studying</h2>
-          <p class="mini-copy">“I sit down to study and drift.”</p>
-          <p class="mini-meta">Measure: Planned study sessions completed</p>
-        </article>
-        <article class="mini-card">
-          <span class="step-badge">03</span>
-          <h2 class="mini-title">Focus at Work</h2>
-          <p class="mini-copy">“My day gets broken into pieces.”</p>
-          <p class="mini-meta">Measure: Protected focus periods kept</p>
-        </article>
-        <article class="mini-card">
-          <span class="step-badge">04</span>
-          <h2 class="mini-title">Distraction and Task Switching</h2>
-          <p class="mini-copy">“I keep jumping between things.”</p>
-          <p class="mini-meta">Measure: Unplanned switches</p>
-        </article>
+        <a class="pill-btn primary" href="#our-story">Why we started Acadicia</a>
+        <a class="pill-btn secondary" href="#phone-and-focus">Understand your phone habits</a>
       </div>
     </section>
 
-    <!-- FOCUS -->
-    <section id="focus" class="page-stack" style="padding-bottom: 0;" aria-label="Focus">
-      <div class="sheet">
-        <p class="eyebrow">Focus · What is focus?</p>
-        <h2 class="section-title">What focus involves</h2>
+    <!-- OUR STORY -->
+    <section id="our-story" class="sheet split-sheet" aria-label="Our Story">
+      <div class="split-col">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="section-title">We struggle with focus too</h2>
         <p class="lead">
-          Focus is directing your attention to something you have chosen, staying with it and coming back when you drift. Scientists study this under the broader subject of attention. Focus is not one single switch in the brain.
+          Acadicia was created by a group of people who struggle with focus. We know what it is like to pick up a phone for a moment and lose the time we meant to spend on something else.
         </p>
+        <p class="lead">
+          “Just be disciplined” does not tell you what to do. So we study the problem, test what may help and share what we learn.
+        </p>
+        <p class="note-strip">
+          [Add one real example of something your group struggled with, what you tried and what you learned.]
+        </p>
+      </div>
+      <div class="split-col">
+        <p class="eyebrow">The gap we want to fill</p>
+        <h3 class="sub-title">What we can help with</h3>
+        <p class="mini-copy">
+          Knowing why you check your phone is one thing. Changing it on an ordinary, tiring day is another. Advice often ends where the difficult part begins: remembering the plan, adjusting it and starting again after a slip.
+        </p>
+        <p class="mini-copy" style="margin-top: 0.85rem;">
+          We explain phone habits in plain words, say where the evidence is uncertain and guide you to practise changes in your own life. We are learners and educators, not a treatment service or an accredited institution.
+        </p>
+        <div class="btn-row">
+          <a class="pill-btn primary" href="#phone-and-focus">Understand your phone habits</a>
+        </div>
+      </div>
+    </section>
 
-        <div class="strip-grid-6">
+    <!-- PHONE AND FOCUS -->
+    <section id="phone-and-focus" class="page-stack" style="padding-bottom: 0;" aria-label="Phone and Focus">
+      <div class="sheet">
+        <p class="eyebrow">Phone and Focus</p>
+        <h2 class="section-title">You might recognise this</h2>
+        <div class="strip-grid-4">
           <div class="mini-card">
             <span class="step-badge">01</span>
-            <h3 class="mini-title">Directing</h3>
-            <p class="mini-copy">Deciding what deserves your attention now</p>
+            <p class="mini-copy">You check without deciding to.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">02</span>
-            <h3 class="mini-title">Sustaining</h3>
-            <p class="mini-copy">Staying with it</p>
+            <p class="mini-copy">You stay longer than you meant to.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">03</span>
-            <h3 class="mini-title">Selecting</h3>
-            <p class="mini-copy">Giving it priority over everything else</p>
+            <p class="mini-copy">You reach for your phone when study or work becomes difficult.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">04</span>
-            <h3 class="mini-title">Shifting</h3>
-            <p class="mini-copy">Changing tasks on purpose</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">05</span>
-            <h3 class="mini-title">Monitoring</h3>
-            <p class="mini-copy">Noticing where your mind has gone</p>
-          </div>
-          <div class="mini-card">
-            <span class="step-badge">06</span>
-            <h3 class="mini-title">Recovering</h3>
-            <p class="mini-copy">Returning after an interruption</p>
+            <p class="mini-copy">You struggle to return to what you were doing.</p>
           </div>
         </div>
       </div>
 
       <div class="sheet split-sheet">
         <div class="split-col">
-          <p class="eyebrow">Why it becomes difficult</p>
-          <h3 class="sub-title">Where it shows up</h3>
+          <p class="eyebrow">What may be happening</p>
+          <h3 class="sub-title">Cues and repetition</h3>
           <p class="mini-copy">
-            Attention is affected by the task, the surroundings, habits, sleep, stress and health. A buzz can pull it away. So can boredom, worry or not knowing the next step.
+            A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
           </p>
+          <p class="eyebrow" style="margin-top: 1.35rem;">What research tells us</p>
           <ul class="clean-list">
-            <li><strong>Phone:</strong> checking can start before you have decided anything.</li>
-            <li><strong>Study:</strong> a vague or difficult task is easy to put off or drift from.</li>
-            <li><strong>Work:</strong> interruptions and unclear priorities break up the day.</li>
-            <li><strong>Task switching:</strong> moving between things can leave little finished.</li>
+            <li><strong>What we know:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
+            <li><strong>What is less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
           </ul>
+          <p class="note-strip">
+            <strong>Sources:</strong> Stothart and colleagues (2015), phone notifications. Parry (2024), meta-analysis of smartphone presence.
+          </p>
         </div>
         <div class="split-col">
-          <p class="eyebrow">More than willpower</p>
-          <h3 class="sub-title">Practical direction</h3>
-          <p class="mini-copy">
-            “Just be disciplined” does not tell you what to do. It helps to change what surrounds you, plan your response in advance and practise returning.
+          <p class="eyebrow">Test this today</p>
+          <h3 class="sub-title">A 25-minute check</h3>
+          <ol class="step-list">
+            <li>Choose a task that takes 25 minutes.</li>
+            <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
+            <li>Each time you want to check it, note what you were doing or feeling.</li>
+            <li>Return to the step where you stopped.</li>
+          </ol>
+          <p class="mini-copy" style="margin-top: 0.9rem;">
+            Look for a pattern. Urges at difficult moments suggest you need a plan for getting stuck. Fewer urges without alerts suggest checking notifications at set times. No change means something else may be driving it.
           </p>
           <div class="btn-row">
-            <a class="pill-btn primary" href="#programmes">See the programmes</a>
+            <a class="pill-btn primary" href="#programme">See how the programme helps</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROGRAMMES -->
-    <section id="programmes" class="sheet" aria-label="Programmes">
-      <p class="eyebrow">Programmes · Four programmes. Start with one.</p>
-      <h2 class="section-title">Four programmes. Start with one.</h2>
+    <!-- PROGRAMME -->
+    <section id="programme" class="sheet" aria-label="Programme">
+      <p class="eyebrow">Programme</p>
+      <h2 class="section-title">Focus and Phone Use</h2>
       <p class="lead">
-        Each is a six-week guided online programme with its own exercises and measures. If more than one problem applies, start with the one that disrupts your daily life most.
+        Our free pages give you an explanation and one thing to try. Join if you want structure and help following through over six weeks.
       </p>
 
       <div class="table-well">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Programme</th>
-              <th>What you practise</th>
-              <th>Main measure</th>
+              <th>Week</th>
+              <th>What you do</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Focus and Phone Use</td>
-              <td>Pausing before you check and using your phone on purpose</td>
-              <td>Unplanned phone checks</td>
-            </tr>
-            <tr>
-              <td>Focus in Studying</td>
-              <td>Starting with a clear task, staying involved and returning</td>
-              <td>Planned study sessions completed</td>
-            </tr>
-            <tr>
-              <td>Focus at Work</td>
-              <td>Protecting focus periods and resuming after interruptions</td>
-              <td>Protected focus periods kept</td>
-            </tr>
-            <tr>
-              <td>Distraction and Task Switching</td>
-              <td>Switching by decision and finishing what matters</td>
-              <td>Unplanned switches</td>
-            </tr>
+            <tr><td>1. Notice</td><td>Record when and why you check</td></tr>
+            <tr><td>2. Understand</td><td>Find your main cues and what checking gives you</td></tr>
+            <tr><td>3. Choose</td><td>Pick one behaviour to change</td></tr>
+            <tr><td>4. Practise</td><td>Set up your phone and surroundings; make if-then plans</td></tr>
+            <tr><td>5. Return</td><td>Plan how to restart after a slip</td></tr>
+            <tr><td>6. Review</td><td>Compare with week 1 and write your own focus plan</td></tr>
           </tbody>
         </table>
       </div>
 
-      <p class="eyebrow" style="margin-top: 1.95rem;">The six weeks</p>
-      <div class="strip-grid-6">
-        <div class="mini-card">
-          <span class="step-badge">01</span>
-          <h3 class="mini-title">1. Notice</h3>
-          <p class="mini-copy">A record of your starting point</p>
-        </div>
-        <div class="mini-card">
-          <span class="step-badge">02</span>
-          <h3 class="mini-title">2. Understand</h3>
-          <p class="mini-copy">A map of your pattern</p>
-        </div>
-        <div class="mini-card">
-          <span class="step-badge">03</span>
-          <h3 class="mini-title">3. Choose</h3>
-          <p class="mini-copy">One clear behaviour to work on</p>
-        </div>
-        <div class="mini-card">
-          <span class="step-badge">04</span>
-          <h3 class="mini-title">4. Practise</h3>
-          <p class="mini-copy">Changes to your surroundings and if-then plans</p>
-        </div>
-        <div class="mini-card">
-          <span class="step-badge">05</span>
-          <h3 class="mini-title">5. Return</h3>
-          <p class="mini-copy">A way back after a lapse</p>
-        </div>
-        <div class="mini-card">
-          <span class="step-badge">06</span>
-          <h3 class="mini-title">6. Review</h3>
-          <p class="mini-copy">Your results and a personal focus plan</p>
-        </div>
-      </div>
-
-      <div class="split-sheet" style="margin-top: 1.75rem; border-radius: 22px; background: var(--surface-recessed); box-shadow: inset 4px 4px 10px rgba(154, 146, 132, 0.28), inset -4px -4px 10px rgba(255, 254, 250, 0.72);">
-        <div class="split-col">
-          <h3 class="sub-title">What it asks of you</h3>
-          <p class="mini-copy">
-            About two to three hours a week, plus a short daily record. You follow the lessons at your own pace within a shared group schedule. Group check-ins are optional. Teaching is in English.
-          </p>
-          <h3 class="sub-title" style="margin-top: 1.2rem;">How you will know it is helping</h3>
-          <p class="mini-copy">
-            You compare yourself only with your own start, using your programme’s main measure, a focus rating and whether the change still feels worthwhile. You check again four weeks later. No result is guaranteed.
-          </p>
-        </div>
-        <div class="split-col">
-          <h3 class="sub-title">Completion record</h3>
-          <p class="mini-copy">
-            You receive one if you complete the daily records on at least five days each week, compare week 6 with week 1 and write your focus plan. It is not a qualification.
-          </p>
-          <h3 class="sub-title" style="margin-top: 1.2rem;">Price and commitment</h3>
-          <p class="mini-copy">
-            US$12 per programme, paid once. No subscription. If you complete the daily records on at least five days each week and your main measure has not improved by week 6, you can repeat that programme free.
-          </p>
-          <p class="note-strip">Not ready to pay? Start with the free three-day Notice challenge.</p>
-          <div class="btn-row">
-            <a class="pill-btn bronze" href="#register">Register</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="sheet split-sheet" aria-label="About">
-      <div class="split-col">
-        <p class="eyebrow">About · One subject</p>
-        <h2 class="section-title">One subject</h2>
-        <p class="lead">
-          Acadicia studies one thing: human focus. We teach how it works and help people practise it in ordinary life.
-        </p>
-        <h3 class="sub-title">Why we exist</h3>
-        <p class="mini-copy">
-          Many people want to give their attention to study, work, rest and each other, yet keep being pulled away. Advice often stops at “try harder”. Acadicia exists to turn understanding into practice.
-        </p>
-        <ul class="clean-list">
-          <li><strong>Accuracy:</strong> we say what is known and what is not.</li>
-          <li><strong>Practice:</strong> every lesson leads to something you do.</li>
-          <li><strong>Respect:</strong> no shame and no labels.</li>
-          <li><strong>Honesty:</strong> no promise of guaranteed success.</li>
-          <li><strong>Calm:</strong> we do not compete for your attention.</li>
-        </ul>
-      </div>
-      <div class="split-col">
-        <p class="eyebrow">Evidence &amp; boundaries</p>
-        <h3 class="sub-title">Our results</h3>
-        <p class="mini-copy">
-          We are new and have no results to report yet. When we have enough, we will share combined, anonymous figures, including where nothing changed and how many left early.
-        </p>
-        <h3 class="sub-title" style="margin-top: 1.3rem;">What we are not</h3>
-        <p class="mini-copy">
-          Acadicia is not an official or accredited institution, and completing a programme does not give a qualification. It does not diagnose or treat any condition.
-        </p>
-        <div class="btn-row">
-          <a class="pill-btn secondary" href="#programmes">See the programmes</a>
-        </div>
+      <p class="lead" style="margin-top: 1.25rem;">
+        For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Group check-ins are optional.
+      </p>
+      <p class="note-strip">
+        US$12, paid once. If you complete daily records on at least five days each week and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
+      </p>
+      <div class="btn-row">
+        <a class="pill-btn bronze" href="#register">Register</a>
       </div>
     </section>
 
@@ -916,116 +782,72 @@
 
       <div class="qa-grid">
         <div class="qa-item">
-          <h3 class="qa-q">Which programme should I choose?</h3>
-          <p class="qa-a">The one matching the problem that disrupts your daily life most. You can take another later.</p>
+          <h3 class="qa-q">Do I have to pay to learn?</h3>
+          <p class="qa-a">No. Our explanations and today’s test are free.</p>
         </div>
         <div class="qa-item">
-          <h3 class="qa-q">Do I have to stop using my phone?</h3>
-          <p class="qa-a">No. You choose the changes, and calls and essential tools stay available.</p>
+          <h3 class="qa-q">Is this phone addiction treatment?</h3>
+          <p class="qa-a">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p>
         </div>
         <div class="qa-item">
-          <h3 class="qa-q">Will it definitely work for me?</h3>
-          <p class="qa-a">No programme can promise that. Results depend partly on practice and circumstances.</p>
+          <h3 class="qa-q">Do I have to delete social media?</h3>
+          <p class="qa-a">No. You choose what to change.</p>
         </div>
         <div class="qa-item">
-          <h3 class="qa-q">Will it improve my grades or career?</h3>
-          <p class="qa-a">We make no promise of grades, academic success or career progress.</p>
+          <h3 class="qa-q">Does it help with study and work?</h3>
+          <p class="qa-a">It covers times when your phone interrupts them. It does not promise better grades or work results.</p>
         </div>
         <div class="qa-item">
-          <h3 class="qa-q">Is this treatment for phone addiction or ADHD?</h3>
-          <p class="qa-a">No. It is an educational programme. If concentration, sleep or mood is seriously affecting your life, speak to a qualified health professional.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Will I get individual feedback?</h3>
-          <p class="qa-a">We do not promise individual feedback. There are no required live classes, and group check-ins are optional.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">Can I join from any country?</h3>
-          <p class="qa-a">Yes, if you are aged 18 to 30 and are an adult where you live.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">What do I need?</h3>
-          <p class="qa-a">A phone or computer, internet access and two to three hours a week.</p>
-        </div>
-        <div class="qa-item">
-          <h3 class="qa-q">What happens to my information?</h3>
-          <p class="qa-a">We collect only what is needed to run the programme and measure progress. See the privacy policy.</p>
+          <h3 class="qa-q">Will it work for me?</h3>
+          <p class="qa-a">We cannot promise that. You compare your results with your own starting point.</p>
         </div>
         <div class="qa-item">
           <h3 class="qa-q">Can I get a refund?</h3>
-          <p class="qa-a">[State your refund terms. The free repeat does not replace any legal refund rights.]</p>
+          <p class="qa-a">[State your refund terms.]</p>
         </div>
       </div>
 
       <div class="btn-row">
-        <a class="pill-btn primary" href="#programmes">Find your programme</a>
+        <a class="pill-btn primary" href="#programme">See how the programme helps</a>
       </div>
     </section>
 
-    <!-- REGISTER -->
-    <section id="register" class="sheet" aria-label="Register">
-      <p class="eyebrow">Register · Join a programme</p>
-      <h2 class="section-title">Join a programme</h2>
+    <!-- REGISTRATION FORM (reached from Programme) -->
+    <section id="register" class="sheet" aria-label="Registration form">
+      <p class="eyebrow">Registration form · Reached from Programme</p>
+      <h2 class="section-title">Register</h2>
       <p class="lead">
-        Start with the free three-day Notice challenge, or join a six-week programme for US$12. Next group starts: [date]. Registration closes: [date].
+        Next group starts: [date]. Registration closes: [date].
       </p>
 
       <form onsubmit="handleRegister(event)">
         <div class="form-grid">
           <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" type="text" required placeholder="Your name" />
+            <label for="r-name">Name</label>
+            <input id="r-name" type="text" required placeholder="Your name" />
           </div>
           <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" type="email" required placeholder="you@example.com" />
-          </div>
-          <div class="field">
-            <label for="f-country">Country — For timing and legal requirements</label>
-            <input id="f-country" type="text" required placeholder="Country" />
-          </div>
-          <div class="field">
-            <label for="f-programme">Programme — Choose one of the four</label>
-            <select id="f-programme" required>
-              <option value="Focus and Phone Use">Focus and Phone Use</option>
-              <option value="Focus in Studying">Focus in Studying</option>
-              <option value="Focus at Work">Focus at Work</option>
-              <option value="Distraction and Task Switching">Distraction and Task Switching</option>
-            </select>
+            <label for="r-email">Email</label>
+            <input id="r-email" type="email" required placeholder="you@example.com" />
           </div>
           <div class="field" style="grid-column: 1 / -1;">
-            <label for="f-start">Start with</label>
-            <select id="f-start" required>
-              <option value="free">Free three-day challenge</option>
-              <option value="full">Full programme (US$12)</option>
-            </select>
+            <label for="r-country">Country</label>
+            <input id="r-country" type="text" required placeholder="Country" />
           </div>
         </div>
 
         <div class="checks">
           <label class="check-row">
             <input type="checkbox" required />
-            <span>“I am 18 to 30 and an adult where I live”</span>
+            <span><strong>Confirm:</strong> Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span>
           </label>
           <label class="check-row">
             <input type="checkbox" required />
-            <span>“I have this focus problem and want to change it”</span>
+            <span><strong>Agreement:</strong> Terms and privacy policy, unticked</span>
           </label>
           <label class="check-row">
             <input type="checkbox" />
-            <span>“I can give two to three hours a week” (full programme)</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" required />
-            <span>“I understand this is education, not treatment”</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" required />
-            <span>Terms and privacy policy, unticked by default</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" />
-            <span>Marketing emails — Separate, optional and unticked</span>
+            <span><strong>Marketing emails:</strong> Optional, unticked</span>
           </label>
         </div>
 
@@ -1040,9 +862,7 @@
   </main>
 
   <footer class="site-footer container">
-    <div>Acadicia · The study and development of human focus.</div>
-    <div>Privacy policy · Terms and refunds · Contact: [email address]</div>
-    <div>An independent online academy. Not an accredited institution.</div>
+    <div>Acadicia · Focus and phone habits. Privacy policy · Terms and refunds · Contact: [email address]</div>
   </footer>
 
   <script>
