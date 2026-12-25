@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACADICIA — Focus and phone habits</title>
-  <meta name="description" content="Acadicia studies focus and phone habits. Understand what draws you to your phone and try a different response." />
+  <meta name="description" content="Acadicia is an independent online academy for the study of focus and phone use, founded by medical students." />
 
   <!-- Editorial serif + clean sans-serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -105,7 +105,7 @@
 
     .brand {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -186,12 +186,12 @@
         16px 16px 36px var(--neu-dark),
         -14px -14px 32px var(--neu-light),
         inset 0 1px 0 rgba(255, 255, 255, 0.78);
-      padding: 2.5rem 2.5rem;
+      padding: 2.35rem 2.45rem;
     }
 
     @media (max-width: 640px) {
       .sheet {
-        padding: 1.55rem 1.25rem;
+        padding: 1.5rem 1.25rem;
         border-radius: 24px;
       }
     }
@@ -203,45 +203,46 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.7rem;
     }
 
+    /* Balanced responsive display scale */
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.85rem, 5.8vw, 4.65rem);
+      font-size: clamp(1.95rem, 3.6vw, 3.1rem);
       font-weight: 400;
-      line-height: 1.03;
-      letter-spacing: -0.015em;
+      line-height: 1.08;
+      letter-spacing: -0.012em;
       color: var(--ink);
-      margin: 0 0 1.25rem;
-      max-width: 19ch;
+      margin: 0 0 1.1rem;
+      max-width: 24ch;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.05rem, 3.8vw, 2.85rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.12;
       letter-spacing: -0.01em;
       color: var(--ink);
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.6rem;
     }
 
     .sub-title {
       font-family: var(--font-display);
-      font-size: 1.6rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.45rem);
       font-weight: 500;
-      line-height: 1.12;
+      line-height: 1.18;
       color: var(--ink);
       margin: 0 0 0.45rem;
     }
 
     .lead {
-      font-size: 1rem;
+      font-size: clamp(0.95rem, 1.1vw, 1.02rem);
       line-height: 1.65;
       letter-spacing: -0.008em;
       color: var(--ink-secondary);
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.85rem;
       max-width: 64ch;
     }
 
@@ -249,9 +250,9 @@
       font-size: 0.875rem;
       line-height: 1.55;
       color: var(--ink-muted);
-      padding-top: 0.95rem;
+      padding-top: 0.9rem;
       border-top: 1px solid var(--line);
-      margin-top: 1rem;
+      margin-top: 0.95rem;
       max-width: 66ch;
     }
 
@@ -259,14 +260,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
     }
 
     .pill-btn {
       appearance: none;
       border: 1px solid var(--neu-hairline);
       border-radius: var(--r-pill);
-      padding: 0.74rem 1.45rem;
+      padding: 0.72rem 1.4rem;
       font-family: var(--font-ui);
       font-size: 0.875rem;
       font-weight: 500;
@@ -318,24 +319,27 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.95rem;
-      margin-top: 1.15rem;
+      margin-top: 1.1rem;
     }
 
-    .strip-grid-6 {
+    .strip-grid-5 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.95rem;
-      margin-top: 1.15rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    @media (max-width: 960px) {
+      .strip-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 900px) {
       .strip-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .strip-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 560px) {
       .strip-grid-4,
-      .strip-grid-6 { grid-template-columns: 1fr; }
+      .strip-grid-5 { grid-template-columns: 1fr; }
     }
 
     .mini-card {
@@ -345,7 +349,7 @@
       box-shadow:
         8px 8px 18px rgba(166, 159, 146, 0.34),
         -8px -8px 18px var(--neu-light);
-      padding: 1.25rem 1.25rem 1.3rem;
+      padding: 1.15rem 1.15rem 1.2rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
@@ -371,15 +375,6 @@
         inset -2px -2px 5px rgba(255, 254, 250, 0.85);
     }
 
-    .mini-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 500;
-      line-height: 1.1;
-      color: var(--ink);
-      margin: 0.15rem 0 0;
-    }
-
     .mini-copy {
       font-size: 0.9rem;
       line-height: 1.56;
@@ -399,11 +394,11 @@
       .split-sheet { grid-template-columns: 1fr; }
     }
 
-    .split-col { padding: 2.2rem 2.3rem; }
+    .split-col { padding: 2.15rem 2.25rem; }
     .split-col + .split-col { border-left: 1px solid var(--line); }
 
     @media (max-width: 760px) {
-      .split-col { padding: 1.55rem 1.25rem; }
+      .split-col { padding: 1.5rem 1.25rem; }
       .split-col + .split-col {
         border-left: 0;
         border-top: 1px solid var(--line);
@@ -413,12 +408,12 @@
     .clean-list,
     .step-list {
       padding-left: 1.25rem;
-      margin: 0.85rem 0 0;
+      margin: 0.8rem 0 0;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.6rem;
       color: var(--ink-secondary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       line-height: 1.58;
     }
 
@@ -441,7 +436,7 @@
     }
 
     .table-well {
-      margin-top: 0.95rem;
+      margin-top: 0.9rem;
       padding: 0.35rem 1.1rem;
       border-radius: 20px;
       background: var(--surface-recessed);
@@ -454,7 +449,7 @@
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .data-table th {
@@ -464,12 +459,12 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      padding: 0.75rem 0.8rem 0.65rem 0;
+      padding: 0.72rem 0.8rem 0.62rem 0;
       border-bottom: 1px solid var(--line);
     }
 
     .data-table td {
-      padding: 0.78rem 0.8rem 0.78rem 0;
+      padding: 0.74rem 0.8rem 0.74rem 0;
       border-bottom: 1px solid var(--line);
       color: var(--ink-secondary);
       vertical-align: top;
@@ -496,20 +491,20 @@
       box-shadow:
         7px 7px 16px rgba(166, 159, 146, 0.3),
         -7px -7px 16px var(--neu-light);
-      padding: 1.2rem 1.25rem;
+      padding: 1.15rem 1.25rem;
     }
 
     .qa-q {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: clamp(1.2rem, 1.6vw, 1.35rem);
       font-weight: 500;
       color: var(--ink);
       margin: 0 0 0.35rem;
-      line-height: 1.12;
+      line-height: 1.16;
     }
 
     .qa-a {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: var(--ink-secondary);
       margin: 0;
@@ -519,7 +514,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
-      margin-top: 1.1rem;
+      margin-top: 1.05rem;
     }
 
     @media (max-width: 680px) {
@@ -543,8 +538,8 @@
       background: var(--surface-recessed);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 0.95rem;
-      padding: 0.76rem 0.95rem;
+      font-size: 0.94rem;
+      padding: 0.74rem 0.95rem;
       box-shadow:
         inset 4px 4px 9px rgba(154, 146, 132, 0.42),
         inset -4px -4px 9px rgba(255, 254, 250, 0.85);
@@ -564,14 +559,14 @@
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
-      margin-top: 1.2rem;
+      margin-top: 1.15rem;
     }
 
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.48;
       color: var(--ink-secondary);
       cursor: pointer;
@@ -584,13 +579,13 @@
 
     .status-box {
       margin-top: 1.1rem;
-      padding: 0.92rem 1.15rem;
+      padding: 0.9rem 1.15rem;
       border-radius: var(--r-input);
       background: var(--surface-recessed);
       box-shadow:
         inset 3px 3px 8px rgba(154, 146, 132, 0.38),
         inset -3px -3px 8px rgba(255, 254, 250, 0.85);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink);
       font-weight: 500;
     }
@@ -611,13 +606,12 @@
 </head>
 <body>
 
-  <!-- Menu: Home · Our Story · Phone and Focus · Programme · Questions -->
+  <!-- Menu: Home · Phone and Focus · Programme · Questions -->
   <div class="dock-wrap">
     <header class="dock" role="navigation" aria-label="Main navigation">
       <a class="brand" href="#home">ACADICIA</a>
       <nav class="nav-pills" aria-label="Pages">
         <a class="nav-pill active" href="#home" data-nav="home">Home</a>
-        <a class="nav-pill" href="#our-story" data-nav="our-story">Our Story</a>
         <a class="nav-pill" href="#phone-and-focus" data-nav="phone-and-focus">Phone and Focus</a>
         <a class="nav-pill" href="#programme" data-nav="programme">Programme</a>
         <a class="nav-pill" href="#questions" data-nav="questions">Questions</a>
@@ -629,50 +623,48 @@
   <main class="container page-stack">
 
     <!-- HOME -->
-    <section id="home" class="sheet" aria-label="Home">
-      <p class="eyebrow">Phone habits edition · 25 December 2026</p>
-      <h1 class="hero-title">You picked up your phone for a moment. Where did the time go?</h1>
-      <p class="lead">
-        You meant to reply to one message. Then came a notification, a video and another scroll. The task you sat down to do is still waiting.
-      </p>
-      <p class="lead">
-        Acadicia studies focus and phone habits. We help you see what draws you to your phone and try a different response.
-      </p>
-      <p class="note-strip">
-        Knowing you’re distracted is easy. Changing it is the hard part. Items in [square brackets] need your details.
-      </p>
-      <div class="btn-row">
-        <a class="pill-btn primary" href="#our-story">Why we started Acadicia</a>
-        <a class="pill-btn secondary" href="#phone-and-focus">Understand your phone habits</a>
-      </div>
-    </section>
-
-    <!-- OUR STORY -->
-    <section id="our-story" class="sheet split-sheet" aria-label="Our Story">
-      <div class="split-col">
-        <p class="eyebrow">Our Story</p>
-        <h2 class="section-title">We struggle with focus too</h2>
+    <section id="home" class="page-stack" style="padding-bottom: 0;" aria-label="Home">
+      <div class="sheet">
+        <p class="eyebrow">Story-first edition · 25 December 2026</p>
+        <h1 class="hero-title">About Acadicia</h1>
         <p class="lead">
-          Acadicia was created by a group of people who struggle with focus. We know what it is like to pick up a phone for a moment and lose the time we meant to spend on something else.
+          Acadicia is an independent online academy for the study of focus and phone use. It was founded by a group of medical students.
         </p>
         <p class="lead">
-          “Just be disciplined” does not tell you what to do. So we study the problem, test what may help and share what we learn.
+          <strong>How it began:</strong> Our studies demanded long periods of concentration, and we found that our phones repeatedly interrupted them. We tried blocking and minimalist apps. These limited access to our phones but did not, on their own, help us sustain attention. We then developed a structured approach of our own, which we call the Return System.
         </p>
         <p class="note-strip">
-          [Add one real example of something your group struggled with, what you tried and what you learned.]
-        </p>
-      </div>
-      <div class="split-col">
-        <p class="eyebrow">The gap we want to fill</p>
-        <h3 class="sub-title">What we can help with</h3>
-        <p class="mini-copy">
-          Knowing why you check your phone is one thing. Changing it on an ordinary, tiring day is another. Advice often ends where the difficult part begins: remembering the plan, adjusting it and starting again after a slip.
-        </p>
-        <p class="mini-copy" style="margin-top: 0.85rem;">
-          We explain phone habits in plain words, say where the evidence is uncertain and guide you to practise changes in your own life. We are learners and educators, not a treatment service or an accredited institution.
+          <strong>Why we share it:</strong> This approach helped us, and we wish we had had it earlier. It may not suit everyone, so we encourage you to test it and judge the results for yourself. Items in [square brackets] need your details.
         </p>
         <div class="btn-row">
-          <a class="pill-btn primary" href="#phone-and-focus">Understand your phone habits</a>
+          <a class="pill-btn primary" href="#phone-and-focus">Read about phone use and focus</a>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <p class="eyebrow">The Return System</p>
+        <h2 class="section-title">Five steps for everyday interruptions</h2>
+        <div class="strip-grid-5">
+          <div class="mini-card">
+            <span class="step-badge">01</span>
+            <p class="mini-copy">Notice when and why you reach for your phone.</p>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">02</span>
+            <p class="mini-copy">Understand what prompts the behaviour.</p>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">03</span>
+            <p class="mini-copy">Change your phone settings and surroundings.</p>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">04</span>
+            <p class="mini-copy">Practise pausing before you check.</p>
+          </div>
+          <div class="mini-card">
+            <span class="step-badge">05</span>
+            <p class="mini-copy">Return to your task after an interruption.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -681,46 +673,46 @@
     <section id="phone-and-focus" class="page-stack" style="padding-bottom: 0;" aria-label="Phone and Focus">
       <div class="sheet">
         <p class="eyebrow">Phone and Focus</p>
-        <h2 class="section-title">You might recognise this</h2>
+        <h2 class="section-title">Common patterns</h2>
         <div class="strip-grid-4">
           <div class="mini-card">
             <span class="step-badge">01</span>
-            <p class="mini-copy">You check without deciding to.</p>
+            <p class="mini-copy">Checking without a deliberate decision.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">02</span>
-            <p class="mini-copy">You stay longer than you meant to.</p>
+            <p class="mini-copy">Using the phone for longer than intended.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">03</span>
-            <p class="mini-copy">You reach for your phone when study or work becomes difficult.</p>
+            <p class="mini-copy">Reaching for it when study or work becomes difficult.</p>
           </div>
           <div class="mini-card">
             <span class="step-badge">04</span>
-            <p class="mini-copy">You struggle to return to what you were doing.</p>
+            <p class="mini-copy">Difficulty returning to the previous task.</p>
           </div>
         </div>
       </div>
 
       <div class="sheet split-sheet">
         <div class="split-col">
-          <p class="eyebrow">What may be happening</p>
+          <p class="eyebrow">Why it happens</p>
           <h3 class="sub-title">Cues and repetition</h3>
           <p class="mini-copy">
             A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
           </p>
-          <p class="eyebrow" style="margin-top: 1.35rem;">What research tells us</p>
+          <p class="eyebrow" style="margin-top: 1.35rem;">What the research shows</p>
           <ul class="clean-list">
-            <li><strong>What we know:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
-            <li><strong>What is less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
+            <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
+            <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
           </ul>
           <p class="note-strip">
             <strong>Sources:</strong> Stothart and colleagues (2015), phone notifications. Parry (2024), meta-analysis of smartphone presence.
           </p>
         </div>
         <div class="split-col">
-          <p class="eyebrow">Test this today</p>
-          <h3 class="sub-title">A 25-minute check</h3>
+          <p class="eyebrow">A short exercise</p>
+          <h3 class="sub-title">25-minute practice</h3>
           <ol class="step-list">
             <li>Choose a task that takes 25 minutes.</li>
             <li>Silence notifications and, if it is safe, leave your phone in another room.</li>
@@ -728,10 +720,10 @@
             <li>Return to the step where you stopped.</li>
           </ol>
           <p class="mini-copy" style="margin-top: 0.9rem;">
-            Look for a pattern. Urges at difficult moments suggest you need a plan for getting stuck. Fewer urges without alerts suggest checking notifications at set times. No change means something else may be driving it.
+            Review your notes for a pattern. Urges at difficult moments suggest you need a plan for getting stuck. Fewer urges without alerts suggest checking notifications at set times. No change means something else may be driving it.
           </p>
           <div class="btn-row">
-            <a class="pill-btn primary" href="#programme">See how the programme helps</a>
+            <a class="pill-btn primary" href="#programme">About the guided programme</a>
           </div>
         </div>
       </div>
@@ -742,7 +734,7 @@
       <p class="eyebrow">Programme</p>
       <h2 class="section-title">Focus and Phone Use</h2>
       <p class="lead">
-        Our free pages give you an explanation and one thing to try. Join if you want structure and help following through over six weeks.
+        You can use what you have read on your own. For those who would like structure, this six-week programme guides you through the Return System.
       </p>
 
       <div class="table-well">
@@ -783,7 +775,7 @@
       <div class="qa-grid">
         <div class="qa-item">
           <h3 class="qa-q">Do I have to pay to learn?</h3>
-          <p class="qa-a">No. Our explanations and today’s test are free.</p>
+          <p class="qa-a">No. Our explanations and the short exercise are free.</p>
         </div>
         <div class="qa-item">
           <h3 class="qa-q">Is this phone addiction treatment?</h3>
@@ -808,7 +800,7 @@
       </div>
 
       <div class="btn-row">
-        <a class="pill-btn primary" href="#programme">See how the programme helps</a>
+        <a class="pill-btn primary" href="#programme">About the guided programme</a>
       </div>
     </section>
 
@@ -862,7 +854,7 @@
   </main>
 
   <footer class="site-footer container">
-    <div>Acadicia · Focus and phone habits. Privacy policy · Terms and refunds · Contact: [email address]</div>
+    <div>Acadicia · Focus and phone habits. Student-created education, not medical advice. Privacy policy · Terms and refunds · Contact: [email address]</div>
   </footer>
 
   <script>
