@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acadicia — Focus and Phone Use</title>
   <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="preload" as="image" href="acadicia-emblem.jpeg" fetchpriority="high" />
 
   <style>
@@ -33,16 +36,19 @@
       --r-input: 12px;
       --r-pill: 980px;
 
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      /* Webfont first so custom/system phone font replacements do not override it */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: var(--font-sans); }
 
     html {
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 17px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
@@ -55,6 +61,13 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    button, input, textarea, select, table, th, td {
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     /* Splash: solid, immediate, no fade-in delay */
@@ -108,7 +121,6 @@
       border: 0;
       background: transparent;
       color: var(--ink-muted);
-      font-family: var(--font-sans);
       font-size: 0.8235rem;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -365,7 +377,6 @@
       justify-content: center;
       padding: 0.72rem 1.35rem;
       border-radius: var(--r-pill);
-      font-family: var(--font-sans);
       font-size: 0.8823rem;
       font-weight: 500;
       letter-spacing: -0.01em;
@@ -512,7 +523,6 @@
       border: 1px solid var(--hairline);
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
       font-size: 0.8823rem;
       font-weight: 500;
       cursor: pointer;
@@ -550,7 +560,6 @@
       background: transparent;
       padding: 0.2rem 0 0;
       color: var(--accent-hover);
-      font-family: var(--font-sans);
       font-size: 0.794rem;
       font-weight: 500;
       cursor: pointer;
@@ -583,7 +592,6 @@
       border-radius: var(--r-input);
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
       font-size: 0.9411rem;
       padding: 0.75rem 0.9rem;
     }
