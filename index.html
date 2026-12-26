@@ -155,7 +155,7 @@
       background: var(--bg);
     }
 
-    /* Slip geometry */
+    /* Slip geometry: vertically centered text band, footer anchored cleanly */
     .slip {
       flex: 1;
       width: 100%;
@@ -169,25 +169,21 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
       background: transparent;
     }
 
-    .slip.has-immovable-edge {
-      justify-content: space-between;
-    }
-
     .slip-spacer-top {
-      flex: 1 1 auto;
-      min-height: 12px;
+      display: none;
     }
 
-    /* Scrollable prose band */
+    /* Scrollable prose band centered in the middle of the slip */
     .prose-band-middle {
       flex: 0 1 auto;
       min-height: 0;
       max-height: 62dvh;
       width: min(100%, var(--prose-measure));
-      margin-inline: auto;
+      margin: auto;
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
@@ -207,7 +203,7 @@
     .prose {
       --page-zoom: 1;
       transform: scale(var(--page-zoom));
-      transform-origin: top center;
+      transform-origin: center center;
       transition: transform 0.16s ease-out;
     }
 
@@ -496,6 +492,9 @@
     }
 
     .slip-footer {
+      margin-top: auto;
+      width: min(100%, var(--prose-measure));
+      padding-top: 0.75rem;
       font-size: 0.785rem;
       line-height: 1.65;
       color: var(--ink-muted);
@@ -629,7 +628,7 @@
 
     <!-- 0: HOME -->
     <section id="page-home" class="stage" data-route="home" data-view-type="cover" aria-label="Home">
-      <div class="slip has-immovable-edge">
+      <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
@@ -1014,12 +1013,10 @@
         var scrollerSelector = opts.scrollerSelector || '.prose-band-middle';
         var proseSelector = opts.proseSelector || '.prose';
         var sliderSelector = opts.sliderSelector || '[data-celestial-slider]';
-        var immovableEdgeSelector = opts.immovableEdgeSelector || '.immovable-edge';
 
         var minZoom = typeof opts.minZoom === 'number' ? opts.minZoom : 0.85;
         var maxZoom = typeof opts.maxZoom === 'number' ? opts.maxZoom : 2.2;
         var swipeThreshold = typeof opts.swipeThreshold === 'number' ? opts.swipeThreshold : 42;
-        var tapSlop = typeof opts.tapSlop === 'number' ? opts.tapSlop : 12;
         var axisLockSlop = typeof opts.axisLockSlop === 'number' ? opts.axisLockSlop : 8;
         var clickSuppressionMs = typeof opts.clickSuppressionMs === 'number' ? opts.clickSuppressionMs : 650;
 
