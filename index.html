@@ -7,12 +7,11 @@
   <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="acadicia-emblem.jpeg" fetchpriority="high" />
 
   <style>
     :root {
-      /* Seamless warm archival paper — no box/card demarcation from environment */
       --bg: #f6f4ef;
       --ink: #4a4845;
       --ink-secondary: #686560;
@@ -30,6 +29,19 @@
       --r-pill: 980px;
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    body.is-night {
+      --bg: #171615;
+      --ink: #e4dfd6;
+      --ink-secondary: #b9b2a8;
+      --ink-muted: #8c857b;
+      --hairline: rgba(228, 223, 214, 0.14);
+      --hairline-strong: rgba(228, 223, 214, 0.28);
+      --accent: #c45c6f;
+      --accent-hover: #d87487;
+      --focus-ring: rgba(196, 92, 111, 0.28);
     }
 
     * {
@@ -57,6 +69,7 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--ink);
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     button, input, textarea, select, table, th, td {
@@ -168,7 +181,7 @@
       min-height: 12px;
     }
 
-    /* Scrollable prose band — no box, no border, no shadow */
+    /* Scrollable prose band */
     .prose-band-middle {
       flex: 0 1 auto;
       min-height: 0;
@@ -184,13 +197,18 @@
       background: transparent;
     }
 
-    .prose-band-middle::-webkit-scrollbar {
-      display: none;
-    }
+    .prose-band-middle::-webkit-scrollbar { display: none; }
 
     .prose-band-middle.is-prose-scroll {
       overflow: auto;
       touch-action: pan-x pan-y;
+    }
+
+    .prose {
+      --page-zoom: 1;
+      transform: scale(var(--page-zoom));
+      transform-origin: top center;
+      transition: transform 0.16s ease-out;
     }
 
     /* Direction-aware slip text reveal */
@@ -226,9 +244,9 @@
       }
     }
 
-    /* Plain, quiet editorial typography */
+    /* Archival typography */
     .meta-line {
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.25rem;
       font-size: 0.785rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -237,18 +255,23 @@
 
     .prose-title {
       margin: 0 0 1.15rem;
-      font-size: 1.071rem;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      color: var(--ink-secondary);
     }
 
     .prose-heading {
       margin: 1.85rem 0 0.65rem;
-      font-size: 0.928rem;
-      font-weight: 500;
-      line-height: 1.55;
-      color: var(--ink);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.22rem, 1.9vw, 1.45rem);
+      line-height: 1.3;
+      color: var(--ink-secondary);
     }
 
     .prose-heading:first-child { margin-top: 0; }
@@ -277,7 +300,67 @@
 
     li { margin-bottom: 0.35rem; }
 
-    /* Plain inline links & underlined actions (no pills/cards) */
+    /* Ruled archival index rows */
+    .archive-list {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .archive-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.88rem 0.15rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .archive-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 1.15rem;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .archive-heading {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.18rem, 1.8vw, 1.38rem);
+      line-height: 1.25;
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .archive-heading.upright {
+      font-style: normal;
+      font-size: clamp(1.12rem, 1.65vw, 1.28rem);
+      color: var(--ink);
+    }
+
+    .archive-heading:hover { color: var(--accent); }
+
+    .archive-meta {
+      font-size: 0.714rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .archive-marker {
+      font-size: 0.857rem;
+      line-height: 1;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .archive-marker.open { color: var(--ink-muted); }
+
+    /* Plain inline links */
     .prose-links {
       display: flex;
       flex-wrap: wrap;
@@ -303,24 +386,7 @@
       border-bottom-color: rgba(125, 41, 56, 0.45);
     }
 
-    /* Simple typographic rows instead of boxed tables */
-    .plain-list {
-      margin: 0 0 1.35rem;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .plain-list li {
-      margin: 0;
-      padding: 0.72rem 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 0.928rem;
-      line-height: 1.6;
-      color: var(--ink);
-    }
-
-    /* Seal-like accent mark inspired by reference image */
+    /* Archival seal */
     .seal-row {
       display: flex;
       align-items: flex-end;
@@ -362,7 +428,7 @@
       line-height: 1.25;
     }
 
-    /* Disclosures (borderless) */
+    /* Disclosures */
     .disclosure { margin: 1.4rem 0; }
     .disclosure-btn {
       appearance: none;
@@ -393,14 +459,9 @@
       cursor: pointer;
     }
 
-    /* Minimal underline inputs for Apply */
+    /* Form underline inputs */
     .field { margin-bottom: 1.15rem; }
-    .field label {
-      display: block;
-      font-size: 0.821rem;
-      color: var(--ink-secondary);
-      margin-bottom: 0.3rem;
-    }
+    .field label { display: block; font-size: 0.821rem; color: var(--ink-secondary); margin-bottom: 0.3rem; }
     .field input, .field textarea {
       width: 100%;
       border: 0;
@@ -412,10 +473,7 @@
       border-radius: 0;
     }
     .field textarea { min-height: 70px; resize: vertical; }
-    .field input:focus, .field textarea:focus {
-      outline: none;
-      border-bottom-color: var(--accent);
-    }
+    .field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--accent); }
 
     .checks { display: flex; flex-direction: column; gap: 0.65rem; margin: 1.1rem 0 1.4rem; }
     .check-row {
@@ -445,7 +503,7 @@
     .footer-link { color: var(--ink-secondary); text-decoration: none; }
     .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Horizontal slide dots + A-/A+ text zoom */
+    /* Celestial slider + slide dots + zoom */
     .dot-dock {
       position: fixed;
       left: 50%;
@@ -454,9 +512,9 @@
       z-index: 60;
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.35rem 0.65rem;
-      background: rgba(246, 244, 239, 0.85);
+      gap: 0.7rem;
+      padding: 0.35rem 0.68rem;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-radius: var(--r-pill);
@@ -465,7 +523,7 @@
     .dot-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .dot-btn {
@@ -475,18 +533,42 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(74, 72, 69, 0.25);
+      background: var(--hairline-strong);
       cursor: pointer;
       transition: width 0.22s ease, background-color 0.22s ease;
     }
 
-    .dot-btn:hover { background: rgba(74, 72, 69, 0.55); }
     .dot-btn.active { width: 22px; background: var(--ink); }
 
     .dock-divider {
       width: 1px;
       height: 14px;
       background: var(--hairline-strong);
+    }
+
+    .celestial-slider {
+      --slide-t: 0;
+      position: relative;
+      width: 44px;
+      height: 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .celestial-slider::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: calc(2px + var(--slide-t) * 20px);
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: left 0.16s ease-out;
     }
 
     .zoom-controls {
@@ -502,7 +584,7 @@
       color: var(--ink-secondary);
       font-size: 0.75rem;
       font-weight: 500;
-      padding: 0.2rem 0.35rem;
+      padding: 0.2rem 0.32rem;
       cursor: pointer;
     }
 
@@ -546,58 +628,83 @@
   <main id="deck" class="deck" aria-label="Acadicia slips">
 
     <!-- 0: HOME -->
-    <section id="page-home" class="stage" data-route="home" aria-label="Home">
+    <section id="page-home" class="stage" data-route="home" data-view-type="cover" aria-label="Home">
       <div class="slip has-immovable-edge">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <p class="meta-line">Acadicia · Focus and Phone Use</p>
-          <p class="prose-title">Train your focus in the age of the smartphone.</p>
-          <p>
-            A selective six-week programme that helps you understand your phone habits and practise better ones. You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
-          </p>
-          <p class="muted">
-            From checking before you have decided, and losing your place — towards noticing the pull, choosing your response and returning to your task. Progress differs from person to person.
-          </p>
+          <div class="prose">
+            <p class="meta-line">Acadicia · Focus and Phone Use</p>
+            <h1 class="prose-title">Train your focus in the age of the smartphone.</h1>
+            <p>
+              A selective six-week programme that helps you understand your phone habits and practise better ones. You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
+            </p>
+            <p class="muted">
+              From checking before you have decided, and losing your place — towards noticing the pull, choosing your response and returning to your task. Progress differs from person to person.
+            </p>
 
-          <div class="prose-links">
-            <a class="text-link primary" href="#programme">See the programme and how to get in</a>
-            <a class="text-link" href="#phone-and-focus">Understand phone use and focus</a>
-          </div>
+            <ul class="archive-list" aria-label="Sections and record">
+              <li class="archive-row" data-chapter-index="1">
+                <div class="archive-row-left">
+                  <a class="archive-heading" href="#programme">See the Programme &amp; Admission</a>
+                </div>
+              </li>
+              <li class="archive-row" data-chapter-index="0">
+                <div class="archive-row-left">
+                  <a class="archive-heading" href="#phone-and-focus">Phone Use &amp; Focus Record</a>
+                </div>
+              </li>
+              <li class="archive-row" data-folio="acadicia">
+                <div class="archive-row-left">
+                  <span class="archive-heading upright">Acadicia</span>
+                  <span class="archive-meta">Academy</span>
+                </div>
+                <span class="archive-marker" aria-hidden="true">&bull;</span>
+              </li>
+              <li class="archive-row" data-folio="programme">
+                <div class="archive-row-left">
+                  <span class="archive-heading upright">Focus &amp; Phone Use</span>
+                  <span class="archive-meta">Six Weeks</span>
+                </div>
+                <span class="archive-marker" aria-hidden="true">&bull;</span>
+              </li>
+              <li class="archive-row" data-folio="return-system">
+                <div class="archive-row-left">
+                  <span class="archive-heading upright">The Return System</span>
+                  <span class="archive-meta">Method</span>
+                </div>
+                <span class="archive-marker open" aria-hidden="true">&#9702;</span>
+              </li>
+            </ul>
 
-          <h2 class="prose-heading">What you will gain</h2>
-          <ul>
-            <li>A clear picture of when and why you reach for your phone</li>
-            <li>A phone and surroundings set up for the work that matters to you</li>
-            <li>A plan for the moment the urge arrives</li>
-            <li>A way back after a slip</li>
-            <li>A personal focus plan to keep using</li>
-          </ul>
+            <h2 class="prose-heading">What You Will Gain</h2>
+            <ul>
+              <li>A clear picture of when and why you reach for your phone</li>
+              <li>A phone and surroundings set up for the work that matters to you</li>
+              <li>A plan for the moment the urge arrives</li>
+              <li>A way back after a slip</li>
+              <li>A personal focus plan to keep using</li>
+            </ul>
 
-          <h2 class="prose-heading">How we help</h2>
-          <p>
-            Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
-          </p>
+            <h2 class="prose-heading">How We Help</h2>
+            <p>
+              Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
+            </p>
 
-          <ul class="plain-list">
-            <li><strong>Acadicia</strong> — The academy: where you learn about focus and phone use</li>
-            <li><strong>Focus and Phone Use</strong> — The programme: six weeks of practice with weekly feedback</li>
-            <li><strong>The Return System</strong> — The method: notice, understand, change, practise and return</li>
-          </ul>
-
-          <div class="seal-row">
-            <div class="muted">
-              Acadicia<br />
-              Focus and Phone Use<br />
-              The Return System
-            </div>
-            <div class="seal" aria-hidden="true">
-              <span>Return System</span>
-              <strong>Notice · Return</strong>
-              <span>Academy</span>
+            <div class="seal-row">
+              <div class="muted">
+                Acadicia<br />
+                Focus and Phone Use<br />
+                The Return System
+              </div>
+              <div class="seal" aria-hidden="true">
+                <span>Return System</span>
+                <strong>Notice · Return</strong>
+                <span>Academy</span>
+              </div>
             </div>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
+        <footer class="slip-footer slip-motion immovable-edge">
           Student-created education, not medical advice.
           <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
           <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
@@ -607,190 +714,202 @@
     </section>
 
     <!-- 1: PHONE AND FOCUS -->
-    <section id="page-phone-and-focus" class="stage" data-route="phone-and-focus" aria-label="Phone and Focus">
+    <section id="page-phone-and-focus" class="stage" data-route="phone-and-focus" data-view-type="chapter" data-chapter-index="0" aria-label="Phone and Focus">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <p class="meta-line">Phone and Focus</p>
-          <p class="prose-title">Common patterns</p>
-          <ul>
-            <li>Checking without a deliberate decision.</li>
-            <li>Using the phone for longer than intended.</li>
-            <li>Reaching for it when study or work becomes difficult.</li>
-            <li>Difficulty returning to the previous task.</li>
-          </ul>
+          <div class="prose">
+            <p class="meta-line">Phone and Focus</p>
+            <h1 class="prose-title">Common Patterns</h1>
+            <ul>
+              <li>Checking without a deliberate decision.</li>
+              <li>Using the phone for longer than intended.</li>
+              <li>Reaching for it when study or work becomes difficult.</li>
+              <li>Difficulty returning to the previous task.</li>
+            </ul>
 
-          <h2 class="prose-heading">How common is it?</h2>
-          <ul>
-            <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
-            <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
-            <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
-          </ul>
+            <h2 class="prose-heading">How Common Is It?</h2>
+            <ul>
+              <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
+              <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
+              <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+            </ul>
 
-          <h2 class="prose-heading">Why it matters and why it happens</h2>
-          <p>
-            Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
-          </p>
-          <p>
-            A check often starts with a cue: a buzz, a quiet moment or a hard task. With repetition, reaching for it can become automatic.
-          </p>
+            <h2 class="prose-heading">Why It Matters &amp; Why It Happens</h2>
+            <p>
+              Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
+            </p>
+            <p>
+              A check often starts with a cue: a buzz, a quiet moment or a hard task. With repetition, reaching for it can become automatic.
+            </p>
 
-          <h2 class="prose-heading">How it can affect your life</h2>
-          <p class="muted"><strong>Sleep:</strong> A late check can turn into a long session and push back sleep; a 2025 direct-measurement study found no significant link.</p>
-          <p class="muted"><strong>Study and grades:</strong> Interruptions mean rereading and losing your place; the academic link is small.</p>
-          <p class="muted"><strong>Mood and worry:</strong> Linked with anxiety, depression and impulsiveness in college samples, without showing which comes first.</p>
-          <p class="muted"><strong>Safety:</strong> The World Health Organization reports drivers using phones are about 4 times more likely to crash.</p>
-          <p class="muted"><strong>Time and people:</strong> Ask yourself what a long session replaced.</p>
+            <h2 class="prose-heading">Effects on Daily Life</h2>
+            <p class="muted"><strong>Sleep:</strong> A late check can turn into a long session and push back sleep; a 2025 direct-measurement study found no significant link.</p>
+            <p class="muted"><strong>Study and grades:</strong> Interruptions mean rereading and losing your place; the academic link is small.</p>
+            <p class="muted"><strong>Mood and worry:</strong> Linked with anxiety, depression and impulsiveness in college samples, without showing which comes first.</p>
+            <p class="muted"><strong>Safety:</strong> The World Health Organization reports drivers using phones are about 4 times more likely to crash.</p>
+            <p class="muted"><strong>Time and people:</strong> Ask yourself what a long session replaced.</p>
 
-          <div class="disclosure">
-            <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
-              <span>Sources (9)</span>
-              <span aria-hidden="true">▾</span>
-            </button>
-            <div id="sources-panel" class="disclosure-panel" hidden>
-              <ul class="ref-list">
-                <li class="ref-item"><div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div></li>
-                <li class="ref-item"><div class="ref-summary">Parry (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Parry DA (2024). <em>Media Psychology</em>.</div></li>
-                <li class="ref-item"><div class="ref-summary">Sohn et al. (2019)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Sohn S et al. (2019). <em>BMC Psychiatry</em>.</div></li>
-                <li class="ref-item"><div class="ref-summary">University student review (2023)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Problematic smartphone usage among university students (2023).</div></li>
-                <li class="ref-item"><div class="ref-summary">World Health Organization</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>WHO Road traffic injuries fact sheet.</div></li>
-                <li class="ref-item"><div class="ref-summary">College students meta-analysis</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PubMed 32903205.</div></li>
-                <li class="ref-item"><div class="ref-summary">Paterna et al. (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Journal of Behavioral Addictions</em>.</div></li>
-                <li class="ref-item"><div class="ref-summary">Direct sleep measurement (2025)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PMC12662671.</div></li>
-                <li class="ref-item"><div class="ref-summary">Sohn et al. (2021)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Frontiers in Psychiatry</em>.</div></li>
-              </ul>
+            <div class="disclosure">
+              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
+                <span>Sources (9)</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="sources-panel" class="disclosure-panel" hidden>
+                <ul class="ref-list">
+                  <li class="ref-item"><div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div></li>
+                  <li class="ref-item"><div class="ref-summary">Parry (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Parry DA (2024). <em>Media Psychology</em>.</div></li>
+                  <li class="ref-item"><div class="ref-summary">Sohn et al. (2019)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Sohn S et al. (2019). <em>BMC Psychiatry</em>.</div></li>
+                  <li class="ref-item"><div class="ref-summary">University student review (2023)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Problematic smartphone usage among university students (2023).</div></li>
+                  <li class="ref-item"><div class="ref-summary">World Health Organization</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>WHO Road traffic injuries fact sheet.</div></li>
+                  <li class="ref-item"><div class="ref-summary">College students meta-analysis</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PubMed 32903205.</div></li>
+                  <li class="ref-item"><div class="ref-summary">Paterna et al. (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Journal of Behavioral Addictions</em>.</div></li>
+                  <li class="ref-item"><div class="ref-summary">Direct sleep measurement (2025)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PMC12662671.</div></li>
+                  <li class="ref-item"><div class="ref-summary">Sohn et al. (2021)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Frontiers in Psychiatry</em>.</div></li>
+                </ul>
+              </div>
             </div>
-          </div>
 
-          <div class="prose-links">
-            <a class="text-link primary" href="#programme">About the guided programme</a>
+            <div class="prose-links">
+              <a class="text-link primary" href="#programme">About the guided programme</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2: PROGRAMME -->
-    <section id="page-programme" class="stage" data-route="programme" aria-label="Programme">
+    <section id="page-programme" class="stage" data-route="programme" data-view-type="chapter" data-chapter-index="1" aria-label="Programme">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <p class="meta-line">Programme</p>
-          <p class="prose-title">Focus and Phone Use</p>
-          <p>
-            A six-week guided programme by Acadicia, using The Return System. Six weeks of lessons, a written response to your records each week, and an optional weekly group check-in. We are not clinicians.
-          </p>
+          <div class="prose">
+            <p class="meta-line">Programme</p>
+            <h1 class="prose-title">Focus and Phone Use</h1>
+            <p>
+              A six-week guided programme by Acadicia, using The Return System. Six weeks of lessons, a written response to your records each week, and an optional weekly group check-in. We are not clinicians.
+            </p>
 
-          <h2 class="prose-heading">The Return System</h2>
-          <ul>
-            <li><strong>Notice:</strong> when do I check without planning to?</li>
-            <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
-            <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
-            <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
-            <li><strong>Return:</strong> how will I restart after a slip?</li>
-          </ul>
+            <h2 class="prose-heading">The Return System</h2>
+            <ul>
+              <li><strong>Notice:</strong> when do I check without planning to?</li>
+              <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
+              <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
+              <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
+              <li><strong>Return:</strong> how will I restart after a slip?</li>
+            </ul>
 
-          <h2 class="prose-heading">Curriculum</h2>
-          <ul class="plain-list">
-            <li><strong>Week 1 · Notice:</strong> What an unplanned check is — record checks during a chosen activity.</li>
-            <li><strong>Week 2 · Understand:</strong> Cues, urges and what checking gives you — map your pattern.</li>
-            <li><strong>Week 3 · Change:</strong> How your surroundings shape checking — set one target and adjust your phone.</li>
-            <li><strong>Week 4 · Practise:</strong> Pausing and if-then plans — rehearse a pause when you want to check.</li>
-            <li><strong>Week 5 · Return:</strong> Why slips are part of practice — write your plan for getting back.</li>
-            <li><strong>Week 6 · Review:</strong> How to read your own results — compare records and write your focus plan.</li>
-          </ul>
+            <h2 class="prose-heading">Curriculum &amp; Schedule</h2>
+            <ul class="archive-list">
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 1</span><span class="archive-meta">Notice</span></div><span class="archive-marker" aria-hidden="true">&bull;</span></li>
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 2</span><span class="archive-meta">Understand</span></div><span class="archive-marker" aria-hidden="true">&bull;</span></li>
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 3</span><span class="archive-meta">Change</span></div><span class="archive-marker" aria-hidden="true">&bull;</span></li>
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 4</span><span class="archive-meta">Practise</span></div><span class="archive-marker" aria-hidden="true">&bull;</span></li>
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 5</span><span class="archive-meta">Return</span></div><span class="archive-marker" aria-hidden="true">&bull;</span></li>
+              <li class="archive-row"><div class="archive-row-left"><span class="archive-heading upright">Week 6</span><span class="archive-meta">Review</span></div><span class="archive-marker open" aria-hidden="true">&#9702;</span></li>
+            </ul>
 
-          <h2 class="prose-heading">How to get admitted</h2>
-          <ol>
-            <li><strong>Short exercise:</strong> 25 minutes, notifications silenced, note each urge to check.</li>
-            <li><strong>Three-day challenge:</strong> mark checks, note cues, then move the phone out of reach.</li>
-            <li><strong>Apply:</strong> submit honest notes; US$12 paid once after acceptance (repeat free if 5+ days/week logged and checks did not fall by week 6).</li>
-          </ol>
+            <h2 class="prose-heading">How to Get Admitted</h2>
+            <ol>
+              <li><strong>Short exercise:</strong> 25 minutes, notifications silenced, note each urge to check.</li>
+              <li><strong>Three-day challenge:</strong> mark checks, note cues, then move the phone out of reach.</li>
+              <li><strong>Apply:</strong> submit honest notes; US$12 paid once after acceptance (repeat free if 5+ days/week logged and checks did not fall by week 6).</li>
+            </ol>
 
-          <div class="prose-links">
-            <a class="text-link primary" href="#apply">Apply</a>
+            <div class="prose-links">
+              <a class="text-link primary" href="#apply">Apply</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3: QUESTIONS -->
-    <section id="page-questions" class="stage" data-route="questions" aria-label="Questions">
+    <section id="page-questions" class="stage" data-route="questions" data-view-type="folio" data-folio="questions" aria-label="Questions">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <p class="meta-line">Questions</p>
-          <p class="prose-title">Answers</p>
-          <p><strong>Do I have to pay to learn?</strong> Not to learn about phone use. The six weeks of lessons, with feedback and support, cost US$12.</p>
-          <p><strong>Is this phone addiction treatment?</strong> No. It is education about everyday phone habits.</p>
-          <p><strong>Do I have to delete social media?</strong> No. You choose what to change.</p>
-          <p><strong>Will I be accepted if I pay?</strong> You do not pay to apply; payment is requested only after acceptance.</p>
-          <p><strong>Can I get a refund?</strong> [State your refund terms.]</p>
-          <div class="prose-links">
-            <a class="text-link primary" href="#apply">Apply</a>
+          <div class="prose">
+            <p class="meta-line">Questions</p>
+            <h1 class="prose-title">Answers &amp; Notes</h1>
+            <p><strong>Do I have to pay to learn?</strong> Not to learn about phone use. The six weeks of lessons, with feedback and support, cost US$12.</p>
+            <p><strong>Is this phone addiction treatment?</strong> No. It is education about everyday phone habits.</p>
+            <p><strong>Do I have to delete social media?</strong> No. You choose what to change.</p>
+            <p><strong>Will I be accepted if I pay?</strong> You do not pay to apply; payment is requested only after acceptance.</p>
+            <p><strong>Can I get a refund?</strong> [State your refund terms.]</p>
+            <div class="prose-links">
+              <a class="text-link primary" href="#apply">Apply</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4: APPLY -->
-    <section id="page-apply" class="stage" data-route="apply" aria-label="Application form">
+    <section id="page-apply" class="stage" data-route="apply" data-view-type="folio" data-folio="apply" aria-label="Application form">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <p class="meta-line">Application</p>
-          <p class="prose-title">Focus and Phone Use</p>
-          <form onsubmit="handleApplicationSubmit(event)">
-            <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
-            <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
-            <div class="field"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
-            <div class="field"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required /></div>
-            <div class="field"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required></textarea></div>
-            <div class="field"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required></textarea></div>
-            <div class="checks">
-              <label class="check-row"><input type="checkbox" required /><span>Aged 18 to 30; understand this is education, not treatment.</span></label>
-              <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: records are my own.</span></label>
-              <label class="check-row"><input type="checkbox" required /><span>Agree to terms and privacy policy.</span></label>
-            </div>
-            <div class="prose-links">
-              <button class="text-link primary" type="submit" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;">Send application</button>
-              <a class="text-link" href="#programme">Back to Programme</a>
-            </div>
-            <div id="apply-status" class="status-box" hidden role="status"></div>
-          </form>
+          <div class="prose">
+            <p class="meta-line">Application</p>
+            <h1 class="prose-title">Focus and Phone Use</h1>
+            <form onsubmit="handleApplicationSubmit(event)">
+              <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
+              <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
+              <div class="field"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
+              <div class="field"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required /></div>
+              <div class="field"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required></textarea></div>
+              <div class="field"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required></textarea></div>
+              <div class="checks">
+                <label class="check-row"><input type="checkbox" required /><span>Aged 18 to 30; understand this is education, not treatment.</span></label>
+                <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: records are my own.</span></label>
+                <label class="check-row"><input type="checkbox" required /><span>Agree to terms and privacy policy.</span></label>
+              </div>
+              <div class="prose-links">
+                <button class="text-link primary" type="submit" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;">Send application</button>
+                <a class="text-link" href="#programme">Back to Programme</a>
+              </div>
+              <div id="apply-status" class="status-box" hidden role="status"></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 5: PRIVACY POLICY -->
-    <section id="page-privacy-policy" class="stage" data-route="privacy-policy" aria-label="Privacy policy">
+    <section id="page-privacy-policy" class="stage" data-route="privacy-policy" data-view-type="folio" data-folio="privacy" aria-label="Privacy policy">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle slip-motion">
-          <p class="meta-line">Legal</p>
-          <p class="prose-title">Privacy policy</p>
-          <p>[Privacy policy content still needs to be written.]</p>
-          <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
+          <div class="prose">
+            <p class="meta-line">Legal</p>
+            <h1 class="prose-title">Privacy Policy</h1>
+            <p>[Privacy policy content still needs to be written.]</p>
+            <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 6: TERMS AND REFUNDS -->
-    <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" aria-label="Terms and refunds">
+    <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" data-view-type="folio" data-folio="terms" aria-label="Terms and refunds">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle slip-motion">
-          <p class="meta-line">Legal</p>
-          <p class="prose-title">Terms and refunds</p>
-          <p>[Terms and refunds content still needs to be written.]</p>
-          <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
+          <div class="prose">
+            <p class="meta-line">Legal</p>
+            <h1 class="prose-title">Terms &amp; Refunds</h1>
+            <p>[Terms and refunds content still needs to be written.]</p>
+            <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Horizontal slide dots + A-/A+ text zoom -->
-  <div class="dot-dock" role="navigation" aria-label="Slide indicators and text size">
+  <!-- Horizontal slide dots + celestial slider + A-/A+ zoom -->
+  <div class="dot-dock" role="navigation" aria-label="Slide indicators, night mode, and text size">
     <div id="dot-group" class="dot-group">
       <button type="button" class="dot-btn active" data-route="home" aria-label="Home"></button>
       <button type="button" class="dot-btn" data-route="phone-and-focus" aria-label="Phone and Focus"></button>
@@ -801,6 +920,14 @@
       <button type="button" class="dot-btn" data-route="terms-and-refunds" aria-label="Terms and refunds"></button>
     </div>
     <span class="dock-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="celestial-slider"
+      data-celestial-slider
+      aria-label="Toggle night mode"
+      aria-pressed="false"
+    ></button>
+    <span class="dock-divider" aria-hidden="true"></span>
     <div class="zoom-controls" role="group" aria-label="Text size">
       <button type="button" class="zoom-btn" onclick="adjustTextScale(-1)" aria-label="Decrease text size">A-</button>
       <span id="zoom-readout" class="zoom-label">100%</span>
@@ -809,6 +936,331 @@
   </div>
 
   <script>
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory();
+      } else if (typeof define === 'function' && define.amd) {
+        define(factory);
+      } else {
+        root.ReadingStage = factory();
+      }
+    }(typeof self !== 'undefined' ? self : this, function () {
+      'use strict';
+
+      function defaultGetTargetEl(e) {
+        var t = e && e.target;
+        if (!t) return null;
+        return t.nodeType === 1 ? t : t.parentElement;
+      }
+
+      function defaultTouchDistance(t1, t2) {
+        var dx = t1.clientX - t2.clientX;
+        var dy = t1.clientY - t2.clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      function createIndexAnchor(options) {
+        var opts = options || {};
+        var scrollerSelector = opts.scrollerSelector || '.prose-band-middle';
+        var anchor = null;
+
+        function setForView(view) {
+          if (!view) return;
+          if (view.type === 'chapter') {
+            anchor = '[data-chapter-index="' + Math.max(0, view.index || 0) + '"]';
+          } else if (view.type === 'folio' && view.id) {
+            anchor = '[data-folio="' + view.id + '"]';
+          } else if (view.type === 'cover') {
+            anchor = null;
+          }
+        }
+
+        function apply(container) {
+          if (!container) return;
+          var scroller = container.querySelector(scrollerSelector);
+          if (!scroller) return;
+          if (!anchor) {
+            scroller.scrollTop = 0;
+            return;
+          }
+          var targetRow = scroller.querySelector(anchor);
+          if (!targetRow) {
+            scroller.scrollTop = 0;
+            return;
+          }
+          var desiredTop = targetRow.offsetTop - (scroller.clientHeight - targetRow.offsetHeight) / 2;
+          var maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+          scroller.scrollTop = Math.max(0, Math.min(maxScroll, desiredTop));
+        }
+
+        return {
+          setForView: setForView,
+          setSelector: function (s) { anchor = s || null; },
+          getSelector: function () { return anchor; },
+          clear: function () { anchor = null; },
+          apply: apply
+        };
+      }
+
+      function createMultiModalController(options) {
+        var opts = options || {};
+        var stageEl = opts.stageEl || null;
+        var rootTarget = opts.rootListenerTarget || stageEl || document;
+        var getViewCurrent = opts.getViewCurrent;
+        var getCurrentView = opts.getCurrentView;
+        var isTurning = opts.isTurning || function () { return false; };
+        var isZoomableView = opts.isZoomableView || function () { return false; };
+
+        var scrollerSelector = opts.scrollerSelector || '.prose-band-middle';
+        var proseSelector = opts.proseSelector || '.prose';
+        var sliderSelector = opts.sliderSelector || '[data-celestial-slider]';
+        var immovableEdgeSelector = opts.immovableEdgeSelector || '.immovable-edge';
+
+        var minZoom = typeof opts.minZoom === 'number' ? opts.minZoom : 0.85;
+        var maxZoom = typeof opts.maxZoom === 'number' ? opts.maxZoom : 2.2;
+        var swipeThreshold = typeof opts.swipeThreshold === 'number' ? opts.swipeThreshold : 42;
+        var tapSlop = typeof opts.tapSlop === 'number' ? opts.tapSlop : 12;
+        var axisLockSlop = typeof opts.axisLockSlop === 'number' ? opts.axisLockSlop : 8;
+        var clickSuppressionMs = typeof opts.clickSuppressionMs === 'number' ? opts.clickSuppressionMs : 650;
+
+        var onNavigate = opts.onNavigate || function () {};
+        var onNightModeChange = opts.onNightModeChange || function () {};
+        var getNightMode = opts.getNightMode || function () { return false; };
+        var onZoomChange = opts.onZoomChange || function () {};
+
+        var indexAnchor = opts.indexAnchor || createIndexAnchor({ scrollerSelector: scrollerSelector });
+        var pageZoomScale = typeof opts.initialZoom === 'number' ? opts.initialZoom : 1;
+        var pinchState = null;
+        var sliderDrag = null;
+        var gesture = null;
+        var lastTouchTime = 0;
+        var destroyed = false;
+
+        function setSliderProgress(el, t) {
+          var clamped = Math.max(0, Math.min(1, t));
+          el.style.setProperty('--slide-t', clamped.toFixed(3));
+        }
+
+        function applyZoom(scale, container) {
+          var clamped = Math.max(minZoom, Math.min(maxZoom, scale));
+          pageZoomScale = clamped;
+          var host = container || (getViewCurrent && getViewCurrent());
+          var proseEl = host ? host.querySelector(proseSelector) : null;
+          if (proseEl) {
+            proseEl.style.setProperty('--page-zoom', clamped.toFixed(3));
+          }
+          onZoomChange(clamped, host);
+          return clamped;
+        }
+
+        function resetZoom() {
+          pageZoomScale = 1;
+          onZoomChange(1, getViewCurrent && getViewCurrent());
+        }
+
+        function clearPinch() { pinchState = null; }
+
+        function getActiveScroller() {
+          var host = getViewCurrent && getViewCurrent();
+          return host ? host.querySelector(scrollerSelector) : null;
+        }
+
+        function onPointerDown(e) {
+          if (isTurning() || pinchState) return;
+          var targetEl = defaultGetTargetEl(e);
+          var sliderEl = targetEl ? targetEl.closest(sliderSelector) : null;
+
+          if (sliderEl) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            var rect = sliderEl.getBoundingClientRect();
+            var travel = Math.max(1, rect.width - 24);
+            sliderDrag = {
+              el: sliderEl,
+              startX: e.clientX,
+              travel: travel,
+              t: getNightMode() ? 1 : 0,
+              moved: false
+            };
+            sliderEl.classList.add('is-dragging');
+            return;
+          }
+
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          gesture = {
+            x: e.clientX,
+            y: e.clientY,
+            lastY: e.clientY,
+            target: targetEl || e.target,
+            lock: null,
+            scrolled: false
+          };
+        }
+
+        function onPointerMove(e) {
+          if (sliderDrag) {
+            var dxSlide = e.clientX - sliderDrag.startX;
+            if (Math.abs(dxSlide) > 4) sliderDrag.moved = true;
+            var base = getNightMode() ? 1 : 0;
+            var nextT = Math.max(0, Math.min(1, base + dxSlide / sliderDrag.travel));
+            sliderDrag.t = nextT;
+            setSliderProgress(sliderDrag.el, nextT);
+            return;
+          }
+
+          if (!gesture || isTurning() || pinchState) return;
+          var dx = e.clientX - gesture.x;
+          var dy = e.clientY - gesture.y;
+          var stepY = e.clientY - gesture.lastY;
+          gesture.lastY = e.clientY;
+
+          if (!gesture.lock && (Math.abs(dx) > axisLockSlop || Math.abs(dy) > axisLockSlop)) {
+            gesture.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+          }
+
+          if (gesture.lock === 'y') {
+            var scroller = getActiveScroller();
+            if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+              scroller.scrollTop -= stepY;
+              gesture.scrolled = true;
+            }
+          }
+        }
+
+        function onPointerUp(e) {
+          var isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+          if (isTouch) lastTouchTime = Date.now();
+
+          if (sliderDrag) {
+            var sd = sliderDrag;
+            sliderDrag = null;
+            sd.el.classList.remove('is-dragging');
+            onNightModeChange(sd.moved ? sd.t >= 0.5 : !getNightMode());
+            return;
+          }
+
+          if (!gesture) return;
+          var g = gesture;
+          gesture = null;
+          var dx = e.clientX - g.x;
+
+          if (g.lock === 'x' && Math.abs(dx) > swipeThreshold) {
+            var view = getCurrentView && getCurrentView();
+            if (view && typeof view.index === 'number') {
+              var nextIdx = dx < 0 ? view.index + 1 : view.index - 1;
+              if (nextIdx >= 0 && nextIdx < ROUTES.length) {
+                onNavigate({ type: 'chapter', index: nextIdx }, dx < 0 ? 'up' : 'down');
+              }
+            }
+          }
+        }
+
+        function onClick(e) {
+          if (Date.now() - lastTouchTime < clickSuppressionMs || pinchState) return;
+          var targetEl = defaultGetTargetEl(e) || e.target;
+          if (targetEl && targetEl.closest && targetEl.closest(sliderSelector)) {
+            onNightModeChange(!getNightMode());
+          }
+        }
+
+        function onTouchStart(e) {
+          var view = getCurrentView && getCurrentView();
+          if (isZoomableView(view) && e.touches.length === 2) {
+            gesture = null;
+            pinchState = {
+              dist: Math.max(10, defaultTouchDistance(e.touches[0], e.touches[1])),
+              scale: pageZoomScale
+            };
+          }
+        }
+
+        function onTouchMove(e) {
+          var view = getCurrentView && getCurrentView();
+          if (pinchState && isZoomableView(view) && e.touches.length === 2) {
+            e.preventDefault();
+            var d = defaultTouchDistance(e.touches[0], e.touches[1]);
+            applyZoom(pinchState.scale * (d / pinchState.dist), getViewCurrent && getViewCurrent());
+          }
+        }
+
+        function onTouchEnd(e) {
+          if (pinchState && e.touches.length < 2) pinchState = null;
+        }
+
+        function onWheel(e) {
+          if (isTurning()) return;
+          var view = getCurrentView && getCurrentView();
+          if (isZoomableView(view) && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            applyZoom(pageZoomScale * (e.deltaY < 0 ? 1.08 : 0.92), getViewCurrent && getViewCurrent());
+            return;
+          }
+          var scroller = getActiveScroller();
+          if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+            scroller.scrollTop += e.deltaY;
+          }
+        }
+
+        function onKeyDown(e) {
+          if (isTurning()) return;
+          if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+          var scroller = getActiveScroller();
+          if ((e.key === 'ArrowDown' || e.key === 'PageDown') && scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+            e.preventDefault();
+            scroller.scrollBy({ top: e.key === 'PageDown' ? scroller.clientHeight * 0.8 : 96, behavior: 'smooth' });
+            return;
+          }
+          if ((e.key === 'ArrowUp' || e.key === 'PageUp') && scroller && scroller.scrollHeight > scroller.clientHeight + 2) {
+            e.preventDefault();
+            scroller.scrollBy({ top: e.key === 'PageUp' ? -scroller.clientHeight * 0.8 : -96, behavior: 'smooth' });
+            return;
+          }
+          var view = getCurrentView && getCurrentView();
+          if (!view || typeof view.index !== 'number') return;
+          if (e.key === 'ArrowRight' && view.index < ROUTES.length - 1) {
+            onNavigate({ type: 'chapter', index: view.index + 1 }, 'up');
+          } else if (e.key === 'ArrowLeft' && view.index > 0) {
+            onNavigate({ type: 'chapter', index: view.index - 1 }, 'down');
+          }
+        }
+
+        rootTarget.addEventListener('pointerdown', onPointerDown, { passive: true });
+        rootTarget.addEventListener('pointermove', onPointerMove, { passive: true });
+        rootTarget.addEventListener('pointerup', onPointerUp, { passive: true });
+        rootTarget.addEventListener('click', onClick);
+        rootTarget.addEventListener('touchstart', onTouchStart, { passive: true });
+        rootTarget.addEventListener('touchmove', onTouchMove, { passive: false });
+        rootTarget.addEventListener('touchend', onTouchEnd, { passive: true });
+        document.addEventListener('wheel', onWheel, { passive: false });
+        document.addEventListener('keydown', onKeyDown);
+
+        return {
+          indexAnchor: indexAnchor,
+          applyZoom: applyZoom,
+          resetZoom: resetZoom,
+          clearPinch: clearPinch,
+          getZoom: function () { return pageZoomScale; },
+          destroy: function () {
+            if (destroyed) return;
+            destroyed = true;
+            rootTarget.removeEventListener('pointerdown', onPointerDown);
+            rootTarget.removeEventListener('pointermove', onPointerMove);
+            rootTarget.removeEventListener('pointerup', onPointerUp);
+            rootTarget.removeEventListener('click', onClick);
+            rootTarget.removeEventListener('touchstart', onTouchStart);
+            rootTarget.removeEventListener('touchmove', onTouchMove);
+            rootTarget.removeEventListener('touchend', onTouchEnd);
+            document.removeEventListener('wheel', onWheel);
+            document.removeEventListener('keydown', onKeyDown);
+          }
+        };
+      }
+
+      return {
+        createIndexAnchor: createIndexAnchor,
+        createMultiModalController: createMultiModalController
+      };
+    }));
+
     const SPLASH_DURATION_MS = 5000;
     const ROUTES = [
       'home', 'phone-and-focus', 'programme', 'questions',
@@ -817,6 +1269,7 @@
     const deckEl = document.getElementById('deck');
     const stages = Array.from(document.querySelectorAll('.stage'));
     const dotButtons = Array.from(document.querySelectorAll('.dot-btn'));
+    const sliderEl = document.querySelector('[data-celestial-slider]');
     const splashEl = document.getElementById('emblem-splash');
     const splashImg = document.getElementById('splash-img');
     const splashFallback = document.getElementById('splash-fallback');
@@ -828,8 +1281,16 @@
     let splashTimer = null;
     let splashDismissed = false;
     let activeIndex = 0;
-    let lastScrollLeft = 0;
-    let direction = 1;
+    let isTurning = false;
+    var isNightMode = false;
+
+    function syncNightState() {
+      document.body.classList.toggle('is-night', isNightMode);
+      if (sliderEl) {
+        sliderEl.style.setProperty('--slide-t', isNightMode ? '1' : '0');
+        sliderEl.setAttribute('aria-pressed', String(isNightMode));
+      }
+    }
 
     function applyTextScale(nextIndex) {
       zoomIndex = Math.max(0, Math.min(ZOOM_STEPS.length - 1, nextIndex));
@@ -887,97 +1348,159 @@
       });
     }
 
-    function goToRoute(route, smooth = true) {
-      const idx = ROUTES.indexOf(route);
-      if (idx === -1) return;
-      const dir = idx >= activeIndex ? 1 : -1;
-      activeIndex = idx;
-      updateDots(idx);
-      deckEl.scrollTo({ left: idx * window.innerWidth, behavior: smooth ? 'smooth' : 'auto' });
-      animateSlips(idx, dir);
-      const band = stages[idx].querySelector('.prose-band-middle');
-      if (band) band.scrollTop = 0;
+    function isZoomableView(view) {
+      return view && (view.type === 'chapter' || view.type === 'folio');
     }
 
-    let rafId = null;
-    deckEl.addEventListener('scroll', () => {
-      const left = deckEl.scrollLeft;
+    function getCurrentViewObj() {
+      const route = ROUTES[activeIndex] || 'home';
+      const stage = stages[activeIndex];
+      const type = (stage && stage.dataset.viewType) || 'cover';
+      return { type: type, index: activeIndex, id: route };
+    }
+
+    var controller = ReadingStage.createMultiModalController({
+      stageEl: deckEl,
+      getViewCurrent: function () { return stages[activeIndex]; },
+      getCurrentView: getCurrentViewObj,
+      isTurning: function () { return isTurning; },
+      isZoomableView: isZoomableView,
+      getNightMode: function () { return isNightMode; },
+      onNightModeChange: function (nextNight) {
+        isNightMode = Boolean(nextNight);
+        syncNightState();
+      },
+      onNavigate: function (targetView, direction) {
+        var idx = typeof targetView.index === 'number'
+          ? targetView.index
+          : (targetView.type === 'cover' ? 0 : activeIndex);
+        var route = ROUTES[idx] || 'home';
+        history.replaceState(null, '', '#' + route);
+        goTo(targetView, direction);
+      }
+    });
+
+    function onViewEntered(view) {
+      var viewCurrent = stages[activeIndex];
+      controller.clearPinch();
+      if (view.type === 'index') {
+        controller.indexAnchor.apply(viewCurrent);
+        requestAnimationFrame(function () {
+          controller.indexAnchor.apply(viewCurrent);
+        });
+      } else {
+        var scroller = viewCurrent && viewCurrent.querySelector('.prose-band-middle');
+        if (scroller) scroller.scrollTop = 0;
+      }
+
+      if (isZoomableView(view)) {
+        controller.applyZoom(1, viewCurrent);
+      } else {
+        controller.resetZoom();
+      }
+    }
+
+    function goTo(targetView, direction) {
+      var idx = typeof targetView.index === 'number'
+        ? Math.max(0, Math.min(ROUTES.length - 1, targetView.index))
+        : (targetView.type === 'cover' ? 0 : activeIndex);
+      var dir = direction === 'down' ? -1 : 1;
+      isTurning = true;
+      controller.indexAnchor.setForView(targetView);
+      activeIndex = idx;
+      updateDots(idx);
+      deckEl.scrollTo({ left: idx * window.innerWidth, behavior: 'smooth' });
+      var viewIncoming = stages[idx];
+      if (targetView.type === 'index') {
+        controller.indexAnchor.apply(viewIncoming);
+      }
+      animateSlips(idx, dir);
+      onViewEntered(getCurrentViewObj());
+      setTimeout(function () { isTurning = false; }, 280);
+    }
+
+    var lastScrollLeft = 0;
+    var scrollDirection = 1;
+    var rafId = null;
+    deckEl.addEventListener('scroll', function () {
+      var left = deckEl.scrollLeft;
       if (Math.abs(left - lastScrollLeft) > 2) {
-        direction = left > lastScrollLeft ? 1 : -1;
+        scrollDirection = left > lastScrollLeft ? 1 : -1;
         lastScrollLeft = left;
       }
       if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const idx = Math.max(0, Math.min(ROUTES.length - 1, Math.round(left / (window.innerWidth || 1))));
+      rafId = requestAnimationFrame(function () {
+        var idx = Math.max(0, Math.min(ROUTES.length - 1, Math.round(left / (window.innerWidth || 1))));
         if (idx !== activeIndex) {
           activeIndex = idx;
           updateDots(idx);
-          animateSlips(idx, direction);
-          const hash = '#' + ROUTES[idx];
+          animateSlips(idx, scrollDirection);
+          onViewEntered(getCurrentViewObj());
+          var hash = '#' + ROUTES[idx];
           if (window.location.hash !== hash) history.replaceState(null, '', hash);
         }
       });
     }, { passive: true });
 
-    dotButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+    dotButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = ROUTES.indexOf(btn.dataset.route);
+        if (idx === -1) return;
         history.replaceState(null, '', '#' + btn.dataset.route);
-        goToRoute(btn.dataset.route, true);
+        goTo({ type: 'chapter', index: idx, id: btn.dataset.route }, idx >= activeIndex ? 'up' : 'down');
       });
     });
 
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="#"]');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
       if (!a) return;
-      const route = a.getAttribute('href').replace(/^#/, '').trim();
-      if (ROUTES.includes(route)) {
+      var route = a.getAttribute('href').replace(/^#/, '').trim();
+      var idx = ROUTES.indexOf(route);
+      if (idx !== -1) {
         e.preventDefault();
         history.replaceState(null, '', '#' + route);
-        goToRoute(route, true);
+        goTo({ type: 'chapter', index: idx, id: route }, idx >= activeIndex ? 'up' : 'down');
       }
     });
 
-    window.addEventListener('keydown', (e) => {
-      if (e.target.matches('input, textarea, select')) return;
-      if (e.key === 'ArrowRight' && activeIndex < ROUTES.length - 1) goToRoute(ROUTES[activeIndex + 1], true);
-      if (e.key === 'ArrowLeft' && activeIndex > 0) goToRoute(ROUTES[activeIndex - 1], true);
-    });
-
-    window.addEventListener('resize', () => {
+    window.addEventListener('resize', function () {
       deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
     });
 
-    window.addEventListener('hashchange', () => {
-      const route = window.location.hash.replace(/^#/, '').trim();
-      goToRoute(ROUTES.includes(route) ? route : 'home', true);
+    window.addEventListener('hashchange', function () {
+      var route = window.location.hash.replace(/^#/, '').trim();
+      var idx = ROUTES.indexOf(route);
+      goTo({ type: 'chapter', index: idx === -1 ? 0 : idx, id: ROUTES[idx === -1 ? 0 : idx] }, 'up');
     });
 
+    syncNightState();
     applyTextScale(zoomIndex);
-    const initialRoute = ROUTES.includes(window.location.hash.replace(/^#/, '').trim())
-      ? window.location.hash.replace(/^#/, '').trim()
-      : 'home';
-    goToRoute(initialRoute, false);
+    var initialRoute = ROUTES.indexOf(window.location.hash.replace(/^#/, '').trim());
+    activeIndex = initialRoute === -1 ? 0 : initialRoute;
+    deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
+    updateDots(activeIndex);
+    animateSlips(activeIndex, 1);
+    onViewEntered(getCurrentViewObj());
 
-    if (initialRoute === 'home') {
+    if (activeIndex === 0) {
       startCountdownWhenReady();
     } else {
       splashDismissed = true;
       splashEl.classList.add('is-hidden');
-      animateSlips(activeIndex, 1);
     }
 
     function togglePanel(button, panelId) {
-      const panel = document.getElementById(panelId);
+      var panel = document.getElementById(panelId);
       if (!panel) return;
-      const expanded = button.getAttribute('aria-expanded') === 'true';
+      var expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
       panel.hidden = expanded;
     }
 
     function toggleCitation(button) {
-      const full = button.nextElementSibling;
+      var full = button.nextElementSibling;
       if (!full) return;
-      const expanded = button.getAttribute('aria-expanded') === 'true';
+      var expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
       full.hidden = expanded;
       button.textContent = expanded ? 'Show full reference' : 'Hide full reference';
@@ -985,9 +1508,9 @@
 
     function handleApplicationSubmit(event) {
       event.preventDefault();
-      const name = document.getElementById('a-name').value.trim();
-      const email = document.getElementById('a-email').value.trim();
-      const box = document.getElementById('apply-status');
+      var name = document.getElementById('a-name').value.trim();
+      var email = document.getElementById('a-email').value.trim();
+      var box = document.getElementById('apply-status');
       box.textContent =
         'Your application has been received, ' + name + '. We will reply to ' + email +
         ' by [date]. Payment is requested later, only from accepted applicants.';
