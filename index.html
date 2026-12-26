@@ -262,18 +262,19 @@
       font-weight: 600;
       line-height: 1.06;
       letter-spacing: -0.03em;
-      margin: 0 0 1.35rem;
-      max-width: 18ch;
+      margin: 0 0 0.75rem;
+      max-width: 20ch;
       color: var(--ink);
     }
 
     .hero-subtitle {
-      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
       font-weight: 400;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: -0.018em;
       color: var(--accent-hover);
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.25rem;
+      max-width: 46ch;
     }
 
     .section-title {
@@ -314,7 +315,7 @@
       border-top: 1px solid var(--hairline);
     }
 
-    /* Option 4: Connected Flow Header for From -> Towards */
+    /* Connected Flow Header for From -> Towards */
     .flow-header {
       display: flex;
       flex-wrap: wrap;
@@ -354,14 +355,8 @@
     }
 
     @media (max-width: 580px) {
-      .flow-grid {
-        grid-template-columns: 1fr;
-      }
-      .flow-connector {
-        transform: rotate(90deg);
-        line-height: 1;
-        padding: 0.1rem 0;
-      }
+      .flow-grid { grid-template-columns: 1fr; }
+      .flow-connector { transform: rotate(90deg); line-height: 1; padding: 0.1rem 0; }
     }
 
     /* Buttons */
@@ -672,13 +667,13 @@
 </head>
 <body>
 
-  <!-- Splash: loads immediately and starts the 5s countdown only after decode/load -->
+  <!-- Splash: loads immediately and starts the countdown only after decode/load -->
   <div id="emblem-splash" class="splash-overlay" role="dialog" aria-label="Acadicia emblem">
     <div class="splash-frame">
       <img
         id="splash-img"
         src="acadicia-emblem.jpeg"
-        alt="ACADICIA — An academy for focus and phone use"
+        alt="ACADICIA — An Academy Made for Focus and Phone Use"
         loading="eager"
         decoding="sync"
         fetchpriority="high"
@@ -712,45 +707,48 @@
     <!-- HOME -->
     <section id="page-home" class="page-view" aria-label="Home">
       <div class="panel">
-        <h1 class="hero-title">The study and training of focus in the age of the smartphone.</h1>
+        <p class="eyebrow">ACADICIA · An Academy Made for Focus and Phone Use</p>
+        <h1 class="hero-title">Train your focus in the age of the smartphone.</h1>
+        <p class="hero-subtitle">A selective six-week programme that helps you understand your phone habits and practise better ones.</p>
         <p class="body-copy">
-          To study, work or rest well, you need to stay with what you have chosen to do. Yet the smartphone keeps messages, news and entertainment always within reach, and many young people struggle to manage its pull. At Acadicia, we take that struggle seriously: we examine what research shows and train people to practise a different response.
+          You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
         </p>
 
-        <!-- Option 4: Connected Flow Header -->
+        <div class="actions">
+          <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
+          <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
+        </div>
+
         <div class="flow-header">
-          <h2 class="flow-heading">What you will learn to do</h2>
+          <h2 class="flow-heading">The change you train for</h2>
         </div>
 
         <div class="flow-grid">
           <div class="card">
             <span class="card-kicker">From</span>
-            <p class="card-copy">reaching for your phone before you have decided to, and losing your place.</p>
+            <p class="card-copy">checking before you have decided, and losing your place.</p>
           </div>
           <div class="flow-connector" aria-hidden="true">&rarr;</div>
           <div class="card">
             <span class="card-kicker">Towards</span>
-            <p class="card-copy">recognising what prompts the check, meeting it with a plan and finding your way back. Progress differs from person to person.</p>
+            <p class="card-copy">noticing the pull, choosing your response and returning to your task. Progress differs from person to person.</p>
           </div>
         </div>
       </div>
 
       <div class="panel white">
-        <h2 class="section-title">How common is it?</h2>
+        <h2 class="section-title">What you will gain</h2>
         <ul class="list-clean">
-          <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
-          <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
-          <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+          <li>A clear picture of when and why you reach for your phone</li>
+          <li>A phone and surroundings set up for the work that matters to you</li>
+          <li>A plan for the moment the urge arrives</li>
+          <li>A way back after a slip</li>
+          <li>A personal focus plan to keep using</li>
         </ul>
 
-        <h2 class="sub-title">Why it matters</h2>
+        <h2 class="sub-title">How we help</h2>
         <p class="body-copy">
-          Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
-        </p>
-
-        <h2 class="sub-title">What Acadicia does</h2>
-        <p class="body-copy">
-          Acadicia is an independent online academy for the study of focus and phone use. Our knowledge about the topic is free. The six-week programme of lessons and feedback is paid.
+          Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
         </p>
 
         <h2 class="sub-title">Academy, programme and method</h2>
@@ -768,7 +766,8 @@
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="#phone-and-focus">Understand phone use and focus</a>
+          <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
+          <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
         </div>
       </div>
     </section>
@@ -787,6 +786,18 @@
       </div>
 
       <div class="panel white">
+        <h2 class="section-title">How common is it?</h2>
+        <ul class="list-clean">
+          <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
+          <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
+          <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+        </ul>
+
+        <h2 class="sub-title">Why it matters</h2>
+        <p class="body-copy">
+          Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
+        </p>
+
         <h2 class="sub-title">Why it happens</h2>
         <p class="body-copy">
           A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
@@ -1060,9 +1071,13 @@
           Each application is scored on the same four measures, each 0 to 2. Names are hidden while scoring where possible. You need at least 6 of 8 and no score of 0. Borderline applications are checked a second time on a later day. If more people qualify than there are places, higher scores come first, then earlier applications. The number of checks is never scored.
         </p>
 
-        <h2 class="sub-title">Honesty declaration &amp; decisions</h2>
+        <h2 class="sub-title">Honesty declaration</h2>
+        <p class="body-copy">
+          You confirm that the records are your own and describe what happened. An honest record with many checks is better than a perfect one that is invented.
+        </p>
+
+        <h2 class="sub-title">Decisions</h2>
         <ul class="list-clean">
-          <li><strong>Honesty declaration:</strong> you confirm that the records are your own and describe what happened. An honest record with many checks is better than a perfect one that is invented.</li>
           <li><strong>Accepted:</strong> confirm and pay US$12 by [date] to keep your place.</li>
           <li><strong>Waiting list:</strong> we offer you a place if one opens.</li>
           <li><strong>Not this time:</strong> we tell you which measure fell short, and you may apply for a later group.</li>
@@ -1241,17 +1256,6 @@
       if (splashFallback) splashFallback.hidden = false;
       clearSplashTimer();
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
-    }
-
-    function showSplash() {
-      splashDismissed = false;
-      if (splashFallback) splashFallback.hidden = true;
-      if (splashImg) {
-        splashImg.style.display = 'block';
-        splashImg.src = 'acadicia-emblem.jpeg?v=' + Date.now();
-      }
-      splashEl.classList.remove('is-hidden');
-      startCountdownWhenReady();
     }
 
     function getCurrentRoute() {
