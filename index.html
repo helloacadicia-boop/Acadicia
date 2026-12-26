@@ -1156,4 +1156,161 @@
 
           <div class="actions">
             <button class="btn btn-primary" type="submit">Send application</button>
-            <a class="btn btn-secondary" href="#programme">Back
+            <a class="btn btn-secondary" href="#programme">Back to Programme</a>
+          </div>
+          <div id="apply-status" class="status-box" hidden role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="page-privacy-policy" class="page-view" aria-label="Privacy policy">
+      <div class="panel">
+        <p class="eyebrow">Legal</p>
+        <h1 class="section-title">Privacy policy</h1>
+        <p class="body-copy">[Privacy policy content still needs to be written.]</p>
+        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+      </div>
+    </section>
+
+    <!-- TERMS AND REFUNDS -->
+    <section id="page-terms-and-refunds" class="page-view" aria-label="Terms and refunds">
+      <div class="panel">
+        <p class="eyebrow">Legal</p>
+        <h1 class="section-title">Terms and refunds</h1>
+        <p class="body-copy">[Terms and refunds content still needs to be written.]</p>
+        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
+        <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
+        <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
+        Contact: [email address]
+      </div>
+      <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
+    </div>
+  </footer>
+
+  <script>
+    const SPLASH_DURATION_MS = 5000;
+    const ROUTES = [
+      'home', 'phone-and-focus', 'programme', 'questions',
+      'apply', 'privacy-policy', 'terms-and-refunds'
+    ];
+    const NAV_LINKS = Array.from(document.querySelectorAll('.nav-link'));
+    const splashEl = document.getElementById('emblem-splash');
+    const splashImg = document.getElementById('splash-img');
+    const splashFallback = document.getElementById('splash-fallback');
+    let splashTimer = null;
+    let splashDismissed = false;
+
+    function clearSplashTimer() {
+      if (splashTimer) {
+        clearTimeout(splashTimer);
+        splashTimer = null;
+      }
+    }
+
+    function dismissSplash() {
+      splashDismissed = true;
+      clearSplashTimer();
+      splashEl.classList.add('is-hidden');
+    }
+
+    function startCountdownWhenReady() {
+      if (splashDismissed || splashEl.classList.contains('is-hidden')) return;
+      clearSplashTimer();
+
+      const beginTimer = () => {
+        if (splashDismissed || splashEl.classList.contains('is-hidden')) return;
+        splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
+      };
+
+      if (splashImg && splashImg.complete && splashImg.naturalWidth > 0) {
+        if (typeof splashImg.decode === 'function') {
+          splashImg.decode().then(beginTimer).catch(beginTimer);
+        } else {
+          requestAnimationFrame(beginTimer);
+        }
+      } else if (splashImg) {
+        splashImg.addEventListener('load', () => {
+          if (typeof splashImg.decode === 'function') {
+            splashImg.decode().then(beginTimer).catch(beginTimer);
+          } else {
+            beginTimer();
+          }
+        }, { once: true });
+      }
+    }
+
+    function handleSplashError() {
+      if (splashImg) splashImg.style.display = 'none';
+      if (splashFallback) splashFallback.hidden = false;
+      clearSplashTimer();
+      splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
+    }
+
+    function getCurrentRoute() {
+      const hash = window.location.hash.replace(/^#/, '').trim();
+      return ROUTES.includes(hash) ? hash : 'home';
+    }
+
+    function renderRoute() {
+      const route = getCurrentRoute();
+      ROUTES.forEach((name) => {
+        const el = document.getElementById('page-' + name);
+        if (el) el.classList.toggle('active', name === route);
+      });
+      NAV_LINKS.forEach((link) => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+
+    if (getCurrentRoute() === 'home') {
+      startCountdownWhenReady();
+    } else {
+      splashDismissed = true;
+      splashEl.classList.add('is-hidden');
+    }
+
+    function togglePanel(button, panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+    }
+
+    function toggleCitation(button) {
+      const full = button.nextElementSibling;
+      if (!full) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      full.hidden = expanded;
+      button.textContent = expanded ? 'Show full reference' : 'Hide full reference';
+    }
+
+    function handleApplicationSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('a-name').value.trim();
+      const email = document.getElementById('a-email').value.trim();
+      const box = document.getElementById('apply-status');
+      box.textContent =
+        'Your application has been received, ' + name + '. We will reply to ' + email +
+        ' by [date]. Payment is requested later, only from accepted applicants.';
+      box.hidden = false;
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
