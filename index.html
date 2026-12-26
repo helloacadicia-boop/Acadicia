@@ -7,34 +7,29 @@
   <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
   <link rel="preload" as="image" href="acadicia-emblem.jpeg" fetchpriority="high" />
 
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f5f5f7;
-      --ink: #1d1d1f;
-      --ink-secondary: #424245;
-      --ink-muted: #6e6e73;
-      --hairline: rgba(0, 0, 0, 0.08);
-      --hairline-strong: rgba(0, 0, 0, 0.16);
+      /* Seamless warm archival paper — no box/card demarcation from environment */
+      --bg: #f6f4ef;
+      --ink: #4a4845;
+      --ink-secondary: #686560;
+      --ink-muted: #8a8680;
+      --hairline: rgba(74, 72, 69, 0.14);
+      --hairline-strong: rgba(74, 72, 69, 0.28);
 
-      --accent: #b87e5c;
-      --accent-hover: #9d6546;
-      --accent-tint: rgba(184, 126, 92, 0.10);
+      --accent: #7d2938;
+      --accent-hover: #641e2b;
       --sage: #5f705a;
-      --focus-ring: rgba(184, 126, 92, 0.28);
+      --focus-ring: rgba(125, 41, 56, 0.22);
 
       --measure: 920px;
-      --prose-measure: 70ch;
-
-      --r-card: 18px;
-      --r-panel: 24px;
-      --r-input: 12px;
+      --prose-measure: 58ch;
       --r-pill: 980px;
 
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -79,7 +74,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.15rem;
+      gap: 1.25rem;
       padding: 2rem;
       background: var(--bg);
       opacity: 1;
@@ -94,12 +89,8 @@
     }
 
     .splash-frame {
-      width: min(296px, 74vw);
+      width: min(260px, 68vw);
       aspect-ratio: 1 / 1;
-      border-radius: 32px;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -109,7 +100,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 20px;
       display: block;
     }
 
@@ -119,18 +109,13 @@
       background: transparent;
       color: var(--ink-muted);
       font-size: 0.857rem;
-      font-weight: 500;
-      padding: 0.45rem 0.95rem;
-      border-radius: var(--r-pill);
+      padding: 0.4rem 0.85rem;
       cursor: pointer;
     }
 
-    .splash-skip:hover {
-      color: var(--ink);
-      background: var(--surface);
-    }
+    .splash-skip:hover { color: var(--ink); }
 
-    /* Full-screen horizontal swipe stage (no top nav bar) */
+    /* Horizontal swipe deck (no top nav bar) */
     .deck {
       display: flex;
       width: 100vw;
@@ -141,6 +126,7 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      background: var(--bg);
     }
 
     .deck::-webkit-scrollbar { display: none; }
@@ -156,7 +142,7 @@
       background: var(--bg);
     }
 
-    /* User's slip geometry */
+    /* Slip geometry */
     .slip {
       flex: 1;
       width: 100%;
@@ -166,10 +152,11 @@
       padding:
         calc(env(safe-area-inset-top, 0px) + 24px)
         clamp(36px, 11vw, 56px)
-        calc(env(safe-area-inset-bottom, 0px) + 74px);
+        calc(env(safe-area-inset-bottom, 0px) + 72px);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      background: transparent;
     }
 
     .slip.has-immovable-edge {
@@ -181,6 +168,7 @@
       min-height: 12px;
     }
 
+    /* Scrollable prose band — no box, no border, no shadow */
     .prose-band-middle {
       flex: 0 1 auto;
       min-height: 0;
@@ -192,7 +180,8 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       touch-action: pan-y;
-      padding: 10px 2px 14px;
+      padding: 10px 2px 18px;
+      background: transparent;
     }
 
     .prose-band-middle::-webkit-scrollbar {
@@ -204,18 +193,12 @@
       touch-action: pan-x pan-y;
     }
 
-    .slip-band-wide {
-      width: 100%;
-      max-width: var(--measure);
-      margin-inline: auto;
-    }
-
     /* Direction-aware slip text reveal */
     .slip-motion {
       opacity: 0;
-      transform: translate3d(var(--slip-x, 28px), var(--slip-y, 0px), 0);
-      transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(var(--slip-x, 24px), 0, 0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -226,12 +209,12 @@
 
     .slip-motion.is-exit-forward {
       opacity: 0;
-      transform: translate3d(-28px, 0, 0);
+      transform: translate3d(-24px, 0, 0);
     }
 
     .slip-motion.is-exit-backward {
       opacity: 0;
-      transform: translate3d(28px, 0, 0);
+      transform: translate3d(24px, 0, 0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -243,358 +226,214 @@
       }
     }
 
-    /* Floating bottom horizontal slide dots + A-/A+ text zoom */
-    .dot-dock {
-      position: fixed;
-      left: 50%;
-      bottom: max(12px, env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      z-index: 60;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.45rem 0.72rem;
-      border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border: 1px solid var(--hairline);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-      max-width: calc(100vw - 1.5rem);
-    }
-
-    .dot-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-    }
-
-    .dot-btn {
-      appearance: none;
-      border: 0;
-      padding: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-      transition: width 0.22s ease, background-color 0.22s ease;
-    }
-
-    .dot-btn:hover { background: rgba(0, 0, 0, 0.36); }
-    .dot-btn.active { width: 24px; background: var(--ink); }
-
-    .dock-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--hairline-strong);
-      flex-shrink: 0;
-    }
-
-    .zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.1rem;
-      flex-shrink: 0;
-    }
-
-    .zoom-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1;
-      padding: 0.28rem 0.42rem;
-      border-radius: var(--r-pill);
-      cursor: pointer;
-    }
-
-    .zoom-btn:hover {
-      background: rgba(0, 0, 0, 0.06);
-      color: var(--ink);
-    }
-
-    .zoom-label {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      padding: 0 0.2rem;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Typography & surfaces */
-    .panel {
-      background: var(--surface);
-      border-radius: var(--r-panel);
-      padding: 2rem 2.25rem;
-    }
-
-    @media (max-width: 640px) {
-      .panel { padding: 1.4rem 1.15rem; border-radius: 20px; }
-    }
-
-    .eyebrow {
-      margin: 0 0 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--sage);
-    }
-
-    .hero-title {
-      margin: 0 0 0.6rem;
-      max-width: 26ch;
-      font-size: clamp(1.5rem, 2.5vw, 1.928rem);
-      font-weight: 600;
-      line-height: 1.16;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .hero-subtitle {
-      margin: 0 0 0.9rem;
-      max-width: 52ch;
-      font-size: 1rem;
-      line-height: 1.48;
-      color: var(--accent-hover);
-    }
-
-    .section-title {
-      margin: 0 0 0.65rem;
-      font-size: clamp(1.142rem, 1.8vw, 1.357rem);
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .sub-title {
-      margin: 1.5rem 0 0.45rem;
-      font-size: 0.964rem;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .sub-title:first-child { margin-top: 0; }
-
-    .body-copy {
-      margin: 0 0 0.78rem;
-      font-size: 0.928rem;
-      line-height: 1.62;
-      color: var(--ink-secondary);
-    }
-
-    .muted-note {
-      margin-top: 1.15rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.821rem;
-      line-height: 1.58;
-      color: var(--ink-muted);
-    }
-
-    .flow-wrap {
-      margin-top: 1.35rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .flow-label {
-      margin: 0 0 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 600;
+    /* Plain, quiet editorial typography */
+    .meta-line {
+      margin: 0 0 1.35rem;
+      font-size: 0.785rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
-    .flow-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: stretch;
-      gap: 0.65rem;
-    }
-
-    .flow-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-weight: 600;
-      user-select: none;
-    }
-
-    @media (max-width: 580px) {
-      .flow-grid { grid-template-columns: 1fr; }
-      .flow-arrow { transform: rotate(90deg); }
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1.2rem;
-    }
-
-    .btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.65rem 1.25rem;
-      border-radius: var(--r-pill);
-      border: 1px solid transparent;
-      font-size: 0.857rem;
+    .prose-title {
+      margin: 0 0 1.15rem;
+      font-size: 1.071rem;
       font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
+      line-height: 1.5;
+      color: var(--ink);
     }
 
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: rgba(0, 0, 0, 0.055); color: var(--ink); }
-    .btn-secondary:hover { background: rgba(0, 0, 0, 0.1); }
-
-    .grid-2, .grid-4 {
-      display: grid;
-      gap: 0.78rem;
-      margin-top: 0.75rem;
+    .prose-heading {
+      margin: 1.85rem 0 0.65rem;
+      font-size: 0.928rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .prose-heading:first-child { margin-top: 0; }
 
-    @media (max-width: 860px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 580px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-card);
-      padding: 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+    p {
+      margin: 0 0 1.15rem;
+      font-size: 0.964rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--ink);
     }
 
-    .card-kicker {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--sage);
-    }
-
-    .card-title { margin: 0; font-size: 0.928rem; font-weight: 600; color: var(--ink); }
-    .card-copy { margin: 0; font-size: 0.857rem; line-height: 1.54; color: var(--ink-secondary); }
-
-    .list-clean, .list-steps {
-      margin: 0.45rem 0 0;
-      padding-left: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
+    .muted {
       color: var(--ink-secondary);
       font-size: 0.892rem;
-      line-height: 1.56;
+      line-height: 1.65;
     }
 
-    .table-wrap {
-      margin-top: 0.65rem;
-      overflow-x: auto;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--hairline);
+    ul, ol {
+      margin: 0 0 1.25rem;
+      padding-left: 1.25rem;
+      font-size: 0.928rem;
+      line-height: 1.72;
+      color: var(--ink);
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.857rem; }
-    th {
-      text-align: left;
-      padding: 0.72rem 0.9rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    li { margin-bottom: 0.35rem; }
+
+    /* Plain inline links & underlined actions (no pills/cards) */
+    .prose-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin: 1.35rem 0 1.6rem;
+    }
+
+    .text-link {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 2px;
+      font-size: 0.928rem;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .text-link.primary {
+      color: var(--accent);
+      border-bottom-color: rgba(125, 41, 56, 0.45);
+    }
+
+    /* Simple typographic rows instead of boxed tables */
+    .plain-list {
+      margin: 0 0 1.35rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .plain-list li {
+      margin: 0;
+      padding: 0.72rem 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.928rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* Seal-like accent mark inspired by reference image */
+    .seal-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .seal {
+      width: 112px;
+      aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #963648, var(--accent) 68%, #591a26);
+      color: rgba(246, 244, 239, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      box-shadow: 0 6px 18px rgba(74, 30, 38, 0.14);
+      flex-shrink: 0;
+    }
+
+    .seal span {
+      font-size: 0.571rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      background: var(--surface);
-      border-bottom: 1px solid var(--hairline);
+      line-height: 1.35;
     }
-    td {
-      padding: 0.72rem 0.9rem;
-      color: var(--ink-secondary);
-      border-bottom: 1px solid var(--hairline);
-      vertical-align: top;
-    }
-    tr:last-child td { border-bottom: 0; }
-    td:first-child { color: var(--ink); font-weight: 500; }
 
-    .disclosure { margin-top: 1.15rem; padding-top: 0.85rem; border-top: 1px solid var(--hairline); }
+    .seal strong {
+      font-size: 0.642rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0.25rem 0;
+      line-height: 1.25;
+    }
+
+    /* Disclosures (borderless) */
+    .disclosure { margin: 1.4rem 0; }
     .disclosure-btn {
       appearance: none;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.72rem 0.95rem;
-      border-radius: 12px;
-      border: 1px solid var(--hairline);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.857rem;
-      font-weight: 500;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 0.45rem 0;
+      color: var(--ink-secondary);
+      font-size: 0.892rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .disclosure-panel {
-      margin-top: 0.55rem;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--hairline);
-    }
-    .ref-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.821rem; }
-    .ref-item { padding-bottom: 0.5rem; border-bottom: 1px solid var(--hairline); }
-    .ref-item:last-child { padding-bottom: 0; border-bottom: 0; }
-    .ref-summary { font-weight: 500; color: var(--ink); }
-    .ref-full { margin-top: 0.2rem; color: var(--ink-secondary); word-break: break-word; }
+    .disclosure-btn:hover { color: var(--ink); }
+    .disclosure-panel { padding-top: 0.75rem; }
+    .ref-list { list-style: none; margin: 0; padding: 0; }
+    .ref-item { margin-bottom: 0.8rem; font-size: 0.857rem; color: var(--ink-secondary); }
+    .ref-summary { color: var(--ink); }
+    .ref-full { margin-top: 0.2rem; word-break: break-word; }
     .ref-toggle {
       appearance: none;
       border: 0;
       background: transparent;
       padding: 0.15rem 0 0;
-      color: var(--accent-hover);
-      font-size: 0.785rem;
-      font-weight: 500;
+      color: var(--accent);
+      font-size: 0.821rem;
       cursor: pointer;
     }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.95rem; }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-    .field label { display: block; margin-bottom: 0.32rem; font-size: 0.785rem; font-weight: 500; color: var(--ink-secondary); }
+    /* Minimal underline inputs for Apply */
+    .field { margin-bottom: 1.15rem; }
+    .field label {
+      display: block;
+      font-size: 0.821rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.3rem;
+    }
     .field input, .field textarea {
       width: 100%;
-      padding: 0.65rem 0.82rem;
-      border-radius: var(--r-input);
-      border: 1px solid var(--hairline-strong);
-      background: var(--bg);
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      background: transparent;
       color: var(--ink);
-      font-size: 0.892rem;
+      font-size: 0.928rem;
+      padding: 0.45rem 0;
+      border-radius: 0;
     }
-    .field textarea { min-height: 76px; resize: vertical; }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
-    .checks { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
-    .check-row { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.821rem; line-height: 1.48; color: var(--ink-secondary); cursor: pointer; }
-    .check-row input { margin-top: 0.2rem; accent-color: var(--accent); }
+    .field textarea { min-height: 70px; resize: vertical; }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .checks { display: flex; flex-direction: column; gap: 0.65rem; margin: 1.1rem 0 1.4rem; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.857rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 0.25rem; accent-color: var(--accent); }
+
     .status-box {
       margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: var(--r-input);
-      background: var(--accent-tint);
-      border: 1px solid rgba(184, 126, 92, 0.32);
-      font-size: 0.857rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--hairline-strong);
+      font-size: 0.892rem;
       color: var(--ink);
     }
 
@@ -606,7 +445,79 @@
     .footer-link { color: var(--ink-secondary); text-decoration: none; }
     .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* Horizontal slide dots + A-/A+ text zoom */
+    .dot-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      background: rgba(246, 244, 239, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: var(--r-pill);
+    }
+
+    .dot-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dot-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(74, 72, 69, 0.25);
+      cursor: pointer;
+      transition: width 0.22s ease, background-color 0.22s ease;
+    }
+
+    .dot-btn:hover { background: rgba(74, 72, 69, 0.55); }
+    .dot-btn.active { width: 22px; background: var(--ink); }
+
+    .dock-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--hairline-strong);
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover { color: var(--ink); }
+
+    .zoom-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -623,11 +534,9 @@
         fetchpriority="high"
         onerror="handleSplashError()"
       />
-      <div id="splash-fallback" hidden style="text-align:center; padding:1rem;">
-        <div style="font-size:1.125rem; font-weight:600; letter-spacing:0.18em;">ACADICIA</div>
-        <div style="font-size:0.821rem; color:var(--ink-muted); margin-top:0.35rem;">
-          Place <code>acadicia-emblem.jpeg</code> next to this HTML file.
-        </div>
+      <div id="splash-fallback" hidden style="text-align:center;">
+        <div style="font-size:1.05rem; letter-spacing:0.18em; color:var(--ink);">ACADICIA</div>
+        <div class="muted" style="margin-top:0.35rem;">Place <code>acadicia-emblem.jpeg</code> next to this HTML file.</div>
       </div>
     </div>
     <button type="button" class="splash-skip" onclick="dismissSplash()">Continue</button>
@@ -640,52 +549,56 @@
     <section id="page-home" class="stage" data-route="home" aria-label="Home">
       <div class="slip has-immovable-edge">
         <div class="slip-spacer-top" aria-hidden="true"></div>
-        <div class="prose-band-middle slip-motion">
-          <div class="panel">
-            <p class="eyebrow">ACADICIA · An Academy Made for Focus and Phone Use</p>
-            <h1 class="hero-title">Train your focus in the age of the smartphone.</h1>
-            <p class="hero-subtitle">A selective six-week programme that helps you understand your phone habits and practise better ones.</p>
-            <p class="body-copy">
-              You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
-            </p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
-              <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
+        <div class="prose-band-middle is-prose-scroll slip-motion">
+          <p class="meta-line">Acadicia · Focus and Phone Use</p>
+          <p class="prose-title">Train your focus in the age of the smartphone.</p>
+          <p>
+            A selective six-week programme that helps you understand your phone habits and practise better ones. You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
+          </p>
+          <p class="muted">
+            From checking before you have decided, and losing your place — towards noticing the pull, choosing your response and returning to your task. Progress differs from person to person.
+          </p>
+
+          <div class="prose-links">
+            <a class="text-link primary" href="#programme">See the programme and how to get in</a>
+            <a class="text-link" href="#phone-and-focus">Understand phone use and focus</a>
+          </div>
+
+          <h2 class="prose-heading">What you will gain</h2>
+          <ul>
+            <li>A clear picture of when and why you reach for your phone</li>
+            <li>A phone and surroundings set up for the work that matters to you</li>
+            <li>A plan for the moment the urge arrives</li>
+            <li>A way back after a slip</li>
+            <li>A personal focus plan to keep using</li>
+          </ul>
+
+          <h2 class="prose-heading">How we help</h2>
+          <p>
+            Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
+          </p>
+
+          <ul class="plain-list">
+            <li><strong>Acadicia</strong> — The academy: where you learn about focus and phone use</li>
+            <li><strong>Focus and Phone Use</strong> — The programme: six weeks of practice with weekly feedback</li>
+            <li><strong>The Return System</strong> — The method: notice, understand, change, practise and return</li>
+          </ul>
+
+          <div class="seal-row">
+            <div class="muted">
+              Acadicia<br />
+              Focus and Phone Use<br />
+              The Return System
             </div>
-            <div class="flow-wrap">
-              <h2 class="flow-label">The change you train for</h2>
-              <div class="flow-grid">
-                <div class="card"><span class="card-kicker">From</span><p class="card-copy">checking before you have decided, and losing your place.</p></div>
-                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-                <div class="card"><span class="card-kicker">Towards</span><p class="card-copy">noticing the pull, choosing your response and returning to your task. Progress differs from person to person.</p></div>
-              </div>
-            </div>
-            <h2 class="sub-title">What you will gain</h2>
-            <ul class="list-clean">
-              <li>A clear picture of when and why you reach for your phone</li>
-              <li>A phone and surroundings set up for the work that matters to you</li>
-              <li>A plan for the moment the urge arrives</li>
-              <li>A way back after a slip</li>
-              <li>A personal focus plan to keep using</li>
-            </ul>
-            <h2 class="sub-title">How we help</h2>
-            <p class="body-copy">
-              Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
-            </p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Name</th><th>What it is</th></tr></thead>
-                <tbody>
-                  <tr><td>Acadicia</td><td>The academy: where you learn about focus and phone use</td></tr>
-                  <tr><td>Focus and Phone Use</td><td>The programme: six weeks of practice with weekly feedback</td></tr>
-                  <tr><td>The Return System</td><td>The method: notice, understand, change, practise and return</td></tr>
-                </tbody>
-              </table>
+            <div class="seal" aria-hidden="true">
+              <span>Return System</span>
+              <strong>Notice · Return</strong>
+              <span>Academy</span>
             </div>
           </div>
         </div>
         <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
+          Student-created education, not medical advice.
           <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
           <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
           Contact: [email address]
@@ -698,62 +611,59 @@
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Phone and Focus</p>
-            <h1 class="section-title">Common patterns</h1>
-            <div class="grid-4">
-              <div class="card"><span class="card-kicker">01</span><p class="card-copy">Checking without a deliberate decision.</p></div>
-              <div class="card"><span class="card-kicker">02</span><p class="card-copy">Using the phone for longer than intended.</p></div>
-              <div class="card"><span class="card-kicker">03</span><p class="card-copy">Reaching for it when study or work becomes difficult.</p></div>
-              <div class="card"><span class="card-kicker">04</span><p class="card-copy">Difficulty returning to the previous task.</p></div>
+          <p class="meta-line">Phone and Focus</p>
+          <p class="prose-title">Common patterns</p>
+          <ul>
+            <li>Checking without a deliberate decision.</li>
+            <li>Using the phone for longer than intended.</li>
+            <li>Reaching for it when study or work becomes difficult.</li>
+            <li>Difficulty returning to the previous task.</li>
+          </ul>
+
+          <h2 class="prose-heading">How common is it?</h2>
+          <ul>
+            <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
+            <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
+            <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+          </ul>
+
+          <h2 class="prose-heading">Why it matters and why it happens</h2>
+          <p>
+            Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
+          </p>
+          <p>
+            A check often starts with a cue: a buzz, a quiet moment or a hard task. With repetition, reaching for it can become automatic.
+          </p>
+
+          <h2 class="prose-heading">How it can affect your life</h2>
+          <p class="muted"><strong>Sleep:</strong> A late check can turn into a long session and push back sleep; a 2025 direct-measurement study found no significant link.</p>
+          <p class="muted"><strong>Study and grades:</strong> Interruptions mean rereading and losing your place; the academic link is small.</p>
+          <p class="muted"><strong>Mood and worry:</strong> Linked with anxiety, depression and impulsiveness in college samples, without showing which comes first.</p>
+          <p class="muted"><strong>Safety:</strong> The World Health Organization reports drivers using phones are about 4 times more likely to crash.</p>
+          <p class="muted"><strong>Time and people:</strong> Ask yourself what a long session replaced.</p>
+
+          <div class="disclosure">
+            <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
+              <span>Sources (9)</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div id="sources-panel" class="disclosure-panel" hidden>
+              <ul class="ref-list">
+                <li class="ref-item"><div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div></li>
+                <li class="ref-item"><div class="ref-summary">Parry (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Parry DA (2024). <em>Media Psychology</em>.</div></li>
+                <li class="ref-item"><div class="ref-summary">Sohn et al. (2019)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Sohn S et al. (2019). <em>BMC Psychiatry</em>.</div></li>
+                <li class="ref-item"><div class="ref-summary">University student review (2023)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Problematic smartphone usage among university students (2023).</div></li>
+                <li class="ref-item"><div class="ref-summary">World Health Organization</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>WHO Road traffic injuries fact sheet.</div></li>
+                <li class="ref-item"><div class="ref-summary">College students meta-analysis</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PubMed 32903205.</div></li>
+                <li class="ref-item"><div class="ref-summary">Paterna et al. (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Journal of Behavioral Addictions</em>.</div></li>
+                <li class="ref-item"><div class="ref-summary">Direct sleep measurement (2025)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PMC12662671.</div></li>
+                <li class="ref-item"><div class="ref-summary">Sohn et al. (2021)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Frontiers in Psychiatry</em>.</div></li>
+              </ul>
             </div>
+          </div>
 
-            <h2 class="sub-title">How common is it?</h2>
-            <ul class="list-clean">
-              <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
-              <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
-              <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
-            </ul>
-
-            <h2 class="sub-title">Why it matters &amp; why it happens</h2>
-            <p class="body-copy">
-              Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
-            </p>
-            <p class="body-copy">
-              A check often starts with a cue: a buzz, a quiet moment or a hard task. With repetition, reaching for it can become automatic.
-            </p>
-
-            <h2 class="sub-title">How it can affect your life</h2>
-            <div class="grid-2">
-              <div class="card"><h3 class="card-title">Sleep</h3><p class="card-copy">A late check can push back sleep. The 2025 direct-measurement study found no significant link.</p></div>
-              <div class="card"><h3 class="card-title">Study and grades</h3><p class="card-copy">Interruptions mean rereading and losing your place; the academic link is small.</p></div>
-              <div class="card"><h3 class="card-title">Mood and worry</h3><p class="card-copy">Linked with anxiety, depression and impulsiveness in college samples, without proving direction.</p></div>
-              <div class="card"><h3 class="card-title">Safety</h3><p class="card-copy">WHO reports drivers using phones are about 4 times more likely to crash.</p></div>
-            </div>
-
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
-                <span>Sources (9)</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sources-panel" class="disclosure-panel" hidden>
-                <ul class="ref-list">
-                  <li class="ref-item"><div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div></li>
-                  <li class="ref-item"><div class="ref-summary">Parry (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Parry DA (2024). <em>Media Psychology</em>.</div></li>
-                  <li class="ref-item"><div class="ref-summary">Sohn et al. (2019)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Sohn S et al. (2019). <em>BMC Psychiatry</em>.</div></li>
-                  <li class="ref-item"><div class="ref-summary">University student review (2023)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>Problematic smartphone usage among university students (2023).</div></li>
-                  <li class="ref-item"><div class="ref-summary">World Health Organization</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>WHO Road traffic injuries fact sheet.</div></li>
-                  <li class="ref-item"><div class="ref-summary">College students meta-analysis</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PubMed 32903205.</div></li>
-                  <li class="ref-item"><div class="ref-summary">Paterna et al. (2024)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Journal of Behavioral Addictions</em>.</div></li>
-                  <li class="ref-item"><div class="ref-summary">Direct sleep measurement (2025)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden>PMC12662671.</div></li>
-                  <li class="ref-item"><div class="ref-summary">Sohn et al. (2021)</div><button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button><div class="ref-full" hidden><em>Frontiers in Psychiatry</em>.</div></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="actions">
-              <a class="btn btn-primary" href="#programme">About the guided programme</a>
-            </div>
+          <div class="prose-links">
+            <a class="text-link primary" href="#programme">About the guided programme</a>
           </div>
         </div>
       </div>
@@ -764,42 +674,40 @@
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Programme</p>
-            <h1 class="section-title">Focus and Phone Use</h1>
-            <p class="body-copy">
-              A six-week guided programme by Acadicia, using The Return System. Six weeks of lessons, written feedback each week, and an optional weekly group check-in. We are not clinicians.
-            </p>
-            <div class="actions"><a class="btn btn-primary" href="#apply">Apply</a></div>
+          <p class="meta-line">Programme</p>
+          <p class="prose-title">Focus and Phone Use</p>
+          <p>
+            A six-week guided programme by Acadicia, using The Return System. Six weeks of lessons, a written response to your records each week, and an optional weekly group check-in. We are not clinicians.
+          </p>
 
-            <h2 class="sub-title">The Return System</h2>
-            <ul class="list-clean">
-              <li><strong>Notice:</strong> when do I check without planning to?</li>
-              <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
-              <li><strong>Change:</strong> what can I move or switch off?</li>
-              <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
-              <li><strong>Return:</strong> how will I restart after a slip?</li>
-            </ul>
+          <h2 class="prose-heading">The Return System</h2>
+          <ul>
+            <li><strong>Notice:</strong> when do I check without planning to?</li>
+            <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
+            <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
+            <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
+            <li><strong>Return:</strong> how will I restart after a slip?</li>
+          </ul>
 
-            <h2 class="sub-title">Curriculum</h2>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Week</th><th>You learn</th><th>You do</th></tr></thead>
-                <tbody>
-                  <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
-                  <tr><td>2. Understand</td><td>Cues, urges and rewards</td><td>Map your pattern</td></tr>
-                  <tr><td>3. Change</td><td>Surroundings and settings</td><td>Set one target and adjust your phone</td></tr>
-                  <tr><td>4. Practise</td><td>Pausing and if-then plans</td><td>Rehearse a pause</td></tr>
-                  <tr><td>5. Return</td><td>Why slips are part of practice</td><td>Write your restart plan</td></tr>
-                  <tr><td>6. Review</td><td>Reading your results</td><td>Compare week 6 with week 1</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <h2 class="prose-heading">Curriculum</h2>
+          <ul class="plain-list">
+            <li><strong>Week 1 · Notice:</strong> What an unplanned check is — record checks during a chosen activity.</li>
+            <li><strong>Week 2 · Understand:</strong> Cues, urges and what checking gives you — map your pattern.</li>
+            <li><strong>Week 3 · Change:</strong> How your surroundings shape checking — set one target and adjust your phone.</li>
+            <li><strong>Week 4 · Practise:</strong> Pausing and if-then plans — rehearse a pause when you want to check.</li>
+            <li><strong>Week 5 · Return:</strong> Why slips are part of practice — write your plan for getting back.</li>
+            <li><strong>Week 6 · Review:</strong> How to read your own results — compare records and write your focus plan.</li>
+          </ul>
 
-            <h2 class="sub-title">Admission &amp; fee</h2>
-            <p class="body-copy">
-              Adults aged 18–30. Complete the 25-minute exercise and three-day challenge before applying. US$12 paid once after acceptance; repeat free if daily records are kept on 5+ days/week and checks have not fallen by week 6.
-            </p>
+          <h2 class="prose-heading">How to get admitted</h2>
+          <ol>
+            <li><strong>Short exercise:</strong> 25 minutes, notifications silenced, note each urge to check.</li>
+            <li><strong>Three-day challenge:</strong> mark checks, note cues, then move the phone out of reach.</li>
+            <li><strong>Apply:</strong> submit honest notes; US$12 paid once after acceptance (repeat free if 5+ days/week logged and checks did not fall by week 6).</li>
+          </ol>
+
+          <div class="prose-links">
+            <a class="text-link primary" href="#apply">Apply</a>
           </div>
         </div>
       </div>
@@ -809,17 +717,16 @@
     <section id="page-questions" class="stage" data-route="questions" aria-label="Questions">
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
-        <div class="prose-band-middle slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Questions</p>
-            <h1 class="section-title">Answers</h1>
-            <div class="grid-2">
-              <div class="card"><h2 class="card-title">Do I have to pay to learn?</h2><p class="card-copy">No. Free knowledge is open; the six-week programme is US$12.</p></div>
-              <div class="card"><h2 class="card-title">Is this treatment?</h2><p class="card-copy">No. It is education about everyday phone habits.</p></div>
-              <div class="card"><h2 class="card-title">Delete social media?</h2><p class="card-copy">No. You choose what to change.</p></div>
-              <div class="card"><h2 class="card-title">Refunds?</h2><p class="card-copy">[State your refund terms.]</p></div>
-            </div>
-            <div class="actions"><a class="btn btn-primary" href="#apply">Apply</a></div>
+        <div class="prose-band-middle is-prose-scroll slip-motion">
+          <p class="meta-line">Questions</p>
+          <p class="prose-title">Answers</p>
+          <p><strong>Do I have to pay to learn?</strong> Not to learn about phone use. The six weeks of lessons, with feedback and support, cost US$12.</p>
+          <p><strong>Is this phone addiction treatment?</strong> No. It is education about everyday phone habits.</p>
+          <p><strong>Do I have to delete social media?</strong> No. You choose what to change.</p>
+          <p><strong>Will I be accepted if I pay?</strong> You do not pay to apply; payment is requested only after acceptance.</p>
+          <p><strong>Can I get a refund?</strong> [State your refund terms.]</p>
+          <div class="prose-links">
+            <a class="text-link primary" href="#apply">Apply</a>
           </div>
         </div>
       </div>
@@ -830,30 +737,26 @@
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Focus and Phone Use · Application</p>
-            <h1 class="section-title">Apply</h1>
-            <form onsubmit="handleApplicationSubmit(event)">
-              <div class="form-grid">
-                <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
-                <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
-                <div class="field" style="grid-column: 1 / -1;"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
-                <div class="field" style="grid-column: 1 / -1;"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required /></div>
-                <div class="field" style="grid-column: 1 / -1;"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required></textarea></div>
-                <div class="field" style="grid-column: 1 / -1;"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required></textarea></div>
-              </div>
-              <div class="checks">
-                <label class="check-row"><input type="checkbox" required /><span>Confirm: Aged 18 to 30; understand this is education, not treatment</span></label>
-                <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: Records are my own</span></label>
-                <label class="check-row"><input type="checkbox" required /><span>Agreement: Terms and privacy policy</span></label>
-              </div>
-              <div class="actions">
-                <button class="btn btn-primary" type="submit">Send application</button>
-                <a class="btn btn-secondary" href="#programme">Back to Programme</a>
-              </div>
-              <div id="apply-status" class="status-box" hidden role="status"></div>
-            </form>
-          </div>
+          <p class="meta-line">Application</p>
+          <p class="prose-title">Focus and Phone Use</p>
+          <form onsubmit="handleApplicationSubmit(event)">
+            <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
+            <div class="field"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
+            <div class="field"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required /></div>
+            <div class="field"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required></textarea></div>
+            <div class="field"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required></textarea></div>
+            <div class="checks">
+              <label class="check-row"><input type="checkbox" required /><span>Aged 18 to 30; understand this is education, not treatment.</span></label>
+              <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: records are my own.</span></label>
+              <label class="check-row"><input type="checkbox" required /><span>Agree to terms and privacy policy.</span></label>
+            </div>
+            <div class="prose-links">
+              <button class="text-link primary" type="submit" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;">Send application</button>
+              <a class="text-link" href="#programme">Back to Programme</a>
+            </div>
+            <div id="apply-status" class="status-box" hidden role="status"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -863,12 +766,10 @@
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Legal</p>
-            <h1 class="section-title">Privacy policy</h1>
-            <p class="body-copy">[Privacy policy content still needs to be written.]</p>
-            <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
-          </div>
+          <p class="meta-line">Legal</p>
+          <p class="prose-title">Privacy policy</p>
+          <p>[Privacy policy content still needs to be written.]</p>
+          <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
         </div>
       </div>
     </section>
@@ -878,19 +779,17 @@
       <div class="slip">
         <div class="slip-spacer-top" aria-hidden="true"></div>
         <div class="prose-band-middle slip-motion">
-          <div class="panel">
-            <p class="eyebrow">Legal</p>
-            <h1 class="section-title">Terms and refunds</h1>
-            <p class="body-copy">[Terms and refunds content still needs to be written.]</p>
-            <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
-          </div>
+          <p class="meta-line">Legal</p>
+          <p class="prose-title">Terms and refunds</p>
+          <p>[Terms and refunds content still needs to be written.]</p>
+          <div class="prose-links"><a class="text-link" href="#home">Return to Home</a></div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Horizontal slide dots + text zoom -->
+  <!-- Horizontal slide dots + A-/A+ text zoom -->
   <div class="dot-dock" role="navigation" aria-label="Slide indicators and text size">
     <div id="dot-group" class="dot-group">
       <button type="button" class="dot-btn active" data-route="home" aria-label="Home"></button>
@@ -971,9 +870,7 @@
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
     }
 
-    function updateDots(idx) {
-      dotButtons.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-    }
+    function updateDots(idx) { dotButtons.forEach((btn, i) => btn.classList.toggle('active', i === idx)); }
 
     function animateSlips(index, dir) {
       stages.forEach((stage, idx) => {
@@ -981,7 +878,7 @@
         motions.forEach((el) => {
           el.classList.remove('is-active', 'is-exit-forward', 'is-exit-backward');
           if (idx === index) {
-            el.style.setProperty('--slip-x', (dir >= 0 ? 28 : -28) + 'px');
+            el.style.setProperty('--slip-x', (dir >= 0 ? 24 : -24) + 'px');
             requestAnimationFrame(() => el.classList.add('is-active'));
           } else {
             el.classList.add(idx < index ? 'is-exit-forward' : 'is-exit-backward');
