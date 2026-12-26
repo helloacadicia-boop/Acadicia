@@ -314,6 +314,72 @@
       border-top: 1px solid var(--hairline);
     }
 
+    /* Option 4: Connected Flow Header for From -> Towards */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .flow-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+    }
+
+    .flow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .flow-badge-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+
+    .flow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    @media (max-width: 580px) {
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-connector {
+        transform: rotate(90deg);
+        line-height: 1;
+        padding: 0.1rem 0;
+      }
+    }
+
     /* Buttons */
     .actions {
       display: flex;
@@ -674,11 +740,22 @@
           <button type="button" class="btn btn-secondary" onclick="showSplash()">Replay emblem</button>
         </div>
 
-        <div class="grid-2" style="margin-top: 2rem;">
+        <!-- Option 4: Connected Flow Header -->
+        <div class="flow-header">
+          <h2 class="flow-heading">What you&apos;ll learn to do</h2>
+          <span class="flow-badge" aria-hidden="true">
+            <span>From</span>
+            <span class="flow-badge-arrow">&rarr;</span>
+            <span>Towards</span>
+          </span>
+        </div>
+
+        <div class="flow-grid">
           <div class="card">
             <span class="card-kicker">From</span>
             <p class="card-copy">Picking up your phone without planning to, and losing your place.</p>
           </div>
+          <div class="flow-connector" aria-hidden="true">&rarr;</div>
           <div class="card">
             <span class="card-kicker">Towards</span>
             <p class="card-copy">Knowing what prompts the check, having a plan for it and knowing how to restart. Results differ from person to person.</p>
