@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Acadicia — Focus and Phone Use</title>
   <meta name="description" content="An independent online academy for the study of focus and phone use, using The Return System." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,6 @@
       /* Apple-inspired editorial surfaces + warm copper & sage emblem accents */
       --bg: #ffffff;
       --surface: #f5f5f7;
-      --nav-bg: rgba(255, 255, 255, 0.78);
       --ink: #1d1d1f;
       --ink-secondary: #424245;
       --ink-muted: #6e6e73;
@@ -50,13 +49,15 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      touch-action: manipulation;
+      overflow: hidden;
+      height: 100%;
     }
 
     body {
       margin: 0;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
       background: var(--bg);
       color: var(--ink);
     }
@@ -127,113 +128,177 @@
       background: var(--surface);
     }
 
-    /* Persistent frosted navigation */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: 48px;
+    /* Full-screen horizontal swipe deck (no top nav bar) */
+    .deck {
       display: flex;
-      align-items: center;
-      background: var(--nav-bg);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .topbar-inner {
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.857rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--sage), var(--accent));
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.2rem;
+      width: 100vw;
+      height: 100dvh;
       overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
 
-    .nav-links::-webkit-scrollbar { display: none; }
-
-    .nav-link {
-      color: var(--ink-secondary);
-      text-decoration: none;
-      font-size: 0.821rem;
-      font-weight: 400;
-      padding: 0.34rem 0.72rem;
-      border-radius: var(--r-pill);
-      white-space: nowrap;
-      transition: background-color 0.18s ease, color 0.18s ease;
+    .deck::-webkit-scrollbar {
+      display: none;
     }
 
-    .nav-link:hover { color: var(--ink); }
-
-    .nav-link.active {
-      background: var(--ink);
-      color: #ffffff;
-      font-weight: 500;
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
     }
 
-    /* Main container */
-    main.container {
-      flex: 1 0 auto;
+    .slide-inner {
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 2.75rem 1.5rem 4.25rem;
+      padding: 2.5rem 1.5rem 6rem;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
     }
 
     @media (max-width: 640px) {
-      main.container { padding: 1.75rem 1.1rem 3.25rem; }
+      .slide-inner {
+        padding: 1.5rem 1.1rem 5.75rem;
+      }
     }
 
-    .page-view {
-      display: none;
-      flex-direction: column;
-      gap: 1.5rem;
-      animation: fadeView 0.24s ease;
+    /* Direction-aware reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(var(--enter-x, 28px), var(--enter-y, 12px), 0);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    .page-view.active { display: flex; }
-
-    @keyframes fadeView {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Minimalist Apple surfaces */
+    .reveal.is-exiting-next {
+      opacity: 0;
+      transform: translate3d(-24px, -8px, 0);
+    }
+
+    .reveal.is-exiting-prev {
+      opacity: 0;
+      transform: translate3d(24px, 8px, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .deck { scroll-behavior: auto; }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Floating bottom dot dock + A-/A+ text zoom */
+    .dot-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      max-width: calc(100vw - 1.5rem);
+    }
+
+    .dot-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dot-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: width 0.22s ease, background-color 0.22s ease;
+    }
+
+    .dot-btn:hover {
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    .dot-btn.active {
+      width: 24px;
+      background: var(--ink);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--hairline-strong);
+      flex-shrink: 0;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 0.28rem 0.42rem;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--ink);
+    }
+
+    .zoom-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      padding: 0 0.2rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Surfaces */
     .panel {
       background: var(--surface);
       border-radius: var(--r-panel);
-      padding: 2.75rem 3rem;
+      padding: 2.5rem 2.75rem;
     }
 
     .panel.plain {
@@ -242,7 +307,7 @@
     }
 
     @media (max-width: 640px) {
-      .panel { padding: 1.75rem 1.3rem; border-radius: 20px; }
+      .panel { padding: 1.65rem 1.25rem; border-radius: 20px; }
     }
 
     .eyebrow {
@@ -284,7 +349,7 @@
     }
 
     .sub-title {
-      margin: 1.85rem 0 0.55rem;
+      margin: 1.75rem 0 0.55rem;
       font-size: 0.964rem;
       font-weight: 600;
       line-height: 1.35;
@@ -313,8 +378,8 @@
 
     /* Flow comparison (From -> Towards) */
     .flow-wrap {
-      margin-top: 2rem;
-      padding-top: 1.4rem;
+      margin-top: 1.85rem;
+      padding-top: 1.35rem;
       border-top: 1px solid var(--hairline);
     }
 
@@ -355,7 +420,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
-      margin-top: 1.6rem;
+      margin-top: 1.5rem;
     }
 
     .btn {
@@ -375,19 +440,9 @@
     }
 
     .btn:active { transform: scale(0.985); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
+    .btn-primary { background: var(--accent); color: #ffffff; }
     .btn-primary:hover { background: var(--accent-hover); }
-
-    .btn-secondary {
-      background: rgba(0, 0, 0, 0.055);
-      color: var(--ink);
-    }
-
+    .btn-secondary { background: rgba(0, 0, 0, 0.055); color: var(--ink); }
     .btn-secondary:hover { background: rgba(0, 0, 0, 0.1); }
 
     /* Grids & cards */
@@ -622,19 +677,14 @@
       color: var(--ink);
     }
 
-    /* Footer */
-    footer.site-footer {
+    /* Slide-scoped footer */
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
       border-top: 1px solid var(--hairline);
-      background: var(--surface);
-      padding: 2rem 1.5rem 2.5rem;
       font-size: 0.785rem;
-      line-height: 1.75;
+      line-height: 1.7;
       color: var(--ink-muted);
-    }
-
-    .footer-inner {
-      max-width: 920px;
-      margin: 0 auto;
     }
 
     .footer-link {
@@ -674,514 +724,533 @@
     <button type="button" class="splash-skip" onclick="dismissSplash()">Continue</button>
   </div>
 
-  <!-- Navigation -->
-  <header class="topbar" role="navigation" aria-label="Main navigation">
-    <div class="topbar-inner">
-      <a class="brand" href="#home"><span class="brand-dot" aria-hidden="true"></span>Acadicia</a>
-      <nav class="nav-links" aria-label="Pages">
-        <a class="nav-link" href="#home" data-route="home">Home</a>
-        <a class="nav-link" href="#phone-and-focus" data-route="phone-and-focus">Phone and Focus</a>
-        <a class="nav-link" href="#programme" data-route="programme">Programme</a>
-        <a class="nav-link" href="#questions" data-route="questions">Questions</a>
-      </nav>
-    </div>
-  </header>
+  <!-- Full-screen swipeable deck (every route is a full-screen slide; no top nav bar) -->
+  <main id="deck" class="deck" aria-label="Acadicia pages">
 
-  <main class="container">
+    <!-- 0: HOME -->
+    <section id="page-home" class="slide" data-route="home" aria-label="Home">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">ACADICIA · An Academy Made for Focus and Phone Use</p>
+          <h1 class="hero-title">Train your focus in the age of the smartphone.</h1>
+          <p class="hero-subtitle">A selective six-week programme that helps you understand your phone habits and practise better ones.</p>
+          <p class="body-copy">
+            You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
+          </p>
 
-    <!-- HOME -->
-    <section id="page-home" class="page-view" aria-label="Home">
-      <div class="panel">
-        <p class="eyebrow">ACADICIA · An Academy Made for Focus and Phone Use</p>
-        <h1 class="hero-title">Train your focus in the age of the smartphone.</h1>
-        <p class="hero-subtitle">A selective six-week programme that helps you understand your phone habits and practise better ones.</p>
-        <p class="body-copy">
-          You sit down to do something that matters, and the phone pulls you away. Acadicia trains you to respond differently.
-        </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
+            <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
+          </div>
 
-        <div class="actions">
-          <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
-          <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
-        </div>
-
-        <div class="flow-wrap">
-          <h2 class="flow-label">The change you train for</h2>
-          <div class="flow-grid">
-            <div class="card">
-              <span class="card-kicker">From</span>
-              <p class="card-copy">checking before you have decided, and losing your place.</p>
-            </div>
-            <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-            <div class="card">
-              <span class="card-kicker">Towards</span>
-              <p class="card-copy">noticing the pull, choosing your response and returning to your task. Progress differs from person to person.</p>
+          <div class="flow-wrap">
+            <h2 class="flow-label">The change you train for</h2>
+            <div class="flow-grid">
+              <div class="card">
+                <span class="card-kicker">From</span>
+                <p class="card-copy">checking before you have decided, and losing your place.</p>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+              <div class="card">
+                <span class="card-kicker">Towards</span>
+                <p class="card-copy">noticing the pull, choosing your response and returning to your task. Progress differs from person to person.</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="panel plain">
-        <h2 class="section-title">What you will gain</h2>
-        <ul class="list-clean">
-          <li>A clear picture of when and why you reach for your phone</li>
-          <li>A phone and surroundings set up for the work that matters to you</li>
-          <li>A plan for the moment the urge arrives</li>
-          <li>A way back after a slip</li>
-          <li>A personal focus plan to keep using</li>
-        </ul>
+        <div class="panel plain reveal">
+          <h2 class="section-title">What you will gain</h2>
+          <ul class="list-clean">
+            <li>A clear picture of when and why you reach for your phone</li>
+            <li>A phone and surroundings set up for the work that matters to you</li>
+            <li>A plan for the moment the urge arrives</li>
+            <li>A way back after a slip</li>
+            <li>A personal focus plan to keep using</li>
+          </ul>
 
-        <h2 class="sub-title">How we help</h2>
-        <p class="body-copy">
-          Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
-        </p>
+          <h2 class="sub-title">How we help</h2>
+          <p class="body-copy">
+            Structured lessons, daily practice, written feedback each week and a weekly group check-in. Our knowledge about phone use is free; the programme is for those admitted to it.
+          </p>
 
-        <h2 class="sub-title">Academy, programme and method</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Name</th><th>What it is</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Acadicia</td><td>The academy: where you learn about focus and phone use</td></tr>
-              <tr><td>Focus and Phone Use</td><td>The programme: six weeks of practice with weekly feedback</td></tr>
-              <tr><td>The Return System</td><td>The method: notice, understand, change, practise and return</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
-          <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHONE AND FOCUS -->
-    <section id="page-phone-and-focus" class="page-view" aria-label="Phone and Focus">
-      <div class="panel">
-        <p class="eyebrow">Phone and Focus</p>
-        <h1 class="section-title">Common patterns</h1>
-        <div class="grid-4">
-          <div class="card"><span class="card-kicker">01</span><p class="card-copy">Checking without a deliberate decision.</p></div>
-          <div class="card"><span class="card-kicker">02</span><p class="card-copy">Using the phone for longer than intended.</p></div>
-          <div class="card"><span class="card-kicker">03</span><p class="card-copy">Reaching for it when study or work becomes difficult.</p></div>
-          <div class="card"><span class="card-kicker">04</span><p class="card-copy">Difficulty returning to the previous task.</p></div>
-        </div>
-      </div>
-
-      <div class="panel plain">
-        <h2 class="section-title">How common is it?</h2>
-        <ul class="list-clean">
-          <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
-          <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
-          <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
-        </ul>
-
-        <h2 class="sub-title">Why it matters</h2>
-        <p class="body-copy">
-          Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
-        </p>
-
-        <h2 class="sub-title">Why it happens</h2>
-        <p class="body-copy">
-          A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
-        </p>
-
-        <h2 class="sub-title">What the research shows</h2>
-        <ul class="list-clean">
-          <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
-          <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
-        </ul>
-
-        <h2 class="sub-title">How it can affect your life</h2>
-        <p class="body-copy">These effects are not the same for everyone.</p>
-        <div class="grid-2">
-          <div class="card">
-            <h3 class="card-title">Sleep</h3>
-            <p class="card-copy">A late check can turn into a long session and push back the time you sleep. Problematic use is linked with poorer sleep. In a UK study of young adults, those scoring as addicted on a questionnaire had higher odds of poor sleep. The picture is not settled: a 2025 study that measured screen use directly found no significant link.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Study and grades</h3>
-            <p class="card-copy">Interruptions can mean rereading, losing your place and taking longer to finish. Across many studies, problematic use goes with slightly lower academic achievement. The link is small.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Mood and worry</h3>
-            <p class="card-copy">Among college students, problematic use is linked with more anxiety, depression and impulsiveness. This does not show which comes first. Some people may turn to their phones because they already feel low or worried.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Safety</h3>
-            <p class="card-copy">The World Health Organization reports that drivers using phones are about 4 times more likely to crash. Hands-free is not much safer. Do not use your phone while driving, and look up when walking near traffic.</p>
-          </div>
-        </div>
-        <div class="card" style="margin-top: 0.9rem;">
-          <h3 class="card-title">Time and people</h3>
-          <p class="card-copy">You may notice less time for rest, hobbies or the people with you. Ask yourself what a long session replaced.</p>
-        </div>
-
-        <p class="muted-note">
-          If your sleep, mood, safety or daily life is seriously affected, speak to a qualified health professional.
-        </p>
-
-        <div class="disclosure">
-          <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
-            <span>Sources (9)</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div id="sources-panel" class="disclosure-panel" hidden>
-            <ul class="ref-list">
-              <li class="ref-item">
-                <div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Parry (2024)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Sohn et al. (2019)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">University student review (2023)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). https://www.sciencedirect.com/science/article/pii/S2666915323001816</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">World Health Organization</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>World Health Organization. Road traffic injuries. https://www.who.int/news-room/fact-sheets/detail/road-traffic-Injuries</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">College students meta-analysis</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Mobile phone addiction, anxiety, depression, impulsivity and sleep in college students: meta-analysis. https://pubmed.ncbi.nlm.nih.gov/32903205/</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Paterna et al. (2024)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Paterna A and colleagues (2024). Problematic smartphone use and academic achievement. <em>Journal of Behavioral Addictions</em>. https://pmc.ncbi.nlm.nih.gov/articles/PMC11220804/</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Smartphone use &amp; sleep direct measurement (2025)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Effects of smartphone use on sleep and mental health in young adults: going beyond self-report (2025). https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12662671/</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Sohn et al. (2021)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Sohn SY and colleagues (2021). Smartphone addiction and sleep in UK young adults. <em>Frontiers in Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7961071/</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-primary" href="#programme">About the guided programme</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRAMME -->
-    <section id="page-programme" class="page-view" aria-label="Programme">
-      <div class="panel">
-        <p class="eyebrow">Programme</p>
-        <h1 class="section-title">Focus and Phone Use</h1>
-        <p class="body-copy">
-          A six-week guided programme by Acadicia, using The Return System. The paid programme gives you six weeks of lessons, a written response to your records each week, and a weekly group check-in led by Acadicia (optional). We are not clinicians.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#apply">Apply</a>
-        </div>
-      </div>
-
-      <div class="panel plain">
-        <h2 class="sub-title">The Return System in two minutes</h2>
-        <p class="body-copy">Start at Notice. Each step answers one question, and the last one leads back to the first.</p>
-        <ul class="list-clean">
-          <li><strong>Notice:</strong> when do I check without planning to?</li>
-          <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
-          <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
-          <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
-          <li><strong>Return:</strong> how will I restart after a slip?</li>
-        </ul>
-        <p class="body-copy" style="margin-top: 0.7rem;">
-          Then notice again. Your new habit is the starting point for the next round, and you can use the same loop for study, work, meals or sleep.
-        </p>
-
-        <h2 class="sub-title">Academic approach</h2>
-        <p class="body-copy">
-          The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Step</th><th>Research it draws on</th><th>How direct the support is</th></tr></thead>
-            <tbody>
-              <tr><td>Notice</td><td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td><td>Good for monitoring goals in general; not specific to phones</td></tr>
-              <tr><td>Understand</td><td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td><td>A guiding model, not proof that this step works</td></tr>
-              <tr><td>Change</td><td>Blocking mobile internet for two weeks gave a small average gain in sustained attention (Castelo and colleagues, 2025).</td><td>One trial of one kind of change</td></tr>
-              <tr><td>Practise</td><td>If-then plans often help people act on intentions (Gollwitzer and Sheeran, 2006).</td><td>Good in general; benefits vary</td></tr>
-              <tr><td>Return</td><td>A short plan for resuming work reduced attention residue (Leroy, 2018). Responding kindly to lapses may help people persist.</td><td>Indirect; the least tested for phone use</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="disclosure">
-          <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="return-refs-panel" onclick="togglePanel(this, 'return-refs-panel')">
-            <span>References for The Return System (6)</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div id="return-refs-panel" class="disclosure-panel" hidden>
-            <ul class="ref-list">
-              <li class="ref-item">
-                <div class="ref-summary">Harkin et al. (2016)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. https://doi.org/10.17615/bn4v-nt33</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Michie, van Stralen &amp; West (2011)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>.</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Castelo et al. (2025)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Castelo N and colleagues (2025). <em>PNAS Nexus</em>. https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Gollwitzer &amp; Sheeran (2006)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement.</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Leroy (2018)</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Leroy S (2018). <em>Organization Science</em>. https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html</div>
-              </li>
-              <li class="ref-item">
-                <div class="ref-summary">Self-compassion and lapses, diet study</div>
-                <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
-                <div class="ref-full" hidden>Self-compassion and lapses, diet study. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <h2 class="sub-title">Learning objectives</h2>
-        <p class="body-copy">By the end of week 6, you should be able to:</p>
-        <ul class="list-clean">
-          <li>identify what prompts your unplanned phone checks</li>
-          <li>change your phone settings and surroundings to suit a task</li>
-          <li>use an if-then plan when you want to check</li>
-          <li>return to a task after an interruption</li>
-          <li>review your records and write a personal focus plan</li>
-        </ul>
-
-        <h2 class="sub-title">Curriculum</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Week</th><th>You learn</th><th>You do</th></tr></thead>
-            <tbody>
-              <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
-              <tr><td>2. Understand</td><td>Cues, urges and what checking gives you</td><td>Map your pattern</td></tr>
-              <tr><td>3. Change</td><td>How your surroundings shape checking</td><td>Set one target and adjust your phone</td></tr>
-              <tr><td>4. Practise</td><td>Pausing and if-then plans</td><td>Rehearse a pause when you want to check</td></tr>
-              <tr><td>5. Return</td><td>Why slips are part of practice</td><td>Write your plan for getting back</td></tr>
-              <tr><td>6. Review</td><td>How to read your own results</td><td>Compare records and write your focus plan</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 class="sub-title">What each week involves</h2>
-        <div class="grid-2">
-          <div class="card"><span class="card-kicker">Week 1: Notice</span><p class="card-copy">You do three focus blocks and count the checks you did not plan. You finish with your starting number. <strong>Feedback:</strong> We respond to your first records.</p></div>
-          <div class="card"><span class="card-kicker">Week 2: Understand</span><p class="card-copy">You map three real moments of checking and find your main pattern and cue. <strong>Feedback:</strong> We help you read the pattern.</p></div>
-          <div class="card"><span class="card-kicker">Week 3: Change</span><p class="card-copy">You set one clear target and change your phone settings and surroundings. <strong>Feedback:</strong> We help you make the target small and realistic.</p></div>
-          <div class="card"><span class="card-kicker">Week 4: Practise</span><p class="card-copy">You learn a short pause and write two if-then plans for hard moments. <strong>Feedback:</strong> We help you adjust plans that did not work.</p></div>
-          <div class="card"><span class="card-kicker">Week 5: Return</span><p class="card-copy">You write a restart plan and practise coming back after an interruption. <strong>Feedback:</strong> We help you restart after missed days, without blame.</p></div>
-          <div class="card"><span class="card-kicker">Week 6: Review</span><p class="card-copy">You compare week 6 with week 1 and write your personal focus plan. <strong>Feedback:</strong> We comment on your results and your plan.</p></div>
-        </div>
-
-        <h2 class="sub-title">A typical week</h2>
-        <ul class="list-clean">
-          <li>Read the week’s lesson and do its short daily actions.</li>
-          <li>Keep a 60-second daily record and do your focus blocks.</li>
-          <li>Send your records, receive written feedback and join the group check-in if you wish.</li>
-        </ul>
-
-        <h2 class="sub-title">Assessment</h2>
-        <p class="body-copy">
-          There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
-        </p>
-        <p class="body-copy">
-          For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Places per group: [number]. Each group has a set weekly check-in time and one reminder. You can change the reminder, turn it off or skip the check-in. Accepted learners start with a short welcome check-in. At weeks 3 and 6 we ask what helped, what was hard and what we should change.
-        </p>
-
-        <h2 class="sub-title">How to get admitted</h2>
-        <p class="body-copy">
-          Before you apply, complete two free steps. They show you what the programme asks of you. You do not need to do well; you need to do them honestly.
-        </p>
-        <ol class="list-steps">
-          <li><strong>Step 1: the short exercise.</strong> Choose a task that takes 25 minutes. Silence notifications and, if it is safe, leave your phone in another room. Each time you want to check it, note what you were doing or feeling. Return to the step where you stopped.</li>
-          <li><strong>Step 2: the three-day challenge (on three further days).</strong> Day 1: choose one activity and mark each unplanned check during a 25-minute block. Day 2: repeat, and write what happened just before each check. Day 3: move your phone out of reach, repeat, and compare your notes. Keep your phone within reach if you need it for safety, care or urgent calls.</li>
-          <li><strong>Step 3: apply.</strong> Send your notes with your application. We look for all steps completed and a clear reason for joining. A high number of checks will not count against you.</li>
-        </ol>
-
-        <h2 class="sub-title">Who we accept</h2>
-        <p class="body-copy">We read every application and do not accept everyone. Besides completing the steps above, we look for people who:</p>
-        <ul class="list-clean">
-          <li>are aged 18 to 30 and an adult where they live</li>
-          <li>have a particular activity they want to protect and a phone habit that interrupts it</li>
-          <li>can give two to three hours a week and keep a record on at least five days</li>
-          <li>understand that this is education, not treatment</li>
-        </ul>
-        <p class="body-copy" style="margin-top: 0.65rem;">
-          If the programme is not a good fit, we will say so. Our free information remains open to you.
-        </p>
-
-        <h2 class="sub-title">Admission standards</h2>
-        <p class="body-copy">
-          Admission is selective. To be considered you must be aged 18 to 30 and an adult where you live, complete Steps 1 and 2, be able to give two to three hours a week, and understand that this is education, not treatment.
-        </p>
-        <ul class="list-clean">
-          <li><strong>Completeness:</strong> all steps and records are submitted.</li>
-          <li><strong>Reflection:</strong> notes describe what happened before the checks.</li>
-          <li><strong>Purpose:</strong> there is a clear activity to protect and a reason for joining.</li>
-          <li><strong>Commitment:</strong> there is a realistic plan for when to do the work.</li>
-        </ul>
-        <p class="body-copy" style="margin-top: 0.65rem;">
-          Each application is scored on the same four measures, each 0 to 2. Names are hidden while scoring where possible. You need at least 6 of 8 and no score of 0. Borderline applications are checked a second time on a later day. If more people qualify than there are places, higher scores come first, then earlier applications. The number of checks is never scored.
-        </p>
-
-        <h2 class="sub-title">Honesty declaration</h2>
-        <p class="body-copy">
-          You confirm that the records are your own and describe what happened. An honest record with many checks is better than a perfect one that is invented.
-        </p>
-
-        <h2 class="sub-title">Decisions</h2>
-        <ul class="list-clean">
-          <li><strong>Accepted:</strong> confirm and pay US$12 by [date] to keep your place.</li>
-          <li><strong>Waiting list:</strong> we offer you a place if one opens.</li>
-          <li><strong>Not this time:</strong> we tell you which measure fell short, and you may apply for a later group.</li>
-          <li><strong>Fee waivers:</strong> [number] places in each group are free for accepted applicants who cannot pay. Waiver requests are looked at only after the admission decision.</li>
-        </ul>
-
-        <h2 class="sub-title">Completion record</h2>
-        <p class="body-copy">
-          Paying does not earn a completion record. You receive one if you log at least five days each week, compare week 6 with week 1 and write your focus plan. It recognises the work done, not how low your number is, and it is not a qualification.
-        </p>
-
-        <h2 class="sub-title">Our results</h2>
-        <p class="body-copy">
-          We have no results to report yet. After each group we will publish: how many people applied, were accepted, started and completed; the average and median change in unplanned checks from week 1 to week 6, and how many people had a fall, no change or a rise; follow-up results at four and twelve weeks; and how many records are missing, including from people who stopped. These are self-reports and do not prove the programme caused any change. We publish only group figures, from people who agreed to share them.
-        </p>
-
-        <p class="muted-note">
-          US$12, paid once, after acceptance. If you are accepted and complete daily records on at least five days each week, and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn-primary" href="#apply">Apply</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUESTIONS -->
-    <section id="page-questions" class="page-view" aria-label="Questions">
-      <div class="panel">
-        <p class="eyebrow">Questions</p>
-        <h1 class="section-title">Answers</h1>
-
-        <div class="grid-2">
-          <div class="card"><h2 class="card-title">Do I have to pay to learn?</h2><p class="card-copy">Not to learn about phone use and how it can affect your life. The six weeks of lessons, with feedback and support, cost US$12.</p></div>
-          <div class="card"><h2 class="card-title">Is this phone addiction treatment?</h2><p class="card-copy">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p></div>
-          <div class="card"><h2 class="card-title">Do I have to delete social media?</h2><p class="card-copy">No. You choose what to change.</p></div>
-          <div class="card"><h2 class="card-title">Does it help with study and work?</h2><p class="card-copy">It covers times when your phone interrupts them. It does not promise better grades or work results.</p></div>
-          <div class="card"><h2 class="card-title">Will it work for me?</h2><p class="card-copy">We cannot promise that. You compare your results with your own starting point.</p></div>
-          <div class="card"><h2 class="card-title">Will I be accepted if I pay?</h2><p class="card-copy">You do not pay to apply. We review your application first and request payment only if we accept you.</p></div>
-          <div class="card"><h2 class="card-title">Does paying guarantee a completion record?</h2><p class="card-copy">No. You receive it only if you complete the required work.</p></div>
-          <div class="card"><h2 class="card-title">Can I get a refund?</h2><p class="card-copy">[State your refund terms.]</p></div>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-primary" href="#programme">About the guided programme</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- APPLICATION FORM -->
-    <section id="page-apply" class="page-view" aria-label="Application form">
-      <div class="panel">
-        <p class="eyebrow">Focus and Phone Use · Application</p>
-        <h1 class="section-title">Apply</h1>
-        <p class="body-copy">Next group starts: [date]. Applications close: [date]. We reply by: [date].</p>
-
-        <form onsubmit="handleApplicationSubmit(event)">
-          <div class="form-grid">
-            <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
-            <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required placeholder="Short answer" /></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-phone">What happens with your phone during it?</label><textarea id="a-phone" required placeholder="Short answer"></textarea></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-why">Why do you want to change this now?</label><textarea id="a-why" required placeholder="Short answer"></textarea></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required placeholder="What you noticed"></textarea></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required placeholder="Marks and notes for each day"></textarea></div>
-            <div class="field" style="grid-column: 1 / -1;"><label for="a-schedule">When will you do the work each week?</label><input id="a-schedule" type="text" required placeholder="Short answer" /></div>
-          </div>
-
-          <div class="checks">
-            <label class="check-row"><input type="checkbox" required /><span>Confirm: Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span></label>
-            <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: Records are my own and accurate</span></label>
-            <label class="check-row"><input type="checkbox" required /><span>Agreement: Terms and privacy policy</span></label>
-            <label class="check-row"><input type="checkbox" /><span>Fee waiver request (optional, considered after the decision)</span></label>
-            <label class="check-row"><input type="checkbox" /><span>Marketing emails (optional)</span></label>
-            <label class="check-row"><input type="checkbox" /><span>Share my results in group figures (optional; does not affect acceptance)</span></label>
+          <h2 class="sub-title">Academy, programme and method</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>What it is</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Acadicia</td><td>The academy: where you learn about focus and phone use</td></tr>
+                <tr><td>Focus and Phone Use</td><td>The programme: six weeks of practice with weekly feedback</td></tr>
+                <tr><td>The Return System</td><td>The method: notice, understand, change, practise and return</td></tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="actions">
-            <button class="btn btn-primary" type="submit">Send application</button>
-            <a class="btn btn-secondary" href="#programme">Back to Programme</a>
+            <a class="btn btn-primary" href="#programme">See the programme and how to get in</a>
+            <a class="btn btn-secondary" href="#phone-and-focus">Understand phone use and focus</a>
           </div>
-          <div id="apply-status" class="status-box" hidden role="status"></div>
-        </form>
+        </div>
+
+        <footer class="slide-footer reveal">
+          <div>
+            Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
+            <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
+            <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
+            Contact: [email address]
+          </div>
+          <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
+        </footer>
       </div>
     </section>
 
-    <!-- PRIVACY POLICY -->
-    <section id="page-privacy-policy" class="page-view" aria-label="Privacy policy">
-      <div class="panel">
-        <p class="eyebrow">Legal</p>
-        <h1 class="section-title">Privacy policy</h1>
-        <p class="body-copy">[Privacy policy content still needs to be written.]</p>
-        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+    <!-- 1: PHONE AND FOCUS -->
+    <section id="page-phone-and-focus" class="slide" data-route="phone-and-focus" aria-label="Phone and Focus">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Phone and Focus</p>
+          <h1 class="section-title">Common patterns</h1>
+          <div class="grid-4">
+            <div class="card"><span class="card-kicker">01</span><p class="card-copy">Checking without a deliberate decision.</p></div>
+            <div class="card"><span class="card-kicker">02</span><p class="card-copy">Using the phone for longer than intended.</p></div>
+            <div class="card"><span class="card-kicker">03</span><p class="card-copy">Reaching for it when study or work becomes difficult.</p></div>
+            <div class="card"><span class="card-kicker">04</span><p class="card-copy">Difficulty returning to the previous task.</p></div>
+          </div>
+        </div>
+
+        <div class="panel plain reveal">
+          <h2 class="section-title">How common is it?</h2>
+          <ul class="list-clean">
+            <li>A 2019 review estimated that about one in four children and young people showed problematic smartphone use (median 23%).</li>
+            <li>A 2023 review of 11 studies of university students reported figures from 37% to 67%.</li>
+            <li>These studies use different questionnaires and samples. The figures are not diagnoses and do not describe every population.</li>
+          </ul>
+
+          <h2 class="sub-title">Why it matters</h2>
+          <p class="body-copy">
+            Notifications can disrupt demanding tasks. Problematic smartphone use has also been linked with poorer sleep, anxiety, low mood and academic difficulty. These links do not show that phones alone cause them.
+          </p>
+
+          <h2 class="sub-title">Why it happens</h2>
+          <p class="body-copy">
+            A check often starts with a cue: a buzz, a quiet moment or a hard task. The phone offers something quickly, such as news, a message or relief from boredom. With repetition, reaching for it can become automatic.
+          </p>
+
+          <h2 class="sub-title">What the research shows</h2>
+          <ul class="list-clean">
+            <li><strong>Supported:</strong> notifications can disrupt a demanding task, even when you do not answer them.</li>
+            <li><strong>Less certain:</strong> early research suggested that a silent phone nearby reduces thinking ability, but later studies found little or no effect. Habit may not explain every check.</li>
+          </ul>
+
+          <h2 class="sub-title">How it can affect your life</h2>
+          <p class="body-copy">These effects are not the same for everyone.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Sleep</h3>
+              <p class="card-copy">A late check can turn into a long session and push back the time you sleep. Problematic use is linked with poorer sleep. In a UK study of young adults, those scoring as addicted on a questionnaire had higher odds of poor sleep. The picture is not settled: a 2025 study that measured screen use directly found no significant link.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Study and grades</h3>
+              <p class="card-copy">Interruptions can mean rereading, losing your place and taking longer to finish. Across many studies, problematic use goes with slightly lower academic achievement. The link is small.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Mood and worry</h3>
+              <p class="card-copy">Among college students, problematic use is linked with more anxiety, depression and impulsiveness. This does not show which comes first. Some people may turn to their phones because they already feel low or worried.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Safety</h3>
+              <p class="card-copy">The World Health Organization reports that drivers using phones are about 4 times more likely to crash. Hands-free is not much safer. Do not use your phone while driving, and look up when walking near traffic.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 0.9rem;">
+            <h3 class="card-title">Time and people</h3>
+            <p class="card-copy">You may notice less time for rest, hobbies or the people with you. Ask yourself what a long session replaced.</p>
+          </div>
+
+          <p class="muted-note">
+            If your sleep, mood, safety or daily life is seriously affected, speak to a qualified health professional.
+          </p>
+
+          <div class="disclosure">
+            <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-panel" onclick="togglePanel(this, 'sources-panel')">
+              <span>Sources (9)</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div id="sources-panel" class="disclosure-panel" hidden>
+              <ul class="ref-list">
+                <li class="ref-item">
+                  <div class="ref-summary">Stothart, Mitchum &amp; Yehnert (2015)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Stothart C, Mitchum A, Yehnert C (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Parry (2024)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Parry DA (2024). Does the mere presence of a smartphone impact cognitive performance? <em>Media Psychology</em>.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Sohn et al. (2019)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Sohn S and colleagues (2019). Problematic smartphone usage, <em>BMC Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">University student review (2023)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Problematic smartphone usage, prevalence and patterns among university students: a systematic review (2023). https://www.sciencedirect.com/science/article/pii/S2666915323001816</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">World Health Organization</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>World Health Organization. Road traffic injuries. https://www.who.int/news-room/fact-sheets/detail/road-traffic-Injuries</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">College students meta-analysis</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Mobile phone addiction, anxiety, depression, impulsivity and sleep in college students: meta-analysis. https://pubmed.ncbi.nlm.nih.gov/32903205/</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Paterna et al. (2024)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Paterna A and colleagues (2024). Problematic smartphone use and academic achievement. <em>Journal of Behavioral Addictions</em>. https://pmc.ncbi.nlm.nih.gov/articles/PMC11220804/</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Smartphone use &amp; sleep direct measurement (2025)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Effects of smartphone use on sleep and mental health in young adults: going beyond self-report (2025). https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12662671/</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Sohn et al. (2021)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Sohn SY and colleagues (2021). Smartphone addiction and sleep in UK young adults. <em>Frontiers in Psychiatry</em>. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7961071/</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#programme">About the guided programme</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TERMS AND REFUNDS -->
-    <section id="page-terms-and-refunds" class="page-view" aria-label="Terms and refunds">
-      <div class="panel">
-        <p class="eyebrow">Legal</p>
-        <h1 class="section-title">Terms and refunds</h1>
-        <p class="body-copy">[Terms and refunds content still needs to be written.]</p>
-        <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+    <!-- 2: PROGRAMME -->
+    <section id="page-programme" class="slide" data-route="programme" aria-label="Programme">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Programme</p>
+          <h1 class="section-title">Focus and Phone Use</h1>
+          <p class="body-copy">
+            A six-week guided programme by Acadicia, using The Return System. The paid programme gives you six weeks of lessons, a written response to your records each week, and a weekly group check-in led by Acadicia (optional). We are not clinicians.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#apply">Apply</a>
+          </div>
+        </div>
+
+        <div class="panel plain reveal">
+          <h2 class="sub-title">The Return System in two minutes</h2>
+          <p class="body-copy">Start at Notice. Each step answers one question, and the last one leads back to the first.</p>
+          <ul class="list-clean">
+            <li><strong>Notice:</strong> when do I check without planning to?</li>
+            <li><strong>Understand:</strong> what makes checking likely at that moment?</li>
+            <li><strong>Change:</strong> what can I move or switch off so that focusing is easier?</li>
+            <li><strong>Practise:</strong> what will I do when the urge still comes?</li>
+            <li><strong>Return:</strong> how will I restart after a slip?</li>
+          </ul>
+          <p class="body-copy" style="margin-top: 0.7rem;">
+            Then notice again. Your new habit is the starting point for the next round, and you can use the same loop for study, work, meals or sleep.
+          </p>
+
+          <h2 class="sub-title">Academic approach</h2>
+          <p class="body-copy">
+            The programme is built on The Return System, our own framework. Its steps draw on published research, but the system as a whole has not yet been tested.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Step</th><th>Research it draws on</th><th>How direct the support is</th></tr></thead>
+              <tbody>
+                <tr><td>Notice</td><td>Monitoring progress toward a goal helps people reach it, especially when recorded (Harkin and colleagues, 2016).</td><td>Good for monitoring goals in general; not specific to phones</td></tr>
+                <tr><td>Understand</td><td>Behaviour depends on capability, opportunity and motivation (COM-B; Michie and colleagues, 2011).</td><td>A guiding model, not proof that this step works</td></tr>
+                <tr><td>Change</td><td>Blocking mobile internet for two weeks gave a small average gain in sustained attention (Castelo and colleagues, 2025).</td><td>One trial of one kind of change</td></tr>
+                <tr><td>Practise</td><td>If-then plans often help people act on intentions (Gollwitzer and Sheeran, 2006).</td><td>Good in general; benefits vary</td></tr>
+                <tr><td>Return</td><td>A short plan for resuming work reduced attention residue (Leroy, 2018). Responding kindly to lapses may help people persist.</td><td>Indirect; the least tested for phone use</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="disclosure">
+            <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="return-refs-panel" onclick="togglePanel(this, 'return-refs-panel')">
+              <span>References for The Return System (6)</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div id="return-refs-panel" class="disclosure-panel" hidden>
+              <ul class="ref-list">
+                <li class="ref-item">
+                  <div class="ref-summary">Harkin et al. (2016)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. https://doi.org/10.17615/bn4v-nt33</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Michie, van Stralen &amp; West (2011)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Michie S, van Stralen M, West R (2011). The behaviour change wheel. <em>Implementation Science</em>.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Castelo et al. (2025)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Castelo N and colleagues (2025). <em>PNAS Nexus</em>. https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Gollwitzer &amp; Sheeran (2006)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement.</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Leroy (2018)</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Leroy S (2018). <em>Organization Science</em>. https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html</div>
+                </li>
+                <li class="ref-item">
+                  <div class="ref-summary">Self-compassion and lapses, diet study</div>
+                  <button type="button" class="ref-toggle" aria-expanded="false" onclick="toggleCitation(this)">Show full reference</button>
+                  <div class="ref-full" hidden>Self-compassion and lapses, diet study. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8451927/</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 class="sub-title">Learning objectives</h2>
+          <p class="body-copy">By the end of week 6, you should be able to:</p>
+          <ul class="list-clean">
+            <li>identify what prompts your unplanned phone checks</li>
+            <li>change your phone settings and surroundings to suit a task</li>
+            <li>use an if-then plan when you want to check</li>
+            <li>return to a task after an interruption</li>
+            <li>review your records and write a personal focus plan</li>
+          </ul>
+
+          <h2 class="sub-title">Curriculum</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Week</th><th>You learn</th><th>You do</th></tr></thead>
+              <tbody>
+                <tr><td>1. Notice</td><td>What an unplanned check is</td><td>Record checks during a chosen activity</td></tr>
+                <tr><td>2. Understand</td><td>Cues, urges and what checking gives you</td><td>Map your pattern</td></tr>
+                <tr><td>3. Change</td><td>How your surroundings shape checking</td><td>Set one target and adjust your phone</td></tr>
+                <tr><td>4. Practise</td><td>Pausing and if-then plans</td><td>Rehearse a pause when you want to check</td></tr>
+                <tr><td>5. Return</td><td>Why slips are part of practice</td><td>Write your plan for getting back</td></tr>
+                <tr><td>6. Review</td><td>How to read your own results</td><td>Compare records and write your focus plan</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="sub-title">What each week involves</h2>
+          <div class="grid-2">
+            <div class="card"><span class="card-kicker">Week 1: Notice</span><p class="card-copy">You do three focus blocks and count the checks you did not plan. You finish with your starting number. <strong>Feedback:</strong> We respond to your first records.</p></div>
+            <div class="card"><span class="card-kicker">Week 2: Understand</span><p class="card-copy">You map three real moments of checking and find your main pattern and cue. <strong>Feedback:</strong> We help you read the pattern.</p></div>
+            <div class="card"><span class="card-kicker">Week 3: Change</span><p class="card-copy">You set one clear target and change your phone settings and surroundings. <strong>Feedback:</strong> We help you make the target small and realistic.</p></div>
+            <div class="card"><span class="card-kicker">Week 4: Practise</span><p class="card-copy">You learn a short pause and write two if-then plans for hard moments. <strong>Feedback:</strong> We help you adjust plans that did not work.</p></div>
+            <div class="card"><span class="card-kicker">Week 5: Return</span><p class="card-copy">You write a restart plan and practise coming back after an interruption. <strong>Feedback:</strong> We help you restart after missed days, without blame.</p></div>
+            <div class="card"><span class="card-kicker">Week 6: Review</span><p class="card-copy">You compare week 6 with week 1 and write your personal focus plan. <strong>Feedback:</strong> We comment on your results and your plan.</p></div>
+          </div>
+
+          <h2 class="sub-title">A typical week</h2>
+          <ul class="list-clean">
+            <li>Read the week’s lesson and do its short daily actions.</li>
+            <li>Keep a 60-second daily record and do your focus blocks.</li>
+            <li>Send your records, receive written feedback and join the group check-in if you wish.</li>
+          </ul>
+
+          <h2 class="sub-title">Assessment</h2>
+          <p class="body-copy">
+            There is no examination. You record unplanned checks during a chosen activity, rate your focus and say whether the change is worth keeping. Week 6 is compared with week 1, with a follow-up four weeks later. These self-reports show your own change. They cannot prove that the programme caused it.
+          </p>
+          <p class="body-copy">
+            For adults aged 18 to 30. About two to three hours a week, plus a short daily record. Places per group: [number]. Each group has a set weekly check-in time and one reminder. You can change the reminder, turn it off or skip the check-in. Accepted learners start with a short welcome check-in. At weeks 3 and 6 we ask what helped, what was hard and what we should change.
+          </p>
+
+          <h2 class="sub-title">How to get admitted</h2>
+          <p class="body-copy">
+            Before you apply, complete two free steps. They show you what the programme asks of you. You do not need to do well; you need to do them honestly.
+          </p>
+          <ol class="list-steps">
+            <li><strong>Step 1: the short exercise.</strong> Choose a task that takes 25 minutes. Silence notifications and, if it is safe, leave your phone in another room. Each time you want to check it, note what you were doing or feeling. Return to the step where you stopped.</li>
+            <li><strong>Step 2: the three-day challenge (on three further days).</strong> Day 1: choose one activity and mark each unplanned check during a 25-minute block. Day 2: repeat, and write what happened just before each check. Day 3: move your phone out of reach, repeat, and compare your notes. Keep your phone within reach if you need it for safety, care or urgent calls.</li>
+            <li><strong>Step 3: apply.</strong> Send your notes with your application. We look for all steps completed and a clear reason for joining. A high number of checks will not count against you.</li>
+          </ol>
+
+          <h2 class="sub-title">Who we accept</h2>
+          <p class="body-copy">We read every application and do not accept everyone. Besides completing the steps above, we look for people who:</p>
+          <ul class="list-clean">
+            <li>are aged 18 to 30 and an adult where they live</li>
+            <li>have a particular activity they want to protect and a phone habit that interrupts it</li>
+            <li>can give two to three hours a week and keep a record on at least five days</li>
+            <li>understand that this is education, not treatment</li>
+          </ul>
+          <p class="body-copy" style="margin-top: 0.65rem;">
+            If the programme is not a good fit, we will say so. Our free information remains open to you.
+          </p>
+
+          <h2 class="sub-title">Admission standards</h2>
+          <p class="body-copy">
+            Admission is selective. To be considered you must be aged 18 to 30 and an adult where you live, complete Steps 1 and 2, be able to give two to three hours a week, and understand that this is education, not treatment.
+          </p>
+          <ul class="list-clean">
+            <li><strong>Completeness:</strong> all steps and records are submitted.</li>
+            <li><strong>Reflection:</strong> notes describe what happened before the checks.</li>
+            <li><strong>Purpose:</strong> there is a clear activity to protect and a reason for joining.</li>
+            <li><strong>Commitment:</strong> there is a realistic plan for when to do the work.</li>
+          </ul>
+          <p class="body-copy" style="margin-top: 0.65rem;">
+            Each application is scored on the same four measures, each 0 to 2. Names are hidden while scoring where possible. You need at least 6 of 8 and no score of 0. Borderline applications are checked a second time on a later day. If more people qualify than there are places, higher scores come first, then earlier applications. The number of checks is never scored.
+          </p>
+
+          <h2 class="sub-title">Honesty declaration</h2>
+          <p class="body-copy">
+            You confirm that the records are your own and describe what happened. An honest record with many checks is better than a perfect one that is invented.
+          </p>
+
+          <h2 class="sub-title">Decisions</h2>
+          <ul class="list-clean">
+            <li><strong>Accepted:</strong> confirm and pay US$12 by [date] to keep your place.</li>
+            <li><strong>Waiting list:</strong> we offer you a place if one opens.</li>
+            <li><strong>Not this time:</strong> we tell you which measure fell short, and you may apply for a later group.</li>
+            <li><strong>Fee waivers:</strong> [number] places in each group are free for accepted applicants who cannot pay. Waiver requests are looked at only after the admission decision.</li>
+          </ul>
+
+          <h2 class="sub-title">Completion record</h2>
+          <p class="body-copy">
+            Paying does not earn a completion record. You receive one if you log at least five days each week, compare week 6 with week 1 and write your focus plan. It recognises the work done, not how low your number is, and it is not a qualification.
+          </p>
+
+          <h2 class="sub-title">Our results</h2>
+          <p class="body-copy">
+            We have no results to report yet. After each group we will publish: how many people applied, were accepted, started and completed; the average and median change in unplanned checks from week 1 to week 6, and how many people had a fall, no change or a rise; follow-up results at four and twelve weeks; and how many records are missing, including from people who stopped. These are self-reports and do not prove the programme caused any change. We publish only group figures, from people who agreed to share them.
+          </p>
+
+          <p class="muted-note">
+            US$12, paid once, after acceptance. If you are accepted and complete daily records on at least five days each week, and your unplanned checks have not fallen by week 6, you can repeat free. No result is guaranteed, and you do not have to give up your phone.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#apply">Apply</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: QUESTIONS -->
+    <section id="page-questions" class="slide" data-route="questions" aria-label="Questions">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Questions</p>
+          <h1 class="section-title">Answers</h1>
+
+          <div class="grid-2">
+            <div class="card"><h2 class="card-title">Do I have to pay to learn?</h2><p class="card-copy">Not to learn about phone use and how it can affect your life. The six weeks of lessons, with feedback and support, cost US$12.</p></div>
+            <div class="card"><h2 class="card-title">Is this phone addiction treatment?</h2><p class="card-copy">No. It is education about everyday phone habits. If your phone use or concentration seriously affects your life, speak to a qualified health professional.</p></div>
+            <div class="card"><h2 class="card-title">Do I have to delete social media?</h2><p class="card-copy">No. You choose what to change.</p></div>
+            <div class="card"><h2 class="card-title">Does it help with study and work?</h2><p class="card-copy">It covers times when your phone interrupts them. It does not promise better grades or work results.</p></div>
+            <div class="card"><h2 class="card-title">Will it work for me?</h2><p class="card-copy">We cannot promise that. You compare your results with your own starting point.</p></div>
+            <div class="card"><h2 class="card-title">Will I be accepted if I pay?</h2><p class="card-copy">You do not pay to apply. We review your application first and request payment only if we accept you.</p></div>
+            <div class="card"><h2 class="card-title">Does paying guarantee a completion record?</h2><p class="card-copy">No. You receive it only if you complete the required work.</p></div>
+            <div class="card"><h2 class="card-title">Can I get a refund?</h2><p class="card-copy">[State your refund terms.]</p></div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#programme">About the guided programme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: APPLICATION FORM (full-screen slide, not a sheet) -->
+    <section id="page-apply" class="slide" data-route="apply" aria-label="Application form">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Focus and Phone Use · Application</p>
+          <h1 class="section-title">Apply</h1>
+          <p class="body-copy">Next group starts: [date]. Applications close: [date]. We reply by: [date].</p>
+
+          <form onsubmit="handleApplicationSubmit(event)">
+            <div class="form-grid">
+              <div class="field"><label for="a-name">Name</label><input id="a-name" type="text" required /></div>
+              <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" required /></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-country">Country</label><input id="a-country" type="text" required /></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-activity">Activity you want to protect</label><input id="a-activity" type="text" required placeholder="Short answer" /></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-phone">What happens with your phone during it?</label><textarea id="a-phone" required placeholder="Short answer"></textarea></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-why">Why do you want to change this now?</label><textarea id="a-why" required placeholder="Short answer"></textarea></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-exercise">Short exercise notes</label><textarea id="a-exercise" required placeholder="What you noticed"></textarea></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-challenge">Three-day challenge record</label><textarea id="a-challenge" required placeholder="Marks and notes for each day"></textarea></div>
+              <div class="field" style="grid-column: 1 / -1;"><label for="a-schedule">When will you do the work each week?</label><input id="a-schedule" type="text" required placeholder="Short answer" /></div>
+            </div>
+
+            <div class="checks">
+              <label class="check-row"><input type="checkbox" required /><span>Confirm: Aged 18 to 30 and an adult where you live; want to change a phone habit; can give the time; understand this is not treatment</span></label>
+              <label class="check-row"><input type="checkbox" required /><span>Honesty declaration: Records are my own and accurate</span></label>
+              <label class="check-row"><input type="checkbox" required /><span>Agreement: Terms and privacy policy</span></label>
+              <label class="check-row"><input type="checkbox" /><span>Fee waiver request (optional, considered after the decision)</span></label>
+              <label class="check-row"><input type="checkbox" /><span>Marketing emails (optional)</span></label>
+              <label class="check-row"><input type="checkbox" /><span>Share my results in group figures (optional; does not affect acceptance)</span></label>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Send application</button>
+              <a class="btn btn-secondary" href="#programme">Back to Programme</a>
+            </div>
+            <div id="apply-status" class="status-box" hidden role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5: PRIVACY POLICY -->
+    <section id="page-privacy-policy" class="slide" data-route="privacy-policy" aria-label="Privacy policy">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Legal</p>
+          <h1 class="section-title">Privacy policy</h1>
+          <p class="body-copy">[Privacy policy content still needs to be written.]</p>
+          <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6: TERMS AND REFUNDS -->
+    <section id="page-terms-and-refunds" class="slide" data-route="terms-and-refunds" aria-label="Terms and refunds">
+      <div class="slide-inner">
+        <div class="panel reveal">
+          <p class="eyebrow">Legal</p>
+          <h1 class="section-title">Terms and refunds</h1>
+          <p class="body-copy">[Terms and refunds content still needs to be written.]</p>
+          <div class="actions"><a class="btn btn-secondary" href="#home">Return to Home</a></div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-        <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-        <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-        Contact: [email address]
-      </div>
-      <div>Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.</div>
+  <!-- Floating bottom horizontal slide dots + text zoom -->
+  <div class="dot-dock" role="navigation" aria-label="Page indicators and text size">
+    <div id="dot-group" class="dot-group">
+      <button type="button" class="dot-btn active" data-route="home" aria-label="Home"></button>
+      <button type="button" class="dot-btn" data-route="phone-and-focus" aria-label="Phone and Focus"></button>
+      <button type="button" class="dot-btn" data-route="programme" aria-label="Programme"></button>
+      <button type="button" class="dot-btn" data-route="questions" aria-label="Questions"></button>
+      <button type="button" class="dot-btn" data-route="apply" aria-label="Apply"></button>
+      <button type="button" class="dot-btn" data-route="privacy-policy" aria-label="Privacy policy"></button>
+      <button type="button" class="dot-btn" data-route="terms-and-refunds" aria-label="Terms and refunds"></button>
     </div>
-  </footer>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <div class="zoom-controls" role="group" aria-label="Text size">
+      <button type="button" class="zoom-btn" onclick="adjustTextScale(-1)" aria-label="Decrease text size">A-</button>
+      <span id="zoom-readout" class="zoom-label">100%</span>
+      <button type="button" class="zoom-btn" onclick="adjustTextScale(1)" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
 
   <script>
     const SPLASH_DURATION_MS = 5000;
@@ -1189,12 +1258,34 @@
       'home', 'phone-and-focus', 'programme', 'questions',
       'apply', 'privacy-policy', 'terms-and-refunds'
     ];
-    const NAV_LINKS = Array.from(document.querySelectorAll('.nav-link'));
+
+    const deckEl = document.getElementById('deck');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotButtons = Array.from(document.querySelectorAll('.dot-btn'));
     const splashEl = document.getElementById('emblem-splash');
     const splashImg = document.getElementById('splash-img');
     const splashFallback = document.getElementById('splash-fallback');
+    const zoomReadout = document.getElementById('zoom-readout');
+
+    const ZOOM_STEPS = [90, 100, 115, 130, 150];
+    const BASE_FONT_PX = 14;
+    let zoomIndex = 1;
     let splashTimer = null;
     let splashDismissed = false;
+    let activeIndex = 0;
+    let lastScrollLeft = 0;
+    let scrollDirection = 1; // 1 = forward/right, -1 = back/left
+
+    function applyTextScale(nextIndex) {
+      zoomIndex = Math.max(0, Math.min(ZOOM_STEPS.length - 1, nextIndex));
+      const pct = ZOOM_STEPS[zoomIndex];
+      document.documentElement.style.fontSize = (BASE_FONT_PX * pct / 100) + 'px';
+      if (zoomReadout) zoomReadout.textContent = pct + '%';
+    }
+
+    function adjustTextScale(delta) {
+      applyTextScale(zoomIndex + delta);
+    }
 
     function clearSplashTimer() {
       if (splashTimer) {
@@ -1207,6 +1298,7 @@
       splashDismissed = true;
       clearSplashTimer();
       splashEl.classList.add('is-hidden');
+      revealSlide(activeIndex, 1);
     }
 
     function startCountdownWhenReady() {
@@ -1247,26 +1339,148 @@
       return ROUTES.includes(hash) ? hash : 'home';
     }
 
-    function renderRoute() {
-      const route = getCurrentRoute();
-      ROUTES.forEach((name) => {
-        const el = document.getElementById('page-' + name);
-        if (el) el.classList.toggle('active', name === route);
+    function updateDots(index) {
+      dotButtons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
       });
-      NAV_LINKS.forEach((link) => {
-        link.classList.toggle('active', link.dataset.route === route);
-      });
-      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    window.addEventListener('hashchange', renderRoute);
-    renderRoute();
+    function revealSlide(index, dir) {
+      slides.forEach((slide, idx) => {
+        const els = slide.querySelectorAll('.reveal');
+        els.forEach((el) => {
+          if (idx === index) {
+            el.style.setProperty('--enter-x', (dir >= 0 ? 28 : -28) + 'px');
+            el.style.setProperty('--enter-y', '10px');
+            el.classList.remove('is-exiting-next', 'is-exiting-prev');
+            requestAnimationFrame(() => el.classList.add('is-visible'));
+          } else {
+            el.classList.remove('is-visible');
+            el.classList.toggle('is-exiting-next', idx < index);
+            el.classList.toggle('is-exiting-prev', idx > index);
+          }
+        });
+      });
+    }
 
-    if (getCurrentRoute() === 'home') {
+    function goToRoute(route, smooth = true) {
+      const idx = ROUTES.indexOf(route);
+      if (idx === -1 || !deckEl) return;
+      const dir = idx >= activeIndex ? 1 : -1;
+      activeIndex = idx;
+      updateDots(idx);
+      deckEl.scrollTo({
+        left: idx * window.innerWidth,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+      revealSlide(idx, dir);
+      if (slides[idx]) slides[idx].scrollTop = 0;
+    }
+
+    // Track horizontal swipe scroll + direction
+    let scrollTick = null;
+    deckEl.addEventListener('scroll', () => {
+      const currentLeft = deckEl.scrollLeft;
+      if (Math.abs(currentLeft - lastScrollLeft) > 2) {
+        scrollDirection = currentLeft > lastScrollLeft ? 1 : -1;
+        lastScrollLeft = currentLeft;
+      }
+      if (scrollTick) cancelAnimationFrame(scrollTick);
+      scrollTick = requestAnimationFrame(() => {
+        const width = window.innerWidth || 1;
+        const idx = Math.max(0, Math.min(ROUTES.length - 1, Math.round(currentLeft / width)));
+        if (idx !== activeIndex) {
+          activeIndex = idx;
+          updateDots(idx);
+          revealSlide(idx, scrollDirection);
+          const targetHash = '#' + ROUTES[idx];
+          if (window.location.hash !== targetHash) {
+            history.replaceState(null, '', targetHash);
+          }
+        }
+      });
+    }, { passive: true });
+
+    // Vertical scroll direction reveal inside long slides
+    slides.forEach((slide) => {
+      let lastY = 0;
+      slide.addEventListener('scroll', () => {
+        const y = slide.scrollTop;
+        const goingDown = y >= lastY;
+        lastY = y;
+        const els = slide.querySelectorAll('.reveal');
+        const viewTop = slide.getBoundingClientRect().top;
+        const viewBottom = slide.getBoundingClientRect().bottom;
+        els.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const inView = rect.bottom > viewTop + 40 && rect.top < viewBottom - 40;
+          if (inView) {
+            el.style.setProperty('--enter-x', '0px');
+            el.style.setProperty('--enter-y', (goingDown ? 18 : -18) + 'px');
+            el.classList.remove('is-exiting-next', 'is-exiting-prev');
+            el.classList.add('is-visible');
+          } else {
+            el.classList.remove('is-visible');
+            el.classList.toggle('is-exiting-next', rect.bottom <= viewTop + 40);
+            el.classList.toggle('is-exiting-prev', rect.top >= viewBottom - 40);
+          }
+        });
+      }, { passive: true });
+    });
+
+    // Dot click navigation
+    dotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const route = btn.dataset.route;
+        if (route) {
+          history.replaceState(null, '', '#' + route);
+          goToRoute(route, true);
+        }
+      });
+    });
+
+    // Intercept internal hash links inside slides
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const route = link.getAttribute('href').replace(/^#/, '').trim();
+      if (ROUTES.includes(route)) {
+        e.preventDefault();
+        history.replaceState(null, '', '#' + route);
+        goToRoute(route, true);
+      }
+    });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.target.matches('input, textarea, select')) return;
+      if (e.key === 'ArrowRight' && activeIndex < ROUTES.length - 1) {
+        goToRoute(ROUTES[activeIndex + 1], true);
+      } else if (e.key === 'ArrowLeft' && activeIndex > 0) {
+        goToRoute(ROUTES[activeIndex - 1], true);
+      }
+    });
+
+    // Keep slide aligned on resize
+    window.addEventListener('resize', () => {
+      deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
+    });
+
+    window.addEventListener('hashchange', () => {
+      goToRoute(getCurrentRoute(), true);
+    });
+
+    // Initial boot
+    applyTextScale(zoomIndex);
+    const initialRoute = getCurrentRoute();
+    goToRoute(initialRoute, false);
+
+    if (initialRoute === 'home') {
       startCountdownWhenReady();
     } else {
       splashDismissed = true;
       splashEl.classList.add('is-hidden');
+      revealSlide(activeIndex, 1);
     }
 
     function togglePanel(button, panelId) {
