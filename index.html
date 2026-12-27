@@ -168,7 +168,7 @@
       padding:
         calc(env(safe-area-inset-top, 0px) + 24px)
         clamp(36px, 11vw, 56px)
-        calc(env(safe-area-inset-bottom, 0px) + 72px);
+        calc(env(safe-area-inset-bottom, 0px) + 78px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -205,7 +205,7 @@
       transition: transform 0.16s ease-out;
     }
 
-    /* Direction-aware slip text reveal (keeps settled text crisp without GPU blur/layering) */
+    /* Direction-aware slip text reveal */
     .slip-motion {
       opacity: 0;
       transform: translate3d(var(--slip-x, 24px), 0, 0);
@@ -287,7 +287,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Clear, crisp logo-copper bold emphasis */
     .prose strong,
     .prose b,
     li strong,
@@ -324,7 +323,6 @@
 
     li { margin-bottom: 0.35rem; }
 
-    /* Ruled archival tables (scroll sideways on small screens) */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -357,7 +355,6 @@
 
     td { color: var(--ink-secondary); }
 
-    /* Ruled archival navigation index */
     .archive-nav {
       margin: 0.75rem 0 1.5rem;
       padding: 0;
@@ -401,7 +398,6 @@
       color: var(--accent);
     }
 
-    /* Chapter footer links: Previous / Inside Acadicia / Next */
     .chapter-nav {
       display: flex;
       align-items: center;
@@ -413,7 +409,6 @@
       flex-wrap: wrap;
     }
 
-    /* Archival folio footer */
     .folio-footer {
       margin-top: 2rem;
       padding-top: 1rem;
@@ -437,7 +432,6 @@
       margin-top: 0.35rem;
     }
 
-    /* Plain inline links & outlined buttons */
     .prose-links {
       display: flex;
       flex-wrap: wrap;
@@ -487,7 +481,6 @@
       cursor: not-allowed;
     }
 
-    /* Archival seal */
     .seal-row {
       display: flex;
       align-items: flex-end;
@@ -530,7 +523,6 @@
       color: #f6f4ef;
     }
 
-    /* Disclosures */
     .disclosure { margin: 1.35rem 0; }
     .disclosure-btn {
       appearance: none;
@@ -552,7 +544,7 @@
     .ref-item a { color: var(--accent); text-decoration: none; word-break: break-word; }
     .ref-item a:hover { text-decoration: underline; }
 
-    /* Bottom dock: day/night slider + A-/A+ zoom */
+    /* Bottom dock: outlined moon toggle + A-/A+ zoom */
     .dot-dock {
       position: fixed;
       left: 50%;
@@ -562,15 +554,15 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.35rem 0.72rem;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      padding: 0.34rem 0.75rem;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
       border: 1px solid var(--hairline);
       border-radius: var(--r-pill);
     }
 
     .dock-divider {
       width: 1px;
-      height: 14px;
+      height: 16px;
       background: var(--hairline-strong);
     }
 
@@ -582,29 +574,73 @@
       user-select: none;
     }
 
+    /* Outlined Day/Night Pill Toggle (matches reference image + night mode) */
     .celestial-slider {
       --slide-t: 0;
+      --toggle-track-border: rgba(118, 114, 108, 0.24);
+      --toggle-ring-color: #9e8a78;
+      --toggle-moon-color: rgba(118, 114, 108, 0.56);
       position: relative;
-      width: 44px;
-      height: 18px;
+      width: 72px;
+      height: 32px;
       border-radius: var(--r-pill);
-      border: 1px solid var(--hairline-strong);
+      border: 1px solid var(--toggle-track-border);
       background: transparent;
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.is-night .celestial-slider {
+      --toggle-track-border: rgba(236, 231, 222, 0.28);
+      --toggle-ring-color: var(--accent);
+      --toggle-moon-color: rgba(236, 231, 222, 0.72);
+    }
+
+    .celestial-slider:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .celestial-slider.is-dragging {
+      transition: none;
+      border-color: var(--toggle-ring-color);
+    }
+
+    .celestial-moon {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--toggle-moon-color);
+      opacity: calc(1 - var(--slide-t) * 0.45);
+      pointer-events: none;
+      transition: color 0.2s ease, opacity 0.16s ease;
     }
 
     .celestial-slider::after {
       content: "";
       position: absolute;
-      top: 2px;
-      left: calc(2px + var(--slide-t) * 20px);
-      width: 12px;
-      height: 12px;
+      top: 3px;
+      left: calc(4px + var(--slide-t) * 36px);
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
-      background: var(--accent);
-      transition: left 0.16s ease-out;
+      border: 2px solid var(--toggle-ring-color);
+      background: var(--bg);
+      pointer-events: none;
+      transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+
+    .celestial-slider.is-dragging::after {
+      transition: none;
     }
 
     .zoom-controls {
@@ -668,7 +704,7 @@
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <h1 class="prose-title">Train your focus in the age of the smartphone.</h1>
+            <h1 class="prose-title">Focus training for better phone habits</h1>
             <p>
               <strong>A six-week programme that helps you understand your phone habits and practise better ones. Acadicia is new and small, and its method has not yet been tested.</strong>
             </p>
@@ -1219,7 +1255,7 @@
 
   </main>
 
-  <!-- Bottom dock: day/night slider + A-/A+ zoom -->
+  <!-- Bottom dock: outlined moon toggle + A-/A+ zoom -->
   <div class="dot-dock" role="navigation" aria-label="Day and night mode and text size">
     <span id="mode-label" class="mode-label">Day</span>
     <button
@@ -1228,7 +1264,11 @@
       data-celestial-slider
       aria-label="Toggle day and night mode"
       aria-pressed="false"
-    ></button>
+    >
+      <svg class="celestial-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
     <span class="dock-divider" aria-hidden="true"></span>
     <div class="zoom-controls" role="group" aria-label="Text size">
       <button type="button" class="zoom-btn" onclick="adjustTextScale(-1)" aria-label="Decrease text size">A-</button>
@@ -1355,33 +1395,42 @@
         }
 
         function onPointerDown(e) {
-          if (isTurning() || pinchState) return;
+          if (pinchState) return;
           var targetEl = defaultGetTargetEl(e);
           var sliderEl = targetEl ? targetEl.closest(sliderSelector) : null;
 
           if (sliderEl) {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
             var rect = sliderEl.getBoundingClientRect();
+            var thumbSize = 24;
+            var pad = 4;
+            var travel = Math.max(1, rect.width - thumbSize - pad * 2);
+            var startT = getNightMode() ? 1 : 0;
             sliderDrag = {
               el: sliderEl,
+              pointerId: e.pointerId,
               startX: e.clientX,
-              travel: Math.max(1, rect.width - 24),
-              t: getNightMode() ? 1 : 0,
+              startT: startT,
+              travel: travel,
+              t: startT,
               moved: false
             };
+            if (sliderEl.setPointerCapture) {
+              try { sliderEl.setPointerCapture(e.pointerId); } catch (err) {}
+            }
             sliderEl.classList.add('is-dragging');
             return;
           }
 
-          if (e.pointerType === 'mouse') return;
+          if (isTurning() || e.pointerType === 'mouse') return;
           touchGesture = { x: e.clientX, y: e.clientY, lock: null };
         }
 
         function onPointerMove(e) {
-          if (sliderDrag) {
+          if (sliderDrag && e.pointerId === sliderDrag.pointerId) {
             var dxSlide = e.clientX - sliderDrag.startX;
-            if (Math.abs(dxSlide) > 4) sliderDrag.moved = true;
-            var nextT = Math.max(0, Math.min(1, (getNightMode() ? 1 : 0) + dxSlide / sliderDrag.travel));
+            if (Math.abs(dxSlide) > 5) sliderDrag.moved = true;
+            var nextT = Math.max(0, Math.min(1, sliderDrag.startT + dxSlide / sliderDrag.travel));
             sliderDrag.t = nextT;
             setSliderProgress(sliderDrag.el, nextT);
             return;
@@ -1395,13 +1444,23 @@
           }
         }
 
+        function finishSliderDrag(e) {
+          if (!sliderDrag || (e && e.pointerId !== undefined && e.pointerId !== sliderDrag.pointerId)) return;
+          var sd = sliderDrag;
+          sliderDrag = null;
+          sd.el.classList.remove('is-dragging');
+          if (sd.el.releasePointerCapture && e && e.pointerId !== undefined) {
+            try { sd.el.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+          sd.el.dataset.skipClick = '1';
+          var nextNight = sd.moved ? sd.t >= 0.5 : !getNightMode();
+          setSliderProgress(sd.el, nextNight ? 1 : 0);
+          onNightModeChange(nextNight);
+        }
+
         function onPointerUp(e) {
           if (sliderDrag) {
-            var sd = sliderDrag;
-            sliderDrag = null;
-            sd.el.classList.remove('is-dragging');
-            sd.el.dataset.skipClick = '1';
-            onNightModeChange(sd.moved ? sd.t >= 0.5 : !getNightMode());
+            finishSliderDrag(e);
             return;
           }
 
@@ -1502,6 +1561,7 @@
         rootTarget.addEventListener('pointerdown', onPointerDown, { passive: true });
         rootTarget.addEventListener('pointermove', onPointerMove, { passive: true });
         rootTarget.addEventListener('pointerup', onPointerUp, { passive: true });
+        rootTarget.addEventListener('pointercancel', finishSliderDrag, { passive: true });
         rootTarget.addEventListener('click', onClick);
         rootTarget.addEventListener('touchstart', onTouchStart, { passive: true });
         rootTarget.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -1521,6 +1581,7 @@
             rootTarget.removeEventListener('pointerdown', onPointerDown);
             rootTarget.removeEventListener('pointermove', onPointerMove);
             rootTarget.removeEventListener('pointerup', onPointerUp);
+            rootTarget.removeEventListener('pointercancel', finishSliderDrag);
             rootTarget.removeEventListener('click', onClick);
             rootTarget.removeEventListener('touchstart', onTouchStart);
             rootTarget.removeEventListener('touchmove', onTouchMove);
