@@ -490,39 +490,6 @@
       flex-wrap: wrap;
     }
 
-    .seal {
-      width: 108px;
-      aspect-ratio: 1 / 1;
-      border-radius: 999px;
-      background: radial-gradient(circle at 35% 30%, #be805e, var(--accent) 68%, #6d432e);
-      color: rgba(246, 244, 239, 0.96);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0.75rem;
-      box-shadow: 0 6px 18px rgba(109, 67, 46, 0.18);
-      flex-shrink: 0;
-    }
-
-    .seal span {
-      font-size: 0.625rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.35;
-    }
-
-    .seal strong {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0.25rem 0;
-      line-height: 1.25;
-      color: #f6f4ef;
-    }
-
     .disclosure { margin: 1.35rem 0; }
     .disclosure-btn {
       appearance: none;
@@ -574,7 +541,7 @@
       user-select: none;
     }
 
-    /* Outlined Day/Night Pill Toggle (matches reference image + night mode) */
+    /* Outlined Day/Night Pill Toggle */
     .celestial-slider {
       --slide-t: 0;
       --toggle-track-border: rgba(118, 114, 108, 0.24);
@@ -764,11 +731,6 @@
 
             <div class="seal-row">
               <a class="btn-outline" href="#what-you-will-gain">Begin reading</a>
-              <div class="seal" aria-hidden="true">
-                <span>Return System</span>
-                <strong>Notice · Return</strong>
-                <span>Academy</span>
-              </div>
             </div>
 
             <footer class="folio-footer" aria-label="Academy footer">
@@ -1718,6 +1680,7 @@
 
     var controller = ReadingStage.createMultiModalController({
       stageEl: deckEl,
+      rootListenerTarget: document,
       getRouteCount: function () { return ROUTES.length; },
       getViewCurrent: function () { return stages[activeIndex]; },
       getCurrentView: getCurrentViewObj,
