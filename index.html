@@ -178,6 +178,7 @@
 
     /* Slip geometry */
     .slip {
+      position: relative;
       flex: 1;
       width: 100%;
       max-width: var(--measure);
@@ -194,26 +195,76 @@
       background: transparent;
     }
 
-    .prose-band-middle {
+    /* Persistent right-edge scroll rail (visible on touch & desktop when overflowing) */
+    .slip-rail {
+      position: absolute;
+      right: clamp(14px, 3.2vw, 24px);
+      top: 22%;
+      bottom: 24%;
+      width: 2px;
+      border-radius: var(--r-pill);
+      background: var(--hairline);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .slip.has-scroll-cue .slip-rail {
+      opacity: 1;
+    }
+
+    .slip-rail-thumb {
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 4px;
+      height: var(--rail-thumb-h, 28%);
+      transform: translateY(var(--rail-thumb-y, 0%));
+      border-radius: var(--r-pill);
+      background: var(--hairline-strong);
+      transition: transform 0.12s ease-out, background-color 0.2s ease;
+    }
+
+    .prose-band-middle,
+    .prose-band-middle.is-prose-scroll {
+      position: relative;
       flex: 0 1 auto;
       min-height: 0;
       max-height: 68dvh;
       width: min(100%, var(--prose-measure));
       margin: auto 0;
-      overflow-y: auto;
+      overflow: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      touch-action: pan-y;
-      padding: 12px 2px 20px;
+      touch-action: pan-x pan-y;
+      padding: 12px 14px 20px 2px;
+      background: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline-strong) transparent;
+      scrollbar-gutter: stable;
+    }
+
+    .prose-band-middle::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .prose-band-middle::-webkit-scrollbar-track {
       background: transparent;
     }
 
-    .prose-band-middle::-webkit-scrollbar { display: none; }
+    .prose-band-middle::-webkit-scrollbar-thumb {
+      background: var(--hairline-strong);
+      border-radius: var(--r-pill);
+    }
 
-    .prose-band-middle.is-prose-scroll {
-      overflow: auto;
-      touch-action: pan-x pan-y;
+    .prose-band-middle::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .prose-band-middle.has-more-below {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%);
     }
 
     .prose {
@@ -724,6 +775,7 @@
     <!-- 0: COVER & INSIDE ACADICIA -->
     <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Cover and Inside Acadicia">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Focus training for better phone habits</h1>
@@ -814,6 +866,7 @@
     <!-- 1: WHAT YOU WILL GAIN -->
     <section id="page-what-you-will-gain" class="stage" data-route="what-you-will-gain" data-view-type="chapter" data-chapter-index="1" aria-label="What You Will Gain">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">What You Will Gain</h1>
@@ -862,6 +915,7 @@
     <!-- 2: ATTENTION AND THE SMARTPHONE -->
     <section id="page-phone-and-focus" class="stage" data-route="phone-and-focus" data-view-type="chapter" data-chapter-index="2" aria-label="Attention and the Smartphone">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Attention and the Smartphone</h1>
@@ -932,6 +986,7 @@
     <!-- 3: OUR METHOD: THE RETURN SYSTEM -->
     <section id="page-return-system" class="stage" data-route="return-system" data-view-type="chapter" data-chapter-index="3" aria-label="Our Method: The Return System">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Our Method: The Return System</h1>
@@ -1004,6 +1059,7 @@
     <!-- 4: THE SIX-WEEK PROGRAMME -->
     <section id="page-programme" class="stage" data-route="programme" data-view-type="chapter" data-chapter-index="4" aria-label="The Six-Week Programme">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">The Six-Week Programme</h1>
@@ -1048,6 +1104,7 @@
     <!-- 5: ADMISSION -->
     <section id="page-how-to-get-in" class="stage" data-route="how-to-get-in" data-view-type="chapter" data-chapter-index="5" aria-label="Admission">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Admission</h1>
@@ -1116,6 +1173,7 @@
     <!-- 6: COMMON QUESTIONS -->
     <section id="page-questions" class="stage" data-route="questions" data-view-type="chapter" data-chapter-index="6" aria-label="Common Questions">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Common Questions</h1>
@@ -1157,6 +1215,7 @@
     <!-- 7: PRIVACY POLICY -->
     <section id="page-privacy-policy" class="stage" data-route="privacy-policy" data-view-type="folio" data-folio="privacy" aria-label="Privacy policy">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1181,6 +1240,7 @@
     <!-- 8: TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" data-view-type="folio" data-folio="terms" aria-label="Terms and refunds">
       <div class="slip">
+        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1557,6 +1617,7 @@
     const splashImg = document.getElementById('splash-img');
     const splashFallback = document.getElementById('splash-fallback');
     const zoomReadout = document.getElementById('zoom-readout');
+    const proseScrollers = Array.from(document.querySelectorAll('.prose-band-middle'));
 
     const ZOOM_STEPS = [90, 100, 115, 130, 150];
     const BASE_FONT_PX = 16;
@@ -1567,6 +1628,37 @@
     let activeIndex = 0;
     let isTurning = false;
     var isNightMode = false;
+
+    function syncScrollCue(scroller) {
+      if (!scroller) return;
+      var slip = scroller.closest('.slip');
+      var rail = slip ? slip.querySelector('.slip-rail') : null;
+      var maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+      var hasOverflow = maxScroll > 4;
+      var hasMoreBelow = hasOverflow && (maxScroll - scroller.scrollTop > 6);
+
+      scroller.classList.toggle('has-more-below', hasMoreBelow);
+      if (slip) slip.classList.toggle('has-scroll-cue', hasOverflow);
+
+      if (rail && hasOverflow) {
+        var ratio = scroller.clientHeight / scroller.scrollHeight;
+        var thumbPct = Math.max(18, Math.min(85, ratio * 100));
+        var progress = scroller.scrollTop / maxScroll;
+        var travelPct = 100 - thumbPct;
+        rail.style.setProperty('--rail-thumb-h', thumbPct.toFixed(1) + '%');
+        rail.style.setProperty('--rail-thumb-y', (progress * travelPct * 3.57).toFixed(1) + '%');
+      }
+    }
+
+    function syncAllScrollCues() {
+      proseScrollers.forEach(syncScrollCue);
+    }
+
+    proseScrollers.forEach(function (scroller) {
+      scroller.addEventListener('scroll', function () {
+        syncScrollCue(scroller);
+      }, { passive: true });
+    });
 
     function loadSavedTheme() {
       try {
@@ -1600,6 +1692,7 @@
       const pct = ZOOM_STEPS[zoomIndex];
       document.documentElement.style.fontSize = (BASE_FONT_PX * pct / 100) + 'px';
       if (zoomReadout) zoomReadout.textContent = pct + '%';
+      requestAnimationFrame(syncAllScrollCues);
     }
     function adjustTextScale(delta) { applyTextScale(zoomIndex + delta); }
 
@@ -1609,6 +1702,7 @@
       clearSplashTimer();
       splashEl.classList.add('is-hidden');
       animateSlips(activeIndex, 1);
+      requestAnimationFrame(syncAllScrollCues);
     }
 
     function startCountdownWhenReady() {
@@ -1691,6 +1785,7 @@
       if (scroller) scroller.scrollTop = 0;
       if (isZoomableView(view)) controller.applyZoom(1, viewCurrent);
       else controller.resetZoom();
+      requestAnimationFrame(syncAllScrollCues);
     }
 
     function goTo(targetView, direction) {
@@ -1745,6 +1840,7 @@
 
     window.addEventListener('resize', function () {
       deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
+      requestAnimationFrame(syncAllScrollCues);
     });
 
     window.addEventListener('hashchange', function () {
@@ -1762,6 +1858,7 @@
     syncCurrentLinks(activeIndex);
     animateSlips(activeIndex, 1);
     onViewEntered(getCurrentViewObj());
+    syncAllScrollCues();
 
     if (activeIndex === 0) startCountdownWhenReady();
     else {
@@ -1775,6 +1872,7 @@
       var expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
       panel.hidden = expanded;
+      requestAnimationFrame(syncAllScrollCues);
     }
   </script>
 </body>
