@@ -195,36 +195,6 @@
       background: transparent;
     }
 
-    /* Persistent right-edge scroll rail (visible on touch & desktop when overflowing) */
-    .slip-rail {
-      position: absolute;
-      right: clamp(14px, 3.2vw, 24px);
-      top: 22%;
-      bottom: 24%;
-      width: 2px;
-      border-radius: var(--r-pill);
-      background: var(--hairline);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .slip.has-scroll-cue .slip-rail {
-      opacity: 1;
-    }
-
-    .slip-rail-thumb {
-      position: absolute;
-      left: -1px;
-      top: 0;
-      width: 4px;
-      height: var(--rail-thumb-h, 28%);
-      transform: translateY(var(--rail-thumb-y, 0%));
-      border-radius: var(--r-pill);
-      background: var(--hairline-strong);
-      transition: transform 0.12s ease-out, background-color 0.2s ease;
-    }
-
     .prose-band-middle,
     .prose-band-middle.is-prose-scroll {
       position: relative;
@@ -775,7 +745,6 @@
     <!-- 0: COVER & INSIDE ACADICIA -->
     <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Cover and Inside Acadicia">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Focus training for better phone habits</h1>
@@ -866,7 +835,6 @@
     <!-- 1: WHAT YOU WILL GAIN -->
     <section id="page-what-you-will-gain" class="stage" data-route="what-you-will-gain" data-view-type="chapter" data-chapter-index="1" aria-label="What You Will Gain">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">What You Will Gain</h1>
@@ -915,7 +883,6 @@
     <!-- 2: ATTENTION AND THE SMARTPHONE -->
     <section id="page-phone-and-focus" class="stage" data-route="phone-and-focus" data-view-type="chapter" data-chapter-index="2" aria-label="Attention and the Smartphone">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Attention and the Smartphone</h1>
@@ -986,7 +953,6 @@
     <!-- 3: OUR METHOD: THE RETURN SYSTEM -->
     <section id="page-return-system" class="stage" data-route="return-system" data-view-type="chapter" data-chapter-index="3" aria-label="Our Method: The Return System">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Our Method: The Return System</h1>
@@ -1059,7 +1025,6 @@
     <!-- 4: THE SIX-WEEK PROGRAMME -->
     <section id="page-programme" class="stage" data-route="programme" data-view-type="chapter" data-chapter-index="4" aria-label="The Six-Week Programme">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">The Six-Week Programme</h1>
@@ -1104,7 +1069,6 @@
     <!-- 5: ADMISSION -->
     <section id="page-how-to-get-in" class="stage" data-route="how-to-get-in" data-view-type="chapter" data-chapter-index="5" aria-label="Admission">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Admission</h1>
@@ -1173,7 +1137,6 @@
     <!-- 6: COMMON QUESTIONS -->
     <section id="page-questions" class="stage" data-route="questions" data-view-type="chapter" data-chapter-index="6" aria-label="Common Questions">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <h1 class="prose-title">Common Questions</h1>
@@ -1215,7 +1178,6 @@
     <!-- 7: PRIVACY POLICY -->
     <section id="page-privacy-policy" class="stage" data-route="privacy-policy" data-view-type="folio" data-folio="privacy" aria-label="Privacy policy">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1240,7 +1202,6 @@
     <!-- 8: TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" data-view-type="folio" data-folio="terms" aria-label="Terms and refunds">
       <div class="slip">
-        <div class="slip-rail" aria-hidden="true"><div class="slip-rail-thumb"></div></div>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1631,23 +1592,10 @@
 
     function syncScrollCue(scroller) {
       if (!scroller) return;
-      var slip = scroller.closest('.slip');
-      var rail = slip ? slip.querySelector('.slip-rail') : null;
       var maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
       var hasOverflow = maxScroll > 4;
       var hasMoreBelow = hasOverflow && (maxScroll - scroller.scrollTop > 6);
-
       scroller.classList.toggle('has-more-below', hasMoreBelow);
-      if (slip) slip.classList.toggle('has-scroll-cue', hasOverflow);
-
-      if (rail && hasOverflow) {
-        var ratio = scroller.clientHeight / scroller.scrollHeight;
-        var thumbPct = Math.max(18, Math.min(85, ratio * 100));
-        var progress = scroller.scrollTop / maxScroll;
-        var travelPct = 100 - thumbPct;
-        rail.style.setProperty('--rail-thumb-h', thumbPct.toFixed(1) + '%');
-        rail.style.setProperty('--rail-thumb-y', (progress * travelPct * 3.57).toFixed(1) + '%');
-      }
     }
 
     function syncAllScrollCues() {
