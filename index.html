@@ -13,17 +13,17 @@
   <style>
     :root {
       --bg: #f6f4ef;
-      --ink: #4a4845;
-      --ink-secondary: #686560;
-      --ink-muted: #8a8680;
-      --hairline: rgba(74, 72, 69, 0.14);
-      --hairline-strong: rgba(74, 72, 69, 0.28);
+      --ink: #383633;
+      --ink-secondary: #524f4b;
+      --ink-muted: #76726c;
+      --hairline: rgba(56, 54, 51, 0.16);
+      --hairline-strong: rgba(56, 54, 51, 0.32);
 
       /* Logo-derived non-black accents: warm copper/terracotta & muted sage */
-      --accent: #a66b4c;
-      --accent-hover: #8c573c;
-      --accent-sage: #6d7a67;
-      --focus-ring: rgba(166, 107, 76, 0.26);
+      --accent: #9c5f3f;
+      --accent-hover: #824d32;
+      --accent-sage: #586653;
+      --focus-ring: rgba(156, 95, 63, 0.3);
 
       --measure: 920px;
       --prose-measure: 58ch;
@@ -36,15 +36,15 @@
 
     body.is-night {
       --bg: #171615;
-      --ink: #e4dfd6;
-      --ink-secondary: #b9b2a8;
-      --ink-muted: #8c857b;
-      --hairline: rgba(228, 223, 214, 0.14);
-      --hairline-strong: rgba(228, 223, 214, 0.28);
-      --accent: #c98a68;
-      --accent-hover: #dca07e;
-      --accent-sage: #97a690;
-      --focus-ring: rgba(201, 138, 104, 0.32);
+      --ink: #ece7de;
+      --ink-secondary: #cbc4b8;
+      --ink-muted: #9f988d;
+      --hairline: rgba(236, 231, 222, 0.16);
+      --hairline-strong: rgba(236, 231, 222, 0.32);
+      --accent: #d49674;
+      --accent-hover: #e3ab8b;
+      --accent-sage: #a4b49c;
+      --focus-ring: rgba(212, 150, 116, 0.36);
     }
 
     * {
@@ -58,9 +58,9 @@
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: geometricPrecision;
       touch-action: manipulation;
       overflow: hidden;
       height: 100%;
@@ -72,7 +72,7 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--ink);
-      transition: background-color 0.28s ease, color 0.28s ease;
+      transition: background-color 0.24s ease, color 0.24s ease;
     }
 
     button, input, textarea, select, table, th, td {
@@ -205,18 +205,17 @@
       transition: transform 0.16s ease-out;
     }
 
-    /* Direction-aware slip text reveal */
+    /* Direction-aware slip text reveal (keeps settled text crisp without GPU blur/layering) */
     .slip-motion {
       opacity: 0;
       transform: translate3d(var(--slip-x, 24px), 0, 0);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slip-motion.is-active {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: none;
     }
 
     .slip-motion.is-exit-forward {
@@ -245,14 +244,14 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-sage);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .prose-title {
       margin: 0 0 1.05rem;
       font-family: var(--font-serif);
       font-style: normal;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(1.25rem, 2.05vw, 1.625rem);
       line-height: 1.18;
       letter-spacing: -0.005em;
@@ -263,13 +262,20 @@
       margin: 1.75rem 0 0.6rem;
       font-family: var(--font-serif);
       font-style: normal;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(1rem, 1.4vw, 1.15rem);
       line-height: 1.3;
       color: var(--ink);
     }
 
     .prose-heading:first-child { margin-top: 0; }
+
+    .section-subtitle {
+      margin: -0.25rem 0 0.85rem;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
 
     p {
       margin: 0 0 1.05rem;
@@ -385,7 +391,7 @@
     .archive-nav-title {
       font-family: var(--font-serif);
       font-style: normal;
-      font-weight: 400;
+      font-weight: 500;
       font-size: clamp(1.35rem, 2.2vw, 1.65rem);
       line-height: 1.2;
       color: var(--ink);
@@ -408,7 +414,7 @@
 
     .archive-nav-marker.open { color: var(--ink-muted); }
 
-    /* Chapter footer links: Previous / Contents / Next */
+    /* Chapter footer links: Previous / Inside Acadicia / Next */
     .chapter-nav {
       display: flex;
       align-items: center;
@@ -485,7 +491,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 999px;
       background: radial-gradient(circle at 35% 30%, #be805e, var(--accent) 68%, #6d432e);
-      color: rgba(246, 244, 239, 0.94);
+      color: rgba(246, 244, 239, 0.96);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -510,7 +516,7 @@
       text-transform: uppercase;
       margin: 0.25rem 0;
       line-height: 1.25;
-      color: rgba(246, 244, 239, 0.98);
+      color: #f6f4ef;
     }
 
     /* Disclosures */
@@ -571,7 +577,7 @@
       color: var(--ink);
     }
 
-    /* Bottom dock: celestial slider + A-/A+ zoom */
+    /* Bottom dock: day/night slider + A-/A+ zoom */
     .dot-dock {
       position: fixed;
       left: 50%;
@@ -580,11 +586,10 @@
       z-index: 60;
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.35rem 0.68rem;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      gap: 0.65rem;
+      padding: 0.35rem 0.72rem;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      border: 1px solid var(--hairline);
       border-radius: var(--r-pill);
     }
 
@@ -592,6 +597,14 @@
       width: 1px;
       height: 14px;
       background: var(--hairline-strong);
+    }
+
+    .mode-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      user-select: none;
     }
 
     .celestial-slider {
@@ -631,12 +644,12 @@
       background: transparent;
       color: var(--ink-secondary);
       font-size: 0.8125rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 0.2rem 0.32rem;
       cursor: pointer;
     }
 
-    .zoom-btn:hover { color: var(--ink); }
+    .zoom-btn:hover { color: var(--accent); }
 
     .zoom-label {
       font-size: 0.8125rem;
@@ -675,8 +688,8 @@
   <!-- Horizontal swipe deck -->
   <main id="deck" class="deck" aria-label="Acadicia book edition">
 
-    <!-- 0: COVER & CONTENTS -->
-    <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Cover and Contents">
+    <!-- 0: COVER & INSIDE ACADICIA -->
+    <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Cover and Inside Acadicia">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
@@ -688,8 +701,9 @@
               Meaningful work asks for sustained attention, yet the phone repeatedly draws it away. Through structured lessons, daily practice and weekly written feedback, we train you to recognise the pull, respond with intention and return to what matters.
             </p>
 
-            <h2 class="prose-heading">Contents</h2>
-            <ul class="archive-nav" aria-label="Contents">
+            <h2 class="prose-heading">Inside Acadicia</h2>
+            <p class="section-subtitle">What we offer, how we train and how to join.</p>
+            <ul class="archive-nav" aria-label="Inside Acadicia">
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#what-you-will-gain" data-route-link="what-you-will-gain">
                   <span class="archive-nav-left">
@@ -800,7 +814,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#cover">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#phone-and-focus">Next</a>
             </nav>
           </div>
@@ -877,7 +891,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#what-you-will-gain">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#return-system">Next</a>
             </nav>
           </div>
@@ -941,7 +955,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#phone-and-focus">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#programme">Next</a>
             </nav>
           </div>
@@ -1024,7 +1038,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#return-system">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#how-to-get-in">Next</a>
             </nav>
           </div>
@@ -1121,7 +1135,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#programme">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#questions">Next</a>
             </nav>
           </div>
@@ -1148,7 +1162,7 @@
 
             <nav class="chapter-nav" aria-label="Chapter navigation">
               <a class="text-link" href="#how-to-get-in">Previous</a>
-              <a class="text-link" href="#cover">Contents</a>
+              <a class="text-link" href="#cover">Inside Acadicia</a>
               <a class="text-link primary" href="#cover">Next</a>
             </nav>
           </div>
@@ -1164,7 +1178,7 @@
             <p class="meta-line">Legal</p>
             <h1 class="prose-title">Privacy policy</h1>
             <p>[To be written.]</p>
-            <div class="prose-links"><a class="text-link" href="#cover">Contents</a></div>
+            <div class="prose-links"><a class="text-link" href="#cover">Inside Acadicia</a></div>
           </div>
         </div>
       </div>
@@ -1178,7 +1192,7 @@
             <p class="meta-line">Legal</p>
             <h1 class="prose-title">Terms and refunds</h1>
             <p>[To be written.]</p>
-            <div class="prose-links"><a class="text-link" href="#cover">Contents</a></div>
+            <div class="prose-links"><a class="text-link" href="#cover">Inside Acadicia</a></div>
           </div>
         </div>
       </div>
@@ -1186,13 +1200,14 @@
 
   </main>
 
-  <!-- Bottom dock: celestial slider + A-/A+ zoom (no side dots) -->
-  <div class="dot-dock" role="navigation" aria-label="Night mode and text size">
+  <!-- Bottom dock: Day / Night mode slider + A-/A+ zoom -->
+  <div class="dot-dock" role="navigation" aria-label="Day and night mode and text size">
+    <span id="mode-label" class="mode-label">Day</span>
     <button
       type="button"
       class="celestial-slider"
       data-celestial-slider
-      aria-label="Toggle night mode"
+      aria-label="Toggle day and night mode"
       aria-pressed="false"
     ></button>
     <span class="dock-divider" aria-hidden="true"></span>
@@ -1366,6 +1381,7 @@
             var sd = sliderDrag;
             sliderDrag = null;
             sd.el.classList.remove('is-dragging');
+            sd.el.dataset.skipClick = '1';
             onNightModeChange(sd.moved ? sd.t >= 0.5 : !getNightMode());
             return;
           }
@@ -1389,7 +1405,12 @@
 
         function onClick(e) {
           var targetEl = defaultGetTargetEl(e) || e.target;
-          if (targetEl && targetEl.closest && targetEl.closest(sliderSelector)) {
+          var sliderEl = targetEl && targetEl.closest && targetEl.closest(sliderSelector);
+          if (sliderEl) {
+            if (sliderEl.dataset.skipClick === '1') {
+              delete sliderEl.dataset.skipClick;
+              return;
+            }
             onNightModeChange(!getNightMode());
             return;
           }
@@ -1503,6 +1524,7 @@
     const stages = Array.from(document.querySelectorAll('.stage'));
     const routeLinks = Array.from(document.querySelectorAll('[data-route-link]'));
     const sliderEl = document.querySelector('[data-celestial-slider]');
+    const modeLabelEl = document.getElementById('mode-label');
     const splashEl = document.getElementById('emblem-splash');
     const splashImg = document.getElementById('splash-img');
     const splashFallback = document.getElementById('splash-fallback');
@@ -1510,6 +1532,7 @@
 
     const ZOOM_STEPS = [90, 100, 115, 130, 150];
     const BASE_FONT_PX = 16;
+    const STORAGE_THEME_KEY = 'acadicia_theme_mode';
     let zoomIndex = 1;
     let splashTimer = null;
     let splashDismissed = false;
@@ -1517,12 +1540,31 @@
     let isTurning = false;
     var isNightMode = false;
 
+    function loadSavedTheme() {
+      try {
+        var saved = localStorage.getItem(STORAGE_THEME_KEY);
+        if (saved === 'night') return true;
+        if (saved === 'day') return false;
+      } catch (e) {}
+      return false;
+    }
+
+    function saveTheme(night) {
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, night ? 'night' : 'day');
+      } catch (e) {}
+    }
+
     function syncNightState() {
       document.body.classList.toggle('is-night', isNightMode);
       if (sliderEl) {
         sliderEl.style.setProperty('--slide-t', isNightMode ? '1' : '0');
         sliderEl.setAttribute('aria-pressed', String(isNightMode));
       }
+      if (modeLabelEl) {
+        modeLabelEl.textContent = isNightMode ? 'Night' : 'Day';
+      }
+      saveTheme(isNightMode);
     }
 
     function applyTextScale(nextIndex) {
@@ -1682,6 +1724,7 @@
       goTo({ type: 'chapter', index: idx === -1 ? 0 : idx, id: ROUTES[idx === -1 ? 0 : idx] }, 'up');
     });
 
+    isNightMode = loadSavedTheme();
     syncNightState();
     applyTextScale(zoomIndex);
     var initialRoute = ROUTES.indexOf(window.location.hash.replace(/^#/, '').trim());
