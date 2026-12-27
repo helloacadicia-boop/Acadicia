@@ -163,9 +163,9 @@
       margin: 0 auto;
       min-height: 0;
       padding:
-        calc(env(safe-area-inset-top, 0px) + 20px)
+        calc(env(safe-area-inset-top, 0px) + 24px)
         clamp(36px, 11vw, 56px)
-        calc(env(safe-area-inset-bottom, 0px) + 68px);
+        calc(env(safe-area-inset-bottom, 0px) + 72px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -173,47 +173,10 @@
       background: transparent;
     }
 
-    /* Subtle top bar inside each slip: Acadicia + Apply */
-    .slip-header {
-      width: min(100%, var(--prose-measure));
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 0.65rem;
-      margin-bottom: 0.35rem;
-      border-bottom: 1px solid var(--hairline);
-      flex-shrink: 0;
-    }
-
-    .slip-brand {
-      font-family: var(--font-serif);
-      font-style: normal;
-      font-weight: 400;
-      font-size: 1.25rem;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .slip-brand:hover { color: var(--accent); }
-
-    .slip-apply-link {
-      font-size: 0.875rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 1px;
-    }
-
-    .slip-apply-link:hover { border-bottom-color: var(--accent); }
-
     .prose-band-middle {
       flex: 0 1 auto;
       min-height: 0;
-      max-height: 62dvh;
+      max-height: 68dvh;
       width: min(100%, var(--prose-measure));
       margin: auto 0;
       overflow-y: auto;
@@ -583,18 +546,6 @@
       color: var(--ink);
     }
 
-    .slip-footer {
-      width: min(100%, var(--prose-measure));
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-    .footer-link { color: var(--ink-secondary); text-decoration: none; }
-    .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
     /* Bottom dock: celestial slider + A-/A+ zoom */
     .dot-dock {
       position: fixed;
@@ -702,13 +653,8 @@
     <!-- 0: COVER & CONTENTS -->
     <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Cover and Contents">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">ACADICIA · An Academy Made for Focus and Phone Use</p>
             <h1 class="prose-title">Train your focus in the age of the smartphone.</h1>
             <p>
               A selective six-week programme that helps you understand your phone habits and practise better ones.
@@ -785,23 +731,12 @@
             </div>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 1: CHAPTER 1 — WHAT YOU WILL GAIN -->
     <section id="page-what-you-will-gain" class="stage" data-route="what-you-will-gain" data-view-type="chapter" data-chapter-index="1" aria-label="Chapter 1: What you will gain">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 1</p>
@@ -845,23 +780,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 2: CHAPTER 2 — THE PHONE AND YOUR FOCUS -->
     <section id="page-phone-and-focus" class="stage" data-route="phone-and-focus" data-view-type="chapter" data-chapter-index="2" aria-label="Chapter 2: The phone and your focus">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 2</p>
@@ -933,23 +857,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 3: CHAPTER 3 — THE RETURN SYSTEM -->
     <section id="page-return-system" class="stage" data-route="return-system" data-view-type="chapter" data-chapter-index="3" aria-label="Chapter 3: The Return System">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 3</p>
@@ -1008,23 +921,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 4: CHAPTER 4 — THE SIX-WEEK PROGRAMME -->
     <section id="page-programme" class="stage" data-route="programme" data-view-type="chapter" data-chapter-index="4" aria-label="Chapter 4: The six-week programme">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 4</p>
@@ -1102,23 +1004,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 5: CHAPTER 5 — HOW TO GET IN -->
     <section id="page-how-to-get-in" class="stage" data-route="how-to-get-in" data-view-type="chapter" data-chapter-index="5" aria-label="Chapter 5: How to get in">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 5</p>
@@ -1210,23 +1101,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 6: CHAPTER 6 — QUESTIONS -->
     <section id="page-questions" class="stage" data-route="questions" data-view-type="chapter" data-chapter-index="6" aria-label="Chapter 6: Questions">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Chapter 6</p>
@@ -1248,23 +1128,12 @@
             </nav>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 7: PRIVACY POLICY -->
     <section id="page-privacy-policy" class="stage" data-route="privacy-policy" data-view-type="folio" data-folio="privacy" aria-label="Privacy policy">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1273,23 +1142,12 @@
             <div class="prose-links"><a class="text-link" href="#cover">Contents</a></div>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
     <!-- 8: TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" data-view-type="folio" data-folio="terms" aria-label="Terms and refunds">
       <div class="slip">
-        <header class="slip-header">
-          <a class="slip-brand" href="#cover">Acadicia</a>
-          <a class="slip-apply-link" href="#how-to-get-in">Apply</a>
-        </header>
         <div class="prose-band-middle slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
@@ -1298,13 +1156,6 @@
             <div class="prose-links"><a class="text-link" href="#cover">Contents</a></div>
           </div>
         </div>
-        <footer class="slip-footer slip-motion">
-          Academy: Acadicia · Programme: Focus and Phone Use · Method: The Return System. Student-created education, not medical advice.
-          <a class="footer-link" href="#privacy-policy">Privacy policy</a> ·
-          <a class="footer-link" href="#terms-and-refunds">Terms and refunds</a> ·
-          Contact: [email address]<br />
-          Operated by [registered name or responsible person], [city, country]. An independent online academy, not accredited.
-        </footer>
       </div>
     </section>
 
