@@ -2019,19 +2019,21 @@
     isNightMode = loadSavedTheme();
     syncNightState();
     applyTextScale(zoomIndex);
-    var initialRoute = ROUTES.indexOf(window.location.hash.replace(/^#/, '').trim());
-    activeIndex = initialRoute === -1 ? 0 : initialRoute;
-    deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
+
+    // Always start on the cover & emblem splash on reload
+    if (window.location.hash && window.location.hash !== '#cover') {
+      history.replaceState(null, '', '#cover');
+    }
+    activeIndex = 0;
+    deckEl.scrollTo({ left: 0, behavior: 'auto' });
     syncCurrentLinks(activeIndex);
     animateSlips(activeIndex, 1);
     onViewEntered(getCurrentViewObj());
     syncAllScrollCues();
 
-    if (activeIndex === 0) startCountdownWhenReady();
-    else {
-      splashDismissed = true;
-      splashEl.classList.add('is-hidden');
-    }
+    splashDismissed = false;
+    splashEl.classList.remove('is-hidden');
+    startCountdownWhenReady();
 
     function togglePanel(button, panelId) {
       var panel = document.getElementById(panelId);
