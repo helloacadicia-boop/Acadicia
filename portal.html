@@ -4,10 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Acadicia Portal</title>
-  <meta name="description" content="Student and administrator portal for Acadicia" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -17,29 +16,24 @@
       --hairline: rgba(56, 54, 51, 0.16);
       --hairline-strong: rgba(56, 54, 51, 0.32);
 
-      /* Logo-derived non-black accents: warm copper/terracotta & muted sage */
       --accent: #9c5f3f;
       --accent-hover: #824d32;
       --accent-sage: #586653;
       --focus-ring: rgba(156, 95, 63, 0.3);
 
       --measure: 920px;
-      --prose-measure: 58ch;
+      --prose-measure: 68ch;
       --r-pill: 980px;
 
-      /* Unified type families */
       --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
 
-      /* Fixed rem scale (scales cleanly with A- / A+ on html font-size) */
-      --text-xs: 0.8125rem;   /* 13px */
-      --text-sm: 0.9375rem;   /* 15px */
-      --text-base: 1.125rem;  /* 18px */
-      --text-h3: 1.25rem;     /* 20px */
-      --text-h2: 1.5rem;      /* 24px */
-      --text-h1: 2rem;        /* 32px */
+      --text-xs: 0.8125rem;
+      --text-sm: 0.9375rem;
+      --text-base: 1.125rem;
+      --text-h2: 1.5rem;
+      --text-h1: 2rem;
 
-      /* Unified weights */
       --weight-regular: 400;
       --weight-medium: 500;
       --weight-bold: 600;
@@ -58,21 +52,13 @@
       --focus-ring: rgba(212, 150, 116, 0.36);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: var(--font-body);
-    }
+    * { box-sizing: border-box; font-family: var(--font-body); }
 
     html {
       background: var(--bg);
       color: var(--ink);
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      -webkit-font-smoothing: subpixel-antialiased;
-      -moz-osx-font-smoothing: auto;
-      text-rendering: geometricPrecision;
-      touch-action: manipulation;
     }
 
     body {
@@ -81,339 +67,274 @@
       background: var(--bg);
       color: var(--ink);
       font-size: var(--text-base);
-      font-weight: var(--weight-regular);
       line-height: 1.62;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 64px)
+        clamp(20px, 5vw, 40px)
+        calc(env(safe-area-inset-bottom, 0px) + 84px);
       transition: background-color 0.24s ease, color 0.24s ease;
     }
 
-    button, input, textarea, select, table, th, td {
-      font-family: var(--font-body);
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    /* Slip geometry matching index.html */
-    .slip {
-      position: relative;
-      width: 100%;
-      max-width: var(--measure);
-      margin: 0 auto;
-      padding:
-        calc(env(safe-area-inset-top, 0px) + 40px)
-        clamp(28px, 10vw, 56px)
-        calc(env(safe-area-inset-bottom, 0px) + 92px);
+    .top-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(var(--measure), calc(100vw - 28px));
       display: flex;
-      flex-direction: column;
       align-items: center;
-    }
-
-    .prose {
-      width: min(100%, var(--prose-measure));
-    }
-
-    /* Minimal archival top bar matching index.html hairlines */
-    .portal-header {
-      width: 100%;
-      display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 1px solid var(--hairline);
+      gap: 0.75rem;
+      padding: 0.35rem 0.8rem;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-pill);
+      font-size: var(--text-xs);
     }
 
-    .portal-brand {
-      font-family: var(--font-body);
-      font-size: var(--text-xs);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+    .top-brand {
+      font-family: var(--font-display);
       font-weight: var(--weight-bold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
       text-decoration: none;
     }
-
-    .portal-brand:hover { color: var(--accent); }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
-    /* Unified archival typography */
+    main {
+      width: min(100%, var(--prose-measure));
+      margin: 0 auto;
+    }
+
     .meta-line {
-      margin: 0 0 0.65rem;
-      font-family: var(--font-body);
+      margin: 0 0 0.5rem;
       font-size: var(--text-xs);
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-sage);
       font-weight: var(--weight-bold);
-      line-height: 1.3;
     }
 
-    h1.prose-title {
-      margin: 0 0 1.25rem;
+    h1 {
+      margin: 0 0 1.2rem;
       font-family: var(--font-display);
-      font-style: normal;
       font-weight: var(--weight-medium);
       font-size: var(--text-h1);
       line-height: 1.15;
-      letter-spacing: -0.005em;
       color: var(--ink);
     }
 
-    h2.prose-heading {
-      margin: 2rem 0 0.75rem;
+    h2 {
+      margin: 1.85rem 0 0.65rem;
       font-family: var(--font-display);
-      font-style: normal;
       font-weight: var(--weight-bold);
       font-size: var(--text-h2);
       line-height: 1.25;
+      color: var(--accent);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.3rem;
+    }
+
+    h3 {
+      margin: 1.1rem 0 0.4rem;
+      font-family: var(--font-display);
+      font-weight: var(--weight-bold);
+      font-size: 1.2rem;
       color: var(--ink);
     }
 
-    p {
-      margin: 0 0 1rem;
-      font-family: var(--font-body);
-      font-size: var(--text-base);
-      font-weight: var(--weight-regular);
-      line-height: 1.62;
-      letter-spacing: -0.005em;
-      color: var(--ink-secondary);
-    }
+    p { margin: 0 0 0.85rem; color: var(--ink-secondary); }
+    .muted { color: var(--ink-muted); font-size: var(--text-sm); }
 
-    .muted {
-      color: var(--ink-muted);
-      font-size: var(--text-base);
-      line-height: 1.62;
-    }
-
-    /* Form fields matching index.html .app-form / .field */
-    .app-form {
-      margin: 0.75rem 0 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .field label {
-      font-size: var(--text-base);
-      font-weight: var(--weight-medium);
+    .text-link {
       color: var(--ink);
-      line-height: 1.45;
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 2px;
+      font-size: var(--text-sm);
     }
+    .text-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .text-link.primary { color: var(--accent); font-weight: var(--weight-bold); border-bottom-color: var(--accent); }
 
-    input[type="email"],
-    input[type="password"],
-    input[type="date"],
-    input[type="file"],
-    textarea,
-    select {
-      width: 100%;
+    input, textarea, select {
+      font: inherit;
+      font-size: var(--text-base);
       background: transparent;
       color: var(--ink);
       border: 1px solid var(--hairline-strong);
       border-radius: 2px;
-      padding: 0.55rem 0.7rem;
-      font-size: var(--text-base);
-      line-height: 1.5;
+      padding: 0.5rem 0.68rem;
+      margin: 0.3rem 0;
+      max-width: 100%;
     }
 
-    input[type="date"],
-    select {
-      width: auto;
-    }
-
-    input[type="file"] {
-      padding: 0.45rem 0.6rem;
-      font-size: var(--text-sm);
-      color: var(--ink-secondary);
+    textarea, input[type="email"], input[type="password"], input[type="search"] {
+      width: 100%;
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 88px;
       resize: vertical;
+      line-height: 1.55;
     }
 
-    input:focus,
-    textarea:focus,
-    select:focus {
+    input:focus, textarea:focus, select:focus {
       outline: 2px solid var(--focus-ring);
       outline-offset: 1px;
       border-color: var(--accent);
     }
 
-    /* Tier 1: Primary / Action Button */
-    .btn,
     button {
       appearance: none;
-      font-family: var(--font-body);
+      font: inherit;
       background: transparent;
       color: var(--ink);
       border: 1px solid var(--hairline-strong);
       border-radius: 2px;
-      padding: 0.6rem 1.25rem;
+      padding: 0.44rem 0.9rem;
       font-size: var(--text-sm);
       font-weight: var(--weight-medium);
-      letter-spacing: 0.06em;
-      line-height: 1.2;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      margin: 0.25rem 0.45rem 0.25rem 0;
+      margin: 0.25rem 0.3rem 0.25rem 0;
     }
 
-    .btn:hover:not(:disabled),
-    button:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    button.is-active { border-color: var(--accent); color: var(--accent); font-weight: var(--weight-bold); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
 
-    .btn:disabled,
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    /* Tier 2: Navigation / Inline Links */
-    .text-link {
-      appearance: none;
-      font-family: var(--font-body);
-      background: transparent;
+    .mini-btn {
       border: 0;
       border-bottom: 1px solid var(--hairline-strong);
       border-radius: 0;
-      padding: 0 0 2px;
+      padding: 0.1rem 0.15rem;
       margin: 0;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    .mini-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.5rem 0 1.15rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--hairline);
+      padding: 0.65rem 0.8rem;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: var(--weight-bold);
       color: var(--ink);
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: var(--weight-medium);
-      letter-spacing: 0;
-      cursor: pointer;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-sage);
     }
 
-    .text-link:hover:not(:disabled) {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
     }
 
-    /* Status banner matching index.html .form-status */
-    .form-status {
-      margin: 0.5rem 0 1.25rem;
-      padding: 0.75rem 0.9rem;
-      border-left: 2px solid var(--accent-sage);
-      color: var(--ink);
-      font-size: var(--text-base);
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.4rem 0 0.9rem;
     }
 
-    .form-status.is-error {
-      border-left-color: var(--accent);
-    }
-
-    /* Hairline archive rows matching index.html .archive-nav */
     .card {
       border-top: 1px solid var(--hairline);
-      padding: 0.95rem 0;
-      white-space: pre-wrap;
+      padding: 0.9rem 0;
       overflow-wrap: anywhere;
       color: var(--ink-secondary);
-      font-size: var(--text-base);
-      line-height: 1.62;
     }
 
-    .card:last-of-type {
-      border-bottom: 1px solid var(--hairline);
+    .pre-block {
+      white-space: pre-wrap;
+      margin: 0.45rem 0;
+      color: var(--ink-secondary);
     }
 
     details.card summary {
       cursor: pointer;
-      font-family: var(--font-body);
       font-weight: var(--weight-bold);
-      color: var(--accent);
+      color: var(--ink);
       list-style: none;
-      display: flex;
-      align-items: baseline;
-      gap: 0.45rem;
     }
-
-    details.card summary:hover {
-      color: var(--accent-hover);
-    }
-
     details.card summary::-webkit-details-marker { display: none; }
-    details.card summary::before {
-      content: "▸";
-      color: var(--ink-muted);
-      font-size: var(--text-sm);
-    }
-    details.card[open] summary::before {
-      content: "▾";
-    }
+    details.card summary::before { content: "▸ "; color: var(--accent); }
+    details.card[open] summary::before { content: "▾ "; }
 
-    details.card > div,
-    details.card > textarea,
-    details.card > button {
-      margin-top: 0.75rem;
+    .badge {
+      display: inline-block;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.08rem 0.45rem;
+      border: 1px solid var(--hairline-strong);
+      color: var(--accent-sage);
+      margin-left: 0.4rem;
     }
+    .badge.accepted { border-color: var(--accent-sage); color: var(--accent-sage); }
+    .badge.declined { border-color: var(--accent); color: var(--accent); }
 
-    .student-row {
+    .row-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.65rem 1rem;
-      white-space: normal;
+      gap: 0.55rem;
+      margin: 0.55rem 0;
     }
 
-    .student-email {
-      color: var(--ink);
-      font-weight: var(--weight-bold);
-      margin-right: auto;
+    .dossier-panel {
+      margin-top: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border-left: 2px solid var(--accent);
+      background: color-mix(in srgb, var(--bg) 96%, var(--ink) 4%);
     }
 
-    .choice-row {
+    .choice-inline {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.35rem;
       font-size: var(--text-sm);
       color: var(--ink-secondary);
-      line-height: 1.45;
       cursor: pointer;
     }
+    .choice-inline input[type="checkbox"] { accent-color: var(--accent); margin: 0; }
 
-    .choice-row input[type="checkbox"] {
-      accent-color: var(--accent);
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .folio-footer {
-      width: 100%;
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--hairline);
+    .status-banner {
+      margin: 0.6rem 0 1rem;
+      padding: 0.65rem 0.9rem;
+      border-left: 2px solid var(--accent-sage);
+      color: var(--ink);
       font-size: var(--text-sm);
-      line-height: 1.62;
-      color: var(--ink-muted);
     }
+    .status-banner.is-error { border-left-color: var(--accent); }
 
-    .folio-footer p {
-      margin: 0 0 0.4rem;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    /* Bottom dock: Option B compact + sun/moon switcher + A-/A+ zoom */
     .dot-dock {
       position: fixed;
       left: 50%;
@@ -428,73 +349,22 @@
       border: 1px solid var(--hairline-strong);
       border-radius: var(--r-pill);
     }
-
-    .dock-divider {
-      width: 1px;
-      height: 13px;
-      background: var(--hairline-strong);
-    }
-
+    .dock-divider { width: 1px; height: 13px; background: var(--hairline-strong); }
     .celestial-slider {
       --slide-t: 0;
-      --toggle-track-border: rgba(56, 54, 51, 0.28);
-      --toggle-ring-color: var(--accent);
-      --sun-color: #9c5f3f;
-      --moon-color: #524f4b;
       position: relative;
       width: 58px;
       height: 26px;
       border-radius: var(--r-pill);
-      border: 1px solid var(--toggle-track-border);
+      border: 1px solid var(--hairline-strong);
       background: transparent;
       cursor: pointer;
       padding: 0;
       margin: 0;
-      flex-shrink: 0;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-
-    body.is-night .celestial-slider {
-      --toggle-track-border: rgba(236, 231, 222, 0.34);
-      --toggle-ring-color: var(--accent);
-      --sun-color: #cbc4b8;
-      --moon-color: #e3ab8b;
-    }
-
-    .celestial-slider:hover {
-      border-color: var(--accent);
-    }
-
-    .celestial-slider.is-dragging {
-      transition: none;
-      border-color: var(--toggle-ring-color);
-    }
-
-    .celestial-icon {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-      transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .celestial-sun {
-      left: 7px;
-      color: var(--sun-color);
-      opacity: calc(1 - var(--slide-t) * 0.55);
-    }
-
-    .celestial-moon {
-      right: 7px;
-      color: var(--moon-color);
-      opacity: calc(0.45 + var(--slide-t) * 0.55);
-    }
-
+    .celestial-icon { position: absolute; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; pointer-events: none; }
+    .celestial-sun { left: 7px; color: var(--accent); }
+    .celestial-moon { right: 7px; color: var(--ink-secondary); }
     .celestial-slider::after {
       content: "";
       position: absolute;
@@ -503,101 +373,39 @@
       width: 18px;
       height: 18px;
       border-radius: 999px;
-      border: 2px solid var(--toggle-ring-color);
+      border: 2px solid var(--accent);
       background: color-mix(in srgb, var(--bg) 82%, var(--accent) 18%);
-      pointer-events: none;
-      transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.2s ease,
-                  background-color 0.2s ease;
+      transition: left 0.18s ease;
     }
-
-    .celestial-slider.is-dragging::after {
-      transition: none;
-    }
-
-    .zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.1rem;
-    }
-
-    .zoom-btn {
-      appearance: none;
-      font-family: var(--font-body);
-      border: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 0.8125rem;
-      font-weight: var(--weight-medium);
-      padding: 0.14rem 0.24rem;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    .zoom-btn:hover { color: var(--accent); }
-
-    .zoom-label {
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
+    .zoom-controls { display: inline-flex; align-items: center; gap: 0.15rem; }
+    .zoom-btn { border: 0; padding: 0.14rem 0.24rem; margin: 0; font-size: 0.8125rem; color: var(--ink-secondary); }
+    .zoom-label { font-size: 0.6875rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   </style>
 </head>
 <body>
-  <main class="slip">
-    <div class="prose">
-      <header class="portal-header" aria-label="Portal controls">
-        <a class="portal-brand" href="index.html">← Acadicia</a>
-        <div id="top-actions" class="top-actions"></div>
-      </header>
+  <header class="top-bar" aria-label="Portal controls">
+    <a class="top-brand" href="index.html">Acadicia Portal</a>
+    <div id="top-actions" class="top-actions"></div>
+  </header>
 
-      <p class="meta-line">Focus and Phone Use</p>
-      <h1 class="prose-title">Student Portal</h1>
-      <div id="notice" role="status" aria-live="polite"></div>
-      <div id="app"><p class="muted">Loading…</p></div>
-
-      <footer class="folio-footer" aria-label="Portal footer">
-        <p>Acadicia · An Academy for Focus in the Smartphone Age</p>
-        <p>Contact: hello.acadicia@gmail.com</p>
-      </footer>
-    </div>
+  <main>
+    <p class="meta-line">Focus and Phone Use</p>
+    <h1>Acadicia</h1>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="app"><p class="muted">Loading…</p></div>
   </main>
 
-  <!-- Bottom dock matching index.html -->
   <div class="dot-dock" role="navigation" aria-label="Day and night mode and text size">
-    <button
-      type="button"
-      class="celestial-slider"
-      data-celestial-slider
-      aria-label="Toggle day and night mode"
-      aria-pressed="false"
-    >
-      <svg class="celestial-icon celestial-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" fill="currentColor" />
-        <line x1="12" y1="2" x2="12" y2="5" />
-        <line x1="12" y1="19" x2="12" y2="22" />
-        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
-        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
-        <line x1="2" y1="12" x2="5" y2="12" />
-        <line x1="19" y1="12" x2="22" y2="12" />
-        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
-        <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
-      </svg>
-      <svg class="celestial-icon celestial-moon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
+    <button type="button" id="theme-slider" class="celestial-slider" aria-label="Toggle day and night mode" aria-pressed="false">
+      <svg class="celestial-icon celestial-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5" /></svg>
+      <svg class="celestial-icon celestial-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
     </button>
     <span class="dock-divider" aria-hidden="true"></span>
-    <div class="zoom-controls" role="group" aria-label="Text size">
-      <button type="button" class="zoom-btn" onclick="adjustTextScale(-1)" aria-label="Decrease text size">A-</button>
-      <span id="zoom-readout" class="zoom-label">100%</span>
-      <button type="button" class="zoom-btn" onclick="adjustTextScale(1)" aria-label="Increase text size">A+</button>
+    <div class="zoom-controls">
+      <button type="button" class="zoom-btn" onclick="stepZoom(-1)" aria-label="Decrease text size">A-</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button type="button" class="zoom-btn" onclick="stepZoom(1)" aria-label="Increase text size">A+</button>
     </div>
   </div>
 
@@ -605,104 +413,30 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      const STORAGE_THEME_KEY = 'acadicia_theme_mode';
-      const ZOOM_STEPS = [90, 100, 115, 130, 150];
-      const BASE_FONT_PX = 16;
-      const sliderEl = document.querySelector('[data-celestial-slider]');
-      const zoomReadout = document.getElementById('zoom-readout');
-      let zoomIndex = 1;
-      let isNightMode = false;
-      let sliderDrag = null;
+      const STORAGE_PREFIX = 'acadicia_portal_v1_';
+      const ZOOMS = [90, 100, 115, 130, 150];
+      const slider = document.getElementById('theme-slider');
+      const zoomLabel = document.getElementById('zoom-label');
+      let zoomIdx = 1;
+      let night = false;
 
-      function loadSavedTheme() {
-        try {
-          const saved = localStorage.getItem(STORAGE_THEME_KEY);
-          if (saved === 'night') return true;
-          if (saved === 'day') return false;
-        } catch (e) {}
-        return false;
+      function syncTheme() {
+        document.body.classList.toggle('is-night', night);
+        slider.style.setProperty('--slide-t', night ? '1' : '0');
+        slider.setAttribute('aria-pressed', String(night));
+        try { localStorage.setItem(STORAGE_PREFIX + 'night', night ? '1' : '0'); } catch (e) {}
       }
 
-      function saveTheme(night) {
-        try {
-          localStorage.setItem(STORAGE_THEME_KEY, night ? 'night' : 'day');
-        } catch (e) {}
-      }
+      try { night = localStorage.getItem(STORAGE_PREFIX + 'night') === '1'; } catch (e) {}
+      syncTheme();
+      slider.addEventListener('click', () => { night = !night; syncTheme(); });
 
-      function syncNightState() {
-        document.body.classList.toggle('is-night', isNightMode);
-        if (sliderEl) {
-          sliderEl.style.setProperty('--slide-t', isNightMode ? '1' : '0');
-          sliderEl.setAttribute('aria-pressed', String(isNightMode));
-        }
-        saveTheme(isNightMode);
-      }
-
-      function setSliderProgress(t) {
-        sliderEl.style.setProperty('--slide-t', Math.max(0, Math.min(1, t)).toFixed(3));
-      }
-
-      sliderEl.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        const rect = sliderEl.getBoundingClientRect();
-        const travel = Math.max(1, rect.width - 18 - 6);
-        const startT = isNightMode ? 1 : 0;
-        sliderDrag = {
-          pointerId: e.pointerId,
-          startX: e.clientX,
-          startT,
-          travel,
-          t: startT,
-          moved: false
-        };
-        if (sliderEl.setPointerCapture) {
-          try { sliderEl.setPointerCapture(e.pointerId); } catch (err) {}
-        }
-        sliderEl.classList.add('is-dragging');
-      });
-
-      sliderEl.addEventListener('pointermove', (e) => {
-        if (!sliderDrag || e.pointerId !== sliderDrag.pointerId) return;
-        const dx = e.clientX - sliderDrag.startX;
-        if (Math.abs(dx) > 5) sliderDrag.moved = true;
-        sliderDrag.t = Math.max(0, Math.min(1, sliderDrag.startT + dx / sliderDrag.travel));
-        setSliderProgress(sliderDrag.t);
-      });
-
-      function finishDrag(e) {
-        if (!sliderDrag || (e && e.pointerId !== undefined && e.pointerId !== sliderDrag.pointerId)) return;
-        const sd = sliderDrag;
-        sliderDrag = null;
-        sliderEl.classList.remove('is-dragging');
-        if (sliderEl.releasePointerCapture && e && e.pointerId !== undefined) {
-          try { sliderEl.releasePointerCapture(e.pointerId); } catch (err) {}
-        }
-        sliderEl.dataset.skipClick = '1';
-        isNightMode = sd.moved ? sd.t >= 0.5 : !isNightMode;
-        syncNightState();
-      }
-
-      sliderEl.addEventListener('pointerup', finishDrag);
-      sliderEl.addEventListener('pointercancel', finishDrag);
-      sliderEl.addEventListener('click', () => {
-        if (sliderEl.dataset.skipClick === '1') {
-          delete sliderEl.dataset.skipClick;
-          return;
-        }
-        isNightMode = !isNightMode;
-        syncNightState();
-      });
-
-      window.adjustTextScale = function (delta) {
-        zoomIndex = Math.max(0, Math.min(ZOOM_STEPS.length - 1, zoomIndex + delta));
-        const pct = ZOOM_STEPS[zoomIndex];
-        document.documentElement.style.fontSize = (BASE_FONT_PX * pct / 100) + 'px';
-        if (zoomReadout) zoomReadout.textContent = pct + '%';
+      window.stepZoom = function (delta) {
+        zoomIdx = Math.max(0, Math.min(ZOOMS.length - 1, zoomIdx + delta));
+        const pct = ZOOMS[zoomIdx];
+        document.documentElement.style.fontSize = (16 * pct / 100) + 'px';
+        zoomLabel.textContent = pct + '%';
       };
-
-      isNightMode = loadSavedTheme();
-      syncNightState();
-      window.adjustTextScale(0);
     })();
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -710,16 +444,20 @@
     const topActions = document.getElementById('top-actions');
     const noticeEl = document.getElementById('notice');
 
+    let adminTab = 'admissions';
+    let admissionFilter = 'pending';
+    let reviewFilter = 'waiting';
+    let studentSearch = '';
+
     function showNotice(message, isError = false) {
       noticeEl.replaceChildren();
       if (!message) return;
       const div = document.createElement('div');
-      div.className = 'form-status' + (isError ? ' is-error' : '');
+      div.className = 'status-banner' + (isError ? ' is-error' : '');
       div.textContent = message;
       noticeEl.appendChild(div);
     }
 
-    // Text is always added as text, never as HTML, so uploads cannot inject code
     function el(tag, text, parent = app, props = {}) {
       const e = document.createElement(tag);
       if (text) e.textContent = text;
@@ -739,29 +477,45 @@
       return data;
     }
 
-    function weekSelect(parent) {
+    async function copyText(text, label = 'Copied.') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showNotice(label);
+      } catch (e) {
+        showNotice('Copy failed — select and copy manually.', true);
+      }
+    }
+
+    function weekSelect(parent, selected = 1) {
       const s = el('select', '', parent);
-      for (let i = 1; i <= 6; i++) el('option', 'Week ' + i, s, { value: i });
+      for (let i = 1; i <= 6; i++) {
+        el('option', 'Week ' + i, s, { value: i, selected: Number(selected) === i });
+      }
       return s;
     }
 
     async function fileLink(path, parent) {
-      const b = el('button', 'Open file', parent, { type: 'button', className: 'btn' });
+      const b = el('button', 'Open file', parent);
       b.onclick = async () => {
         b.disabled = true;
         try {
           const d = await get(db.storage.from('records').createSignedUrl(path, 120));
-          location.href = d.signedUrl;
+          window.open(d.signedUrl, '_blank', 'noopener');
         } finally {
           b.disabled = false;
         }
       };
     }
 
-    function setSessionActions(session) {
+    function setSessionActions(session, role = null) {
       topActions.replaceChildren();
       if (!session) return;
-      const pw = el('button', 'Change password', topActions, { type: 'button', className: 'text-link' });
+      const wb = el('a', role === 'admin' ? 'Preview workbook' : 'Workbook', topActions, {
+        href: 'workbook.html',
+        className: 'mini-btn'
+      });
+      wb.style.textDecoration = 'none';
+      const pw = el('button', 'Change password', topActions, { className: 'mini-btn' });
       pw.onclick = async () => {
         const p = prompt('New password (at least 10 characters)');
         if (p && p.length >= 10) {
@@ -769,7 +523,7 @@
           showNotice('Password updated.');
         }
       };
-      const out = el('button', 'Log out', topActions, { type: 'button', className: 'text-link' });
+      const out = el('button', 'Log out', topActions, { className: 'mini-btn' });
       out.onclick = async () => {
         await db.auth.signOut();
         showNotice('');
@@ -780,19 +534,10 @@
     function login() {
       setSessionActions(null);
       app.replaceChildren();
-      el('h2', 'Log in', app, { className: 'prose-heading' });
-
-      const form = el('div', '', app, { className: 'app-form' });
-      const emailField = el('div', '', form, { className: 'field' });
-      el('label', 'Email address', emailField, { htmlFor: 'login-email' });
-      const e = el('input', '', emailField, { id: 'login-email', type: 'email', autocomplete: 'email' });
-
-      const passField = el('div', '', form, { className: 'field' });
-      el('label', 'Password', passField, { htmlFor: 'login-password' });
-      const p = el('input', '', passField, { id: 'login-password', type: 'password', autocomplete: 'current-password' });
-
-      const actions = el('div', '', form);
-      const btn = el('button', 'Log in', actions, { type: 'button', className: 'btn' });
+      el('h2', 'Log in');
+      const e = el('input', '', app, { type: 'email', placeholder: 'Email', autocomplete: 'email' });
+      const p = el('input', '', app, { type: 'password', placeholder: 'Password', autocomplete: 'current-password' });
+      const btn = el('button', 'Log in', app);
       btn.onclick = async () => {
         btn.disabled = true;
         showNotice('');
@@ -806,7 +551,6 @@
       };
     }
 
-    // Only one drawing of the page can run at a time
     let busy = false;
     async function start() {
       if (busy) return;
@@ -818,8 +562,8 @@
     async function render() {
       const { data: { session } } = await db.auth.getSession();
       if (!session) return login();
-      setSessionActions(session);
       const me = await get(db.from('profiles').select('*').eq('id', session.user.id).single());
+      setSessionActions(session, me.role);
       app.replaceChildren();
       await (me.role === 'admin' ? admin() : student(me));
     }
@@ -827,30 +571,26 @@
     async function student(me) {
       if (!me.active) return el('p', 'Your place is not active yet.', app, { className: 'muted' });
 
-      el('h2', 'My lessons', app, { className: 'prose-heading' });
+      const unlocked = Math.max(1, Math.min(6, Number(me.unlocked_week || 1)));
+      const wbP = el('p', '', app);
+      el('a', `Open paid workbook (unlocked up to Week ${unlocked})`, wbP, {
+        href: 'workbook.html',
+        className: 'text-link primary'
+      });
+
+      el('h2', 'My lessons');
       for (const l of await get(db.from('lessons').select('*').order('week'))) {
         const d = el('details', '', app, { className: 'card' });
         el('summary', 'Week ' + l.week, d);
-        el('div', l.body, d);
+        el('div', l.body, d, { className: 'pre-block' });
       }
 
-      el('h2', 'Send my records', app, { className: 'prose-heading' });
+      el('h2', 'Send my records');
       el('p', 'Cover anything private. Photos or PDF, up to 5 MB each.', app, { className: 'muted' });
-      const form = el('div', '', app, { className: 'app-form' });
-      const wField = el('div', '', form, { className: 'field' });
-      el('label', 'Week', wField);
-      const w = weekSelect(wField);
-
-      const nField = el('div', '', form, { className: 'field' });
-      el('label', 'Notes and questions', nField);
-      const n = el('textarea', '', nField, { rows: 5 });
-
-      const fField = el('div', '', form, { className: 'field' });
-      el('label', 'Files', fField);
-      const f = el('input', '', fField, { type: 'file', multiple: true, accept: 'image/jpeg,image/png,application/pdf' });
-
-      const actions = el('div', '', form);
-      const send = el('button', 'Send', actions, { type: 'button', className: 'btn' });
+      const w = weekSelect(app, unlocked);
+      const n = el('textarea', '', app, { placeholder: 'Notes and questions', rows: 5 });
+      const f = el('input', '', app, { type: 'file', multiple: true, accept: 'image/jpeg,image/png,application/pdf' });
+      const send = el('button', 'Send', app);
       send.onclick = async () => {
         send.disabled = true;
         showNotice('');
@@ -870,79 +610,285 @@
         }
       };
 
-      el('h2', 'My reviews', app, { className: 'prose-heading' });
+      el('h2', 'My reviews');
       for (const r of await get(db.from('reviews').select('*').eq('student', me.id).order('created_at', { ascending: false }))) {
-        el('div', `Week ${r.week} · ${day(r.created_at)}\n${r.body}`, app, { className: 'card' });
+        el('div', `Week ${r.week} · ${day(r.created_at)}\n${r.body}`, app, { className: 'card pre-block' });
       }
 
-      el('h2', 'What I have sent', app, { className: 'prose-heading' });
+      el('h2', 'What I have sent');
       for (const s of await get(db.from('submissions').select('*').eq('student', me.id).order('created_at', { ascending: false }))) {
-        const c = el('div', `Week ${s.week} · ${day(s.created_at)}\n${s.note || ''}\n`, app, { className: 'card' });
-        s.files.forEach(p => fileLink(p, c));
+        const c = el('div', '', app, { className: 'card' });
+        el('div', `Week ${s.week} · ${day(s.created_at)}`, c, { className: 'meta-line' });
+        if (s.note) el('div', s.note, c, { className: 'pre-block' });
+        (s.files || []).forEach(p => fileLink(p, c));
       }
     }
 
-    async function admin() {
-      const people = await get(db.from('profiles').select('*').eq('role', 'student').order('email'));
-      const subs = await get(db.from('submissions').select('*').order('created_at', { ascending: false }));
-      const revs = await get(db.from('reviews').select('*'));
+    async function sendReviewAndUnlock(studentId, week, body, unlockNext, currentUnlocked) {
+      await get(db.from('reviews').insert({ student: studentId, week: Number(week), body }));
+      const nextWeek = Math.min(6, Number(week) + 1);
+      let unlockedMsg = '';
+      if (unlockNext && Number(week) < 6) {
+        const cur = Math.max(1, Math.min(6, Number(currentUnlocked || 1)));
+        const target = Math.max(cur, nextWeek);
+        if (target > cur) {
+          await get(db.from('profiles').update({ unlocked_week: target }).eq('id', studentId));
+          unlockedMsg = ` Unlocked Week ${target}.`;
+        }
+      }
+      showNotice('Review sent.' + unlockedMsg);
+      await render();
+    }
 
-      el('h2', 'Records and reviews', app, { className: 'prose-heading' });
-      for (const s of subs) {
+    async function admin() {
+      const [people, subs, revs, apps, lessons] = await Promise.all([
+        get(db.from('profiles').select('*').eq('role', 'student').order('email')),
+        get(db.from('submissions').select('*').order('created_at', { ascending: false })),
+        get(db.from('reviews').select('*').order('created_at', { ascending: false })),
+        get(db.from('applications').select('*').order('created_at', { ascending: false })),
+        get(db.from('lessons').select('*').order('week'))
+      ]);
+
+      const waitingCount = subs.filter(
+        s => !revs.some(r => r.student === s.student && r.week === s.week && r.created_at > s.created_at)
+      ).length;
+      const pendingAppsCount = apps.filter(a => (a.status || 'pending') === 'pending').length;
+      const activeCount = people.filter(p => p.active).length;
+
+      const stats = el('div', '', app, { className: 'stats-grid' });
+      const makeStat = (num, lbl) => {
+        const b = el('div', '', stats, { className: 'stat-box' });
+        el('div', String(num), b, { className: 'stat-num' });
+        el('div', lbl, b, { className: 'stat-lbl' });
+      };
+      makeStat(pendingAppsCount, 'Pending admissions');
+      makeStat(waitingCount, 'Waiting reviews');
+      makeStat(activeCount, 'Active students');
+
+      const tabBar = el('div', '', app, { className: 'tab-bar', role: 'tablist' });
+      const tabs = [
+        ['admissions', `Admissions (${apps.length})`],
+        ['students', `Students (${people.length})`],
+        ['reviews', `Reviews (${waitingCount} waiting)`],
+        ['lessons', 'Lessons']
+      ];
+      for (const [id, label] of tabs) {
+        const btn = el('button', label, tabBar, {
+          className: adminTab === id ? 'is-active' : ''
+        });
+        btn.onclick = () => { adminTab = id; render(); };
+      }
+
+      if (adminTab === 'admissions') renderAdmissions(apps);
+      else if (adminTab === 'students') renderStudents(people, subs, revs);
+      else if (adminTab === 'reviews') renderReviews(people, subs, revs);
+      else renderLessons(lessons);
+    }
+
+    function renderAdmissions(apps) {
+      el('h2', 'Admissions');
+      const filters = el('div', '', app, { className: 'filter-row' });
+      for (const f of ['pending', 'accepted', 'waitlist', 'declined', 'all']) {
+        const btn = el('button', f[0].toUpperCase() + f.slice(1), filters, {
+          className: admissionFilter === f ? 'is-active' : ''
+        });
+        btn.onclick = () => { admissionFilter = f; render(); };
+      }
+
+      const list = apps.filter(a => admissionFilter === 'all' || (a.status || 'pending') === admissionFilter);
+      if (!list.length) return el('p', 'No applications in this view.', app, { className: 'muted' });
+
+      for (const a of list) {
+        const data = a.data || {};
+        const email = data.email || data.Email || '(no email)';
+        const status = a.status || 'pending';
+        const d = el('details', '', app, { className: 'card', open: status === 'pending' });
+        const sum = el('summary', `${email} · ${day(a.created_at)}`, d);
+        const badge = el('span', status, sum, {
+          className: 'badge' + (status === 'accepted' ? ' accepted' : status === 'declined' ? ' declined' : '')
+        });
+
+        const fields = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
+        el('div', fields, d, { className: 'pre-block' });
+
+        const noteBox = el('textarea', '', d, {
+          placeholder: 'Private admin note (interview, fit, payment notes)',
+          rows: 2,
+          value: a.admin_note || ''
+        });
+
+        const row = el('div', '', d, { className: 'row-controls' });
+        const setStatus = async (nextStatus) => {
+          await get(db.from('applications').update({
+            status: nextStatus,
+            admin_note: noteBox.value
+          }).eq('id', a.id));
+          showNotice(`Marked ${email} as ${nextStatus}.`);
+          await render();
+        };
+
+        const acceptBtn = el('button', 'Accept', row);
+        acceptBtn.onclick = () => setStatus('accepted');
+        const waitBtn = el('button', 'Waitlist', row);
+        waitBtn.onclick = () => setStatus('waitlist');
+        const declineBtn = el('button', 'Decline', row);
+        declineBtn.onclick = () => setStatus('declined');
+        const saveNoteBtn = el('button', 'Save note', row);
+        saveNoteBtn.onclick = () => setStatus(status);
+
+        const copyEmailBtn = el('button', 'Copy email', row);
+        copyEmailBtn.onclick = () => copyText(email, `Copied ${email}.`);
+
+        const copyReplyBtn = el('button', 'Copy reply draft', row);
+        copyReplyBtn.onclick = () => {
+          const draft = status === 'accepted'
+            ? `To: ${email}\nSubject: Acadicia — Place offered\n\nYour application for Focus and Phone Use has been accepted. Once payment is complete, your student portal login will be activated for the next Monday start.`
+            : `To: ${email}\nSubject: Acadicia — Application update\n\nThank you for applying to Focus and Phone Use. We are unable to offer a place in this cohort.`;
+          copyText(draft, 'Copied reply draft.');
+        };
+      }
+    }
+
+    function renderStudents(people, subs, revs) {
+      el('h2', 'Students & dossiers');
+      const search = el('input', '', app, {
+        type: 'search',
+        placeholder: 'Search student by email…',
+        value: studentSearch
+      });
+      search.oninput = () => { studentSearch = search.value; render(); };
+
+      const filtered = people.filter(p =>
+        !studentSearch.trim() || (p.email || '').toLowerCase().includes(studentSearch.trim().toLowerCase())
+      );
+
+      for (const p of filtered) {
+        const pSubs = subs.filter(s => s.student === p.id);
+        const pRevs = revs.filter(r => r.student === p.id);
+        const unlocked = Math.max(1, Math.min(6, Number(p.unlocked_week || 1)));
+
+        const d = el('details', '', app, { className: 'card' });
+        el('summary', `${p.email} · ${p.active ? 'Active' : 'Inactive'} · Week ${unlocked} unlocked · ${pSubs.length} records · ${pRevs.length} reviews`, d);
+
+        const panel = el('div', '', d, { className: 'dossier-panel' });
+
+        const controls = el('div', '', panel, { className: 'row-controls' });
+        const date = el('input', '', controls, { type: 'date', value: p.start_date || '' });
+        const unlockedSel = weekSelect(controls, unlocked);
+        const lbl = el('label', '', controls, { className: 'choice-inline' });
+        const activeCb = el('input', '', lbl, { type: 'checkbox', checked: !!p.active });
+        el('span', 'Paid and active', lbl);
+
+        const adminNote = el('textarea', '', panel, {
+          placeholder: 'Private notes on this student',
+          rows: 2,
+          value: p.admin_note || ''
+        });
+
+        const saveBtn = el('button', 'Save profile', panel);
+        saveBtn.onclick = async () => {
+          if (activeCb.checked && !date.value) return showNotice('Choose a Monday start date.', true);
+          saveBtn.disabled = true;
+          try {
+            await get(db.from('profiles').update({
+              active: activeCb.checked,
+              start_date: date.value || null,
+              unlocked_week: Number(unlockedSel.value || 1),
+              admin_note: adminNote.value
+            }).eq('id', p.id));
+            showNotice(`Saved profile for ${p.email}.`);
+            await render();
+          } finally {
+            saveBtn.disabled = false;
+          }
+        };
+
+        el('h3', 'Submissions & quick review', panel);
+        if (!pSubs.length) el('p', 'No submissions yet.', panel, { className: 'muted' });
+        for (const s of pSubs) {
+          const box = el('div', '', panel, { className: 'card' });
+          el('div', `Week ${s.week} · ${day(s.created_at)}`, box, { className: 'meta-line' });
+          if (s.note) el('div', s.note, box, { className: 'pre-block' });
+          (s.files || []).forEach(path => fileLink(path, box));
+          const revBox = el('textarea', '', box, {
+            rows: 5,
+            value: 'What we saw:\nA question for you:\nYour experiment:\nAbout last week:'
+          });
+          const rLbl = el('label', '', box, { className: 'choice-inline' });
+          const rCb = el('input', '', rLbl, { type: 'checkbox', checked: Number(s.week) < 6 });
+          el('span', `Unlock Week ${Math.min(6, Number(s.week) + 1)}`, rLbl);
+          const sendBtn = el('button', 'Send review', box);
+          sendBtn.onclick = async () => {
+            sendBtn.disabled = true;
+            try {
+              await sendReviewAndUnlock(p.id, s.week, revBox.value, rCb.checked, unlocked);
+            } finally {
+              sendBtn.disabled = false;
+            }
+          };
+        }
+
+        el('h3', 'Sent reviews history', panel);
+        if (!pRevs.length) el('p', 'No reviews sent yet.', panel, { className: 'muted' });
+        for (const r of pRevs) {
+          el('div', `Week ${r.week} · ${day(r.created_at)}\n${r.body}`, panel, { className: 'card pre-block' });
+        }
+      }
+    }
+
+    function renderReviews(people, subs, revs) {
+      el('h2', 'Reviews queue');
+      const filters = el('div', '', app, { className: 'filter-row' });
+      for (const [key, label] of [['waiting', 'Waiting only'], ['all', 'All']]) {
+        const btn = el('button', label, filters, { className: reviewFilter === key ? 'is-active' : '' });
+        btn.onclick = () => { reviewFilter = key; render(); };
+      }
+
+      const items = subs.filter(s => {
+        const done = revs.some(r => r.student === s.student && r.week === s.week && r.created_at > s.created_at);
+        return reviewFilter === 'all' || !done;
+      });
+
+      if (!items.length) return el('p', 'No submissions in this queue.', app, { className: 'muted' });
+
+      for (const s of items) {
         const who = people.find(p => p.id === s.student);
         const done = revs.some(r => r.student === s.student && r.week === s.week && r.created_at > s.created_at);
-        const d = el('details', '', app, { className: 'card' });
+        const d = el('details', '', app, { className: 'card', open: !done });
         el('summary', `${done ? 'Reviewed' : 'WAITING'} · ${who?.email || s.student} · week ${s.week} · ${day(s.created_at)}`, d);
-        el('div', s.note || '', d);
-        s.files.forEach(p => fileLink(p, d));
-        const t = el('textarea', 'What we saw:\nA question for you:\nYour experiment:\nAbout last week:', d, { rows: 8 });
-        const sendBtn = el('button', 'Send review', d, { type: 'button', className: 'btn' });
+        if (s.note) el('div', s.note, d, { className: 'pre-block' });
+        (s.files || []).forEach(path => fileLink(path, d));
+        const t = el('textarea', '', d, {
+          rows: 7,
+          value: 'What we saw:\nA question for you:\nYour experiment:\nAbout last week:'
+        });
+        const nextWeek = Math.min(6, Number(s.week) + 1);
+        let unlockBox = null;
+        if (Number(s.week) < 6) {
+          const lbl = el('label', '', d, { className: 'choice-inline' });
+          unlockBox = el('input', '', lbl, { type: 'checkbox', checked: true });
+          el('span', `Unlock Week ${nextWeek} in workbook.html`, lbl);
+        }
+        const sendBtn = el('button', 'Send review', d);
         sendBtn.onclick = async () => {
           sendBtn.disabled = true;
           try {
-            await get(db.from('reviews').insert({ student: s.student, week: s.week, body: t.value }));
-            showNotice('Review sent.');
-            await render();
+            await sendReviewAndUnlock(s.student, s.week, t.value, !!(unlockBox && unlockBox.checked), who?.unlocked_week || 1);
           } finally {
             sendBtn.disabled = false;
           }
         };
       }
+    }
 
-      el('h2', 'Students', app, { className: 'prose-heading' });
-      for (const p of people) {
-        const c = el('div', '', app, { className: 'card student-row' });
-        el('span', p.email, c, { className: 'student-email' });
-        const date = el('input', '', c, { type: 'date', value: p.start_date || '' });
-        const lbl = el('label', '', c, { className: 'choice-row' });
-        const a = el('input', '', lbl, { type: 'checkbox', checked: p.active });
-        el('span', 'Paid and active', lbl);
-        const saveBtn = el('button', 'Save', c, { type: 'button', className: 'btn' });
-        saveBtn.onclick = async () => {
-          if (a.checked && !date.value) return showNotice('Choose a Monday start date.', true);
-          saveBtn.disabled = true;
-          try {
-            await get(db.from('profiles').update({ active: a.checked, start_date: date.value || null }).eq('id', p.id));
-            showNotice('Saved student status for ' + p.email + '.');
-          } finally {
-            saveBtn.disabled = false;
-          }
-        };
-      }
-
-      el('h2', 'Lessons', app, { className: 'prose-heading' });
-      const lessonForm = el('div', '', app, { className: 'app-form' });
-      const wField = el('div', '', lessonForm, { className: 'field' });
-      el('label', 'Week', wField);
-      const w = weekSelect(wField);
-      const tField = el('div', '', lessonForm, { className: 'field' });
-      el('label', 'Lesson text', tField);
-      const t = el('textarea', '', tField, { rows: 10, placeholder: 'Paste the lesson text' });
-      const ls = await get(db.from('lessons').select('*'));
-      w.onchange = () => { t.value = ls.find(l => l.week === +w.value)?.body || ''; };
-      w.onchange();
-      const saveActions = el('div', '', lessonForm);
-      const saveLessonBtn = el('button', 'Save lesson', saveActions, { type: 'button', className: 'btn' });
+    function renderLessons(lessons) {
+      el('h2', 'Lessons');
+      const w = weekSelect(app);
+      const t = el('textarea', '', app, { rows: 10, placeholder: 'Paste the lesson text' });
+      const sync = () => { t.value = lessons.find(l => l.week === +w.value)?.body || ''; };
+      w.onchange = sync;
+      sync();
+      const saveLessonBtn = el('button', 'Save lesson', app);
       saveLessonBtn.onclick = async () => {
         saveLessonBtn.disabled = true;
         try {
@@ -953,11 +899,6 @@
           saveLessonBtn.disabled = false;
         }
       };
-
-      el('h2', 'Applications', app, { className: 'prose-heading' });
-      for (const a of await get(db.from('applications').select('*').order('created_at', { ascending: false }))) {
-        el('div', day(a.created_at) + '\n' + Object.entries(a.data).map(([k, v]) => k + ': ' + v).join('\n'), app, { className: 'card' });
-      }
     }
 
     start();
