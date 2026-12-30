@@ -1,78 +1,669 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acadicia portal</title>
-<style>
-body{margin:0;background:#f6f4ef;color:#383633;font:18px/1.6 'EB Garamond',Georgia,serif}
-main{max-width:40em;margin:auto;padding:20px}
-h1,h2{color:#9c5f3f;font-weight:500}
-input,textarea,select,button{font:inherit;padding:8px;margin:4px 0;max-width:100%;box-sizing:border-box}
-textarea,input[type=email],input[type=password]{width:100%}
-button{background:transparent;border:1px solid #9c5f3f;color:#9c5f3f;cursor:pointer}
-.card{border-top:1px solid #ccc5b8;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Acadicia Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #383633;
+      --ink-secondary: #524f4b;
+      --ink-muted: #76726c;
+      --hairline: rgba(56, 54, 51, 0.16);
+      --hairline-strong: rgba(56, 54, 51, 0.32);
+
+      --accent: #9c5f3f;
+      --accent-hover: #824d32;
+      --accent-sage: #586653;
+      --focus-ring: rgba(156, 95, 63, 0.3);
+
+      --measure: 920px;
+      --prose-measure: 62ch;
+      --r-pill: 980px;
+
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+
+      --text-xs: 0.8125rem;
+      --text-sm: 0.9375rem;
+      --text-base: 1.125rem;
+      --text-h2: 1.5rem;
+      --text-h1: 2rem;
+
+      --weight-regular: 400;
+      --weight-medium: 500;
+      --weight-bold: 600;
+    }
+
+    body.is-night {
+      --bg: #171615;
+      --ink: #ece7de;
+      --ink-secondary: #cbc4b8;
+      --ink-muted: #9f988d;
+      --hairline: rgba(236, 231, 222, 0.16);
+      --hairline-strong: rgba(236, 231, 222, 0.32);
+      --accent: #d49674;
+      --accent-hover: #e3ab8b;
+      --accent-sage: #a4b49c;
+      --focus-ring: rgba(212, 150, 116, 0.36);
+    }
+
+    * { box-sizing: border-box; font-family: var(--font-body); }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-base);
+      line-height: 1.62;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 64px)
+        clamp(20px, 5vw, 40px)
+        calc(env(safe-area-inset-bottom, 0px) + 84px);
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(var(--measure), calc(100vw - 28px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0.8rem;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-pill);
+      font-size: var(--text-xs);
+    }
+
+    .top-brand {
+      font-family: var(--font-display);
+      font-weight: var(--weight-bold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    main {
+      width: min(100%, var(--prose-measure));
+      margin: 0 auto;
+    }
+
+    .meta-line {
+      margin: 0 0 0.5rem;
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: var(--weight-bold);
+    }
+
+    h1 {
+      margin: 0 0 1.35rem;
+      font-family: var(--font-display);
+      font-weight: var(--weight-medium);
+      font-size: var(--text-h1);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 2rem 0 0.65rem;
+      font-family: var(--font-display);
+      font-weight: var(--weight-bold);
+      font-size: var(--text-h2);
+      line-height: 1.25;
+      color: var(--accent);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.3rem;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+    }
+
+    input, textarea, select {
+      font: inherit;
+      font-size: var(--text-base);
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 2px;
+      padding: 0.55rem 0.7rem;
+      margin: 0.35rem 0;
+      max-width: 100%;
+    }
+
+    textarea, input[type="email"], input[type="password"] {
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    button {
+      appearance: none;
+      font: inherit;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 2px;
+      padding: 0.48rem 1rem;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin: 0.3rem 0.35rem 0.3rem 0;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .mini-btn {
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-radius: 0;
+      padding: 0.1rem 0.15rem;
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .mini-btn:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .card {
+      border-top: 1px solid var(--hairline);
+      padding: 0.95rem 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--ink-secondary);
+    }
+
+    details.card summary {
+      cursor: pointer;
+      font-weight: var(--weight-bold);
+      color: var(--ink);
+      list-style: none;
+    }
+
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card summary::before {
+      content: "▸ ";
+      color: var(--accent);
+    }
+    details.card[open] summary::before {
+      content: "▾ ";
+    }
+
+    details.card > div,
+    details.card > textarea,
+    details.card > button {
+      margin-top: 0.65rem;
+    }
+
+    .student-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: normal;
+    }
+
+    .student-email {
+      color: var(--ink);
+      font-weight: var(--weight-medium);
+      margin-right: auto;
+    }
+
+    .choice-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .choice-inline input[type="checkbox"] {
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .status-banner {
+      margin: 0.6rem 0 1rem;
+      padding: 0.65rem 0.9rem;
+      border-left: 2px solid var(--accent-sage);
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+
+    .status-banner.is-error {
+      border-left-color: var(--accent);
+    }
+
+    /* Bottom dock */
+    .dot-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.58rem;
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-pill);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 13px;
+      background: var(--hairline-strong);
+    }
+
+    .celestial-slider {
+      --slide-t: 0;
+      position: relative;
+      width: 58px;
+      height: 26px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+    }
+
+    .celestial-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+
+    .celestial-sun { left: 7px; color: var(--accent); }
+    .celestial-moon { right: 7px; color: var(--ink-secondary); }
+
+    .celestial-slider::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: calc(3px + var(--slide-t) * 30px);
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid var(--accent);
+      background: color-mix(in srgb, var(--bg) 82%, var(--accent) 18%);
+      transition: left 0.18s ease;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+
+    .zoom-btn {
+      border: 0;
+      padding: 0.14rem 0.24rem;
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .zoom-label {
+      font-size: 0.6875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
-<main><h1>Acadicia</h1><div id="app">Loading…</div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script>
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY), app=document.getElementById('app');
-// Text is always added as text, never as HTML, so uploads cannot inject code
-function el(tag,text,parent=app,props={}){const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);parent.appendChild(e);return e}
-const day=t=>new Date(t).toLocaleDateString();
-async function get(q){const {data,error}=await q;if(error){alert(error.message);throw error}return data}
-function weekSelect(parent){const s=el('select','',parent);for(let i=1;i<=6;i++)el('option','Week '+i,s,{value:i});return s}
-async function fileLink(path,parent){const b=el('button','Open file',parent);b.onclick=async()=>{const d=await get(db.storage.from('records').createSignedUrl(path,120));location.href=d.signedUrl}}
+  <header class="top-bar" aria-label="Portal controls">
+    <span class="top-brand">Acadicia Portal</span>
+    <div id="top-actions" class="top-actions"></div>
+  </header>
 
-function login(){app.replaceChildren();el('h2','Log in');
-const e=el('input','',app,{type:'email',placeholder:'Email'}),p=el('input','',app,{type:'password',placeholder:'Password'});
-el('button','Log in').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:e.value,password:p.value});error?alert(error.message):start()}}
+  <main>
+    <p class="meta-line">Focus and Phone Use</p>
+    <h1>Acadicia</h1>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="app"><p class="muted">Loading…</p></div>
+  </main>
 
-// Only one drawing of the page can run at a time
-let busy=false;
-async function start(){if(busy)return;busy=true;try{await render()}finally{busy=false}}
+  <div class="dot-dock" role="navigation" aria-label="Day and night mode and text size">
+    <button type="button" id="theme-slider" class="celestial-slider" aria-label="Toggle day and night mode" aria-pressed="false">
+      <svg class="celestial-icon celestial-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5" /></svg>
+      <svg class="celestial-icon celestial-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+    </button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <div class="zoom-controls">
+      <button type="button" class="zoom-btn" onclick="stepZoom(-1)" aria-label="Decrease text size">A-</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button type="button" class="zoom-btn" onclick="stepZoom(1)" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
 
-async function render(){const {data:{session}}=await db.auth.getSession();if(!session)return login();
-const me=await get(db.from('profiles').select('*').eq('id',session.user.id).single());app.replaceChildren();
-el('button','Log out').onclick=async()=>{await db.auth.signOut();login()};
-el('button','Change password').onclick=async()=>{const p=prompt('New password (at least 10 characters)');if(p&&p.length>=10){await get(db.auth.updateUser({password:p}));alert('Changed')}};
-await (me.role==='admin'?admin():student(me))}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const STORAGE_PREFIX = 'acadicia_portal_v1_';
+      const ZOOMS = [90, 100, 115, 130, 150];
+      const slider = document.getElementById('theme-slider');
+      const zoomLabel = document.getElementById('zoom-label');
+      let zoomIdx = 1;
+      let night = false;
 
-async function student(me){if(!me.active)return el('p','Your place is not active yet.');
-el('h2','My lessons');
-for(const l of await get(db.from('lessons').select('*').order('week'))){const d=el('details','',app,{className:'card'});el('summary','Week '+l.week,d);el('div',l.body,d)}
-el('h2','Send my records');el('p','Cover anything private. Photos or PDF, up to 5 MB each.');
-const w=weekSelect(app),n=el('textarea','',app,{placeholder:'Notes and questions',rows:5}),f=el('input','',app,{type:'file',multiple:true,accept:'image/jpeg,image/png,application/pdf'});
-const send=el('button','Send');send.onclick=async()=>{send.disabled=true;try{const files=[];for(const file of f.files){const path=me.id+'/'+crypto.randomUUID()+'.'+file.name.split('.').pop().toLowerCase();await get(db.storage.from('records').upload(path,file));files.push(path)}
-await get(db.from('submissions').insert({week:+w.value,note:n.value,files}));alert('Received');start()}finally{send.disabled=false}};
-el('h2','My reviews');
-for(const r of await get(db.from('reviews').select('*').eq('student',me.id).order('created_at',{ascending:false})))el('div',`Week ${r.week} · ${day(r.created_at)}\n${r.body}`,app,{className:'card'});
-el('h2','What I have sent');
-for(const s of await get(db.from('submissions').select('*').eq('student',me.id).order('created_at',{ascending:false}))){const c=el('div',`Week ${s.week} · ${day(s.created_at)}\n${s.note||''}\n`,app,{className:'card'});s.files.forEach(p=>fileLink(p,c))}}
+      function syncTheme() {
+        document.body.classList.toggle('is-night', night);
+        slider.style.setProperty('--slide-t', night ? '1' : '0');
+        slider.setAttribute('aria-pressed', String(night));
+        try { localStorage.setItem(STORAGE_PREFIX + 'night', night ? '1' : '0'); } catch (e) {}
+      }
 
-async function admin(){
-const people=await get(db.from('profiles').select('*').eq('role','student').order('email')),
-subs=await get(db.from('submissions').select('*').order('created_at',{ascending:false})),
-revs=await get(db.from('reviews').select('*'));
-el('h2','Records and reviews');
-for(const s of subs){const who=people.find(p=>p.id===s.student),done=revs.some(r=>r.student===s.student&&r.week===s.week&&r.created_at>s.created_at);
-const d=el('details','',app,{className:'card'});el('summary',`${done?'Reviewed':'WAITING'} · ${who?.email} · week ${s.week} · ${day(s.created_at)}`,d);el('div',s.note||'',d);s.files.forEach(p=>fileLink(p,d));
-const t=el('textarea','What we saw:\nA question for you:\nYour experiment:\nAbout last week:',d,{rows:8});
-el('button','Send review',d).onclick=async()=>{await get(db.from('reviews').insert({student:s.student,week:s.week,body:t.value}));start()}}
-el('h2','Students');
-for(const p of people){const c=el('div',p.email+' ',app,{className:'card'}),date=el('input','',c,{type:'date',value:p.start_date||''}),a=el('input','',c,{type:'checkbox',checked:p.active});el('span',' Paid and active ',c);
-el('button','Save',c).onclick=async()=>{if(a.checked&&!date.value)return alert('Choose a Monday start date');await get(db.from('profiles').update({active:a.checked,start_date:date.value||null}).eq('id',p.id));alert('Saved')}}
-el('h2','Lessons');
-const w=weekSelect(app),t=el('textarea','',app,{rows:10,placeholder:'Paste the lesson text'}),ls=await get(db.from('lessons').select('*'));
-w.onchange=()=>t.value=ls.find(l=>l.week===+w.value)?.body||'';w.onchange();
-el('button','Save lesson').onclick=async()=>{await get(db.from('lessons').upsert({week:+w.value,body:t.value}));alert('Saved');start()};
-el('h2','Applications');
-for(const a of await get(db.from('applications').select('*').order('created_at',{ascending:false})))el('div',day(a.created_at)+'\n'+Object.entries(a.data).map(([k,v])=>k+': '+v).join('\n'),app,{className:'card'})}
+      try { night = localStorage.getItem(STORAGE_PREFIX + 'night') === '1'; } catch (e) {}
+      syncTheme();
+      slider.addEventListener('click', () => { night = !night; syncTheme(); });
 
-start();
-</script>
+      window.stepZoom = function (delta) {
+        zoomIdx = Math.max(0, Math.min(ZOOMS.length - 1, zoomIdx + delta));
+        const pct = ZOOMS[zoomIdx];
+        document.documentElement.style.fontSize = (16 * pct / 100) + 'px';
+        zoomLabel.textContent = pct + '%';
+      };
+    })();
+
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const app = document.getElementById('app');
+    const topActions = document.getElementById('top-actions');
+    const noticeEl = document.getElementById('notice');
+
+    function showNotice(message, isError = false) {
+      noticeEl.replaceChildren();
+      if (!message) return;
+      const div = document.createElement('div');
+      div.className = 'status-banner' + (isError ? ' is-error' : '');
+      div.textContent = message;
+      noticeEl.appendChild(div);
+    }
+
+    // Text is always added as text, never as HTML, so uploads cannot inject code
+    function el(tag, text, parent = app, props = {}) {
+      const e = document.createElement(tag);
+      if (text) e.textContent = text;
+      Object.assign(e, props);
+      parent.appendChild(e);
+      return e;
+    }
+
+    const day = t => new Date(t).toLocaleDateString();
+
+    async function get(q) {
+      const { data, error } = await q;
+      if (error) {
+        showNotice(error.message, true);
+        throw error;
+      }
+      return data;
+    }
+
+    function weekSelect(parent) {
+      const s = el('select', '', parent);
+      for (let i = 1; i <= 6; i++) el('option', 'Week ' + i, s, { value: i });
+      return s;
+    }
+
+    async function fileLink(path, parent) {
+      const b = el('button', 'Open file', parent);
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const d = await get(db.storage.from('records').createSignedUrl(path, 120));
+          location.href = d.signedUrl;
+        } finally {
+          b.disabled = false;
+        }
+      };
+    }
+
+    function setSessionActions(session) {
+      topActions.replaceChildren();
+      if (!session) return;
+      const pw = el('button', 'Change password', topActions, { className: 'mini-btn' });
+      pw.onclick = async () => {
+        const p = prompt('New password (at least 10 characters)');
+        if (p && p.length >= 10) {
+          await get(db.auth.updateUser({ password: p }));
+          showNotice('Password updated.');
+        }
+      };
+      const out = el('button', 'Log out', topActions, { className: 'mini-btn' });
+      out.onclick = async () => {
+        await db.auth.signOut();
+        showNotice('');
+        login();
+      };
+    }
+
+    function login() {
+      setSessionActions(null);
+      app.replaceChildren();
+      el('h2', 'Log in');
+      const e = el('input', '', app, { type: 'email', placeholder: 'Email', autocomplete: 'email' });
+      const p = el('input', '', app, { type: 'password', placeholder: 'Password', autocomplete: 'current-password' });
+      const btn = el('button', 'Log in', app);
+      btn.onclick = async () => {
+        btn.disabled = true;
+        showNotice('');
+        try {
+          const { error } = await db.auth.signInWithPassword({ email: e.value, password: p.value });
+          if (error) showNotice(error.message, true);
+          else start();
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+
+    // Only one drawing of the page can run at a time
+    let busy = false;
+    async function start() {
+      if (busy) return;
+      busy = true;
+      try { await render(); }
+      finally { busy = false; }
+    }
+
+    async function render() {
+      const { data: { session } } = await db.auth.getSession();
+      if (!session) return login();
+      setSessionActions(session);
+      const me = await get(db.from('profiles').select('*').eq('id', session.user.id).single());
+      app.replaceChildren();
+      await (me.role === 'admin' ? admin() : student(me));
+    }
+
+    async function student(me) {
+      if (!me.active) return el('p', 'Your place is not active yet.', app, { className: 'muted' });
+
+      el('h2', 'My lessons');
+      for (const l of await get(db.from('lessons').select('*').order('week'))) {
+        const d = el('details', '', app, { className: 'card' });
+        el('summary', 'Week ' + l.week, d);
+        el('div', l.body, d);
+      }
+
+      el('h2', 'Send my records');
+      el('p', 'Cover anything private. Photos or PDF, up to 5 MB each.', app, { className: 'muted' });
+      const w = weekSelect(app);
+      const n = el('textarea', '', app, { placeholder: 'Notes and questions', rows: 5 });
+      const f = el('input', '', app, { type: 'file', multiple: true, accept: 'image/jpeg,image/png,application/pdf' });
+      const send = el('button', 'Send', app);
+      send.onclick = async () => {
+        send.disabled = true;
+        showNotice('');
+        try {
+          const files = [];
+          for (const file of f.files) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            const path = me.id + '/' + crypto.randomUUID() + '.' + ext;
+            await get(db.storage.from('records').upload(path, file));
+            files.push(path);
+          }
+          await get(db.from('submissions').insert({ week: +w.value, note: n.value, files }));
+          showNotice('Received.');
+          await render();
+        } finally {
+          send.disabled = false;
+        }
+      };
+
+      el('h2', 'My reviews');
+      for (const r of await get(db.from('reviews').select('*').eq('student', me.id).order('created_at', { ascending: false }))) {
+        el('div', `Week ${r.week} · ${day(r.created_at)}\n${r.body}`, app, { className: 'card' });
+      }
+
+      el('h2', 'What I have sent');
+      for (const s of await get(db.from('submissions').select('*').eq('student', me.id).order('created_at', { ascending: false }))) {
+        const c = el('div', `Week ${s.week} · ${day(s.created_at)}\n${s.note || ''}\n`, app, { className: 'card' });
+        s.files.forEach(p => fileLink(p, c));
+      }
+    }
+
+    async function admin() {
+      const people = await get(db.from('profiles').select('*').eq('role', 'student').order('email'));
+      const subs = await get(db.from('submissions').select('*').order('created_at', { ascending: false }));
+      const revs = await get(db.from('reviews').select('*'));
+
+      el('h2', 'Records and reviews');
+      for (const s of subs) {
+        const who = people.find(p => p.id === s.student);
+        const done = revs.some(r => r.student === s.student && r.week === s.week && r.created_at > s.created_at);
+        const d = el('details', '', app, { className: 'card' });
+        el('summary', `${done ? 'Reviewed' : 'WAITING'} · ${who?.email || s.student} · week ${s.week} · ${day(s.created_at)}`, d);
+        el('div', s.note || '', d);
+        s.files.forEach(p => fileLink(p, d));
+        const t = el('textarea', 'What we saw:\nA question for you:\nYour experiment:\nAbout last week:', d, { rows: 8 });
+        const sendBtn = el('button', 'Send review', d);
+        sendBtn.onclick = async () => {
+          sendBtn.disabled = true;
+          try {
+            await get(db.from('reviews').insert({ student: s.student, week: s.week, body: t.value }));
+            showNotice('Review sent.');
+            await render();
+          } finally {
+            sendBtn.disabled = false;
+          }
+        };
+      }
+
+      el('h2', 'Students');
+      for (const p of people) {
+        const c = el('div', '', app, { className: 'card student-row' });
+        el('span', p.email, c, { className: 'student-email' });
+        const date = el('input', '', c, { type: 'date', value: p.start_date || '' });
+        const lbl = el('label', '', c, { className: 'choice-inline' });
+        const a = el('input', '', lbl, { type: 'checkbox', checked: p.active });
+        el('span', 'Paid and active', lbl);
+        const saveBtn = el('button', 'Save', c);
+        saveBtn.onclick = async () => {
+          if (a.checked && !date.value) return showNotice('Choose a Monday start date.', true);
+          saveBtn.disabled = true;
+          try {
+            await get(db.from('profiles').update({ active: a.checked, start_date: date.value || null }).eq('id', p.id));
+            showNotice('Saved student status for ' + p.email + '.');
+          } finally {
+            saveBtn.disabled = false;
+          }
+        };
+      }
+
+      el('h2', 'Lessons');
+      const w = weekSelect(app);
+      const t = el('textarea', '', app, { rows: 10, placeholder: 'Paste the lesson text' });
+      const ls = await get(db.from('lessons').select('*'));
+      w.onchange = () => { t.value = ls.find(l => l.week === +w.value)?.body || ''; };
+      w.onchange();
+      const saveLessonBtn = el('button', 'Save lesson', app);
+      saveLessonBtn.onclick = async () => {
+        saveLessonBtn.disabled = true;
+        try {
+          await get(db.from('lessons').upsert({ week: +w.value, body: t.value }));
+          showNotice('Lesson saved.');
+          await render();
+        } finally {
+          saveLessonBtn.disabled = false;
+        }
+      };
+
+      el('h2', 'Applications');
+      for (const a of await get(db.from('applications').select('*').order('created_at', { ascending: false }))) {
+        el('div', day(a.created_at) + '\n' + Object.entries(a.data).map(([k, v]) => k + ': ' + v).join('\n'), app, { className: 'card' });
+      }
+    }
+
+    start();
+  </script>
 </body>
 </html>
