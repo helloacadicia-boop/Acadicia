@@ -169,7 +169,7 @@
       max-width: 100%;
     }
 
-    textarea, input[type="email"], input[type="password"], input[type="search"], input[type="text"] {
+    textarea, input[type="email"], input[type="password"], input[type="search"], input[type="text"], input[type="number"] {
       width: 100%;
     }
 
@@ -271,7 +271,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Paid-page lesson sheet design */
     .lesson-folio {
       margin-top: 0.75rem;
       padding: 1.15rem 1.3rem;
@@ -305,9 +304,7 @@
       padding-left: 1.2rem;
       color: var(--ink-secondary);
     }
-    .lesson-folio li {
-      margin-bottom: 0.35rem;
-    }
+    .lesson-folio li { margin-bottom: 0.35rem; }
     .lesson-callout {
       margin: 0.85rem 0 0;
       padding: 0.65rem 0.85rem;
@@ -388,8 +385,9 @@
       font-size: var(--text-sm);
     }
     .status-banner.is-error { border-left-color: var(--accent); }
-            #notice { position: fixed; left: 50%; transform: translateX(-50%); bottom: 70px; z-index: 70; width: max-content; max-width: calc(100vw - 32px); }
+    #notice { position: fixed; left: 50%; transform: translateX(-50%); bottom: 70px; z-index: 70; width: max-content; max-width: calc(100vw - 32px); }
     #notice .status-banner { display: flex; align-items: center; gap: 1rem; margin: 0; background: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+
     .dot-dock {
       position: fixed;
       left: 50%;
@@ -445,7 +443,7 @@
   </header>
 
   <main>
-    <p class="meta-line">Focus and Phone Use</p>
+    <p class="meta-line">Cognitive &amp; Behavioural Development</p>
     <h1>Acadicia</h1>
     <div id="notice" role="status" aria-live="polite"></div>
     <div id="app"><p class="muted">Loading…</p></div>
@@ -494,12 +492,31 @@
       };
     })();
 
-    // Read before Supabase clears the link from the address bar
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
     let needsPassword = /type=(invite|recovery)/.test(location.hash);
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const hasConfig = typeof SUPABASE_URL !== 'undefined' && typeof SUPABASE_KEY !== 'undefined' && !!window.supabase;
+    const db = hasConfig ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
     const app = document.getElementById('app');
     const topActions = document.getElementById('top-actions');
     const noticeEl = document.getElementById('notice');
+
+    if (db) {
+      db.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY' || event === 'USER_UPDATED' && needsPassword) {
+          needsPassword = true;
+          start();
+        }
+      });
+    }
+
+    const SPECIALISATIONS = [
+      'Attention and Focus',
+      'Learning and Memory',
+      'Cognitive Development',
+      'Self-Regulation',
+      'Decision-Making',
+      'Digital Behaviour'
+    ];
 
     const DIFFICULTIES = [
       ['alerts', 'Alerts'],
@@ -679,6 +696,11 @@
 
     let busy = false;
     async function start() {
+      if (!db) {
+        app.replaceChildren();
+        el('p', 'Portal configuration is missing. Check config.js or email hello.acadicia@gmail.com.', app, { className: 'muted' });
+        return;
+      }
       if (busy) return;
       busy = true;
       try { await render(); }
@@ -696,17 +718,21 @@
     }
 
     async function student(me) {
-    if (!me.active) {
-  el('h2', 'Your place is not active yet');
-  el('p', 'Not paid yet? Follow the payment instructions in your acceptance email. Payment is due within 5 days of acceptance.');
-  el('p', 'Already paid? You do not need to pay again. We will activate your place once we confirm your payment. Then refresh this page.');
-  el('p', 'Need help? Email hello.acadicia@gmail.com with the email address you used to apply.');
-  return;
-}
+      if (!me.active) {
+        el('h2', 'Your place is not active yet');
+        el('p', 'Not paid yet? Follow the payment instructions in your acceptance email. Payment is due within 5 days of acceptance.');
+        el('p', 'Already paid? You do not need to pay again. We will activate your place once we confirm your payment. Then refresh this page.');
+        el('p', 'Need help? Email hello.acadicia@gmail.com with the email address you used to apply.');
+        return;
+      }
 
+      const specialisation = me.specialisation || 'Attention and Focus';
+      const programmeTitle = me.programme_title || 'Focus and Phone Use';
       const unlocked = Math.max(1, Math.min(6, Number(me.unlocked_week || 1)));
       const mine = await get(db.from('reviews').select('week').eq('student', me.id));
       const done = new Set(mine.map(r => Number(r.week))).size;
+
+      el('p', `${specialisation} · ${programmeTitle}`, app, { className: 'meta-line' });
       el('h2', 'Welcome back');
       el('h3', `Week ${unlocked} of 6`);
       el('progress', '', app, { max: 6, value: done, ariaLabel: 'Weeks reviewed' }).style.cssText = 'width:100%;accent-color:var(--accent)';
@@ -738,7 +764,7 @@
       }
       const scoreSummary = el('p', '', app, { className: 'muted' });
       const computeScores = () => {
-                const ranked = DIFFICULTIES.map(([key, label]) => ({
+        const ranked = DIFFICULTIES.map(([key, label]) => ({
           key,
           label,
           score: Number(selects[key].value || 0)
@@ -803,7 +829,8 @@
             checks_count: Math.max(0, Number(dChecks.value || 0)),
             trigger_note: dTrigger.value.trim() || null
           }));
-                   showNotice('Diary entry saved.');
+          showNotice('Diary entry saved.');
+          await render();
         } finally {
           saveDiaryBtn.disabled = false;
         }
@@ -825,12 +852,17 @@
       const f = el('input', '', app, { type: 'file', multiple: true, accept: 'image/jpeg,image/png,application/pdf' });
       const send = el('button', 'Send', app);
       send.onclick = async () => {
+        for (const file of f.files) {
+          if (file.size > MAX_FILE_BYTES) {
+            return showNotice(`${file.name} is over 5 MB.`, true);
+          }
+        }
         send.disabled = true;
         showNotice('');
         try {
           const files = [];
           for (const file of f.files) {
-            const ext = file.name.split('.').pop().toLowerCase();
+            const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
             const path = me.id + '/' + crypto.randomUUID() + '.' + ext;
             await get(db.storage.from('records').upload(path, file));
             files.push(path);
@@ -920,7 +952,7 @@
     }
 
     function renderAdmissions(apps) {
-      el('h2', 'Admissions');
+      el('h2', 'Admissions & enquiries');
       const filters = el('div', '', app, { className: 'filter-row' });
       for (const f of ['pending', 'accepted', 'waitlist', 'declined', 'all']) {
         const btn = el('button', f[0].toUpperCase() + f.slice(1), filters, {
@@ -935,9 +967,10 @@
       for (const a of list) {
         const data = a.data || {};
         const email = data.email || data.Email || '(no email)';
+        const enquiryType = data.enquiry_type || 'application';
         const status = a.status || 'pending';
         const d = el('details', '', app, { className: 'card', open: status === 'pending' });
-        const sum = el('summary', `${email} · ${day(a.created_at)}`, d);
+        const sum = el('summary', `${email} · ${enquiryType} · ${day(a.created_at)}`, d);
         el('span', status, sum, {
           className: 'badge' + (status === 'accepted' ? ' accepted' : status === 'declined' ? ' declined' : '')
         });
@@ -977,7 +1010,7 @@
         copyReplyBtn.onclick = () => {
           const draft = status === 'accepted'
             ? `To: ${email}\nSubject: Acadicia — Place offered\n\nYour application for Focus and Phone Use has been accepted. Once payment is complete, your student portal login will be activated.`
-            : `To: ${email}\nSubject: Acadicia — Application update\n\nThank you for applying to Focus and Phone Use. We are unable to offer a place in this cohort.`;
+            : `To: ${email}\nSubject: Acadicia — Update from Acadicia\n\nThank you for contacting Acadicia. We have recorded your submission and will follow up with next steps.`;
           copyText(draft, 'Copied reply draft.');
         };
       }
@@ -1005,7 +1038,7 @@
         const secondDiff = p.second_difficulty || 'unset';
 
         const d = el('details', '', app, { className: 'card' });
-        el('summary', `${p.email} · ${p.active ? 'Active' : 'Inactive'} · Week ${unlocked} unlocked · Main: ${mainDiff} · Second: ${secondDiff}`, d);
+        el('summary', `${p.email} · ${p.active ? 'Active' : 'Inactive'} · Week ${unlocked} unlocked · ${p.programme_title || 'Focus and Phone Use'}`, d);
 
         const panel = el('div', '', d, { className: 'dossier-panel' });
 
@@ -1015,9 +1048,21 @@
         const activeCb = el('input', '', lbl, { type: 'checkbox', checked: !!p.active });
         el('span', 'Paid and active', lbl);
 
+        const specRow = el('div', '', panel, { className: 'row-controls' });
+        const specSel = el('select', '', specRow);
+        for (const sName of SPECIALISATIONS) {
+          el('option', sName, specSel, { value: sName, selected: (p.specialisation || 'Attention and Focus') === sName });
+        }
+        const progInp = el('input', '', specRow, {
+          type: 'text',
+          placeholder: 'Programme title',
+          value: p.programme_title || 'Focus and Phone Use'
+        });
+
         const diffRow = el('div', '', panel, { className: 'row-controls' });
         const mainInp = el('input', '', diffRow, { type: 'text', placeholder: 'Main difficulty', value: p.main_difficulty || '' });
         const secondInp = el('input', '', diffRow, { type: 'text', placeholder: 'Second difficulty', value: p.second_difficulty || '' });
+        el('span', `Profile: ${mainDiff} / ${secondDiff}`, diffRow, { className: 'muted' });
 
         const saveBtn = el('button', 'Save profile', panel);
         saveBtn.onclick = async () => {
@@ -1026,6 +1071,8 @@
             await get(db.from('profiles').update({
               active: activeCb.checked,
               unlocked_week: Number(unlockedSel.value || 1),
+              specialisation: specSel.value,
+              programme_title: progInp.value.trim() || 'Focus and Phone Use',
               main_difficulty: mainInp.value.trim() || null,
               second_difficulty: secondInp.value.trim() || null
             }).eq('id', p.id));
