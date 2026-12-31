@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Acadicia Portal</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="acadicia-emblem.jpeg" />
+  <meta name="theme-color" content="#f6f4ef" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
@@ -490,6 +493,8 @@
       };
     })();
 
+    // Read before Supabase clears the link from the address bar
+    let needsPassword = /type=(invite|recovery)/.test(location.hash);
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const app = document.getElementById('app');
     const topActions = document.getElementById('top-actions');
@@ -638,6 +643,12 @@
       const e = el('input', '', app, { type: 'email', placeholder: 'Email', autocomplete: 'email' });
       const p = el('input', '', app, { type: 'password', placeholder: 'Password', autocomplete: 'current-password' });
       const btn = el('button', 'Log in', app);
+      const forgot = el('button', 'Forgot password?', app, { className: 'mini-btn' });
+      forgot.onclick = async () => {
+        if (!e.value.trim()) return showNotice('Enter your email first.', true);
+        const { error } = await db.auth.resetPasswordForEmail(e.value.trim(), { redirectTo: location.href.split('#')[0] });
+        showNotice(error ? error.message : 'If you have an account, a reset link is on its way.', !!error);
+      };
       btn.onclick = async () => {
         btn.disabled = true;
         showNotice('');
@@ -648,6 +659,20 @@
         } finally {
           btn.disabled = false;
         }
+      };
+    }
+
+    function choosePassword() {
+      app.replaceChildren();
+      el('h2', 'Choose your password');
+      const p = el('input', '', app, { type: 'password', placeholder: 'At least 10 characters', autocomplete: 'new-password' });
+      const b = el('button', 'Save password', app);
+      b.onclick = async () => {
+        if (p.value.length < 10) return showNotice('Use at least 10 characters.', true);
+        await get(db.auth.updateUser({ password: p.value }));
+        needsPassword = false;
+        showNotice('Password saved.');
+        start();
       };
     }
 
@@ -662,6 +687,7 @@
     async function render() {
       const { data: { session } } = await db.auth.getSession();
       if (!session) return login();
+      if (needsPassword) return choosePassword();
       const me = await get(db.from('profiles').select('*').eq('id', session.user.id).single());
       setSessionActions(session);
       app.replaceChildren();
@@ -672,12 +698,20 @@
       if (!me.active) return el('p', 'Your place is not active yet.', app, { className: 'muted' });
 
       const unlocked = Math.max(1, Math.min(6, Number(me.unlocked_week || 1)));
-      el('p', `Unlocked through Week ${unlocked}. Your next week opens when you receive your review.`, app, { className: 'muted' });
+      const mine = await get(db.from('reviews').select('week').eq('student', me.id));
+      const done = new Set(mine.map(r => Number(r.week))).size;
+      el('h2', 'Welcome back');
+      el('h3', `Week ${unlocked} of 6`);
+      el('progress', '', app, { max: 6, value: done, ariaLabel: 'Weeks reviewed' }).style.cssText = 'width:100%;accent-color:var(--accent)';
+      el('p', `${done} of 6 weeks reviewed. Your next week opens when you receive your review.`, app, { className: 'muted' });
+      if (me.main_difficulty) el('p', `Your attention profile: ${me.main_difficulty}, then ${me.second_difficulty}.`);
+      const go = el('button', 'Continue learning', app);
+      go.onclick = () => document.getElementById('lesson-' + unlocked)?.scrollIntoView({ behavior: 'smooth' });
 
       el('h2', 'My lessons');
       const lessons = await get(db.from('lessons').select('*').order('week'));
       for (const l of lessons.filter(x => Number(x.week) <= unlocked)) {
-        const d = el('details', '', app, { className: 'card', open: Number(l.week) === unlocked });
+        const d = el('details', '', app, { id: 'lesson-' + l.week, className: 'card', open: Number(l.week) === unlocked });
         el('summary', 'Week ' + l.week, d);
         renderLessonFolio(l.week, l.body, d);
       }
