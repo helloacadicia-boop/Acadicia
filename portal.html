@@ -803,8 +803,7 @@
             checks_count: Math.max(0, Number(dChecks.value || 0)),
             trigger_note: dTrigger.value.trim() || null
           }));
-          showNotice('Diary entry saved.');
-          await render();
+                   showNotice('Diary entry saved.');
         } finally {
           saveDiaryBtn.disabled = false;
         }
