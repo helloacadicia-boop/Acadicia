@@ -1,0 +1,9 @@
+{
+  "name": "Acadicia Portal",
+  "short_name": "Acadicia",
+  "start_url": "portal.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [{ "src": "acadicia-emblem.jpeg", "sizes": "any", "type": "image/jpeg" }]
+}
