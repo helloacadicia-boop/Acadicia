@@ -695,7 +695,13 @@
     }
 
     async function student(me) {
-      if (!me.active) return el('p', 'Your place is not active yet.', app, { className: 'muted' });
+    if (!me.active) {
+  el('h2', 'Your place is not active yet');
+  el('p', 'Not paid yet? Follow the payment instructions in your acceptance email. Payment is due within 5 days of acceptance.');
+  el('p', 'Already paid? You do not need to pay again. We will activate your place once we confirm your payment. Then refresh this page.');
+  el('p', 'Need help? Email hello.acadicia@gmail.com with the email address you used to apply.');
+  return;
+}
 
       const unlocked = Math.max(1, Math.min(6, Number(me.unlocked_week || 1)));
       const mine = await get(db.from('reviews').select('week').eq('student', me.id));
