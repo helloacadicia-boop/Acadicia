@@ -154,16 +154,6 @@
     p { margin: 0 0 0.85rem; color: var(--ink-secondary); }
     .muted { color: var(--ink-muted); font-size: var(--text-sm); }
 
-    .text-link {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--hairline-strong);
-      padding-bottom: 2px;
-      font-size: var(--text-sm);
-    }
-    .text-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .text-link.primary { color: var(--accent); font-weight: var(--weight-bold); border-bottom-color: var(--accent); }
-
     input, textarea, select {
       font: inherit;
       font-size: var(--text-base);
@@ -176,7 +166,7 @@
       max-width: 100%;
     }
 
-    textarea, input[type="email"], input[type="password"], input[type="search"] {
+    textarea, input[type="email"], input[type="password"], input[type="search"], input[type="text"] {
       width: 100%;
     }
 
@@ -278,6 +268,51 @@
       color: var(--ink-secondary);
     }
 
+    /* Paid-page lesson sheet design */
+    .lesson-folio {
+      margin-top: 0.75rem;
+      padding: 1.15rem 1.3rem;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent);
+      background: color-mix(in srgb, var(--bg) 94%, var(--ink) 6%);
+    }
+    .lesson-kicker {
+      font-size: var(--text-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: var(--weight-bold);
+      margin: 0 0 0.4rem;
+    }
+    .lesson-heading {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: var(--weight-medium);
+      color: var(--ink);
+      margin: 0 0 0.85rem;
+      line-height: 1.2;
+    }
+    .lesson-folio p {
+      margin: 0 0 0.85rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+    .lesson-folio ul {
+      margin: 0.25rem 0 0.95rem;
+      padding-left: 1.2rem;
+      color: var(--ink-secondary);
+    }
+    .lesson-folio li {
+      margin-bottom: 0.35rem;
+    }
+    .lesson-callout {
+      margin: 0.85rem 0 0;
+      padding: 0.65rem 0.85rem;
+      border-left: 2px solid var(--accent-sage);
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+
     details.card summary {
       cursor: pointer;
       font-weight: var(--weight-bold);
@@ -307,6 +342,22 @@
       align-items: center;
       gap: 0.55rem;
       margin: 0.55rem 0;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin: 0.5rem 0 0.85rem;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--hairline);
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: var(--text-sm);
     }
 
     .dossier-panel {
@@ -444,6 +495,16 @@
     const topActions = document.getElementById('top-actions');
     const noticeEl = document.getElementById('notice');
 
+    const DIFFICULTIES = [
+      ['alerts', 'Alerts'],
+      ['checking', 'Checking'],
+      ['escaping', 'Escaping hard work'],
+      ['multitasking', 'Multitasking'],
+      ['delayed_starts', 'Delayed starts'],
+      ['long_breaks', 'Long breaks'],
+      ['late_nights', 'Late nights']
+    ];
+
     let adminTab = 'admissions';
     let admissionFilter = 'pending';
     let reviewFilter = 'waiting';
@@ -464,6 +525,50 @@
       Object.assign(e, props);
       parent.appendChild(e);
       return e;
+    }
+
+    function renderLessonFolio(week, bodyText, parent) {
+      const folio = el('div', '', parent, { className: 'lesson-folio' });
+      el('div', `Folio · Week ${week}`, folio, { className: 'lesson-kicker' });
+
+      const lines = String(bodyText || '').split(/\r?\n/);
+      const firstLine = (lines[0] || '').trim();
+      const hasTitle = firstLine && firstLine.length <= 110 && !firstLine.startsWith('- ') && !firstLine.startsWith('* ');
+      el('h3', hasTitle ? firstLine : `Week ${week} Lesson`, folio, { className: 'lesson-heading' });
+
+      const rest = hasTitle ? lines.slice(1) : lines;
+      let ul = null;
+      let paraBuf = [];
+
+      const flushPara = () => {
+        if (!paraBuf.length) return;
+        const text = paraBuf.join(' ').trim();
+        paraBuf = [];
+        if (!text) return;
+        const isCallout = /^(experiment|note|check|prompt|reminder):/i.test(text);
+        el('p', text, folio, { className: isCallout ? 'lesson-callout' : '' });
+      };
+
+      const flushList = () => { ul = null; };
+
+      for (const raw of rest) {
+        const line = raw.trim();
+        if (!line) {
+          flushPara();
+          flushList();
+          continue;
+        }
+        const bulletMatch = line.match(/^[-*•]\s+(.*)$/);
+        if (bulletMatch) {
+          flushPara();
+          if (!ul) ul = el('ul', '', folio);
+          el('li', bulletMatch[1], ul);
+        } else {
+          flushList();
+          paraBuf.push(line);
+        }
+      }
+      flushPara();
     }
 
     const day = t => new Date(t).toLocaleDateString();
@@ -507,14 +612,9 @@
       };
     }
 
-    function setSessionActions(session, role = null) {
+    function setSessionActions(session) {
       topActions.replaceChildren();
       if (!session) return;
-      const wb = el('a', role === 'admin' ? 'Preview workbook' : 'Workbook', topActions, {
-        href: 'workbook.html',
-        className: 'mini-btn'
-      });
-      wb.style.textDecoration = 'none';
       const pw = el('button', 'Change password', topActions, { className: 'mini-btn' });
       pw.onclick = async () => {
         const p = prompt('New password (at least 10 characters)');
@@ -563,7 +663,7 @@
       const { data: { session } } = await db.auth.getSession();
       if (!session) return login();
       const me = await get(db.from('profiles').select('*').eq('id', session.user.id).single());
-      setSessionActions(session, me.role);
+      setSessionActions(session);
       app.replaceChildren();
       await (me.role === 'admin' ? admin() : student(me));
     }
@@ -572,17 +672,102 @@
       if (!me.active) return el('p', 'Your place is not active yet.', app, { className: 'muted' });
 
       const unlocked = Math.max(1, Math.min(6, Number(me.unlocked_week || 1)));
-      const wbP = el('p', '', app);
-      el('a', `Open paid workbook (unlocked up to Week ${unlocked})`, wbP, {
-        href: 'workbook.html',
-        className: 'text-link primary'
-      });
+      el('p', `Unlocked through Week ${unlocked}. Your next week opens when you receive your review.`, app, { className: 'muted' });
 
       el('h2', 'My lessons');
-      for (const l of await get(db.from('lessons').select('*').order('week'))) {
-        const d = el('details', '', app, { className: 'card' });
+      const lessons = await get(db.from('lessons').select('*').order('week'));
+      for (const l of lessons.filter(x => Number(x.week) <= unlocked)) {
+        const d = el('details', '', app, { className: 'card', open: Number(l.week) === unlocked });
         el('summary', 'Week ' + l.week, d);
-        el('div', l.body, d, { className: 'pre-block' });
+        renderLessonFolio(l.week, l.body, d);
+      }
+
+      el('h2', 'Week 1 questionnaire');
+      el('p', 'Rate each difficulty from 0 (none) to 3 (very often). Scores calculate your main and second difficulty automatically.', app, { className: 'muted' });
+      const quizGrid = el('div', '', app, { className: 'quiz-grid' });
+      const selects = {};
+      for (const [key, label] of DIFFICULTIES) {
+        const box = el('div', '', quizGrid, { className: 'quiz-item' });
+        el('span', label, box);
+        const sel = el('select', '', box);
+        for (let v = 0; v <= 3; v++) {
+          el('option', String(v), sel, { value: v });
+        }
+        selects[key] = sel;
+      }
+      const scoreSummary = el('p', '', app, { className: 'muted' });
+      const computeScores = () => {
+        const ranked = DIFFICULTIES.map(([key, label]) => ({
+          key,
+          label,
+          score: Number(selects[key].value || 0)
+        })).sort((a, b) => b.score - a.score);
+        const total = ranked.reduce((sum, r) => sum + r.score, 0);
+        const avg = (total / ranked.length).toFixed(2);
+        const main = ranked[0]?.label || 'None';
+        const second = ranked[1]?.label || 'None';
+        scoreSummary.textContent = `Total: ${total}/21 · Average: ${avg} · Main: ${main} · Second: ${second}`;
+        return { ranked, total, avg: Number(avg), main, second };
+      };
+      Object.values(selects).forEach(s => { s.onchange = computeScores; });
+      computeScores();
+
+      const saveQuizBtn = el('button', 'Save questionnaire & scores', app);
+      saveQuizBtn.onclick = async () => {
+        saveQuizBtn.disabled = true;
+        showNotice('');
+        try {
+          const { ranked, total, avg, main, second } = computeScores();
+          await get(db.rpc('set_my_difficulty', { m: main, s: second }));
+          const note = `Week 1 Questionnaire\nTotal: ${total}/21 (avg ${avg})\nMain difficulty: ${main}\nSecond difficulty: ${second}\nBreakdown: ` +
+            ranked.map(r => `${r.label}=${r.score}`).join(', ');
+          await get(db.from('submissions').insert({ week: 1, note, files: [] }));
+          showNotice(`Saved. Main difficulty: ${main}; Second: ${second}.`);
+          await render();
+        } finally {
+          saveQuizBtn.disabled = false;
+        }
+      };
+
+      el('h2', 'Study session diary');
+      el('p', 'Log one entry per study session instead of sending photos.', app, { className: 'muted' });
+      const dWeek = weekSelect(app, unlocked);
+      const dTask = el('input', '', app, { type: 'text', placeholder: 'Study task (e.g. Chapter 4 notes)' });
+      const dPlanned = el('textarea', '', app, { placeholder: 'Planned to finish', rows: 2 });
+      const dFinished = el('textarea', '', app, { placeholder: 'Actually finished', rows: 2 });
+      const dRecalled = el('textarea', '', app, { placeholder: 'Recalled without looking', rows: 2 });
+      const dChecks = el('input', '', app, { type: 'number', min: 0, value: 0, placeholder: 'Unplanned checks' });
+      const dTrigger = el('input', '', app, { type: 'text', placeholder: 'What prompted checks (optional)' });
+      const saveDiaryBtn = el('button', 'Save diary entry', app);
+      saveDiaryBtn.onclick = async () => {
+        if (!dTask.value.trim()) return showNotice('Enter a study task.', true);
+        saveDiaryBtn.disabled = true;
+        showNotice('');
+        try {
+          await get(db.from('diary_entries').insert({
+            student: me.id,
+            week: +dWeek.value,
+            task: dTask.value.trim(),
+            planned: dPlanned.value,
+            finished: dFinished.value,
+            recalled: dRecalled.value,
+            checks_count: Math.max(0, Number(dChecks.value || 0)),
+            trigger_note: dTrigger.value.trim() || null
+          }));
+          showNotice('Diary entry saved.');
+          await render();
+        } finally {
+          saveDiaryBtn.disabled = false;
+        }
+      };
+
+      const diaries = await get(db.from('diary_entries').select('*').eq('student', me.id).order('created_at', { ascending: false }));
+      for (const entry of diaries) {
+        const c = el('div', '', app, { className: 'card' });
+        el('div', `Week ${entry.week} · ${day(entry.created_at)} · ${entry.checks_count} checks`, c, { className: 'meta-line' });
+        el('div', `Task: ${entry.task}`, c, { className: 'pre-block' });
+        if (entry.finished) el('div', `Finished: ${entry.finished}`, c, { className: 'pre-block' });
+        if (entry.recalled) el('div', `Recalled: ${entry.recalled}`, c, { className: 'pre-block' });
       }
 
       el('h2', 'Send my records');
@@ -641,12 +826,13 @@
     }
 
     async function admin() {
-      const [people, subs, revs, apps, lessons] = await Promise.all([
+      const [people, subs, revs, apps, lessons, diaries] = await Promise.all([
         get(db.from('profiles').select('*').eq('role', 'student').order('email')),
         get(db.from('submissions').select('*').order('created_at', { ascending: false })),
         get(db.from('reviews').select('*').order('created_at', { ascending: false })),
         get(db.from('applications').select('*').order('created_at', { ascending: false })),
-        get(db.from('lessons').select('*').order('week'))
+        get(db.from('lessons').select('*').order('week')),
+        get(db.from('diary_entries').select('*').order('created_at', { ascending: false }))
       ]);
 
       const waitingCount = subs.filter(
@@ -680,7 +866,7 @@
       }
 
       if (adminTab === 'admissions') renderAdmissions(apps);
-      else if (adminTab === 'students') renderStudents(people, subs, revs);
+      else if (adminTab === 'students') renderStudents(people, subs, revs, diaries);
       else if (adminTab === 'reviews') renderReviews(people, subs, revs);
       else renderLessons(lessons);
     }
@@ -704,7 +890,7 @@
         const status = a.status || 'pending';
         const d = el('details', '', app, { className: 'card', open: status === 'pending' });
         const sum = el('summary', `${email} · ${day(a.created_at)}`, d);
-        const badge = el('span', status, sum, {
+        el('span', status, sum, {
           className: 'badge' + (status === 'accepted' ? ' accepted' : status === 'declined' ? ' declined' : '')
         });
 
@@ -742,21 +928,21 @@
         const copyReplyBtn = el('button', 'Copy reply draft', row);
         copyReplyBtn.onclick = () => {
           const draft = status === 'accepted'
-            ? `To: ${email}\nSubject: Acadicia — Place offered\n\nYour application for Focus and Phone Use has been accepted. Once payment is complete, your student portal login will be activated for the next Monday start.`
+            ? `To: ${email}\nSubject: Acadicia — Place offered\n\nYour application for Focus and Phone Use has been accepted. Once payment is complete, your student portal login will be activated.`
             : `To: ${email}\nSubject: Acadicia — Application update\n\nThank you for applying to Focus and Phone Use. We are unable to offer a place in this cohort.`;
           copyText(draft, 'Copied reply draft.');
         };
       }
     }
 
-    function renderStudents(people, subs, revs) {
+    function renderStudents(people, subs, revs, diaries) {
       el('h2', 'Students & dossiers');
       const search = el('input', '', app, {
         type: 'search',
-        placeholder: 'Search student by email…',
+        placeholder: 'Search student by email (press Enter)…',
         value: studentSearch
       });
-      search.oninput = () => { studentSearch = search.value; render(); };
+      search.onchange = () => { studentSearch = search.value; render(); };
 
       const filtered = people.filter(p =>
         !studentSearch.trim() || (p.email || '').toLowerCase().includes(studentSearch.trim().toLowerCase())
@@ -765,36 +951,35 @@
       for (const p of filtered) {
         const pSubs = subs.filter(s => s.student === p.id);
         const pRevs = revs.filter(r => r.student === p.id);
+        const pDiaries = diaries.filter(entry => entry.student === p.id);
         const unlocked = Math.max(1, Math.min(6, Number(p.unlocked_week || 1)));
+        const mainDiff = p.main_difficulty || 'unset';
+        const secondDiff = p.second_difficulty || 'unset';
 
         const d = el('details', '', app, { className: 'card' });
-        el('summary', `${p.email} · ${p.active ? 'Active' : 'Inactive'} · Week ${unlocked} unlocked · ${pSubs.length} records · ${pRevs.length} reviews`, d);
+        el('summary', `${p.email} · ${p.active ? 'Active' : 'Inactive'} · Week ${unlocked} unlocked · Main: ${mainDiff} · Second: ${secondDiff}`, d);
 
         const panel = el('div', '', d, { className: 'dossier-panel' });
 
         const controls = el('div', '', panel, { className: 'row-controls' });
-        const date = el('input', '', controls, { type: 'date', value: p.start_date || '' });
         const unlockedSel = weekSelect(controls, unlocked);
         const lbl = el('label', '', controls, { className: 'choice-inline' });
         const activeCb = el('input', '', lbl, { type: 'checkbox', checked: !!p.active });
         el('span', 'Paid and active', lbl);
 
-        const adminNote = el('textarea', '', panel, {
-          placeholder: 'Private notes on this student',
-          rows: 2,
-          value: p.admin_note || ''
-        });
+        const diffRow = el('div', '', panel, { className: 'row-controls' });
+        const mainInp = el('input', '', diffRow, { type: 'text', placeholder: 'Main difficulty', value: p.main_difficulty || '' });
+        const secondInp = el('input', '', diffRow, { type: 'text', placeholder: 'Second difficulty', value: p.second_difficulty || '' });
 
         const saveBtn = el('button', 'Save profile', panel);
         saveBtn.onclick = async () => {
-          if (activeCb.checked && !date.value) return showNotice('Choose a Monday start date.', true);
           saveBtn.disabled = true;
           try {
             await get(db.from('profiles').update({
               active: activeCb.checked,
-              start_date: date.value || null,
               unlocked_week: Number(unlockedSel.value || 1),
-              admin_note: adminNote.value
+              main_difficulty: mainInp.value.trim() || null,
+              second_difficulty: secondInp.value.trim() || null
             }).eq('id', p.id));
             showNotice(`Saved profile for ${p.email}.`);
             await render();
@@ -802,6 +987,16 @@
             saveBtn.disabled = false;
           }
         };
+
+        el('h3', 'Diary entries', panel);
+        if (!pDiaries.length) el('p', 'No diary entries yet.', panel, { className: 'muted' });
+        for (const entry of pDiaries) {
+          const box = el('div', '', panel, { className: 'card' });
+          el('div', `Week ${entry.week} · ${day(entry.created_at)} · ${entry.checks_count} checks`, box, { className: 'meta-line' });
+          el('div', `Task: ${entry.task}`, box, { className: 'pre-block' });
+          if (entry.finished) el('div', `Finished: ${entry.finished}`, box, { className: 'pre-block' });
+          if (entry.recalled) el('div', `Recalled: ${entry.recalled}`, box, { className: 'pre-block' });
+        }
 
         el('h3', 'Submissions & quick review', panel);
         if (!pSubs.length) el('p', 'No submissions yet.', panel, { className: 'muted' });
@@ -855,7 +1050,8 @@
         const who = people.find(p => p.id === s.student);
         const done = revs.some(r => r.student === s.student && r.week === s.week && r.created_at > s.created_at);
         const d = el('details', '', app, { className: 'card', open: !done });
-        el('summary', `${done ? 'Reviewed' : 'WAITING'} · ${who?.email || s.student} · week ${s.week} · ${day(s.created_at)}`, d);
+        const diffTag = who ? ` · Main: ${who.main_difficulty || 'unset'} / Second: ${who.second_difficulty || 'unset'}` : '';
+        el('summary', `${done ? 'Reviewed' : 'WAITING'} · ${who?.email || s.student}${diffTag} · week ${s.week} · ${day(s.created_at)}`, d);
         if (s.note) el('div', s.note, d, { className: 'pre-block' });
         (s.files || []).forEach(path => fileLink(path, d));
         const t = el('textarea', '', d, {
@@ -867,7 +1063,7 @@
         if (Number(s.week) < 6) {
           const lbl = el('label', '', d, { className: 'choice-inline' });
           unlockBox = el('input', '', lbl, { type: 'checkbox', checked: true });
-          el('span', `Unlock Week ${nextWeek} in workbook.html`, lbl);
+          el('span', `Unlock Week ${nextWeek}`, lbl);
         }
         const sendBtn = el('button', 'Send review', d);
         sendBtn.onclick = async () => {
@@ -884,8 +1080,17 @@
     function renderLessons(lessons) {
       el('h2', 'Lessons');
       const w = weekSelect(app);
-      const t = el('textarea', '', app, { rows: 10, placeholder: 'Paste the lesson text' });
-      const sync = () => { t.value = lessons.find(l => l.week === +w.value)?.body || ''; };
+      const t = el('textarea', '', app, { rows: 10, placeholder: 'Paste or edit the lesson text' });
+      const preview = el('div', '', app);
+      const sync = () => {
+        t.value = lessons.find(l => l.week === +w.value)?.body || '';
+        preview.replaceChildren();
+        renderLessonFolio(+w.value, t.value, preview);
+      };
+      t.oninput = () => {
+        preview.replaceChildren();
+        renderLessonFolio(+w.value, t.value, preview);
+      };
       w.onchange = sync;
       sync();
       const saveLessonBtn = el('button', 'Save lesson', app);
