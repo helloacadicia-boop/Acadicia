@@ -834,6 +834,9 @@
             <p>
               <strong>A six-week programme: practise staying with your study and see what changes.</strong>
             </p>
+            <p>
+              We find how your phone gets in the way of study, then match the support to it.
+            </p>
 
             <h2 class="prose-heading">Sound familiar?</h2>
             <p>
@@ -980,6 +983,17 @@
           <div class="prose">
             <h1 class="prose-title">Attention and the Smartphone</h1>
 
+            <h2 class="prose-heading">Common difficulties</h2>
+            <ul>
+              <li>Alerts</li>
+              <li>Checking</li>
+              <li>Escaping hard work</li>
+              <li>Multitasking</li>
+              <li>Delayed starts</li>
+              <li>Long breaks</li>
+              <li>Late nights</li>
+            </ul>
+
             <h2 class="prose-heading">How common is the problem?</h2>
             <p>
               &ldquo;Problematic use&rdquo; means phone use that is hard to control and gets in the way of daily life. A 2019 review estimated that about one in four children and young people showed it. A 2023 review of university students found figures from 37% to 67%. The studies measured it differently, so these are not diagnoses.
@@ -1066,6 +1080,9 @@
                 </tbody>
               </table>
             </div>
+            <p>
+              In the programme, weeks 3 and 4 work on your main difficulty and week 5 on a second one.
+            </p>
             <p class="muted">
               In week 6, you review what worked. After the fifth step, start again with another habit, whether it affects study, work, meals or sleep. You measure your study sessions at the start and again in week 6, so you can see what changed.
             </p>
@@ -1132,7 +1149,7 @@
             <p>Plan for two to three hours a week, plus a short daily record. You work individually, so there are no group meetings or contact with other learners.</p>
 
             <h2 class="prose-heading">What support will you receive?</h2>
-            <p>Each week you receive a guided lesson with daily actions, examples and a checklist. Send your records by Sunday. Your next week starts on Monday, and by Tuesday you receive a private written review. It tells you what we noticed, asks one question and gives you one experiment to try next week.</p>
+            <p>Each week you receive a guided lesson with daily actions, examples and a checklist. Send your records by Sunday. Your next week opens when you receive your review, and by Tuesday you receive a private written review. It tells you what we noticed, asks one question and gives you one experiment to try next week.</p>
 
             <h2 class="prose-heading">Can someone support you?</h2>
             <p>Yes, you can choose an accountability partner, though you don&rsquo;t have to. There are three options:</p>
@@ -1233,6 +1250,16 @@
               <div class="field">
                 <label for="app-tried">What have you already tried?</label>
                 <textarea id="app-tried" name="tried" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="app-change">What would you most like to change?</label>
+                <textarea id="app-change" name="most_like_to_change" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="app-helpful-uses">Which phone uses help you study?</label>
+                <textarea id="app-helpful-uses" name="helpful_phone_uses" required></textarea>
               </div>
 
               <fieldset class="field field-group">
@@ -1384,8 +1411,8 @@
             <p>Acadicia is run by S. Shehu Abbas in Nigeria. Contact us at hello.acadicia@gmail.com.</p>
 
             <h2 class="prose-heading">What we collect</h2>
-            <p>We collect your name, email address, country, application answers, challenge and weekly records, and payment confirmation. We also collect your study records: what you planned, finished and remembered.</p>
-            <p>Your answer about effects on your sleep, mood, safety and daily life is sensitive. We use it only to decide whether to point you to professional support.</p>
+            <p>We collect your name, email address, country, application answers, questionnaire answers, diary entries, sleep information, challenge and weekly records, and payment confirmation. We also collect your study records: what you planned, finished and remembered.</p>
+            <p>We ask for your consent before collecting or using sleep information. Your answer about effects on your sleep, mood, safety and daily life is sensitive. We use it only to decide whether to point you to professional support.</p>
 
             <h2 class="prose-heading">Why we use your information</h2>
             <p>We use it to decide on applications, run the programme and give you feedback. If you agree, we also include your results in published group figures. If you agree, we also use your email to send marketing or to contact you after the programme.</p>
@@ -2070,7 +2097,7 @@
       requestAnimationFrame(syncAllScrollCues);
     }
 
-        async function handleApplicationSubmit(e) {
+    async function handleApplicationSubmit(e) {
       e.preventDefault();
       var form = e.target;
       var button = form.querySelector('button[type="submit"]');
