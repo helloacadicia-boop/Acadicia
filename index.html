@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>Acadicia — Cognitive and Behavioural Development</title>
-  <meta name="description" content="An independent online academy for cognitive and behavioural development." />
+  <title>Acadicia — Understanding human life in a digital world</title>
+  <meta name="description" content="An independent online academy for cognitive and behavioural development. Public educational resources and structured six-week programmes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&display=swap" />
@@ -124,7 +124,7 @@
     .top-links {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -671,7 +671,7 @@
       flex-wrap: wrap;
     }
 
-    .disclosure { margin: 1.35rem 0; }
+    .disclosure { margin: 1.1rem 0; }
 
     .disclosure-btn {
       appearance: none;
@@ -827,12 +827,10 @@
     <a class="top-brand" href="#cover" data-route-link="cover">ACADICIA</a>
     <div class="top-links">
       <a href="#cover" data-route-link="cover">Home</a>
-      <a href="#specialisations" data-route-link="specialisations">Specialisations</a>
+      <a href="#learn" data-route-link="learn">Learn</a>
       <a href="#programmes" data-route-link="programmes">Programmes</a>
-      <a href="#assessments" data-route-link="assessments">Assessments</a>
-      <a href="#research" data-route-link="research">Research</a>
-      <a href="#resources" data-route-link="resources">Resources</a>
       <a href="#about" data-route-link="about">About</a>
+      <a href="#questions" data-route-link="questions">Questions</a>
       <a href="#register" data-route-link="register">Register</a>
     </div>
   </nav>
@@ -856,95 +854,86 @@
     <button type="button" class="splash-skip" onclick="dismissSplash()">Continue</button>
   </div>
 
-  <main id="deck" class="deck" aria-label="Acadicia institutional edition">
+  <main id="deck" class="deck" aria-label="Acadicia public website">
 
     <!-- 0: HOME -->
     <section id="page-cover" class="stage" data-route="cover" data-view-type="cover" aria-label="Home">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Independent Online Academy · 180-Day Pilot Plan</p>
+            <p class="meta-line">Independent Online Academy · Public Edition</p>
             <h1 class="prose-title">Understanding human life in a digital world.</h1>
             <p>
-              <strong>Acadicia is an independent online academy for cognitive and behavioural development.</strong>
+              <strong>Acadicia makes reliable knowledge about digital technology and human behaviour accessible to everyone, while offering structured educational programmes for deeper study.</strong>
             </p>
             <p>
-              We teach young adults aged 18 to 30 how digital technology shapes attention, learning, social influence and critical judgement through structured, research-informed programmes.
+              Our distinction is simple: <strong>Learn</strong> is free so anyone can understand the problems, explore the research and discover practical ways to respond. <strong>Programmes</strong> ($12 each) give enrolled participants a complete six-week learning experience inside a separate private workbook portal.
             </p>
 
-            <h2 class="prose-heading">Our approach</h2>
-            <p class="muted">
-              Understand &rarr; Observe &rarr; Apply &rarr; Evaluate &rarr; Develop.
-            </p>
+            <h2 class="prose-heading">Two educational offerings</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Offering</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Free Education (Learn)</strong><span class="status-tag is-open">Free</span></td>
+                    <td>Understand the problems, explore the research, examine real-life situations and access selected practical resources and introductory self-assessments.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Paid Education (Programmes)</strong><span class="status-tag">$12 each</span></td>
+                    <td>Study a specific problem through a structured six-week curriculum, full workbook, weekly assignments, assessments, progress records and completion certificate.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-            <h2 class="prose-heading">Current phase: 180-day build &amp; paid pilot</h2>
-            <p>
-              <strong>Digital Technology and Human Behaviour</strong><span class="status-tag is-open">In development</span>
-            </p>
-            <p>
-              Four six-week programmes are being prepared for a paid pilot after days 1–100: <strong>Focus and Phone Use</strong>, <strong>Digital Learning and AI</strong>, <strong>Social Media and Online Influence</strong>, and <strong>Digital Information and Critical Thinking</strong>.
-            </p>
-
-            <h2 class="prose-heading">Inside Acadicia</h2>
-            <p class="section-subtitle">Explore our academic structure, programmes, 180-day roadmap and pilot entry.</p>
+            <h2 class="prose-heading">Explore Acadicia</h2>
             <ul class="archive-nav" aria-label="Inside Acadicia">
               <li class="archive-nav-item">
-                <a class="archive-nav-link" href="#specialisations" data-route-link="specialisations">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Field &amp; Framework</span></span>
-                  <span class="muted">4 programmes</span>
+                <a class="archive-nav-link" href="#learn" data-route-link="learn">
+                  <span class="archive-nav-left"><span class="archive-nav-title">Learn</span></span>
+                  <span class="status-tag is-open">Free</span>
                 </a>
               </li>
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#programmes" data-route-link="programmes">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Programmes Catalogue</span></span>
-                  <span class="muted">Pilot preparation</span>
-                </a>
-              </li>
-              <li class="archive-nav-item">
-                <a class="archive-nav-link" href="#focus-programme" data-route-link="focus-programme">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Focus and Phone Use (6-Week Programme)</span></span>
-                  <span class="status-tag is-open">Flagship</span>
-                </a>
-              </li>
-              <li class="archive-nav-item">
-                <a class="archive-nav-link" href="#assessments" data-route-link="assessments">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Assessments</span></span>
-                </a>
-              </li>
-              <li class="archive-nav-item">
-                <a class="archive-nav-link" href="#research" data-route-link="research">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Research and Knowledge</span></span>
-                </a>
-              </li>
-              <li class="archive-nav-item">
-                <a class="archive-nav-link" href="#resources" data-route-link="resources">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Resources &amp; Three-Day Exercise</span></span>
+                  <span class="archive-nav-left"><span class="archive-nav-title">Programmes</span></span>
+                  <span class="muted">4 programmes · $12 each</span>
                 </a>
               </li>
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#about" data-route-link="about">
-                  <span class="archive-nav-left"><span class="archive-nav-title">About &amp; 180-Day Roadmap</span></span>
+                  <span class="archive-nav-left"><span class="archive-nav-title">About</span></span>
+                  <span class="muted">Purpose &amp; academic standards</span>
+                </a>
+              </li>
+              <li class="archive-nav-item">
+                <a class="archive-nav-link" href="#questions" data-route-link="questions">
+                  <span class="archive-nav-left"><span class="archive-nav-title">Questions</span></span>
+                  <span class="muted">Enrolment, payment &amp; certificates</span>
                 </a>
               </li>
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#register" data-route-link="register">
-                  <span class="archive-nav-left"><span class="archive-nav-title">Register &amp; Apply</span></span>
+                  <span class="archive-nav-left"><span class="archive-nav-title">Register</span></span>
+                  <span class="muted">Applications &amp; enrolment interest</span>
                 </a>
               </li>
             </ul>
 
             <div class="seal-row">
-              <a class="btn" href="#about">View 180-day roadmap</a>
-              <a class="text-link primary" href="#register">Apply or register interest</a>
+              <a class="btn" href="#learn">Explore free Learn section</a>
+              <a class="text-link primary" href="#programmes">View all 4 programmes</a>
             </div>
 
             <footer class="folio-footer" aria-label="Academy footer">
               <p>Acadicia · Understanding human life in a digital world</p>
-              <p>Operated by S. Shehu Abbas in Nigeria. Free static web edition.</p>
+              <p>Acadicia's public knowledge is accessible; its complete educational programmes are paid.</p>
               <div class="folio-footer-links">
                 <a class="text-link" href="#privacy-policy">Privacy policy</a>
                 <a class="text-link" href="#terms-and-refunds">Terms and refunds</a>
-                <a class="text-link" href="portal.html">Student login</a>
                 <span>Contact: hello.acadicia@gmail.com</span>
               </div>
             </footer>
@@ -953,336 +942,303 @@
       </div>
     </section>
 
-    <!-- 1: SPECIALISATIONS -->
-    <section id="page-specialisations" class="stage" data-route="specialisations" data-view-type="chapter" data-chapter-index="1" aria-label="Specialisations">
+    <!-- 1: LEARN (FREE) -->
+    <section id="page-learn" class="stage" data-route="learn" data-view-type="chapter" data-chapter-index="1" aria-label="Learn">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Academic Structure</p>
-            <h1 class="prose-title">Digital Technology and Human Behaviour</h1>
+            <p class="meta-line">Free Educational Resources</p>
+            <h1 class="prose-title">Learn</h1>
             <p>
-              Acadicia’s central field is <strong>Digital Technology and Human Behaviour</strong>. Four six-week programmes turn it into teaching for young adults aged 18 to 30, alongside six reference areas used across the portal.
+              The free section exists to educate visitors about the four problems Acadicia addresses, establish trust and help you understand which programme may be relevant to you.
             </p>
 
+            <h2 class="prose-heading">A. Educational articles</h2>
+            <p class="section-subtitle">Each article explains the problem, relevant research, real-life examples and practical implications.</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Programme / Area</th><th>Central question or focus</th></tr>
+                  <tr><th>Programme</th><th>Examples of free articles</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>01. Focus and Phone Use</strong></td><td>Why does my focus break, and how do I change my phone habits?</td></tr>
-                  <tr><td><strong>02. Digital Learning and AI</strong></td><td>How do I use digital tools and still understand and remember?</td></tr>
-                  <tr><td><strong>03. Social Media and Online Influence</strong></td><td>How do platforms shape what I see and do?</td></tr>
-                  <tr><td><strong>04. Digital Information and Critical Thinking</strong></td><td>How do I judge what to trust?</td></tr>
-                  <tr><td><strong>Future area</strong></td><td>Human development in the digital age (research area until evidence and audience are set).</td></tr>
+                  <tr>
+                    <td><strong>Focus and Phone Use</strong></td>
+                    <td>Why does my focus break when I use my phone? Why do I repeatedly check my phone?</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Digital Learning and AI</strong></td>
+                    <td>Does using AI help me learn? How does digital reading affect comprehension?</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Social Media and Online Influence</strong></td>
+                    <td>How do recommendation algorithms influence what I see? Why do people compare themselves on social media?</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Digital Information and Critical Thinking</strong></td>
+                    <td>How can I determine whether online information is trustworthy? How does misinformation spread?</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <h2 class="prose-heading">The Acadicia Development Cycle</h2>
-            <p>Every programme follows one repeatable cycle:</p>
-            <ol>
-              <li><strong>01 — Understand:</strong> Learn the concepts and principles.</li>
-              <li><strong>02 — Observe:</strong> Examine real habits, triggers and baselines.</li>
-              <li><strong>03 — Apply:</strong> Practise structured routines and exercises.</li>
-              <li><strong>04 — Evaluate:</strong> Compare starting and ending records honestly.</li>
-              <li><strong>05 — Develop:</strong> Consolidate capabilities and maintain what works.</li>
-            </ol>
-
-            <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#cover">Home</a>
-              <a class="text-link primary" href="#programmes">Programmes Catalogue</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2: PROGRAMMES CATALOGUE -->
-    <section id="page-programmes" class="stage" data-route="programmes" data-view-type="chapter" data-chapter-index="2" aria-label="Programmes Catalogue">
-      <div class="slip">
-        <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="prose">
-            <p class="meta-line">Programme Architecture</p>
-            <h1 class="prose-title">Programmes Catalogue</h1>
-            <p>
-              All four six-week programmes (2 to 3 hours per week) are being prepared for the paid pilot after days 1–100. None opens publicly until its lessons, workbook, assessments and expert review are complete.
-            </p>
-
-            <h2 class="prose-heading">Core 180-day pilot programmes</h2>
+            <h2 class="prose-heading">B. Research explainers</h2>
+            <p>Acadicia makes relevant research understandable to ordinary readers by explaining:</p>
             <ul>
-              <li><strong>Focus and Phone Use</strong> (6 weeks) <span class="status-tag is-open">Flagship</span> &mdash; <a class="text-link" href="#focus-programme">Read details</a></li>
-              <li><strong>Digital Learning and AI</strong> (6 weeks) <span class="status-tag">Pilot prep</span> &mdash; Explain and recall material without offloading the thinking.</li>
-              <li><strong>Social Media and Online Influence</strong> (6 weeks) <span class="status-tag">Pilot prep</span> &mdash; Analyse how feeds, algorithms and notifications shape behaviour.</li>
-              <li><strong>Digital Information and Critical Thinking</strong> (6 weeks) <span class="status-tag">Pilot prep</span> &mdash; Check claims, sources, headlines and media before trusting.</li>
+              <li>What researchers have discovered.</li>
+              <li>How the research was conducted.</li>
+              <li>What the findings mean.</li>
+              <li>What the findings do not establish.</li>
+              <li>How the knowledge relates to everyday digital experiences.</li>
             </ul>
-
-            <h2 class="prose-heading">Long-term scope</h2>
             <p class="muted">
-              Additional assessments, publications and institutional licensing follow after the pilot proves demand, completion, learning, behaviour change and finance.
+              Acadicia distinguishes established findings from developing or debated research. It never presents existing research as its own discovery.
             </p>
-
-            <div class="seal-row">
-              <a class="btn" href="#register">Register interest or pilot application</a>
-            </div>
-
-            <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#specialisations">Field &amp; Framework</a>
-              <a class="text-link primary" href="#focus-programme">Focus and Phone Use</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3: FLAGSHIP PROGRAMME (FOCUS AND PHONE USE) -->
-    <section id="page-focus-programme" class="stage" data-route="focus-programme" data-view-type="chapter" data-chapter-index="3" aria-label="Focus and Phone Use">
-      <div class="slip">
-        <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="prose">
-            <p class="meta-line">Programme 01 &middot; Flagship</p>
-            <h1 class="prose-title">Focus and Phone Use</h1>
-            <p>
-              A six-week educational programme for young adults (18–30) whose phone habits and digital interruptions get in the way of study and focused work.
-            </p>
-
-            <h2 class="prose-heading">Six-week structure (The Return System)</h2>
-            <p><strong>Week 1: How attention works.</strong> Take a starting assessment and record your baseline.</p>
-            <p><strong>Week 2: Your attention patterns.</strong> Log when and why focus breaks across the week.</p>
-            <p><strong>Week 3: Why you reach for your phone.</strong> Identify your main triggers and map them.</p>
-            <p><strong>Week 4: Sustained focus.</strong> Run timed focus sessions and record completion.</p>
-            <p><strong>Week 5: Intentional phone use.</strong> Change your setup and routines; write a personal plan.</p>
-            <p><strong>Week 6: Progress and maintenance.</strong> Repeat the starting assessment and complete the final report.</p>
-
-            <h2 class="prose-heading">Format, support and commitment</h2>
-            <p>Plan for two to three hours a week in cohort guidance. Target pilot price: US$12 per programme, reviewed against delivery, payment, refund and expert review costs before opening.</p>
-            <p><strong>Free repeat rule:</strong> If you complete the daily practice and unplanned phone checking has not fallen by week 6, you may repeat once free under written pilot rules.</p>
-
-            <div class="seal-row">
-              <a class="btn" href="#register">Apply for pilot cohort</a>
-              <a class="text-link" href="#resources">Try the free 3-day exercise first</a>
-            </div>
-
-            <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#programmes">Programmes</a>
-              <a class="text-link primary" href="#assessments">Assessments</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4: ASSESSMENTS -->
-    <section id="page-assessments" class="stage" data-route="assessments" data-view-type="chapter" data-chapter-index="4" aria-label="Assessments">
-      <div class="slip">
-        <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="prose">
-            <p class="meta-line">Assessment and Development</p>
-            <h1 class="prose-title">Assessments</h1>
-            <p>
-              Educational assessments establish a baseline before a programme and compare starting and ending records honestly afterward.
-            </p>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Instrument</th><th>Focus</th><th>Status</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Attention &amp; Phone-Use Baseline</strong></td><td>Week 1 &amp; Week 6 comparison for Focus and Phone Use</td><td><span class="status-tag is-open">In portal</span></td></tr>
-                  <tr><td><strong>Three-Day Observation Exercise</strong></td><td>Self-guided check tally, trigger log and phone-position test</td><td><span class="status-tag is-open">Free resource</span></td></tr>
-                  <tr><td><strong>Recall &amp; Claim Checks</strong></td><td>Baseline and final tasks for Digital Learning &amp; AI and Critical Thinking</td><td><span class="status-tag">Days 41–75</span></td></tr>
-                  <tr><td><strong>Feed &amp; Habit Audits</strong></td><td>Baseline and review checks for Social Media &amp; Online Influence</td><td><span class="status-tag">Days 41–75</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="muted">
-              Acadicia assessments are educational tools, not clinical diagnoses or accredited qualifications.
-            </p>
-
-            <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#focus-programme">Focus and Phone Use</a>
-              <a class="text-link primary" href="#research">Research and Knowledge</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5: RESEARCH AND KNOWLEDGE -->
-    <section id="page-research" class="stage" data-route="research" data-view-type="chapter" data-chapter-index="5" aria-label="Research and Knowledge">
-      <div class="slip">
-        <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="prose">
-            <p class="meta-line">Research and Knowledge</p>
-            <h1 class="prose-title">Research and Knowledge</h1>
-            <p>
-              Every lesson states its objective, explanation, evidence, example, exercise, knowledge check, summary and references—separating established findings from debate.
-            </p>
-
-            <h2 class="prose-heading">Core evidence informing The Return System</h2>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Stage / Step</th><th>Research finding</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Notice</strong></td><td>Tracking progress helps people reach goals (Harkin and colleagues, 2016)</td></tr>
-                  <tr><td><strong>Understand</strong></td><td>Ability, surroundings and motivation shape behaviour (Michie and colleagues, 2011)</td></tr>
-                  <tr><td><strong>Change</strong></td><td>Blocking mobile internet for two weeks slightly improved sustained attention (Castelo and colleagues, 2025)</td></tr>
-                  <tr><td><strong>Practise</strong></td><td>If-then plans often help people act on their intentions (Gollwitzer and Sheeran, 2006)</td></tr>
-                  <tr><td><strong>Return</strong></td><td>A short plan for resuming work helped people shift attention to a new task (Leroy, 2018)</td></tr>
-                </tbody>
-              </table>
-            </div>
 
             <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-research" onclick="togglePanel(this, 'sources-research')">
-                <span>Selected references (15)</span>
+              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sources-learn" onclick="togglePanel(this, 'sources-learn')">
+                <span>Selected research references</span>
                 <span aria-hidden="true">▾</span>
               </button>
-              <div id="sources-research" class="disclosure-panel" hidden>
+              <div id="sources-learn" class="disclosure-panel" hidden>
                 <ul class="ref-list">
-                  <li class="ref-item">Stothart C, Mitchum A, Yehnert C (2015). <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</li>
-                  <li class="ref-item">Sohn S and colleagues (2019). <em>BMC Psychiatry</em>. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6883663/" target="_blank" rel="noopener">PMC6883663</a></li>
-                  <li class="ref-item">Systematic review on smartphone usage among university students (2023). <a href="https://www.sciencedirect.com/science/article/pii/S2666915323001816" target="_blank" rel="noopener">ScienceDirect</a></li>
-                  <li class="ref-item">WHO road traffic injuries fact sheet. <a href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-Injuries" target="_blank" rel="noopener">WHO</a></li>
-                  <li class="ref-item">Effects of switching off notifications. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10244611" target="_blank" rel="noopener">PMC10244611</a></li>
-                  <li class="ref-item">Ni N and colleagues (2025). <em>Frontiers in Psychology</em>. <a href="https://doi.org/10.3389/fpsyg.2025.1561159" target="_blank" rel="noopener">DOI</a></li>
-                  <li class="ref-item">College student phone use, sleep and mood. <a href="https://pubmed.ncbi.nlm.nih.gov/32903205/" target="_blank" rel="noopener">PubMed 32903205</a></li>
-                  <li class="ref-item">Paterna A and colleagues (2024). <em>Journal of Behavioral Addictions</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11220804/" target="_blank" rel="noopener">PMC11220804</a></li>
-                  <li class="ref-item">Smartphone use, sleep and mental health in young adults (2025). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12662671/" target="_blank" rel="noopener">PMC12662671</a></li>
-                  <li class="ref-item">Sohn SY and colleagues (2021). <em>Frontiers in Psychiatry</em>. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7961071/" target="_blank" rel="noopener">PMC7961071</a></li>
-                  <li class="ref-item">Harkin B and colleagues (2016). <em>Psychological Bulletin</em>. <a href="https://doi.org/10.17615/bn4v-nt33" target="_blank" rel="noopener">DOI</a></li>
-                  <li class="ref-item">Michie S, van Stralen M, West R (2011). <em>Implementation Science</em>.</li>
-                  <li class="ref-item">Castelo N and colleagues (2025). <em>PNAS Nexus</em>. <a href="https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017" target="_blank" rel="noopener">PNAS Nexus</a></li>
+                  <li class="ref-item">Harkin B and colleagues (2016). Tracking progress and goal attainment. <em>Psychological Bulletin</em>. <a href="https://doi.org/10.17615/bn4v-nt33" target="_blank" rel="noopener">DOI</a></li>
+                  <li class="ref-item">Michie S, van Stralen M, West R (2011). The behaviour change wheel (capability, opportunity, motivation). <em>Implementation Science</em>.</li>
+                  <li class="ref-item">Castelo N and colleagues (2025). Blocking mobile internet and sustained attention. <em>PNAS Nexus</em>. <a href="https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017" target="_blank" rel="noopener">PNAS Nexus</a></li>
                   <li class="ref-item">Gollwitzer PM, Sheeran P (2006). Implementation intentions and goal achievement.</li>
-                  <li class="ref-item">Leroy S (2018). <em>Organization Science</em>. <a href="https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html" target="_blank" rel="noopener">RePEc</a></li>
+                  <li class="ref-item">Leroy S (2018). Ready-to-resume plans and attention residue. <em>Organization Science</em>. <a href="https://ideas.repec.org/a/inm/ororsc/v29y2018i3p380-397.html" target="_blank" rel="noopener">RePEc</a></li>
                 </ul>
               </div>
             </div>
 
-            <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#assessments">Assessments</a>
-              <a class="text-link primary" href="#resources">Resources</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6: RESOURCES -->
-    <section id="page-resources" class="stage" data-route="resources" data-view-type="chapter" data-chapter-index="6" aria-label="Resources">
-      <div class="slip">
-        <div class="prose-band-middle is-prose-scroll slip-motion">
-          <div class="prose">
-            <p class="meta-line">Open Learning Resources</p>
-            <h1 class="prose-title">Resources</h1>
-            <h2 class="prose-heading">Free three-day observation exercise</h2>
-            <p>
-              Start with one explanation of your problem and one test: 25 minutes a day for three days with a study task, your phone and a notebook.
-            </p>
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="challenge-guide" onclick="togglePanel(this, 'challenge-guide')">
-                <span>Read the full three-day exercise</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="challenge-guide" class="disclosure-panel" hidden>
-                <h3 class="prose-subheading">Before you begin</h3>
-                <p>Pick one 25-minute study task. Each day, record what you finished and what you recalled without looking at your notes.</p>
-                <h3 class="prose-subheading">Day 1: Observe your phone checks</h3>
-                <p>Keep your phone in its usual spot and tally every unplanned check.</p>
-                <h3 class="prose-subheading">Day 2: Identify what triggers your checks</h3>
-                <p>Log what you opened and what happened right before each check.</p>
-                <h3 class="prose-subheading">Day 3: Change your phone&rsquo;s position</h3>
-                <p>Put your phone out of easy reach and note whether checks or other distractions occurred.</p>
-              </div>
-            </div>
-
-            <h2 class="prose-heading">Measures of pilot success</h2>
+            <h2 class="prose-heading">C. Selected practical resources</h2>
+            <p>Access useful introductory tools without enrolling:</p>
             <ul>
-              <li><strong>Demand:</strong> Applications and paid enrolments</li>
-              <li><strong>Completion:</strong> Share finishing all six weeks</li>
-              <li><strong>Learning:</strong> Knowledge check results</li>
-              <li><strong>Behaviour:</strong> Change in unplanned checks and focus sessions</li>
-              <li><strong>Experience &amp; finance:</strong> Feedback, complaints, referrals, and income minus costs</li>
+              <li>Phone-use observation sheet.</li>
+              <li>Basic focus exercise.</li>
+              <li>Digital learning reflection worksheet.</li>
+              <li>AI-assisted learning checklist.</li>
+              <li>Social media feed observation exercise.</li>
+              <li>Online information verification checklist.</li>
             </ul>
+            <p class="muted">
+              These resources introduce practical application without reproducing the complete paid programme.
+            </p>
+
+            <h2 class="prose-heading">D. Introductory self-assessments</h2>
+            <p>Selected free self-assessments help you reflect on your experiences:</p>
+            <ul>
+              <li>Focus and Phone Use Self-Assessment.</li>
+              <li>Digital Learning Habits Checklist.</li>
+              <li>Social Media and Online Influence Reflection.</li>
+              <li>Digital Information Evaluation Exercise.</li>
+            </ul>
+            <p class="muted">
+              These provide introductory feedback rather than clinical diagnoses or claims of comprehensive evaluation.
+            </p>
 
             <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#research">Research</a>
-              <a class="text-link primary" href="#about">About &amp; 180-Day Roadmap</a>
+              <a class="text-link" href="#cover">Home</a>
+              <a class="text-link primary" href="#programmes">Programmes ($12 each)</a>
             </nav>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7: ABOUT ACADICIA & 180-DAY ROADMAP -->
-    <section id="page-about" class="stage" data-route="about" data-view-type="chapter" data-chapter-index="7" aria-label="About Acadicia">
+    <!-- 2: PROGRAMMES (OVERVIEW) -->
+    <section id="page-programmes" class="stage" data-route="programmes" data-view-type="chapter" data-chapter-index="2" aria-label="Programmes">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Institutional Identity &amp; Schedule</p>
-            <h1 class="prose-title">About &amp; 180-Day Roadmap</h1>
+            <p class="meta-line">Paid Education · $12 Each</p>
+            <h1 class="prose-title">Programmes</h1>
             <p>
-              Acadicia is an independent online academy operated by S. Shehu Abbas in Nigeria, built on a lean 180-day sequence from foundation to pilot review.
+              Every paid programme runs for <strong>six weeks</strong> (approximately 2–3 hours per week), combining self-paced learning with guidance, cohort enrolment, a structured workbook, practical assignments, assessments, progress and completion records, and a completion certificate for participants who meet the requirements.
             </p>
 
-            <h2 class="prose-heading">180-day roadmap</h2>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Days</th><th>Work</th><th>Move on when</th></tr>
+                  <tr><th>Programme</th><th>Problem addressed</th><th>Price</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>1–20</strong></td><td>Finalise identity and audience; interview potential participants</td><td>The foundation is agreed</td></tr>
-                  <tr><td><strong>21–40</strong></td><td>Build the research library and lesson standard</td><td>Sources support the six weeks</td></tr>
-                  <tr><td><strong>41–75</strong></td><td>Finish lessons, workbook and assessments; expert review</td><td>Review issues are resolved</td></tr>
-                  <tr><td><strong>76–100</strong></td><td>Build website, enrolment, payment, lesson access and policies</td><td>A test participant can complete every step</td></tr>
-                  <tr><td><strong>101–140</strong></td><td>Run a paid six-week pilot</td><td>Results and feedback are collected</td></tr>
-                  <tr><td><strong>141–180</strong></td><td>Improve and review costs</td><td>You decide whether to scale, revise or pause</td></tr>
+                  <tr>
+                    <td><strong>01. Focus and Phone Use</strong></td>
+                    <td>Phone habits and digital interruptions interfere with studying and focused work.</td>
+                    <td>$12</td>
+                  </tr>
+                  <tr>
+                    <td><strong>02. Digital Learning and AI</strong></td>
+                    <td>Using digital tools and AI to study while struggling to understand, remember and explain independently.</td>
+                    <td>$12</td>
+                  </tr>
+                  <tr>
+                    <td><strong>03. Social Media and Online Influence</strong></td>
+                    <td>Platforms influence what people see, engage with and think or do without users recognising the mechanisms.</td>
+                    <td>$12</td>
+                  </tr>
+                  <tr>
+                    <td><strong>04. Digital Information and Critical Thinking</strong></td>
+                    <td>Distinguishing credible evidence from misleading, manipulated or inaccurate online material.</td>
+                    <td>$12</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <h2 class="prose-heading">Principles &amp; boundaries</h2>
+            <div class="disclosure">
+              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="prog-details" onclick="togglePanel(this, 'prog-details')">
+                <span>View what each of the four programmes includes</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="prog-details" class="disclosure-panel" hidden>
+                <h3 class="prose-subheading">Programme 1: Focus and Phone Use</h3>
+                <p>Includes six weeks of structured lessons, starting attention assessment, personal attention-pattern observation, phone-use trigger identification, timed concentration exercises, an intentional phone-use plan, final assessment and progress report, and a knowledge check.</p>
+                <p class="muted"><strong>Expected outcome:</strong> Explain why attention gets interrupted, identify personal phone-use triggers, apply a focus plan and compare starting and final records honestly.</p>
+
+                <h3 class="prose-subheading">Programme 2: Digital Learning and AI</h3>
+                <p>Includes six weeks of structured lessons, learning and memory exercises, digital reading and comprehension activities, exercises on cognitive offloading, practical AI-assisted learning activities, recall and independent-work exercises, starting and final learning assessments, and a knowledge check.</p>
+                <p class="muted"><strong>Expected outcome:</strong> Explain and recall studied material without depending on the digital tool that helped you access it.</p>
+
+                <h3 class="prose-subheading">Programme 3: Social Media and Online Influence</h3>
+                <p>Includes six weeks of structured lessons, platform business models and attention, recommendation algorithm and feed analysis, notification and persuasive-design exercises, social comparison and online identity activities, social pressure and deliberate-choice exercises, personal feed analysis and written plan, and a final evaluation.</p>
+                <p class="muted"><strong>Expected outcome:</strong> Analyse how a platform or feature influences your online experience and make more deliberate choices about engagement.</p>
+
+                <h3 class="prose-subheading">Programme 4: Digital Information and Critical Thinking</h3>
+                <p>Includes six weeks of structured lessons, claim-evaluation exercises, source-checking activities, evidence, headline and numerical analysis, manipulated and AI-generated media exercises, persuasion and bias activities, practical information-verification assignments, and a final claim assessment and justification of judgements.</p>
+                <p class="muted"><strong>Expected outcome:</strong> Examine online claims, assess supporting evidence and justify how much you trust a piece of information.</p>
+              </div>
+            </div>
+
+            <h2 class="prose-heading">The difference between free and paid</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>What Acadicia provides</th><th>Free</th><th>Paid</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Educational articles</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Research explainers</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Selected practical resources</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Introductory assessments</td><td>Yes</td><td>Yes</td></tr>
+                  <tr><td>Complete six-week curriculum</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Full programme workbook</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Programme-specific exercises</td><td>Selected</td><td>Yes</td></tr>
+                  <tr><td>Structured weekly assignments</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Starting and final assessments</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Progress records and evaluation</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Guided programme experience</td><td>No</td><td>Yes</td></tr>
+                  <tr><td>Completion certificate</td><td>No</td><td>Yes</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p class="muted">
-              Educational programmes are not clinical treatment or accredited qualifications. Evidence, feedback and cost reviews govern whether Acadicia scales, revises or pauses after day 180.
+              Note: Enrolled participants access lessons, workbooks, assessments and progress records on a separate private portal website behind secure accounts.
             </p>
 
+            <div class="seal-row">
+              <a class="btn" href="#register">Register interest or apply</a>
+            </div>
+
             <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#resources">Resources</a>
-              <a class="text-link primary" href="#register">Register &amp; Apply</a>
+              <a class="text-link" href="#learn">Learn (Free)</a>
+              <a class="text-link primary" href="#about">About &amp; Standards</a>
             </nav>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8: REGISTER & APPLY -->
-    <section id="page-register" class="stage" data-route="register" data-view-type="chapter" data-chapter-index="8" aria-label="Register and Apply">
+    <!-- 3: ABOUT -->
+    <section id="page-about" class="stage" data-route="about" data-view-type="chapter" data-chapter-index="3" aria-label="About">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Admissions &amp; Enquiries</p>
-            <h1 class="prose-title">Register &amp; Apply</h1>
+            <p class="meta-line">Purpose &amp; Academic Standards</p>
+            <h1 class="prose-title">About Acadicia</h1>
             <p>
-              Register interest for the 180-day pilot (days 101–140), volunteer for participant interviews, or ask about institutional licensing.
+              Acadicia is an independent online academy operated by S. Shehu Abbas in Nigeria. Its purpose is to make reliable knowledge about digital technology and human behaviour accessible to everyone while offering structured, research-informed educational programmes for deeper study.
+            </p>
+
+            <h2 class="prose-heading">The standard every programme must meet</h2>
+            <p>Before enrolment opens, each paid programme must have:</p>
+            <ol>
+              <li>A clearly defined participant problem.</li>
+              <li>A specific target audience.</li>
+              <li>Research supporting its content.</li>
+              <li>Six complete weeks of lessons.</li>
+              <li>A complete workbook.</li>
+              <li>Practical exercises and assignments.</li>
+              <li>Starting and final assessments.</li>
+              <li>Clear completion requirements.</li>
+              <li>An independent expert review.</li>
+              <li>A functioning enrolment and learning process.</li>
+            </ol>
+
+            <p class="muted">
+              All four programmes are intended to open together. None is advertised as ready until its lessons, workbook, assessments and expert review are complete.
+            </p>
+
+            <nav class="chapter-nav" aria-label="Section navigation">
+              <a class="text-link" href="#programmes">Programmes</a>
+              <a class="text-link primary" href="#questions">Questions</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: QUESTIONS -->
+    <section id="page-questions" class="stage" data-route="questions" data-view-type="chapter" data-chapter-index="4" aria-label="Questions">
+      <div class="slip">
+        <div class="prose-band-middle is-prose-scroll slip-motion">
+          <div class="prose">
+            <p class="meta-line">Frequently Asked Questions</p>
+            <h1 class="prose-title">Questions</h1>
+
+            <h3 class="prose-subheading">What is free and what is paid?</h3>
+            <p>Everything in the <strong>Learn</strong> section (educational articles, research explainers, selected practical resources and introductory self-assessments) is free. The four complete six-week programmes are $12 each under the current working model.</p>
+
+            <h3 class="prose-subheading">Where do I access a paid programme?</h3>
+            <p>The private workbook website is separate from this public site. Enrolled participants receive access to lessons, exercises, assessments, progress records and completion records behind secure accounts.</p>
+
+            <h3 class="prose-subheading">What does the completion certificate confirm?</h3>
+            <p>It confirms completion of an Acadicia educational programme. It is not an accredited academic or professional qualification, nor clinical treatment.</p>
+
+            <h3 class="prose-subheading">How do enrolment and payment work?</h3>
+            <p>Programmes enrol in cohorts. Register your interest on the <a class="text-link" href="#register">Register</a> page to be notified when enrolment opens.</p>
+
+            <nav class="chapter-nav" aria-label="Section navigation">
+              <a class="text-link" href="#about">About</a>
+              <a class="text-link primary" href="#register">Register</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5: REGISTER -->
+    <section id="page-register" class="stage" data-route="register" data-view-type="chapter" data-chapter-index="5" aria-label="Register">
+      <div class="slip">
+        <div class="prose-band-middle is-prose-scroll slip-motion">
+          <div class="prose">
+            <p class="meta-line">Applications &amp; Enrolment Interest</p>
+            <h1 class="prose-title">Register</h1>
+            <p>
+              Register your interest for any of the four six-week programmes ($12 each), volunteer for research interviews, or submit a general enquiry.
             </p>
 
             <form id="application-form" class="app-form" onsubmit="handleApplicationSubmit(event)">
               <div class="field">
-                <label for="app-type">Enquiry or application type</label>
+                <label for="app-type">Enquiry or registration type</label>
                 <select id="app-type" name="enquiry_type" required>
-                  <option value="focus-and-phone-use">Pilot interest — Focus and Phone Use</option>
-                  <option value="programme-interest">Pilot interest — Digital Learning / Social Media / Critical Thinking</option>
-                  <option value="interview-volunteer">Interview volunteer (ages 18–30)</option>
-                  <option value="institutional-licensing">Institutional education or licensing enquiry</option>
+                  <option value="focus-and-phone-use">Programme 1 — Focus and Phone Use</option>
+                  <option value="digital-learning-and-ai">Programme 2 — Digital Learning and AI</option>
+                  <option value="social-media-and-influence">Programme 3 — Social Media and Online Influence</option>
+                  <option value="digital-information-critical-thinking">Programme 4 — Digital Information and Critical Thinking</option>
+                  <option value="interview-volunteer">Participant interview volunteer</option>
+                  <option value="general-enquiry">General enquiry</option>
                 </select>
-              </div>
-
-              <div class="field">
-                <label for="app-programme">Programme or topic of interest</label>
-                <input id="app-programme" name="programme_slug" type="text" placeholder="e.g. Focus and Phone Use, Digital Learning and AI" />
               </div>
 
               <div class="field">
@@ -1301,43 +1257,19 @@
               </div>
 
               <div class="field">
-                <label for="app-notes">Details (share your main disruption, 3-day exercise notes or goal)</label>
-                <textarea id="app-notes" name="notes" rows="5" required></textarea>
+                <label for="app-notes">Details (which problem you are addressing or your question)</label>
+                <textarea id="app-notes" name="notes" rows="4" required></textarea>
               </div>
-
-              <fieldset class="field field-group">
-                <legend>Is phone use or distraction severely affecting your sleep, mood, safety or daily responsibilities?</legend>
-                <label class="choice-row">
-                  <input type="radio" name="severe_impact" value="yes" />
-                  <span>Yes</span>
-                </label>
-                <label class="choice-row">
-                  <input type="radio" name="severe_impact" value="no" />
-                  <span>No</span>
-                </label>
-                <label class="choice-row">
-                  <input type="radio" name="severe_impact" value="not_applicable" checked />
-                  <span>Not applicable</span>
-                </label>
-              </fieldset>
 
               <fieldset class="field field-group">
                 <legend>Required</legend>
                 <label class="choice-row">
                   <input type="checkbox" name="req_not_treatment" required />
-                  <span>I understand that Acadicia provides educational programmes, not clinical treatment.</span>
+                  <span>I understand that Acadicia provides educational programmes, not clinical treatment or accredited qualifications.</span>
                 </label>
                 <label class="choice-row">
                   <input type="checkbox" name="req_terms" required />
                   <span>I agree to the <a class="text-link" href="#terms-and-refunds">Terms</a> and <a class="text-link" href="#privacy-policy">Privacy policy</a>.</span>
-                </label>
-              </fieldset>
-
-              <fieldset class="field field-group">
-                <legend>Optional</legend>
-                <label class="choice-row">
-                  <input type="checkbox" name="opt_updates" />
-                  <span>Notify me when pilot enrolment opens.</span>
                 </label>
               </fieldset>
 
@@ -1350,7 +1282,7 @@
             </form>
 
             <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#about">About &amp; 180-Day Roadmap</a>
+              <a class="text-link" href="#questions">Questions</a>
               <a class="text-link primary" href="#cover">Home</a>
             </nav>
           </div>
@@ -1358,7 +1290,7 @@
       </div>
     </section>
 
-    <!-- 9: PRIVACY POLICY -->
+    <!-- 6: PRIVACY POLICY -->
     <section id="page-privacy-policy" class="stage" data-route="privacy-policy" data-view-type="folio" data-folio="privacy" aria-label="Privacy policy">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
@@ -1371,10 +1303,7 @@
             <p>Acadicia is operated by S. Shehu Abbas in Nigeria. Contact hello.acadicia@gmail.com.</p>
 
             <h2 class="prose-heading">What we collect &amp; why</h2>
-            <p>We collect contact and pilot-registration details, interview notes stored without names, and learner records to run cohorts, provide reviews and review pilot outcomes. Data is stored in Supabase (Ireland); we do not sell your data.</p>
-
-            <h2 class="prose-heading">Retention &amp; rights</h2>
-            <p>Unsuccessful applications are deleted 3 months after decision; learner records are deleted 12 months after a programme ends. Email hello.acadicia@gmail.com for access, correction or deletion.</p>
+            <p>We collect contact and registration details submitted through the form to respond to enquiries and notify applicants when cohorts open. We do not sell your data.</p>
 
             <div class="prose-links">
               <a class="text-link" href="#cover">Home</a>
@@ -1385,7 +1314,7 @@
       </div>
     </section>
 
-    <!-- 10: TERMS AND REFUNDS -->
+    <!-- 7: TERMS AND REFUNDS -->
     <section id="page-terms-and-refunds" class="stage" data-route="terms-and-refunds" data-view-type="folio" data-folio="terms" aria-label="Terms and refunds">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
@@ -1395,10 +1324,10 @@
             <p class="muted">Last updated 31 December 2026.</p>
 
             <h2 class="prose-heading">Scope</h2>
-            <p>Educational programmes for young adults aged 18–30. Not medical or psychological treatment or an accredited qualification.</p>
+            <p>Educational programmes are not medical or psychological treatment, nor accredited academic or professional qualifications.</p>
 
-            <h2 class="prose-heading">Pilot pricing, refunds &amp; free repeat</h2>
-            <p>Target pilot fee is US$12 per programme, confirmed before opening. Full refunds are available before start or within 7 days after start. Free repeat applies once if written daily-practice and check-reduction rules are met.</p>
+            <h2 class="prose-heading">Pricing &amp; refunds</h2>
+            <p>Current working programme price is $12 per six-week programme, confirmed before enrolment opens. Full refund policy terms are confirmed in the enrolment agreement.</p>
 
             <div class="prose-links">
               <a class="text-link" href="#cover">Home</a>
@@ -1759,9 +1688,8 @@
 
     const SPLASH_DURATION_MS = 5000;
     const ROUTES = [
-      'cover', 'specialisations', 'programmes', 'focus-programme',
-      'assessments', 'research', 'resources', 'about', 'register',
-      'privacy-policy', 'terms-and-refunds'
+      'cover', 'learn', 'programmes', 'about',
+      'questions', 'register', 'privacy-policy', 'terms-and-refunds'
     ];
     const deckEl = document.getElementById('deck');
     const stages = Array.from(document.querySelectorAll('.stage'));
@@ -2042,4 +1970,3 @@
   </script>
 </body>
 </html>
-```[cite: 8, 9, 10]
