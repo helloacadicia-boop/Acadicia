@@ -737,7 +737,7 @@
       }
       const scoreSummary = el('p', '', app, { className: 'muted' });
       const computeScores = () => {
-        const ranked = DIFFICULTIES.map(([key, label]) => ({
+                const ranked = DIFFICULTIES.map(([key, label]) => ({
           key,
           label,
           score: Number(selects[key].value || 0)
@@ -749,6 +749,14 @@
         scoreSummary.textContent = `Total: ${total}/21 · Average: ${avg} · Main: ${main} · Second: ${second}`;
         return { ranked, total, avg: Number(avg), main, second };
       };
+      const saved = await get(db.from('submissions').select('note').eq('student', me.id).like('note', 'Week 1 Questionnaire%').order('created_at', { ascending: false }).limit(1));
+      if (saved.length) {
+        for (const [key, label] of DIFFICULTIES) {
+          const m = saved[0].note.match(new RegExp(label + '=(\\d)'));
+          if (m) selects[key].value = m[1];
+        }
+        el('p', 'Your answers are saved.', app, { className: 'muted' });
+      }
       Object.values(selects).forEach(s => { s.onchange = computeScores; });
       computeScores();
 
