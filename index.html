@@ -1292,7 +1292,10 @@
 
               <div id="lib-res-sheet-1" class="reading-entry" data-sheet-id="focus-check">
                 <h3 class="prose-subheading">Focus Check</h3>
-                <p>Choose one task and work on it for 25&ndash;60 minutes. Whenever something distracts you, tick the box beside the reason. If it happens again, tick another box in the same row. Then return to your work.</p>
+                <p class="muted"><strong>Purpose:</strong> Identify what interrupts your concentration while you study or work and how often these interruptions happen.</p>
+                <p class="muted"><strong>Who can use it:</strong> Anyone who studies, reads, writes or does other work that requires concentration, especially if they often find it difficult to stay focused on a task.</p>
+                <p>Choose one task and work on it for 25&ndash;60 minutes. Whenever something distracts you, tick one box beside the reason. If it happens again, tick another box in the same row. Then return to your work.</p>
+                <h4 class="prose-subheading" style="font-size:var(--text-base);">Before you start</h4>
                 <table class="sheet-grid">
                   <thead><tr><th>Before you start</th><th>Your plan</th></tr></thead>
                   <tbody>
@@ -1303,7 +1306,7 @@
                   </tbody>
                 </table>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">While you work</h4>
-                <p class="muted">Each time you get distracted, tick one box in the row that best describes what distracted you. Use the <strong>First half</strong> column for distractions during the first half of your session, and <strong>Second half</strong> for the second half.</p>
+                <p class="muted">Each time you get distracted, tick one box in the row that best describes what distracted you. Use the <strong>First half</strong> column for distractions during the first half of your session, and the <strong>Second half</strong> column for distractions during the second half.</p>
                 <table class="sheet-grid">
                   <thead>
                     <tr><th>What distracted me?</th><th>First half</th><th>Second half</th></tr>
@@ -1327,7 +1330,7 @@
                     </tr>
                     <tr>
                       <td><strong>Something I need to remember or deal with later</strong></td>
-                      <td colspan="2"><textarea class="sheet-textarea" data-save-key="fc-later" placeholder="Jot it down and return to work..."></textarea></td>
+                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-later-1-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-1-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-1-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-1-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-1-5" /></span></td><td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-later-2-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-2-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-2-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-2-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-later-2-5" /></span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -1354,7 +1357,7 @@
                     <textarea class="sheet-textarea" data-save-key="fc-change" placeholder="Your answer..."></textarea>
                   </li>
                 </ol>
-                <p class="muted"><strong>Choose the change you want to try:</strong></p>
+                <p class="muted"><strong>Choose the change you want to try</strong></p>
                 <ul>
                   <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-phone" /> <span><strong>Phone:</strong> Put my phone out of reach or turn off notifications.</span></label></li>
                   <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-people" /> <span><strong>People or surroundings:</strong> Find a quieter place or let people know I need time to work.</span></label></li>
@@ -1362,35 +1365,58 @@
                   <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-urge" /> <span><strong>An urge or feeling:</strong> Continue working for another five minutes before deciding whether to stop.</span></label></li>
                 </ul>
                 <table class="sheet-grid">
+                  <thead><tr><th>About your session</th><th>Your answer</th></tr></thead>
                   <tbody>
                     <tr><td>Total number of distractions</td><td><input type="text" class="sheet-input" data-save-key="fc-total" placeholder="e.g. 4" /></td></tr>
                     <tr><td>How many minutes did I actually work?</td><td><input type="text" class="sheet-input" data-save-key="fc-actual-min" placeholder="e.g. 35" /></td></tr>
                   </tbody>
                 </table>
-                <p class="muted">You may not notice every time you get distracted. That is okay. This exercise is meant to give you a general picture of what takes your attention away during one work session. When you repeat it, try to work on a similar task for the same amount of time. This will make it easier to compare your observations.</p>
+                <p class="muted">You may not notice every time you get distracted. That is okay. This exercise gives you a general picture of what takes your attention away during one work session. When you repeat it, try to work on a similar task for the same amount of time. This will make it easier to compare your observations.</p>
                 <div class="sheet-actions">
                   <span class="save-status" data-save-status>Saved locally on this device.</span>
                   <button type="button" class="clear-sheet-btn" onclick="clearCurrentSheet()">Clear saved answers</button>
                 </div>
               </div>
 
-              <div id="lib-res-sheet-2" class="reading-entry">
+              <div id="lib-res-sheet-2" class="reading-entry" data-sheet-id="phone-use-observation">
                 <h3 class="prose-subheading">Phone-Use Observation Sheet</h3>
-                <p class="muted">Purpose: to see what leads to unplanned phone use. For: anyone curious about when and why they pick up their phone.</p>
-                <p>Instructions: Over two or three hours, make a row each time you pick up your phone without having planned to. Fill it in soon afterwards. Keep other people&rsquo;s names and private messages out.</p>
-                <table class="sheet-grid">
-                  <thead>
-                    <tr><th>Time</th><th>Where I was</th><th>What happened just before</th><th>What I meant to do</th><th>What I actually did</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                  </tbody>
-                </table>
-                <p class="muted">Look back: Which came before most pickups: an alert, boredom, difficulty, worry, habit or something else? How often did what you did differ from what you meant to do? Which pickups were useful to you? Recording can itself reduce or change phone use, so this is a snapshot, not a measure of your usual behaviour.</p>
+                <p class="muted"><strong>Purpose:</strong> Notice when you pick up your phone without planning to, what leads you to pick it up and what you end up doing on it.</p>
+                <p class="muted"><strong>Who can use it:</strong> Anyone who wants to understand their phone-use habits, especially when they find themselves checking or using their phone without intending to.</p>
+                <p>Choose a two- or three-hour period during your day. Write down the start and end times below. Keep this sheet and a pen nearby.</p>
+                <p><strong>Observation period:</strong> From <input type="text" class="sheet-input" data-save-key="po-from" placeholder="Start time" style="width:9rem; display:inline-block;" /> to <input type="text" class="sheet-input" data-save-key="po-to" placeholder="End time" style="width:9rem; display:inline-block;" /></p>
+                <p>Each time you pick up your phone without first deciding to use it, fill in one row. Write a few words in each box. Complete the row as soon as you can after using your phone.</p>
+                <div class="table-wrap">
+                  <table class="sheet-grid">
+                    <thead>
+                      <tr>
+                        <th>Time and place</th>
+                        <th>What were you doing or feeling just before picking up your phone?</th>
+                        <th>What did you intend to do on your phone?</th>
+                        <th>What did you actually do?</th>
+                        <th>Was picking up your phone necessary at that moment?</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><input type="text" class="sheet-input" data-save-key="po-time-1" placeholder="Time &amp; place" /></td><td><textarea class="sheet-textarea" data-save-key="po-before-1" placeholder="Doing or feeling..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-intend-1" placeholder="Intended to do..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-actual-1" placeholder="Actually did..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-1" value="Yes" data-save-key="po-nec-1" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-1" value="No" data-save-key="po-nec-1" /> No</label></span></td></tr>
+                    <tr><td><input type="text" class="sheet-input" data-save-key="po-time-2" placeholder="Time &amp; place" /></td><td><textarea class="sheet-textarea" data-save-key="po-before-2" placeholder="Doing or feeling..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-intend-2" placeholder="Intended to do..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-actual-2" placeholder="Actually did..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-2" value="Yes" data-save-key="po-nec-2" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-2" value="No" data-save-key="po-nec-2" /> No</label></span></td></tr>
+                    <tr><td><input type="text" class="sheet-input" data-save-key="po-time-3" placeholder="Time &amp; place" /></td><td><textarea class="sheet-textarea" data-save-key="po-before-3" placeholder="Doing or feeling..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-intend-3" placeholder="Intended to do..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-actual-3" placeholder="Actually did..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-3" value="Yes" data-save-key="po-nec-3" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-3" value="No" data-save-key="po-nec-3" /> No</label></span></td></tr>
+                    <tr><td><input type="text" class="sheet-input" data-save-key="po-time-4" placeholder="Time &amp; place" /></td><td><textarea class="sheet-textarea" data-save-key="po-before-4" placeholder="Doing or feeling..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-intend-4" placeholder="Intended to do..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-actual-4" placeholder="Actually did..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-4" value="Yes" data-save-key="po-nec-4" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-4" value="No" data-save-key="po-nec-4" /> No</label></span></td></tr>
+                    <tr><td><input type="text" class="sheet-input" data-save-key="po-time-5" placeholder="Time &amp; place" /></td><td><textarea class="sheet-textarea" data-save-key="po-before-5" placeholder="Doing or feeling..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-intend-5" placeholder="Intended to do..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-actual-5" placeholder="Actually did..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-5" value="Yes" data-save-key="po-nec-5" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-5" value="No" data-save-key="po-nec-5" /> No</label></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4 class="prose-subheading" style="font-size:var(--text-base);">Afterwards</h4>
+                <p><strong>Number of unplanned phone pickups:</strong> <input type="text" class="sheet-input" data-save-key="po-total" placeholder="e.g. 5" style="width:6rem; display:inline-block;" /></p>
+                <p><strong>Number of pickups that were necessary:</strong> <input type="text" class="sheet-input" data-save-key="po-necessary" placeholder="e.g. 1" style="width:6rem; display:inline-block;" /></p>
+                <p><strong>What usually happened just before you picked up your phone?</strong><br /><textarea class="sheet-textarea" data-save-key="po-usual" placeholder="Your answer..."></textarea></p>
+                <p><strong>What surprised you about your phone use?</strong><br /><textarea class="sheet-textarea" data-save-key="po-surprise" placeholder="Your answer..."></textarea></p>
+                <p><strong>What is one thing you will try to do differently next time?</strong><br /><textarea class="sheet-textarea" data-save-key="po-different" placeholder="Your answer..."></textarea></p>
+                <p class="muted"><em>You may forget to record some phone pickups. Also, observing your phone use may change how you behave. This sheet shows what happened during one observation period, not all your usual phone-use habits.</em></p>
+                <p class="muted"><strong>Privacy:</strong> Leave out other people&rsquo;s names, private messages and personal details.</p>
+                <div class="sheet-actions">
+                  <span class="save-status" data-save-status>Saved locally on this device.</span>
+                  <button type="button" class="clear-sheet-btn" onclick="clearCurrentSheet()">Clear saved answers</button>
+                </div>
               </div>
 
               <div id="lib-assess-1" class="reading-entry">
