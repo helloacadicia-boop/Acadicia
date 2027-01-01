@@ -769,6 +769,104 @@
       font-size: var(--text-sm);
     }
 
+
+    .sheet-input,
+    .sheet-textarea {
+      width: 100%;
+      background: transparent;
+      color: var(--ink);
+      border: 0;
+      border-bottom: 1px dashed var(--hairline-strong);
+      border-radius: 0;
+      padding: 0.28rem 0.2rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: 1.48;
+      resize: vertical;
+    }
+
+    .sheet-textarea {
+      min-height: 2.8rem;
+    }
+
+    .sheet-input:focus,
+    .sheet-textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+      background: color-mix(in srgb, var(--bg) 92%, var(--accent) 8%);
+    }
+
+    .tick-group {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    .tick-box {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .choice-pills {
+      display: inline-flex;
+      gap: 0.5rem;
+      margin-left: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-style: italic;
+      cursor: pointer;
+      color: var(--ink-secondary);
+    }
+
+    .choice-pill input {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .sheet-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      font-size: var(--text-xs);
+      color: var(--accent-sage);
+      letter-spacing: 0.04em;
+    }
+
+    .clear-sheet-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      padding: 0.15rem 0;
+      cursor: pointer;
+    }
+
+    .clear-sheet-btn:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
     .answer-key {
       margin-top: 0.85rem;
       padding: 0.7rem 0.9rem;
@@ -1192,16 +1290,16 @@
                 </div>
               </article>
 
-              <div id="lib-res-sheet-1" class="reading-entry">
+              <div id="lib-res-sheet-1" class="reading-entry" data-sheet-id="focus-check">
                 <h3 class="prose-subheading">Focus Check</h3>
                 <p>Choose one task and work on it for 25&ndash;60 minutes. Whenever something distracts you, tick the box beside the reason. If it happens again, tick another box in the same row. Then return to your work.</p>
                 <table class="sheet-grid">
                   <thead><tr><th>Before you start</th><th>Your plan</th></tr></thead>
                   <tbody>
-                    <tr><td>My task</td><td>&nbsp;</td></tr>
-                    <tr><td>What I want to finish</td><td>&nbsp;</td></tr>
-                    <tr><td>How many minutes will I work?</td><td>&nbsp;</td></tr>
-                    <tr><td>Where will I keep my phone?</td><td>&nbsp;</td></tr>
+                    <tr><td>My task</td><td><input type="text" class="sheet-input" data-save-key="fc-task" placeholder="Write your task..." /></td></tr>
+                    <tr><td>What I want to finish</td><td><input type="text" class="sheet-input" data-save-key="fc-goal" placeholder="What does done look like?" /></td></tr>
+                    <tr><td>How many minutes will I work?</td><td><input type="text" class="sheet-input" data-save-key="fc-minutes" placeholder="e.g. 40" /></td></tr>
+                    <tr><td>Where will I keep my phone?</td><td><input type="text" class="sheet-input" data-save-key="fc-phone-place" placeholder="e.g. In another room" /></td></tr>
                   </tbody>
                 </table>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">While you work</h4>
@@ -1213,51 +1311,67 @@
                   <tbody>
                     <tr>
                       <td><strong>Phone:</strong> A call, notification or message</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-phone-1-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-1-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-1-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-1-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-1-5" /></span></td><td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-phone-2-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-2-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-2-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-2-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-phone-2-5" /></span></td>
                     </tr>
                     <tr>
                       <td><strong>People or surroundings:</strong> Someone spoke to me, or there was noise or movement around me</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-people-1-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-1-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-1-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-1-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-1-5" /></span></td><td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-people-2-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-2-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-2-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-2-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-people-2-5" /></span></td>
                     </tr>
                     <tr>
                       <td><strong>My thoughts:</strong> I started thinking about something unrelated to my task</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-thoughts-1-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-1-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-1-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-1-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-1-5" /></span></td><td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-thoughts-2-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-2-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-2-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-2-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-thoughts-2-5" /></span></td>
                     </tr>
                     <tr>
                       <td><strong>An urge or feeling:</strong> I wanted to check something, or I felt bored and wanted to stop</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
-                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-urge-1-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-1-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-1-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-1-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-1-5" /></span></td><td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-urge-2-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-2-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-2-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-2-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-urge-2-5" /></span></td>
                     </tr>
                     <tr>
                       <td><strong>Something I need to remember or deal with later</strong></td>
-                      <td colspan="2">&nbsp;</td>
+                      <td colspan="2"><textarea class="sheet-textarea" data-save-key="fc-later" placeholder="Jot it down and return to work..."></textarea></td>
                     </tr>
                   </tbody>
                 </table>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">After you finish</h4>
                 <ol>
-                  <li>Did you finish the task you planned to do? <em>Yes / Partly / No</em></li>
-                  <li>Which type of distraction happened most often?</li>
-                  <li>What could help you manage that distraction next time?</li>
-                  <li>What is one change you will make during your next focus session?</li>
+                  <li>
+                    Did you finish the task you planned to do?
+                    <span class="choice-pills">
+                      <label class="choice-pill"><input type="radio" name="fc-finished" value="Yes" data-save-key="fc-finished" /> Yes</label>
+                      <label class="choice-pill"><input type="radio" name="fc-finished" value="Partly" data-save-key="fc-finished" /> Partly</label>
+                      <label class="choice-pill"><input type="radio" name="fc-finished" value="No" data-save-key="fc-finished" /> No</label>
+                    </span>
+                  </li>
+                  <li>
+                    Which type of distraction happened most often?
+                    <input type="text" class="sheet-input" data-save-key="fc-most" placeholder="Your answer..." />
+                  </li>
+                  <li>
+                    What could help you manage that distraction next time?
+                    <textarea class="sheet-textarea" data-save-key="fc-manage" placeholder="Your answer..."></textarea>
+                  </li>
+                  <li>
+                    What is one change you will make during your next focus session?
+                    <textarea class="sheet-textarea" data-save-key="fc-change" placeholder="Your answer..."></textarea>
+                  </li>
                 </ol>
                 <p class="muted"><strong>Choose the change you want to try:</strong></p>
                 <ul>
-                  <li><strong>Phone:</strong> Put my phone out of reach or turn off notifications.</li>
-                  <li><strong>People or surroundings:</strong> Find a quieter place or let people know I need time to work.</li>
-                  <li><strong>My thoughts:</strong> Write unrelated thoughts down and return to my task.</li>
-                  <li><strong>An urge or feeling:</strong> Continue working for another five minutes before deciding whether to stop.</li>
+                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-phone" /> <span><strong>Phone:</strong> Put my phone out of reach or turn off notifications.</span></label></li>
+                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-people" /> <span><strong>People or surroundings:</strong> Find a quieter place or let people know I need time to work.</span></label></li>
+                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-thoughts" /> <span><strong>My thoughts:</strong> Write unrelated thoughts down and return to my task.</span></label></li>
+                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-try-urge" /> <span><strong>An urge or feeling:</strong> Continue working for another five minutes before deciding whether to stop.</span></label></li>
                 </ul>
                 <table class="sheet-grid">
                   <tbody>
-                    <tr><td>Total number of distractions</td><td>&nbsp;</td></tr>
-                    <tr><td>How many minutes did I actually work?</td><td>&nbsp;</td></tr>
+                    <tr><td>Total number of distractions</td><td><input type="text" class="sheet-input" data-save-key="fc-total" placeholder="e.g. 4" /></td></tr>
+                    <tr><td>How many minutes did I actually work?</td><td><input type="text" class="sheet-input" data-save-key="fc-actual-min" placeholder="e.g. 35" /></td></tr>
                   </tbody>
                 </table>
                 <p class="muted">You may not notice every time you get distracted. That is okay. This exercise is meant to give you a general picture of what takes your attention away during one work session. When you repeat it, try to work on a similar task for the same amount of time. This will make it easier to compare your observations.</p>
+                <div class="sheet-actions">
+                  <span class="save-status" data-save-status>Saved locally on this device.</span>
+                  <button type="button" class="clear-sheet-btn" onclick="clearCurrentSheet()">Clear saved answers</button>
+                </div>
               </div>
 
               <div id="lib-res-sheet-2" class="reading-entry">
@@ -2456,6 +2570,67 @@
       }
     });
 
+
+    var SHEET_STORAGE_PREFIX = 'acadicia_sheet_';
+
+    function loadSheetData(container) {
+      if (!container) return;
+      var inputs = container.querySelectorAll('[data-save-key]');
+      inputs.forEach(function (el) {
+        var key = SHEET_STORAGE_PREFIX + el.getAttribute('data-save-key');
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+        if (saved === null) return;
+        if (el.type === 'checkbox') {
+          el.checked = saved === '1';
+        } else if (el.type === 'radio') {
+          el.checked = saved === el.value;
+        } else {
+          el.value = saved;
+        }
+      });
+    }
+
+    function bindSheetAutosave(container) {
+      if (!container) return;
+      var statusEl = container.querySelector('[data-save-status]');
+      var inputs = container.querySelectorAll('[data-save-key]');
+      inputs.forEach(function (el) {
+        var handler = function () {
+          var key = SHEET_STORAGE_PREFIX + el.getAttribute('data-save-key');
+          try {
+            if (el.type === 'checkbox') {
+              localStorage.setItem(key, el.checked ? '1' : '0');
+            } else if (el.type === 'radio') {
+              if (el.checked) localStorage.setItem(key, el.value);
+            } else {
+              localStorage.setItem(key, el.value);
+            }
+            if (statusEl) statusEl.textContent = 'Saved locally on this device.';
+          } catch (e) {}
+        };
+        el.addEventListener('input', handler);
+        el.addEventListener('change', handler);
+      });
+    }
+
+    function clearCurrentSheet() {
+      var body = document.getElementById('library-reader-body');
+      if (!body) return;
+      var inputs = body.querySelectorAll('[data-save-key]');
+      inputs.forEach(function (el) {
+        var key = SHEET_STORAGE_PREFIX + el.getAttribute('data-save-key');
+        try { localStorage.removeItem(key); } catch (e) {}
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          el.checked = false;
+        } else {
+          el.value = '';
+        }
+      });
+      var statusEl = body.querySelector('[data-save-status]');
+      if (statusEl) statusEl.textContent = 'Cleared.';
+    }
+
     function openLibraryEntry(targetId, triggerEl) {
       var source = document.getElementById(targetId);
       var reader = document.getElementById('library-reader');
@@ -2477,6 +2652,8 @@
       if (areaEl) areaEl.remove();
       reader.dataset.currentId = targetId;
       reader.hidden = false;
+      loadSheetData(body);
+      bindSheetAutosave(body);
       if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
       reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       requestAnimationFrame(syncAllScrollCues);
