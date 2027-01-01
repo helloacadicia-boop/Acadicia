@@ -462,40 +462,12 @@
     }
 
     .library-reader {
-      margin: 1.6rem 0 2rem;
-      padding: 0;
+      margin: 2.25rem 0 2rem;
+      padding: 1.25rem 1.4rem 1.4rem;
       border: 0;
+      border-top: 1px solid var(--hairline-strong);
       border-radius: 0;
-      background: transparent;
-    }
-
-    .library-reader-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .library-close-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: var(--font-body);
-      font-size: var(--text-xs);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: var(--weight-medium);
-      padding: 0.2rem 0.1rem;
-      cursor: pointer;
-      transition: color 0.18s ease;
-    }
-
-    .library-close-btn:hover {
-      color: var(--accent);
+      background: color-mix(in srgb, var(--bg) 94%, var(--ink) 6%);
     }
 
     .app-form {
@@ -1002,7 +974,7 @@
                     <td>Work through a specific challenge over six weeks.</td>
                   </tr>
                   <tr>
-                    <td>Articles, research explainers, introductory lessons, self-assessments and practical worksheets.</td>
+                    <td>Introductory lessons, articles, research explainers, self-assessments and practical worksheets.</td>
                     <td>Guided lessons, practical assignments, progress assessments and individual feedback.</td>
                   </tr>
                   <tr>
@@ -1073,15 +1045,15 @@
                 <div class="library-group">
                   <h3 class="library-group-heading">Reading materials</h3>
                   <ul class="library-list">
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding attention and interruptions</button></li>
                     <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></li>
                     <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone alerts make people feel less attentive?</button></li>
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding attention and interruptions</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
                   <h3 class="library-group-heading">Practical resources</h3>
                   <ul class="library-list">
-                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Daily Focus Observation Sheet</button></li>
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Focus Check</button></li>
                     <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button></li>
                   </ul>
                 </div>
@@ -1098,9 +1070,9 @@
                 <div class="library-group">
                   <h3 class="library-group-heading">Reading materials</h3>
                   <ul class="library-list">
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></li>
                     <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></li>
                     <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></li>
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
@@ -1122,9 +1094,9 @@
                 <div class="library-group">
                   <h3 class="library-group-heading">Reading materials</h3>
                   <ul class="library-list">
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></li>
                     <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How much does an algorithm shape what you see?</button></li>
                     <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></li>
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
@@ -1145,50 +1117,10 @@
             <p class="muted">Self-assessments are for reflection. They are not validated tests or diagnoses.</p>
 
             <div id="library-reader" class="library-reader" hidden aria-live="polite">
-              <div class="library-reader-bar">
-                <span id="library-reader-label" class="entry-area" style="margin:0;">Selected resource</span>
-                <button type="button" class="library-close-btn" onclick="closeLibraryReader()" aria-label="Close reader">&times; Close</button>
-              </div>
               <div id="library-reader-body"></div>
             </div>
 
             <div id="library-pool" hidden>
-              <article id="lib-art-focus" class="reading-entry">
-                <h3 class="prose-subheading">Why is it difficult to concentrate when your phone is nearby?</h3>
-                <p>You sit down to read a chapter. The phone lies beside the book, face down and silent. Two pages later you find yourself wondering whether anyone has replied to your message. Nothing rang and nothing lit up, yet your mind has left the page.</p>
-                <p>Part of the explanation is that attention has to choose. At any moment there is far more to notice than you can deal with, so some things are given priority and others wait. A demanding task, such as following an argument or solving an equation, needs that priority for a sustained stretch. It also needs you to hold several things in mind at once: what the last paragraph said, what the question is, where you were heading.</p>
-                <p>A phone competes for priority because of what it has come to stand for. It is where friends answer, where news arrives and where something amusing is usually waiting. After many rewarding checks, the sight of it can work as a cue, bringing the idea of checking to mind before you have decided anything. Habits form in this way: a familiar situation starts to prompt a familiar action.</p>
-                <p>This is why a silent phone does not settle the matter. Alerts are the obvious interruptions, but many checks begin inside us. The paragraph becomes difficult, the exercise turns dull, or a worry surfaces. The phone offers an immediate way out of a slightly uncomfortable moment. Seen this way, the check is often less about the phone than about the task you were trying to leave.</p>
-                <p>Leaving also has a cost that is easy to miss. The glance may take ten seconds, but coming back means rebuilding what you were holding in mind. You reread a sentence, look for your place in a calculation or try to recall the point you were about to make. A short interruption during easy work may hardly matter. In the middle of a hard step, it can undo much of the effort already spent.</p>
-                <p>It is sometimes claimed that a phone drains your brainpower simply by being present. A well-known 2017 study reported that people did worse on some mental tasks when their own phone was within reach than when it was in another room. The idea spread widely, but later work has been far less clear. A direct repeat of one of the original experiments found no difference, and a 2024 review of many studies found at most a small effect on one ability, working memory, with no clear effect on the others it examined.</p>
-                <p>So the phone need not be doing anything mysterious. It is close, checking it is easy, and there are moments in any serious task when an easy alternative is tempting. How strongly that pull is felt differs between people and situations. A message you are anxiously waiting for is a different thing from a phone you have no particular reason to touch.</p>
-                <h4 class="prose-subheading">References</h4>
-                <ul>
-                  <li>Ward, A. F., Duke, K., Gneezy, A. and Bos, M. W. (2017). Brain drain: The mere presence of one&rsquo;s own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research</em>, 2(2), 140&ndash;154. doi:10.1086/691462</li>
-                  <li>Ruiz Pardo, A. C. and Minda, J. P. (2022). Reexamining the &ldquo;brain drain&rdquo; effect: A replication of Ward et al. (2017). <em>Acta Psychologica</em>, 230, 103717. doi:10.1016/j.actpsy.2022.103717</li>
-                  <li>Parry, D. A. (2024). Does the mere presence of a smartphone impact cognitive performance? A meta-analysis of the &ldquo;brain drain effect&rdquo;. <em>Media Psychology</em>, 27(5), 737&ndash;762. doi:10.1080/15213269.2023.2286647</li>
-                </ul>
-              </article>
-
-              <article id="lib-res-focus" class="reading-entry">
-                <h3 class="prose-subheading">Do phone alerts make people feel less attentive?</h3>
-                <p><strong>The question.</strong> Does being more exposed to phone interruptions cause people to report more inattention and hyperactivity? Many people receive alerts all day, and surveys alone cannot tell whether alerts cause distraction or whether easily distracted people simply use their phones more.</p>
-                <p><strong>The study.</strong> Kushlev, Proulx and Dunn ran a two-week experiment with 221 undergraduates at the University of British Columbia. Their average age was about 20 and roughly three quarters were women.</p>
-                <p><strong>Design.</strong> Participants were assigned both conditions, one week each, with half starting with each. In one week they kept alerts on and the phone in sight or reach. In the other they used Do Not Disturb and kept the phone out of sight. At the end of each week they rated themselves on questions based on the diagnostic symptoms of attention deficit hyperactivity disorder (ADHD), covering inattention and hyperactivity. Daily surveys checked that the two weeks really differed in how often people were interrupted, and they did.</p>
-                <p><strong>Findings.</strong> Ratings were higher in the alerts-on week. On a four-point scale, average inattention was 2.38 with alerts on and 2.27 with alerts off; hyperactivity was 2.11 and 2.01. The authors describe both effects as medium-sized (d = 0.44 and 0.45), although the differences in raw points are modest. Changing the phone settings had no significant direct effect on reported productivity or wellbeing. Greater inattention was, however, statistically linked with lower ratings on several of those measures.</p>
-                <p><strong>Limitations.</strong></p>
-                <ul>
-                  <li>Everything was self-reported. No test measured attention directly.</li>
-                  <li>Participants knew which week was which, so expectations may have shaped their answers.</li>
-                  <li>Alerts and phone position changed together, so their separate effects are unknown.</li>
-                  <li>The design could not separate interruptions from alerts and checks people started themselves.</li>
-                  <li>The sample was mostly young female students, studied for a short period.</li>
-                  <li>Many outcomes were tested, which raises the chance that some results arose by chance.</li>
-                </ul>
-                <p><strong>What can be inferred.</strong> For students like these, a week with more exposure to the phone led to somewhat more reported distraction. The study does not show that phones cause ADHD or that silencing them treats it, and the authors say so. It also does not show that test scores or work output would change.</p>
-                <p class="muted">Reference: Kushlev, K., Proulx, J. and Dunn, E. W. (2016). &ldquo;Silence your phones&rdquo;: Smartphone notifications increase inattention and hyperactivity symptoms. <em>Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems</em>, 1011&ndash;1020. doi:10.1145/2858036.2858359</p>
-              </article>
-
               <div id="lib-lesson-1" class="reading-entry">
                 <h3 class="prose-subheading">Understanding attention and interruptions</h3>
                 <p><strong>Learning objectives.</strong> By the end you should be able to describe three things attention does, tell an external interruption from an internal one, and explain why returning to a task takes effort.</p>
@@ -1209,32 +1141,123 @@
                 </div>
               </div>
 
+              <article id="lib-art-focus" class="reading-entry">
+                <h3 class="prose-subheading">Why is it difficult to concentrate when your phone is nearby?</h3>
+                <p>You sit down to read a chapter. The phone lies beside the book, face down and silent. Two pages later you find yourself wondering whether anyone has replied to your message. Nothing rang and nothing lit up, yet your mind has left the page.</p>
+                <p>Part of the explanation is that attention has to choose. At any moment there is far more to notice than you can deal with, so some things are given priority and others wait. A demanding task, such as following an argument or solving an equation, needs that priority for a sustained stretch. It also needs you to hold several things in mind at once: what the last paragraph said, what the question is, where you were heading.</p>
+                <p>A phone competes for priority because of what it has come to stand for. It is where friends answer, where news arrives and where something amusing is usually waiting. After many rewarding checks, the sight of it can work as a cue, bringing the idea of checking to mind before you have decided anything. Habits form in this way: a familiar situation starts to prompt a familiar action.</p>
+                <p>This is why a silent phone does not settle the matter. Alerts are the obvious interruptions, but many checks begin inside us. The paragraph becomes difficult, the exercise turns dull, or a worry surfaces. The phone offers an immediate way out of a slightly uncomfortable moment. Seen this way, the check is often less about the phone than about the task you were trying to leave.</p>
+                <p>Leaving also has a cost that is easy to miss. The glance may take ten seconds, but coming back means rebuilding what you were holding in mind. You reread a sentence, look for your place in a calculation or try to recall the point you were about to make. A short interruption during easy work may hardly matter. In the middle of a hard step, it can undo much of the effort already spent.</p>
+                <p>It is sometimes claimed that a phone drains your brainpower simply by being present. A well-known 2017 study reported that people did worse on some mental tasks when their own phone was within reach than when it was in another room. The idea spread widely, but later work has been far less clear. A direct repeat of one of the original experiments found no difference, and a 2024 review of many studies found at most a small effect on one ability, working memory, with no clear effect on the others it examined.</p>
+                <p>So the phone need not be doing anything mysterious. It is close, checking it is easy, and there are moments in any serious task when an easy alternative is tempting. How strongly that pull is felt differs between people and situations. A message you are anxiously waiting for is a different thing from a phone you have no particular reason to touch.</p>
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-art-focus" onclick="togglePanel(this, 'refs-art-focus')">
+                    <span>References (3)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-art-focus" class="disclosure-panel" hidden>
+                    <ul>
+                      <li>Ward, A. F., Duke, K., Gneezy, A. and Bos, M. W. (2017). Brain drain: The mere presence of one&rsquo;s own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research</em>, 2(2), 140&ndash;154. doi:10.1086/691462</li>
+                      <li>Ruiz Pardo, A. C. and Minda, J. P. (2022). Reexamining the &ldquo;brain drain&rdquo; effect: A replication of Ward et al. (2017). <em>Acta Psychologica</em>, 230, 103717. doi:10.1016/j.actpsy.2022.103717</li>
+                      <li>Parry, D. A. (2024). Does the mere presence of a smartphone impact cognitive performance? A meta-analysis of the &ldquo;brain drain effect&rdquo;. <em>Media Psychology</em>, 27(5), 737&ndash;762. doi:10.1080/15213269.2023.2286647</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <article id="lib-res-focus" class="reading-entry">
+                <h3 class="prose-subheading">Do phone alerts make people feel less attentive?</h3>
+                <p><strong>The question.</strong> Does being more exposed to phone interruptions cause people to report more inattention and hyperactivity? Many people receive alerts all day, and surveys alone cannot tell whether alerts cause distraction or whether easily distracted people simply use their phones more.</p>
+                <p><strong>The study.</strong> Kushlev, Proulx and Dunn ran a two-week experiment with 221 undergraduates at the University of British Columbia. Their average age was about 20 and roughly three quarters were women.</p>
+                <p><strong>Design.</strong> Participants were assigned both conditions, one week each, with half starting with each. In one week they kept alerts on and the phone in sight or reach. In the other they used Do Not Disturb and kept the phone out of sight. At the end of each week they rated themselves on questions based on the diagnostic symptoms of attention deficit hyperactivity disorder (ADHD), covering inattention and hyperactivity. Daily surveys checked that the two weeks really differed in how often people were interrupted, and they did.</p>
+                <p><strong>Findings.</strong> Ratings were higher in the alerts-on week. On a four-point scale, average inattention was 2.38 with alerts on and 2.27 with alerts off; hyperactivity was 2.11 and 2.01. The authors describe both effects as medium-sized (d = 0.44 and 0.45), although the differences in raw points are modest. Changing the phone settings had no significant direct effect on reported productivity or wellbeing. Greater inattention was, however, statistically linked with lower ratings on several of those measures.</p>
+                <p><strong>Limitations.</strong></p>
+                <ul>
+                  <li>Everything was self-reported. No test measured attention directly.</li>
+                  <li>Participants knew which week was which, so expectations may have shaped their answers.</li>
+                  <li>Alerts and phone position changed together, so their separate effects are unknown.</li>
+                  <li>The design could not separate interruptions from alerts and checks people started themselves.</li>
+                  <li>The sample was mostly young female students, studied for a short period.</li>
+                  <li>Many outcomes were tested, which raises the chance that some results arose by chance.</li>
+                </ul>
+                <p><strong>What can be inferred.</strong> For students like these, a week with more exposure to the phone led to somewhat more reported distraction. The study does not show that phones cause ADHD or that silencing them treats it, and the authors say so. It also does not show that test scores or work output would change.</p>
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-res-focus" onclick="togglePanel(this, 'refs-res-focus')">
+                    <span>Reference (1)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-res-focus" class="disclosure-panel" hidden>
+                    <p class="muted">Kushlev, K., Proulx, J. and Dunn, E. W. (2016). &ldquo;Silence your phones&rdquo;: Smartphone notifications increase inattention and hyperactivity symptoms. <em>Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems</em>, 1011&ndash;1020. doi:10.1145/2858036.2858359</p>
+                  </div>
+                </div>
+              </article>
+
               <div id="lib-res-sheet-1" class="reading-entry">
-                <h3 class="prose-subheading">Daily Focus Observation Sheet</h3>
-                <p class="muted">Purpose: to see what breaks your concentration during one piece of work. For: anyone studying or doing desk work.</p>
-                <p>Instructions: Choose one task and a block of 25 to 60 minutes. Fill in the first table before you begin. Add a row only when you notice your concentration has broken. Keep other people&rsquo;s names and private messages out.</p>
+                <h3 class="prose-subheading">Focus Check</h3>
+                <p>Choose one task and work on it for 25&ndash;60 minutes. Whenever something distracts you, tick the box beside the reason. If it happens again, tick another box in the same row. Then return to your work.</p>
                 <table class="sheet-grid">
-                  <thead><tr><th>Before you start</th><th>Your answer</th></tr></thead>
+                  <thead><tr><th>Before you start</th><th>Your plan</th></tr></thead>
                   <tbody>
-                    <tr><td>Task</td><td>&nbsp;</td></tr>
-                    <tr><td>Planned length</td><td>&nbsp;</td></tr>
-                    <tr><td>Where I am working</td><td>&nbsp;</td></tr>
-                    <tr><td>Where my phone is</td><td>&nbsp;</td></tr>
+                    <tr><td>My task</td><td>&nbsp;</td></tr>
+                    <tr><td>What I want to finish</td><td>&nbsp;</td></tr>
+                    <tr><td>How many minutes will I work?</td><td>&nbsp;</td></tr>
+                    <tr><td>Where will I keep my phone?</td><td>&nbsp;</td></tr>
                   </tbody>
                 </table>
+                <h4 class="prose-subheading" style="font-size:var(--text-base);">While you work</h4>
+                <p class="muted">Each time you get distracted, tick one box in the row that best describes what distracted you. Use the <strong>First half</strong> column for distractions during the first half of your session, and <strong>Second half</strong> for the second half.</p>
                 <table class="sheet-grid">
                   <thead>
-                    <tr><th>Time</th><th>What I was doing</th><th>What broke my concentration</th><th>Outside or inside?</th><th>How long until I was back</th></tr>
+                    <tr><th>What distracted me?</th><th>First half</th><th>Second half</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr>
+                      <td><strong>Phone:</strong> A call, notification or message</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                    </tr>
+                    <tr>
+                      <td><strong>People or surroundings:</strong> Someone spoke to me, or there was noise or movement around me</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                    </tr>
+                    <tr>
+                      <td><strong>My thoughts:</strong> I started thinking about something unrelated to my task</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                    </tr>
+                    <tr>
+                      <td><strong>An urge or feeling:</strong> I wanted to check something, or I felt bored and wanted to stop</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                      <td>&#9744; &#9744; &#9744; &#9744; &#9744;</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Something I need to remember or deal with later</strong></td>
+                      <td colspan="2">&nbsp;</td>
+                    </tr>
                   </tbody>
                 </table>
-                <p class="muted">Afterwards: Which kind of break came up most? Did breaks gather around a particular part of the task? What made it easier to return? What is one thing you would change for the next block? You will probably miss some breaks, and watching yourself can change what you do. Treat the sheet as a sketch of one session.</p>
+                <h4 class="prose-subheading" style="font-size:var(--text-base);">After you finish</h4>
+                <ol>
+                  <li>Did you finish the task you planned to do? <em>Yes / Partly / No</em></li>
+                  <li>Which type of distraction happened most often?</li>
+                  <li>What could help you manage that distraction next time?</li>
+                  <li>What is one change you will make during your next focus session?</li>
+                </ol>
+                <p class="muted"><strong>Choose the change you want to try:</strong></p>
+                <ul>
+                  <li><strong>Phone:</strong> Put my phone out of reach or turn off notifications.</li>
+                  <li><strong>People or surroundings:</strong> Find a quieter place or let people know I need time to work.</li>
+                  <li><strong>My thoughts:</strong> Write unrelated thoughts down and return to my task.</li>
+                  <li><strong>An urge or feeling:</strong> Continue working for another five minutes before deciding whether to stop.</li>
+                </ul>
+                <table class="sheet-grid">
+                  <tbody>
+                    <tr><td>Total number of distractions</td><td>&nbsp;</td></tr>
+                    <tr><td>How many minutes did I actually work?</td><td>&nbsp;</td></tr>
+                  </tbody>
+                </table>
+                <p class="muted">You may not notice every time you get distracted. That is okay. This exercise is meant to give you a general picture of what takes your attention away during one work session. When you repeat it, try to work on a similar task for the same amount of time. This will make it easier to compare your observations.</p>
               </div>
 
               <div id="lib-res-sheet-2" class="reading-entry">
@@ -1271,6 +1294,31 @@
                 <p class="muted"><strong>Reading your answers:</strong> Do not add them up; there is no established score that separates good habits from bad ones. Items 1&ndash;2 (pulled away): incoming content reaching into work. Items 3&ndash;5 (self-started use): checks often begin with you. Item 6 (returning): cost after the check. Item 7 (preparation): setting up surroundings. If attention difficulties are persistent and affect daily life, speak to a qualified health professional.</p>
               </div>
 
+              <div id="lib-lesson-2" class="reading-entry">
+                <h3 class="prose-subheading">Understanding learning and memory</h3>
+                <p><strong>Learning objectives.</strong> By the end you should be able to explain encoding, storage and retrieval, say why familiarity can mislead, and plan a study session that uses retrieval and spacing.</p>
+                <ol>
+                  <li><strong>Three processes.</strong> Encoding is taking information in; storage is keeping it over time; retrieval is bringing it back when needed.</li>
+                  <li><strong>Working memory is limited.</strong> Working memory holds only a little at once; long-term memory holds far more.</li>
+                  <li><strong>Meaning helps encoding.</strong> Information linked to something you understand is easier to keep.</li>
+                  <li><strong>Retrieval strengthens memory.</strong> In experiments by Roediger and Karpicke, self-testers remembered more days later than rereaders, even though rereading made students more confident.</li>
+                  <li><strong>Familiarity is not recall.</strong> Familiarity means &ldquo;I have seen this&rdquo;; exams usually ask &ldquo;can I produce it?&rdquo;</li>
+                  <li><strong>Spacing.</strong> Returning to material after a gap helps it last better than cramming.</li>
+                </ol>
+                <div class="answer-key">
+                  <strong>Knowledge check &amp; answers:</strong> Closing the book to write recall &rarr; retrieval. Rereading ease &rarr; familiarity, not recall. Better order &rarr; read once for meaning, explain from memory, reread to check gaps, test yourself two days later. Calendar reminder &rarr; usually fine when the appointment time is not the skill you are trying to learn.
+                </div>
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-lesson-2" onclick="togglePanel(this, 'refs-lesson-2')">
+                    <span>Reference (1)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-lesson-2" class="disclosure-panel" hidden>
+                    <p class="muted">Roediger, H. L. and Karpicke, J. D. (2006). Test-enhanced learning. <em>Psychological Science</em>, 17(3), 249&ndash;255. doi:10.1111/j.1467-9280.2006.01693.x</p>
+                  </div>
+                </div>
+              </div>
+
               <article id="lib-art-ai" class="reading-entry">
                 <h3 class="prose-subheading">Does using AI mean you are actually learning?</h3>
                 <p>Ask an AI tool to explain why the seasons change, and a tidy answer appears in seconds. Ask it to improve your essay, and the essay improves. At the end of the evening you have better work than you had at the start. Whether you have become any better at producing it is a separate question.</p>
@@ -1281,7 +1329,15 @@
                 <p>Nor does every task need to be learned. If you want a list reformatted and have no wish to become better at formatting, handing it over costs little. The difficulty arises when the thing handed over is the thing you meant to acquire, such as constructing an argument in a course designed to teach argument.</p>
                 <p>AI can also be wrong, sometimes in fluent and confident prose. A learner who could not have produced an answer may be poorly placed to spot the error in it, which is one more reason the knowledge still has to end up in the learner&rsquo;s head.</p>
                 <p>Research on generative AI and learning is young. Effects are likely to depend on the subject, the learner, the design of the tool and the way it is used. The useful question about any study session is therefore narrower than whether AI is good or bad for learning: which parts of the thinking did you do, and which did you only watch?</p>
-                <p class="muted">Further reading: Soderstrom, N. C. and Bjork, R. A. (2015). Learning versus performance: An integrative review. <em>Perspectives on Psychological Science</em>, 10(2), 176&ndash;199. doi:10.1177/1745691615569000</p>
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-art-ai" onclick="togglePanel(this, 'refs-art-ai')">
+                    <span>Further reading (1)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-art-ai" class="disclosure-panel" hidden>
+                    <p class="muted">Soderstrom, N. C. and Bjork, R. A. (2015). Learning versus performance: An integrative review. <em>Perspectives on Psychological Science</em>, 10(2), 176&ndash;199. doi:10.1177/1745691615569000</p>
+                  </div>
+                </div>
               </article>
 
               <article id="lib-res-ai" class="reading-entry">
@@ -1297,25 +1353,16 @@
                   </tbody>
                 </table>
                 <p><strong>Findings &amp; limitations.</strong> Students using GPT Base mostly asked for answers or repeated the question. Students&rsquo; own impressions were a poor guide. The study covers one school, one subject and one term; it does not show what is remembered weeks later or speak for adults or other subjects. The journal published a correction in August 2025 concerning one author&rsquo;s affiliation, not the results.</p>
-                <p class="muted">Reference: Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122. doi:10.1073/pnas.2422633122</p>
-              </article>
-
-              <div id="lib-lesson-2" class="reading-entry">
-                <h3 class="prose-subheading">Understanding learning and memory</h3>
-                <p><strong>Learning objectives.</strong> By the end you should be able to explain encoding, storage and retrieval, say why familiarity can mislead, and plan a study session that uses retrieval and spacing.</p>
-                <ol>
-                  <li><strong>Three processes.</strong> Encoding is taking information in; storage is keeping it over time; retrieval is bringing it back when needed.</li>
-                  <li><strong>Working memory is limited.</strong> Working memory holds only a little at once; long-term memory holds far more.</li>
-                  <li><strong>Meaning helps encoding.</strong> Information linked to something you understand is easier to keep.</li>
-                  <li><strong>Retrieval strengthens memory.</strong> In experiments by Roediger and Karpicke, self-testers remembered more days later than rereaders, even though rereading made students more confident.</li>
-                  <li><strong>Familiarity is not recall.</strong> Familiarity means &ldquo;I have seen this&rdquo;; exams usually ask &ldquo;can I produce it?&rdquo;</li>
-                  <li><strong>Spacing.</strong> Returning to material after a gap helps it last better than cramming.</li>
-                </ol>
-                <div class="answer-key">
-                  <strong>Knowledge check &amp; answers:</strong> Closing the book to write recall &rarr; retrieval. Rereading ease &rarr; familiarity, not recall. Better order &rarr; read once for meaning, explain from memory, reread to check gaps, test yourself two days later. Calendar reminder &rarr; usually fine when the appointment time is not the skill you are trying to learn.
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-res-ai" onclick="togglePanel(this, 'refs-res-ai')">
+                    <span>Reference (1)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-res-ai" class="disclosure-panel" hidden>
+                    <p class="muted">Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122. doi:10.1073/pnas.2422633122</p>
+                  </div>
                 </div>
-                <p class="muted">Reference: Roediger, H. L. and Karpicke, J. D. (2006). Test-enhanced learning. <em>Psychological Science</em>, 17(3), 249&ndash;255. doi:10.1111/j.1467-9280.2006.01693.x</p>
-              </div>
+              </article>
 
               <div id="lib-res-sheet-3" class="reading-entry">
                 <h3 class="prose-subheading">Digital Learning Reflection Sheet</h3>
@@ -1364,13 +1411,35 @@
                 <p class="muted"><strong>Reading your answers:</strong> Do not total them. Items 1&ndash;3 mark places where a tool or familiarity may stand in for your own thinking. Items 4, 6 and 7 show habits that keep you doing the work. Item 5 shows checking before relying.</p>
               </div>
 
+              <div id="lib-lesson-3" class="reading-entry">
+                <h3 class="prose-subheading">Understanding recommendation algorithms</h3>
+                <p><strong>Learning objectives.</strong> Describe the main stages of building a feed, tell direct from indirect signals, explain a feedback loop and separate ranking from design features.</p>
+                <ol>
+                  <li><strong>Gathering, predicting, ranking.</strong> Candidate posts are collected, engagement is estimated, and items are ordered with safety, variety and ad rules.</li>
+                  <li><strong>Direct vs. indirect signals.</strong> Direct signals are deliberate (like, follow, not interested); indirect signals are inferred (watch time, replays) and can be ambiguous.</li>
+                  <li><strong>Feedback loops.</strong> What you watch shapes what you are offered next.</li>
+                  <li><strong>Design vs. ranking.</strong> Autoplay, endless scrolling and notifications are design features; ordering posts is ranking.</li>
+                </ol>
+                <div class="answer-key">
+                  <strong>Knowledge check &amp; answers:</strong> Watch time &rarr; indirect. Rewatching an infuriating video &rarr; attention does not show approval. Autoplay &rarr; design feature. With like = 4, watch = 1: science video (1.60) ranks ahead of dance video (1.20).
+                </div>
+              </div>
+
               <article id="lib-art-social" class="reading-entry">
                 <h3 class="prose-subheading">How much does an algorithm shape what you see?</h3>
                 <p>Two friends open the same app on the same evening. One is shown football clips and arguments about a referee; the other gets baking videos and news about a local election. It is tempting to conclude that a hidden system has decided who each of them will be. The truth is more tangled, and more interesting.</p>
                 <p>A platform usually holds far more posts than anyone could view, so software chooses and orders them. It draws on what you have done before: whom you follow, what you watch to the end, what you skip. The system&rsquo;s influence is real, because a post placed first is far more likely to be seen than one buried hundreds of places down. But it works with material that you, your contacts and many strangers have supplied.</p>
                 <p>Experiments with time-ordered feeds on Twitter and during the 2020 US election on Facebook and Instagram show that ranking affects exposure and time spent, yet a feed can alter what is put in front of people without quickly altering what they think. A feed without personalised ranking is not neutral either; it favours whoever posts most often and whatever happened most recently.</p>
                 <p>Influence in daily life may be quieter than a change of political opinion: which topics seem important, which styles seem normal, and how much of an evening disappears. The fair conclusion is that an algorithm is a powerful editor rather than a puppet master.</p>
-                <p class="muted">References: Husz&aacute;r, F. et al. (2022). <em>PNAS</em>, 119(1), e2025334119; Guess, A. M. et al. (2023). <em>Science</em>, 381(6656), 398&ndash;404.</p>
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-art-social" onclick="togglePanel(this, 'refs-art-social')">
+                    <span>References (2)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-art-social" class="disclosure-panel" hidden>
+                    <p class="muted">Husz&aacute;r, F. et al. (2022). <em>PNAS</em>, 119(1), e2025334119; Guess, A. M. et al. (2023). <em>Science</em>, 381(6656), 398&ndash;404.</p>
+                  </div>
+                </div>
               </article>
 
               <article id="lib-res-social" class="reading-entry">
@@ -1387,22 +1456,16 @@
                   </tbody>
                 </table>
                 <p><strong>Limitations.</strong> Most exposures were brief, samples were mostly young adults in Western countries, and averages hide variation (some people feel inspired).</p>
-                <p class="muted">Reference: McComb, C. A., Vanman, E. J. and Tobin, S. J. (2023). <em>Media Psychology</em>, 26(5), 612&ndash;635. doi:10.1080/15213269.2023.2180647</p>
-              </article>
-
-              <div id="lib-lesson-3" class="reading-entry">
-                <h3 class="prose-subheading">Understanding recommendation algorithms</h3>
-                <p><strong>Learning objectives.</strong> Describe the main stages of building a feed, tell direct from indirect signals, explain a feedback loop and separate ranking from design features.</p>
-                <ol>
-                  <li><strong>Gathering, predicting, ranking.</strong> Candidate posts are collected, engagement is estimated, and items are ordered with safety, variety and ad rules.</li>
-                  <li><strong>Direct vs. indirect signals.</strong> Direct signals are deliberate (like, follow, not interested); indirect signals are inferred (watch time, replays) and can be ambiguous.</li>
-                  <li><strong>Feedback loops.</strong> What you watch shapes what you are offered next.</li>
-                  <li><strong>Design vs. ranking.</strong> Autoplay, endless scrolling and notifications are design features; ordering posts is ranking.</li>
-                </ol>
-                <div class="answer-key">
-                  <strong>Knowledge check &amp; answers:</strong> Watch time &rarr; indirect. Rewatching an infuriating video &rarr; attention does not show approval. Autoplay &rarr; design feature. With like = 4, watch = 1: science video (1.60) ranks ahead of dance video (1.20).
+                <div class="disclosure">
+                  <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="refs-res-social" onclick="togglePanel(this, 'refs-res-social')">
+                    <span>Reference (1)</span>
+                    <span aria-hidden="true">&#9662;</span>
+                  </button>
+                  <div id="refs-res-social" class="disclosure-panel" hidden>
+                    <p class="muted">McComb, C. A., Vanman, E. J. and Tobin, S. J. (2023). <em>Media Psychology</em>, 26(5), 612&ndash;635. doi:10.1080/15213269.2023.2180647</p>
+                  </div>
                 </div>
-              </div>
+              </article>
 
               <div id="lib-res-sheet-4" class="reading-entry">
                 <h3 class="prose-subheading">Social Media Feed Observation Sheet</h3>
@@ -2397,7 +2460,6 @@
       var source = document.getElementById(targetId);
       var reader = document.getElementById('library-reader');
       var body = document.getElementById('library-reader-body');
-      var label = document.getElementById('library-reader-label');
       if (!source || !reader || !body) return;
 
       var isSameOpen = !reader.hidden && reader.dataset.currentId === targetId;
@@ -2413,10 +2475,6 @@
       body.innerHTML = source.innerHTML;
       var areaEl = body.querySelector('.entry-area');
       if (areaEl) areaEl.remove();
-      if (label) {
-        var headingEl = body.querySelector('h3');
-        label.textContent = headingEl ? headingEl.textContent : 'Selected resource';
-      }
       reader.dataset.currentId = targetId;
       reader.hidden = false;
       if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
