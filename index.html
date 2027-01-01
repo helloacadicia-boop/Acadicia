@@ -393,6 +393,74 @@
       font-weight: var(--weight-medium);
     }
 
+
+    .library-subjects {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .library-subject {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .library-subject:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .library-subject-title {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: var(--weight-bold);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .library-group {
+      margin: 0 0 1.15rem;
+    }
+
+    .library-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .library-group-heading {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: var(--weight-bold);
+      color: var(--accent-sage);
+      line-height: 1.3;
+    }
+
+    .library-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .library-list li {
+      margin: 0 0 0.5rem;
+      line-height: 1.5;
+    }
+
+    .library-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .library-item-type {
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-regular);
+      margin-right: 0.25rem;
+    }
+
     .library-reader {
       margin: 1.6rem 0 2rem;
       padding: 0;
@@ -413,18 +481,21 @@
 
     .library-close-btn {
       appearance: none;
-      border: 1px solid var(--hairline-strong);
+      border: 0;
       background: transparent;
       color: var(--ink-muted);
+      font-family: var(--font-body);
       font-size: var(--text-xs);
-      padding: 0.25rem 0.6rem;
-      border-radius: 2px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: var(--weight-medium);
+      padding: 0.2rem 0.1rem;
       cursor: pointer;
+      transition: color 0.18s ease;
     }
 
     .library-close-btn:hover {
       color: var(--accent);
-      border-color: var(--accent);
     }
 
     .app-form {
@@ -989,75 +1060,120 @@
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <h1 class="prose-title">The Library</h1>
+            <h1 class="prose-title">Explore the Library</h1>
             <p>
-              Browse educational materials organised by subject and resource type. Select an entry in the table below to view its contents.
+              Browse educational materials by subject and discover resources to help you understand, practise and assess what you learn.
             </p>
 
-            <div class="table-wrap">
-              <table class="collection-table">
-                <thead>
-                  <tr>
-                    <th>Subject</th>
-                    <th>Articles</th>
-                    <th>Research explainers</th>
-                    <th>Practical resources</th>
-                    <th>Self-assessments</th>
-                    <th>Introductory lessons</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Focus and Phone Use</strong></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone notifications affect attention?</button></td>
-                    <td>
-                      <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Daily Focus Observation Sheet</button>
-                      <br />
-                      <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button>
-                    </td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-1" aria-expanded="false">Focus and Phone Use</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding why your attention gets interrupted</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Digital Learning and AI</strong></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-3" aria-expanded="false">Digital Learning Reflection Sheet</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-2" aria-expanded="false">Digital Learning Habits</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Social Media and Online Influence</strong></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How do social media algorithms work?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-4" aria-expanded="false">Social Media Feed Observation Sheet</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-3" aria-expanded="false">Social Media and Online Influence</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Digital Information and Critical Thinking</strong></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-info" aria-expanded="false">Why is it difficult to know what to trust online?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-info" aria-expanded="false">How do professional fact-checkers judge a website?</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-5" aria-expanded="false">Online Information Verification Checklist</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-4" aria-expanded="false">Information Evaluation Exercise</button></td>
-                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-4" aria-expanded="false">Understanding sources and evidence</button></td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="library-subjects" aria-label="Library subjects">
+              <div class="library-subject">
+                <h2 class="library-subject-title">01. Focus and Phone Use</h2>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Reading materials</h3>
+                  <ul class="library-list">
+                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></li>
+                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone notifications affect attention?</button></li>
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding attention and interruptions</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Practical resources</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Daily Focus Observation Sheet</button></li>
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Assessment</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-1" aria-expanded="false">Focus and Phone Use</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="library-subject">
+                <h2 class="library-subject-title">02. Digital Learning and AI</h2>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Reading materials</h3>
+                  <ul class="library-list">
+                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></li>
+                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></li>
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Practical resources</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-3" aria-expanded="false">Digital Learning Reflection Sheet</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Assessment</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-2" aria-expanded="false">Digital Learning Habits</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="library-subject">
+                <h2 class="library-subject-title">03. Social Media and Online Influence</h2>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Reading materials</h3>
+                  <ul class="library-list">
+                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How do social media algorithms work?</button></li>
+                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></li>
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Practical resources</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-4" aria-expanded="false">Social Media Feed Observation Sheet</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Assessment</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-3" aria-expanded="false">Social Media and Online Influence</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="library-subject">
+                <h2 class="library-subject-title">04. Digital Information and Critical Thinking</h2>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Reading materials</h3>
+                  <ul class="library-list">
+                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-info" aria-expanded="false">Why is it difficult to know what to trust online?</button></li>
+                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-info" aria-expanded="false">How do professional fact-checkers judge a website?</button></li>
+                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-4" aria-expanded="false">Understanding sources and evidence</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Practical resources</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-5" aria-expanded="false">Online Information Verification Checklist</button></li>
+                  </ul>
+                </div>
+                <div class="library-group">
+                  <h3 class="library-group-heading">Assessment</h3>
+                  <ul class="library-list">
+                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-4" aria-expanded="false">Information Evaluation Exercise</button></li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
             <div id="library-reader" class="library-reader" hidden aria-live="polite">
               <div class="library-reader-bar">
                 <span id="library-reader-label" class="entry-area" style="margin:0;">Selected resource</span>
-                <button type="button" class="library-close-btn" onclick="closeLibraryReader()">Hide</button>
+                <button type="button" class="library-close-btn" onclick="closeLibraryReader()" aria-label="Close reader">&times; Close</button>
               </div>
               <div id="library-reader-body"></div>
             </div>
 
             <div id="library-pool" hidden>
               <article id="lib-art-focus" class="reading-entry">
-                <p class="entry-area">Article &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Why is it difficult to concentrate when your phone is nearby?</h3>
                 <p>You sit down to study. The phone is beside your book, face down and quiet. A few minutes later you are wondering whether anyone has replied.</p>
                 <p>Attention is limited. You cannot fully process everything at once, so your mind is constantly selecting. A phone is linked to people, news and entertainment that matter to you. It can act as a cue: a reminder that something more rewarding or more urgent might be available.</p>
@@ -1069,7 +1185,6 @@
               </article>
 
               <article id="lib-art-ai" class="reading-entry">
-                <p class="entry-area">Article &middot; Digital Learning and AI</p>
                 <h3 class="prose-subheading">Does using AI mean you are actually learning?</h3>
                 <p>An AI tool can explain a theorem, summarise a chapter or draft an essay in seconds. The result may be good. That does not show that anything changed in you.</p>
                 <p>Performance and learning are different. Performance is what you can produce now, with the help available. Learning is a lasting change in what you understand and can do, including later and without that help.</p>
@@ -1082,7 +1197,6 @@
               </article>
 
               <article id="lib-art-social" class="reading-entry">
-                <p class="entry-area">Article &middot; Social Media and Online Influence</p>
                 <h3 class="prose-subheading">How do social media algorithms work?</h3>
                 <p>A platform usually has far more posts available than you could ever see. A recommendation system decides which ones to show you, and in what order.</p>
                 <p>Three broad steps: First, it gathers a set of possible posts, from accounts you follow and from accounts you do not. Second, it estimates how you might respond to each one. Third, it ranks them, while applying rules about safety, variety and advertising.</p>
@@ -1094,7 +1208,6 @@
               </article>
 
               <article id="lib-art-info" class="reading-entry">
-                <p class="entry-area">Article &middot; Digital Information and Critical Thinking</p>
                 <h3 class="prose-subheading">Why is it difficult to know what to trust online?</h3>
                 <p>A research report, a rumour, an advertisement and a joke can all appear in the same feed, in the same size, with the same buttons.</p>
                 <p>Familiar clues can mislead. A professional design, an official-sounding name or a &ldquo;.org&rdquo; address is easy to obtain. Large numbers of likes show that something spread, not that it is true.</p>
@@ -1106,7 +1219,6 @@
               </article>
 
               <article id="lib-res-focus" class="reading-entry">
-                <p class="entry-area">Research explainer &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Do phone notifications affect attention?</h3>
                 <p><strong>Research question:</strong> Does receiving more phone interruptions increase self-reported inattention and hyperactivity?</p>
                 <p><strong>Background:</strong> Notifications can arrive during study, work and conversation.</p>
@@ -1119,7 +1231,6 @@
               </article>
 
               <article id="lib-res-ai" class="reading-entry">
-                <p class="entry-area">Research explainer &middot; Digital Learning and AI</p>
                 <h3 class="prose-subheading">Can AI help with practice but harm learning?</h3>
                 <p><strong>Research question:</strong> How does access to a generative AI tutor affect practice performance and later unaided performance?</p>
                 <p><strong>Background:</strong> Getting a correct answer with help may not build the ability to get it alone.</p>
@@ -1132,7 +1243,6 @@
               </article>
 
               <article id="lib-res-social" class="reading-entry">
-                <p class="entry-area">Research explainer &middot; Social Media and Online Influence</p>
                 <h3 class="prose-subheading">Does comparing yourself with others on social media affect how you feel?</h3>
                 <p><strong>Research question:</strong> What happens to self-evaluations and emotions when people see social media content showing others who seem better off?</p>
                 <p><strong>Background:</strong> Posts often show selected achievements, appearances and experiences. Comparing yourself with someone who seems ahead is called upward comparison.</p>
@@ -1145,7 +1255,6 @@
               </article>
 
               <article id="lib-res-info" class="reading-entry">
-                <p class="entry-area">Research explainer &middot; Digital Information and Critical Thinking</p>
                 <h3 class="prose-subheading">How do professional fact-checkers judge a website?</h3>
                 <p><strong>Research question:</strong> What strategies do people use to judge the credibility of online information?</p>
                 <p><strong>Background:</strong> Being educated does not guarantee skill in checking websites.</p>
@@ -1158,7 +1267,6 @@
               </article>
 
               <div id="lib-res-sheet-1" class="reading-entry">
-                <p class="entry-area">Practical resource &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Daily Focus Observation Sheet</h3>
                 <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: one study or work day. After a focus period, record when your concentration broke.</p>
@@ -1177,7 +1285,6 @@
               </div>
 
               <div id="lib-res-sheet-2" class="reading-entry">
-                <p class="entry-area">Practical resource &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Phone-Use Observation Sheet</h3>
                 <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: two or three hours. Note each time you pick up your phone when you had not planned to.</p>
@@ -1196,7 +1303,6 @@
               </div>
 
               <div id="lib-res-sheet-3" class="reading-entry">
-                <p class="entry-area">Practical resource &middot; Digital Learning and AI</p>
                 <h3 class="prose-subheading">Digital Learning Reflection Sheet</h3>
                 <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: one study session.</p>
@@ -1221,7 +1327,6 @@
               </div>
 
               <div id="lib-res-sheet-4" class="reading-entry">
-                <p class="entry-area">Practical resource &middot; Social Media and Online Influence</p>
                 <h3 class="prose-subheading">Social Media Feed Observation Sheet</h3>
                 <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: the first 15 posts in one feed, on a timer of about ten minutes.</p>
@@ -1240,7 +1345,6 @@
               </div>
 
               <div id="lib-res-sheet-5" class="reading-entry">
-                <p class="entry-area">Practical resource &middot; Digital Information and Critical Thinking</p>
                 <h3 class="prose-subheading">Online Information Verification Checklist</h3>
                 <ul class="checklist">
                   <li>&#9744; <strong>Claim.</strong> I can state exactly what is being claimed in one sentence.</li>
@@ -1256,7 +1360,6 @@
               </div>
 
               <div id="lib-assess-1" class="reading-entry">
-                <p class="entry-area">Self-assessment &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Assessment 1: Focus and Phone Use</h3>
                 <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
@@ -1271,7 +1374,6 @@
               </div>
 
               <div id="lib-assess-2" class="reading-entry">
-                <p class="entry-area">Self-assessment &middot; Digital Learning and AI</p>
                 <h3 class="prose-subheading">Assessment 2: Digital Learning Habits</h3>
                 <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
@@ -1286,7 +1388,6 @@
               </div>
 
               <div id="lib-assess-3" class="reading-entry">
-                <p class="entry-area">Self-assessment &middot; Social Media and Online Influence</p>
                 <h3 class="prose-subheading">Assessment 3: Social Media and Online Influence</h3>
                 <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
@@ -1301,7 +1402,6 @@
               </div>
 
               <div id="lib-assess-4" class="reading-entry">
-                <p class="entry-area">Self-assessment &middot; Digital Information and Critical Thinking</p>
                 <h3 class="prose-subheading">Assessment 4: Information Evaluation Exercise</h3>
                 <p><em>HealthyMind Daily: &ldquo;SCIENTISTS PROVE background music doubles memory! A study of 12 students found higher scores after listening. Share before your exams!&rdquo;</em> No link or author is given.</p>
                 <ol>
@@ -1317,7 +1417,6 @@
               </div>
 
               <div id="lib-lesson-1" class="reading-entry">
-                <p class="entry-area">Introductory lesson &middot; Focus and Phone Use</p>
                 <h3 class="prose-subheading">Lesson 1: Understanding why your attention gets interrupted</h3>
                 <p>By the end you can describe attention and tell external from internal distraction.</p>
                 <p>Attention is giving priority to some information over other information. Selecting, sustaining and switching work together. External interruptions begin outside you; internal distractions begin within.</p>
@@ -1325,21 +1424,18 @@
               </div>
 
               <div id="lib-lesson-2" class="reading-entry">
-                <p class="entry-area">Introductory lesson &middot; Digital Learning and AI</p>
                 <h3 class="prose-subheading">Lesson 2: Understanding learning and memory</h3>
                 <p>By the end you can describe three memory processes (encoding, storage, retrieval) and use retrieval in study.</p>
                 <div class="answer-key"><strong>Knowledge check:</strong> Closing a book and writing recall &rarr; retrieval. Rereading misleads &rarr; familiarity feels like mastery. Helpful offloading &rarr; calendar reminder.</div>
               </div>
 
               <div id="lib-lesson-3" class="reading-entry">
-                <p class="entry-area">Introductory lesson &middot; Social Media and Online Influence</p>
                 <h3 class="prose-subheading">Lesson 3: Understanding recommendation algorithms</h3>
                 <p>By the end you can explain how a feed is assembled (gather, predict, rank, show, learn, repeat) and separate ranking from persuasive design.</p>
                 <div class="answer-key"><strong>Knowledge check:</strong> Direct/indirect &rarr; like and watch time. Watching proves value? &rarr; No. Autoplay &rarr; design feature.</div>
               </div>
 
               <div id="lib-lesson-4" class="reading-entry">
-                <p class="entry-area">Introductory lesson &middot; Digital Information and Critical Thinking</p>
                 <h3 class="prose-subheading">Lesson 4: Understanding sources and evidence</h3>
                 <p>By the end you can separate claim, source, evidence and opinion, and distinguish misinformation from disinformation.</p>
                 <div class="answer-key"><strong>Knowledge check:</strong> &ldquo;Best looking phone&rdquo; &rarr; opinion. Correlation proves cause? &rarr; No. Unknowingly sharing a false story &rarr; misinformation.</div>
@@ -2251,9 +2347,10 @@
 
       body.innerHTML = source.innerHTML;
       var areaEl = body.querySelector('.entry-area');
-      if (label && areaEl) {
-        label.textContent = areaEl.textContent;
-        areaEl.remove();
+      if (areaEl) areaEl.remove();
+      if (label) {
+        var headingEl = body.querySelector('h3');
+        label.textContent = headingEl ? headingEl.textContent : 'Selected resource';
       }
       reader.dataset.currentId = targetId;
       reader.hidden = false;
@@ -2274,6 +2371,15 @@
       });
       requestAnimationFrame(syncAllScrollCues);
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var reader = document.getElementById('library-reader');
+        if (reader && !reader.hidden) {
+          closeLibraryReader();
+        }
+      }
+    });
 
     window.addEventListener('resize', function () {
       deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
