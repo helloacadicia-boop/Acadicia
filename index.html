@@ -853,6 +853,25 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .page-counter {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: var(--weight-medium);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      padding: 0.14rem 0.28rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .page-counter:hover {
+      color: var(--accent);
+    }
+
     :focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
@@ -1663,6 +1682,8 @@
       <span id="zoom-readout" class="zoom-label">100%</span>
       <button type="button" class="zoom-btn" onclick="adjustTextScale(1)" aria-label="Increase text size">A+</button>
     </div>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" id="page-counter" class="page-counter" onclick="goHomeFromCounter()" aria-label="Current page: 1 of 6. Click to return home.">1 / 6</button>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1993,6 +2014,7 @@
     const splashImg = document.getElementById('splash-img');
     const splashFallback = document.getElementById('splash-fallback');
     const zoomReadout = document.getElementById('zoom-readout');
+    const pageCounterEl = document.getElementById('page-counter');
     const proseScrollers = Array.from(document.querySelectorAll('.prose-band-middle'));
 
     const ZOOM_STEPS = [90, 100, 115, 130, 150];
@@ -2082,11 +2104,28 @@
       splashTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
     }
 
+    function syncPageCounter(idx) {
+      if (!pageCounterEl) return;
+      if (idx < 6) {
+        pageCounterEl.textContent = (idx + 1) + ' / 6';
+        pageCounterEl.setAttribute('aria-label', 'Page ' + (idx + 1) + ' of 6. Click to return home.');
+      } else {
+        pageCounterEl.textContent = 'Legal';
+        pageCounterEl.setAttribute('aria-label', 'Legal section. Click to return home.');
+      }
+    }
+
+    function goHomeFromCounter() {
+      history.pushState(null, '', '#cover');
+      goTo({ type: 'cover', index: 0, id: 'cover' }, 'down');
+    }
+
     function syncCurrentLinks(idx) {
       var activeRoute = ROUTES[idx];
       routeLinks.forEach(function (a) {
         a.classList.toggle('is-current', a.dataset.routeLink === activeRoute);
       });
+      syncPageCounter(idx);
     }
 
     function animateSlips(index, dir) {
