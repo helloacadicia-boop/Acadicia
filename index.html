@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>Acadicia — Helping you overcome the challenges of digital life</title>
-  <meta name="description" content="Acadicia helps you address difficulties with phone use, concentration, digital learning and social media through practical education and structured learning." />
+  <title>Acadicia — Navigate digital life with greater control</title>
+  <meta name="description" content="Acadicia helps you understand challenges with phone use, concentration, digital learning and social media through accessible education and structured learning." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&display=swap" />
@@ -389,24 +389,6 @@
 
     li { margin-bottom: 0.35rem; }
 
-    .status-tag {
-      display: inline-block;
-      margin-left: 0.4rem;
-      padding: 0.06rem 0.42rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--hairline-strong);
-      color: var(--ink-muted);
-      vertical-align: middle;
-    }
-
-    .status-tag.is-open {
-      border-color: var(--accent-sage);
-      color: var(--accent-sage);
-      font-weight: var(--weight-bold);
-    }
-
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -439,6 +421,66 @@
     }
 
     td { color: var(--ink-secondary); }
+
+    .collection-table {
+      min-width: 640px;
+      font-size: var(--text-sm);
+    }
+
+    .table-trigger {
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      text-align: left;
+      padding: 0 0 2px;
+      cursor: pointer;
+      display: inline;
+    }
+
+    .table-trigger:hover,
+    .table-trigger[aria-expanded="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: var(--weight-medium);
+    }
+
+    .library-reader {
+      margin: 1.2rem 0 1.6rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--bg) 92%, var(--ink) 8%);
+    }
+
+    .library-reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .library-close-btn {
+      appearance: none;
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-xs);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .library-close-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
 
     .app-form {
       margin: 1rem 0 1.5rem;
@@ -684,13 +726,7 @@
     .disclosure-panel { padding-top: 0.75rem; }
 
     .reading-entry {
-      margin: 1.35rem 0 1.85rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .reading-entry:first-of-type {
-      margin-top: 0.85rem;
+      margin: 0.25rem 0 0;
     }
 
     .entry-area {
@@ -897,7 +933,7 @@
       <img
         id="splash-img"
         src="acadicia-emblem.jpeg"
-        alt="Acadicia — Helping you overcome the challenges of digital life"
+        alt="Acadicia — Navigate digital life with greater control"
         loading="eager"
         decoding="sync"
         fetchpriority="high"
@@ -905,7 +941,7 @@
       />
       <div id="splash-fallback" hidden style="text-align:center;">
         <div style="font-size:1.125rem; letter-spacing:0.18em; color:var(--ink);">ACADICIA</div>
-        <div class="muted" style="margin-top:0.35rem;">Helping you overcome the challenges of digital life</div>
+        <div class="muted" style="margin-top:0.35rem;">Navigate digital life with greater control.</div>
       </div>
     </div>
     <button type="button" class="splash-skip" onclick="dismissSplash()">Continue</button>
@@ -918,52 +954,59 @@
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Independent Online Academy · Public Edition</p>
-            <h1 class="prose-title">Helping you overcome the challenges of digital life.</h1>
+            <p class="meta-line">Independent online academy &middot; For ages 18 to 30</p>
+            <h1 class="prose-title">Navigate digital life with greater control.</h1>
             <p>
-              <strong>Acadicia helps you address difficulties with phone use, concentration, digital learning and social media through practical education and structured learning.</strong>
+              <strong>Your phone, AI tools and social media are part of your everyday life. But when they begin to interfere with your concentration, learning or ability to manage your time, it&rsquo;s worth understanding why and what you can do about it.</strong>
             </p>
             <p>
-              Do you frequently check your phone when you should be studying or working? Do you struggle to remember what you&rsquo;ve read or find yourself relying too heavily on AI when learning? Do you spend more time on social media than you intend, or find it difficult to stop scrolling?
+              Do you reach for your phone when you should be studying or working? Read without retaining much of what you&rsquo;ve learned? Depend on AI to do too much of your thinking? Find yourself scrolling long after you intended to stop?
             </p>
             <p>
-              If you experience any of these difficulties, Acadicia is here to help.
-            </p>
-            <p>
-              Learn why these problems occur, understand how they affect your daily life and develop practical ways to manage them.
+              Acadicia helps you understand these challenges and develop practical ways to address them through accessible education and structured learning.
             </p>
 
             <h2 class="prose-heading">How you can learn with Acadicia</h2>
+            <p class="muted">Whether you want to understand a problem or work towards addressing it, Acadicia offers two ways to learn.</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Offering</th><th>What you get</th></tr>
+                  <tr><th>The Library</th><th>Programmes</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>The Library</strong></td>
-                    <td>Explore articles, research explanations, introductory lessons and practical resources. Learn why these problems happen, how they affect you and what you can do about them.</td>
+                    <td>Explore a subject and discover practical ways to respond.</td>
+                    <td>Work through a specific challenge over six weeks.</td>
                   </tr>
                   <tr>
-                    <td><strong>Programmes</strong></td>
-                    <td>Choose a specific challenge you want to address and work through a structured six-week learning programme. You&rsquo;ll follow guided lessons, complete practical assignments, assess your progress and receive individual feedback as you put what you&rsquo;ve learned into practice.</td>
+                    <td>Articles, research explainers, introductory lessons, self-assessments and practical worksheets.</td>
+                    <td>Guided lessons, practical assignments, progress assessments and individual feedback.</td>
+                  </tr>
+                  <tr>
+                    <td>Read, reflect and put what you&rsquo;ve learned into practice at your own pace.</td>
+                    <td>Follow a structured learning plan, practise new approaches and review your progress.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Open access.</strong></td>
+                    <td><strong>Register your interest in enrolment.</strong></td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            <p class="muted">Start exploring the Library or find a Programme that addresses a challenge you&rsquo;re experiencing.</p>
 
             <h2 class="prose-heading">Explore Acadicia</h2>
             <ul class="archive-nav" aria-label="Inside Acadicia">
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#learn" data-route-link="learn">
                   <span class="archive-nav-left"><span class="archive-nav-title">The Library</span></span>
-                  <span class="muted">Starting Library</span>
+                  <span class="muted">Open access</span>
                 </a>
               </li>
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#programmes" data-route-link="programmes">
                   <span class="archive-nav-left"><span class="archive-nav-title">Programmes</span></span>
-                  <span class="muted">4 programmes</span>
+                  <span class="muted">$12 per programme</span>
                 </a>
               </li>
               <li class="archive-nav-item">
@@ -988,11 +1031,11 @@
 
             <div class="seal-row">
               <a class="btn" href="#learn">Read The Library</a>
-              <a class="text-link primary" href="#programmes">View all 4 programmes</a>
+              <a class="text-link primary" href="#programmes">View Programmes</a>
             </div>
 
             <footer class="folio-footer" aria-label="Academy footer">
-              <p>Acadicia · Helping you overcome the challenges of digital life</p>
+              <p>Acadicia &middot; Helping you address the challenges of digital life.</p>
               <p>Acadicia&rsquo;s public knowledge is accessible; its complete educational programmes are paid.</p>
               <div class="folio-footer-links">
                 <a class="text-link" href="#privacy-policy">Privacy policy</a>
@@ -1005,148 +1048,190 @@
       </div>
     </section>
 
-    <!-- 1: THE LIBRARY (FREE STARTING LIBRARY) -->
+    <!-- 1: THE LIBRARY (TABLE-DRIVEN HIDDEN CONTENTS) -->
     <section id="page-learn" class="stage" data-route="learn" data-view-type="chapter" data-chapter-index="1" aria-label="The Library">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Free Educational Resources · Starting Library</p>
+            <p class="meta-line">Open Access &middot; Knowledge, Research &amp; Practical Resources</p>
             <h1 class="prose-title">The Library</h1>
             <p>
-              <strong>Explore articles, research explanations, introductory lessons and practical resources.</strong>
-            </p>
-            <p>
-              Learn why these problems happen, how they affect you and what you can do about them. Everything here is free. Read one piece or come back often.
-            </p>
-            <ul>
-              <li><strong>Articles.</strong> Clear explanations of the problems people meet in digital environments.</li>
-              <li><strong>Research explainers.</strong> What a study asked, what it found and what it cannot tell us.</li>
-              <li><strong>Practical resources.</strong> Sheets and checklists for observing your own experience.</li>
-              <li><strong>Self-assessments.</strong> Short exercises with general educational feedback. They are not diagnoses.</li>
-              <li><strong>Introductory lessons.</strong> One concept, taught from beginning to end.</li>
-            </ul>
-            <p class="muted">
-              Four areas: Focus and Phone Use &middot; Digital Learning and AI &middot; Social Media and Online Influence &middot; Digital Information and Critical Thinking
+              <strong>The Library brings together educational materials organised by subject and resource type.</strong> Browse the collections below and choose what interests you. Every entry is hidden until selected in the table.
             </p>
 
-            <!-- A. ARTICLES -->
-            <h2 class="prose-heading">Articles</h2>
+            <h2 class="prose-heading">Browse the collections</h2>
+            <div class="table-wrap">
+              <table class="collection-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Articles</th>
+                    <th>Research explainers</th>
+                    <th>Practical resources</th>
+                    <th>Self-assessments</th>
+                    <th>Introductory lessons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Focus and Phone Use</strong></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone notifications affect attention?</button></td>
+                    <td>
+                      <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Daily Focus Observation Sheet</button>
+                      <br />
+                      <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button>
+                    </td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-1" aria-expanded="false">Focus and Phone Use</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding why your attention gets interrupted</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Digital Learning and AI</strong></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-3" aria-expanded="false">Digital Learning Reflection Sheet</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-2" aria-expanded="false">Digital Learning Habits</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Social Media and Online Influence</strong></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How do social media algorithms work?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-4" aria-expanded="false">Social Media Feed Observation Sheet</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-3" aria-expanded="false">Social Media and Online Influence</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Digital Information and Critical Thinking</strong></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-art-info" aria-expanded="false">Why is it difficult to know what to trust online?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-info" aria-expanded="false">How do professional fact-checkers judge a website?</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-5" aria-expanded="false">Online Information Verification Checklist</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-assess-4" aria-expanded="false">Information Evaluation Exercise</button></td>
+                    <td><button type="button" class="table-trigger" data-lib-target="lib-lesson-4" aria-expanded="false">Understanding sources and evidence</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-            <article class="reading-entry">
-              <p class="entry-area">Focus and Phone Use</p>
-              <h3 class="prose-subheading">Why is it difficult to concentrate when your phone is nearby?</h3>
-              <p>You sit down to study. The phone is beside your book, face down and quiet. A few minutes later you are wondering whether anyone has replied.</p>
-              <p>Attention is limited. You cannot fully process everything at once, so your mind is constantly selecting. A phone is linked to people, news and entertainment that matter to you. It can act as a cue: a reminder that something more rewarding or more urgent might be available.</p>
-              <p>Interruption can come from inside. A notification is an obvious external interruption. But many checks happen without one. A difficult paragraph, a moment of boredom or a worry can be enough. The phone offers a quick way out of that discomfort.</p>
-              <p>What about a silent phone? A widely reported 2017 study by Adrian Ward and colleagues suggested that merely having your own smartphone nearby reduces available mental capacity. Later studies have produced mixed results, and some found little or no effect. It is safer to say that a nearby phone makes checking easy than to claim that its presence alone drains your brain.</p>
-              <p>What you can try. Put the phone in another room for one study block. Notice how often you reach for where it used to be. Then compare that block with a usual one. This is not a scientific experiment, but it can show you something about your own habits.</p>
-              <p><strong>The question to take with you:</strong> when you reach for your phone, what happened just before?</p>
-              <p class="muted">Further reading: Ward, A. F. et al. (2017). Brain drain. <em>Journal of the Association for Consumer Research</em>, 2(2), 140&ndash;154.</p>
-            </article>
+            <!-- Hidden reader panel populated/revealed only via table clicks -->
+            <div id="library-reader" class="library-reader" hidden aria-live="polite">
+              <div class="library-reader-bar">
+                <span id="library-reader-label" class="entry-area" style="margin:0;">Selected resource</span>
+                <button type="button" class="library-close-btn" onclick="closeLibraryReader()">Hide</button>
+              </div>
+              <div id="library-reader-body"></div>
+            </div>
 
-            <article class="reading-entry">
-              <p class="entry-area">Digital Learning and AI</p>
-              <h3 class="prose-subheading">Does using AI mean you are actually learning?</h3>
-              <p>An AI tool can explain a theorem, summarise a chapter or draft an essay in seconds. The result may be good. That does not show that anything changed in you.</p>
-              <p>Performance and learning are different. Performance is what you can produce now, with the help available. Learning is a lasting change in what you understand and can do, including later and without that help.</p>
-              <p>Why the confusion happens. A clear explanation is easy to follow, and ease can feel like mastery. Following someone else&rsquo;s reasoning is not the same as producing it.</p>
-              <p>AI can also support learning. It can question you, give a hint instead of an answer, offer another example or point out a gap in your explanation. What matters is which part of the thinking you keep for yourself.</p>
-              <p>A simple test. Close the tool. Explain the idea in your own words, or solve a new problem of the same kind. Try again a few days later. Where you get stuck is what you still need to learn.</p>
-              <p>What is uncertain. Generative AI is new, and research on its long-term effects is still developing. Results depend on the subject, the learner and how the tool is designed and used.</p>
-              <p>Try this order: attempt first, ask for a hint, revise, then explain the answer without looking.</p>
-              <p class="muted">Further reading: the research explainer on AI tutors below.</p>
-            </article>
+            <!-- Hidden source templates -->
+            <div id="library-pool" hidden>
+              <!-- Articles -->
+              <article id="lib-art-focus" class="reading-entry">
+                <p class="entry-area">Article &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Why is it difficult to concentrate when your phone is nearby?</h3>
+                <p>You sit down to study. The phone is beside your book, face down and quiet. A few minutes later you are wondering whether anyone has replied.</p>
+                <p>Attention is limited. You cannot fully process everything at once, so your mind is constantly selecting. A phone is linked to people, news and entertainment that matter to you. It can act as a cue: a reminder that something more rewarding or more urgent might be available.</p>
+                <p>Interruption can come from inside. A notification is an obvious external interruption. But many checks happen without one. A difficult paragraph, a moment of boredom or a worry can be enough. The phone offers a quick way out of that discomfort.</p>
+                <p>What about a silent phone? A widely reported 2017 study by Adrian Ward and colleagues suggested that merely having your own smartphone nearby reduces available mental capacity. Later studies have produced mixed results, and some found little or no effect. It is safer to say that a nearby phone makes checking easy than to claim that its presence alone drains your brain.</p>
+                <p>What you can try: Put the phone in another room for one study block. Notice how often you reach for where it used to be. Then compare that block with a usual one. This is not a scientific experiment, but it can show you something about your own habits.</p>
+                <p><strong>The question to take with you:</strong> When you reach for your phone, what happened just before?</p>
+                <p class="muted">Further reading: Ward, A. F. et al. (2017). Brain drain. <em>Journal of the Association for Consumer Research</em>, 2(2), 140&ndash;154.</p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Social Media and Online Influence</p>
-              <h3 class="prose-subheading">How do social media algorithms work?</h3>
-              <p>A platform usually has far more posts available than you could ever see. A recommendation system decides which ones to show you, and in what order.</p>
-              <p>Three broad steps. First, it gathers a set of possible posts, from accounts you follow and from accounts you do not. Second, it estimates how you might respond to each one. Third, it ranks them, while applying rules about safety, variety and advertising.</p>
-              <p>What it can learn from. Signals may include what you watch, replay, like, share, comment on, search for, skip or hide, along with information about the post itself. Each platform uses its own mix and changes it over time. Outsiders cannot see all of it.</p>
-              <p>Why feeds repeat themselves. If you linger on one kind of post, the system may show more of it. You then have more chances to linger. This is a feedback loop. It is shaped by your behaviour, but what you pause on is not always what you would choose on reflection.</p>
-              <p>What an algorithm does not know. Watching something is not the same as valuing it. You may watch a video because it annoys you.</p>
-              <p>Influence without total control. Your follows, friends and choices also shape your feed. Research does not support the simple claim that an algorithm decides what you believe.</p>
-              <p>What you can try. Use the controls a platform offers, such as &ldquo;not interested&rdquo;, muting, or a following-only view where available. For one week, notice whether your feed changes.</p>
-            </article>
+              <article id="lib-art-ai" class="reading-entry">
+                <p class="entry-area">Article &middot; Digital Learning and AI</p>
+                <h3 class="prose-subheading">Does using AI mean you are actually learning?</h3>
+                <p>An AI tool can explain a theorem, summarise a chapter or draft an essay in seconds. The result may be good. That does not show that anything changed in you.</p>
+                <p>Performance and learning are different. Performance is what you can produce now, with the help available. Learning is a lasting change in what you understand and can do, including later and without that help.</p>
+                <p>Why the confusion happens: A clear explanation is easy to follow, and ease can feel like mastery. Following someone else&rsquo;s reasoning is not the same as producing it.</p>
+                <p>AI can also support learning. It can question you, give a hint instead of an answer, offer another example or point out a gap in your explanation. What matters is which part of the thinking you keep for yourself.</p>
+                <p>A simple test: Close the tool. Explain the idea in your own words, or solve a new problem of the same kind. Try again a few days later. Where you get stuck is what you still need to learn.</p>
+                <p>What is uncertain: Generative AI is new, and research on its long-term effects is still developing. Results depend on the subject, the learner and how the tool is designed and used.</p>
+                <p>Try this order: attempt first, ask for a hint, revise, then explain the answer without looking.</p>
+                <p class="muted">Further reading: the research explainer on AI tutors in the table above.</p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Digital Information and Critical Thinking</p>
-              <h3 class="prose-subheading">Why is it difficult to know what to trust online?</h3>
-              <p>A research report, a rumour, an advertisement and a joke can all appear in the same feed, in the same size, with the same buttons.</p>
-              <p>Familiar clues can mislead. A professional design, an official-sounding name or a &ldquo;.org&rdquo; address is easy to obtain. Large numbers of likes show that something spread, not that it is true.</p>
-              <p>Speed works against checking. Feeds invite quick reactions. Content that makes you angry, afraid or delighted can be shared before anyone asks where it came from.</p>
-              <p>Repetition matters. Psychologists have found that statements seen repeatedly tend to feel more believable. This is called the illusory truth effect.</p>
-              <p>Truth is often mixed. A real photograph can carry a false caption. An accurate number can lack the context that changes its meaning.</p>
-              <p>Trust does not have to be all or nothing. Ask who is making the claim, what evidence they give and what other reliable sources say. Then decide how confident to be: fairly sure, unsure or doubtful. &ldquo;I do not know yet&rdquo; is a reasonable answer.</p>
-              <p>What you can try. Before sharing, leave the page and search for what others say about the source. The research explainer on lateral reading shows why this helps.</p>
-            </article>
+              <article id="lib-art-social" class="reading-entry">
+                <p class="entry-area">Article &middot; Social Media and Online Influence</p>
+                <h3 class="prose-subheading">How do social media algorithms work?</h3>
+                <p>A platform usually has far more posts available than you could ever see. A recommendation system decides which ones to show you, and in what order.</p>
+                <p>Three broad steps: First, it gathers a set of possible posts, from accounts you follow and from accounts you do not. Second, it estimates how you might respond to each one. Third, it ranks them, while applying rules about safety, variety and advertising.</p>
+                <p>What it can learn from: Signals may include what you watch, replay, like, share, comment on, search for, skip or hide, along with information about the post itself. Each platform uses its own mix and changes it over time. Outsiders cannot see all of it.</p>
+                <p>Why feeds repeat themselves: If you linger on one kind of post, the system may show more of it. You then have more chances to linger. This is a feedback loop. It is shaped by your behaviour, but what you pause on is not always what you would choose on reflection.</p>
+                <p>What an algorithm does not know: Watching something is not the same as valuing it. You may watch a video because it annoys you.</p>
+                <p>Influence without total control: Your follows, friends and choices also shape your feed. Research does not support the simple claim that an algorithm decides what you believe.</p>
+                <p>What you can try: Use the controls a platform offers, such as &ldquo;not interested&rdquo;, muting, or a following-only view where available. For one week, notice whether your feed changes.</p>
+              </article>
 
-            <!-- B. RESEARCH EXPLAINERS -->
-            <h2 class="prose-heading">Research explainers</h2>
-            <p class="muted">These first four explain individual studies. None of them settles its question.</p>
+              <article id="lib-art-info" class="reading-entry">
+                <p class="entry-area">Article &middot; Digital Information and Critical Thinking</p>
+                <h3 class="prose-subheading">Why is it difficult to know what to trust online?</h3>
+                <p>A research report, a rumour, an advertisement and a joke can all appear in the same feed, in the same size, with the same buttons.</p>
+                <p>Familiar clues can mislead. A professional design, an official-sounding name or a &ldquo;.org&rdquo; address is easy to obtain. Large numbers of likes show that something spread, not that it is true.</p>
+                <p>Speed works against checking. Feeds invite quick reactions. Content that makes you angry, afraid or delighted can be shared before anyone asks where it came from.</p>
+                <p>Repetition matters. Psychologists have found that statements seen repeatedly tend to feel more believable. This is called the illusory truth effect.</p>
+                <p>Truth is often mixed. A real photograph can carry a false caption. An accurate number can lack the context that changes its meaning.</p>
+                <p>Trust does not have to be all or nothing. Ask who is making the claim, what evidence they give and what other reliable sources say. Then decide how confident to be: fairly sure, unsure or doubtful. &ldquo;I do not know yet&rdquo; is a reasonable answer.</p>
+                <p>What you can try: Before sharing, leave the page and search for what others say about the source. Lateral reading helps explain why.</p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Focus and Phone Use</p>
-              <h3 class="prose-subheading">Do phone notifications affect attention?</h3>
-              <p><strong>Research question:</strong> Does receiving more phone interruptions increase self-reported inattention and hyperactivity?</p>
-              <p><strong>Background:</strong> Notifications can arrive during study, work and conversation.</p>
-              <p><strong>Method:</strong> A two-week experiment. In one week, participants kept alerts on and phones within reach. In the other, they turned alerts off and kept phones away. They completed questionnaires after each week.</p>
-              <p><strong>Participants:</strong> 221 students at the University of British Columbia.</p>
-              <p><strong>Findings:</strong> Students reported more inattention and hyperactivity during the week with alerts on.</p>
-              <p><strong>Limitations:</strong> The outcomes were self-reported, not measured by attention tasks. Participants knew which condition they were in. Alerts and phone distance changed together, so their effects cannot be separated. The sample was university students over a short period. The study does not show that phones cause ADHD.</p>
-              <p><strong>Everyday relevance:</strong> Silencing alerts and moving the phone away during demanding work is a low-cost thing to try.</p>
-              <p class="muted">Source: Kushlev, K., Proulx, J. and Dunn, E. W. (2016). &ldquo;Silence your phones&rdquo;: Smartphone notifications increase inattention and hyperactivity symptoms. <em>Proceedings of CHI 2016</em>, 1011&ndash;1020.</p>
-            </article>
+              <!-- Research explainers -->
+              <article id="lib-res-focus" class="reading-entry">
+                <p class="entry-area">Research explainer &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Do phone notifications affect attention?</h3>
+                <p><strong>Research question:</strong> Does receiving more phone interruptions increase self-reported inattention and hyperactivity?</p>
+                <p><strong>Background:</strong> Notifications can arrive during study, work and conversation.</p>
+                <p><strong>Method:</strong> A two-week experiment. In one week, participants kept alerts on and phones within reach. In the other, they turned alerts off and kept phones away. They completed questionnaires after each week.</p>
+                <p><strong>Participants:</strong> 221 students at the University of British Columbia.</p>
+                <p><strong>Findings:</strong> Students reported more inattention and hyperactivity during the week with alerts on.</p>
+                <p><strong>Limitations:</strong> The outcomes were self-reported, not measured by attention tasks. Participants knew which condition they were in. Alerts and phone distance changed together, so their effects cannot be separated. The sample was university students over a short period. The study does not show that phones cause ADHD.</p>
+                <p><strong>Everyday relevance:</strong> Silencing alerts and moving the phone away during demanding work is a low-cost thing to try.</p>
+                <p class="muted">Source: Kushlev, K., Proulx, J. and Dunn, E. W. (2016). &ldquo;Silence your phones&rdquo;: Smartphone notifications increase inattention and hyperactivity symptoms. <em>Proceedings of CHI 2016</em>, 1011&ndash;1020.</p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Digital Learning and AI</p>
-              <h3 class="prose-subheading">Can AI help with practice but harm learning?</h3>
-              <p><strong>Research question:</strong> How does access to a generative AI tutor affect practice performance and later unaided performance?</p>
-              <p><strong>Background:</strong> Getting a correct answer with help may not build the ability to get it alone.</p>
-              <p><strong>Method:</strong> A field experiment in mathematics classes. Some students practised without AI, some with a standard chat interface (GPT Base) and some with a version designed to protect learning (GPT Tutor). They were later examined without AI.</p>
-              <p><strong>Participants:</strong> Nearly 1,000 high school students in Turkey, in 2023.</p>
-              <p><strong>Findings:</strong> During practice, grades rose by 48% with GPT Base and 127% with GPT Tutor. On the unaided exam, the GPT Base group did 17% worse than students who never had access. The safeguards in GPT Tutor largely removed that harm.</p>
-              <p><strong>Limitations:</strong> One school, one subject and a particular version of the technology. It does not show what happens over years, with adults or in other subjects.</p>
-              <p><strong>Everyday relevance:</strong> Using AI as an answer machine can leave you weaker on your own. Asking for hints and attempting first is a sensible response, though your own results may differ.</p>
-              <p class="muted">Source: Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26). <a class="text-link" href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">DOI</a></p>
-            </article>
+              <article id="lib-res-ai" class="reading-entry">
+                <p class="entry-area">Research explainer &middot; Digital Learning and AI</p>
+                <h3 class="prose-subheading">Can AI help with practice but harm learning?</h3>
+                <p><strong>Research question:</strong> How does access to a generative AI tutor affect practice performance and later unaided performance?</p>
+                <p><strong>Background:</strong> Getting a correct answer with help may not build the ability to get it alone.</p>
+                <p><strong>Method:</strong> A field experiment in mathematics classes. Some students practised without AI, some with a standard chat interface (GPT Base) and some with a version designed to protect learning (GPT Tutor). They were later examined without AI.</p>
+                <p><strong>Participants:</strong> Nearly 1,000 high school students in Turkey, in 2023.</p>
+                <p><strong>Findings:</strong> During practice, grades rose by 48% with GPT Base and 127% with GPT Tutor. On the unaided exam, the GPT Base group did 17% worse than students who never had access. The safeguards in GPT Tutor largely removed that harm.</p>
+                <p><strong>Limitations:</strong> One school, one subject and a particular version of the technology. It does not show what happens over years, with adults or in other subjects.</p>
+                <p><strong>Everyday relevance:</strong> Using AI as an answer machine can leave you weaker on your own. Asking for hints and attempting first is a sensible response, though your own results may differ.</p>
+                <p class="muted">Source: Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26). <a class="text-link" href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">DOI</a></p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Social Media and Online Influence</p>
-              <h3 class="prose-subheading">Does comparing yourself with others on social media affect how you feel?</h3>
-              <p><strong>Research question:</strong> What happens to self-evaluations and emotions when people see social media content showing others who seem better off?</p>
-              <p><strong>Background:</strong> Posts often show selected achievements, appearances and experiences. Comparing yourself with someone who seems ahead is called upward comparison.</p>
-              <p><strong>Method:</strong> A meta-analysis, which statistically combines earlier studies. It included experiments with random assignment that compared upward comparison with control or downward-comparison conditions.</p>
-              <p><strong>Participants:</strong> 48 studies with 7,679 participants in total.</p>
-              <p><strong>Findings:</strong> On average, upward comparison led to worse self-evaluations and emotions. The overall effect was small (g = &minus;0.24).</p>
-              <p><strong>Limitations:</strong> Experiments mostly capture immediate responses, so they cannot establish long-term effects. An average does not describe every person, and some people feel inspired. The result is about comparison, not all social media use.</p>
-              <p><strong>Everyday relevance:</strong> Notice which accounts leave you feeling smaller. You can mute them and see whether anything changes.</p>
-              <p class="muted">Source: McComb, C. A., Vanman, E. J. and Tobin, S. J. (2023). A meta-analysis of the effects of social media exposure to upward comparison targets on self-evaluations and emotions. <em>Media Psychology</em>, 26(5), 612&ndash;635. <a class="text-link" href="https://doi.org/10.1080/15213269.2023.2180647" target="_blank" rel="noopener">DOI</a></p>
-            </article>
+              <article id="lib-res-social" class="reading-entry">
+                <p class="entry-area">Research explainer &middot; Social Media and Online Influence</p>
+                <h3 class="prose-subheading">Does comparing yourself with others on social media affect how you feel?</h3>
+                <p><strong>Research question:</strong> What happens to self-evaluations and emotions when people see social media content showing others who seem better off?</p>
+                <p><strong>Background:</strong> Posts often show selected achievements, appearances and experiences. Comparing yourself with someone who seems ahead is called upward comparison.</p>
+                <p><strong>Method:</strong> A meta-analysis, which statistically combines earlier studies. It included experiments with random assignment that compared upward comparison with control or downward-comparison conditions.</p>
+                <p><strong>Participants:</strong> 48 studies with 7,679 participants in total.</p>
+                <p><strong>Findings:</strong> On average, upward comparison led to worse self-evaluations and emotions. The overall effect was small (g = &minus;0.24).</p>
+                <p><strong>Limitations:</strong> Experiments mostly capture immediate responses, so they cannot establish long-term effects. An average does not describe every person, and some people feel inspired. The result is about comparison, not all social media use.</p>
+                <p><strong>Everyday relevance:</strong> Notice which accounts leave you feeling smaller. You can mute them and see whether anything changes.</p>
+                <p class="muted">Source: McComb, C. A., Vanman, E. J. and Tobin, S. J. (2023). A meta-analysis of the effects of social media exposure to upward comparison targets on self-evaluations and emotions. <em>Media Psychology</em>, 26(5), 612&ndash;635. <a class="text-link" href="https://doi.org/10.1080/15213269.2023.2180647" target="_blank" rel="noopener">DOI</a></p>
+              </article>
 
-            <article class="reading-entry">
-              <p class="entry-area">Digital Information and Critical Thinking</p>
-              <h3 class="prose-subheading">How do professional fact-checkers judge a website?</h3>
-              <p><strong>Research question:</strong> What strategies do people use to judge the credibility of online information?</p>
-              <p><strong>Background:</strong> Being educated does not guarantee skill in checking websites.</p>
-              <p><strong>Method:</strong> Participants evaluated live websites and searched for information while saying their thoughts aloud.</p>
-              <p><strong>Participants:</strong> 45 people in the United States: 10 professional fact-checkers, 10 PhD historians and 25 Stanford undergraduates.</p>
-              <p><strong>Findings:</strong> Historians and students often stayed on a page and were swayed by logos and domain names. Fact-checkers scanned briefly, then opened new tabs to learn about the source from elsewhere. This is lateral reading. They reached better-supported conclusions in less time.</p>
-              <p><strong>Limitations:</strong> A small, deliberately chosen sample. It compares groups and does not by itself prove that teaching the strategy improves judgement.</p>
-              <p><strong>Everyday relevance:</strong> When a source is unfamiliar, check what others say about it before reading it closely.</p>
-              <p class="muted">Source: Wineburg, S. and McGrew, S. (2019). Lateral reading and the nature of expertise. <em>Teachers College Record</em>, 121(11). <a class="text-link" href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">DOI</a></p>
-            </article>
+              <article id="lib-res-info" class="reading-entry">
+                <p class="entry-area">Research explainer &middot; Digital Information and Critical Thinking</p>
+                <h3 class="prose-subheading">How do professional fact-checkers judge a website?</h3>
+                <p><strong>Research question:</strong> What strategies do people use to judge the credibility of online information?</p>
+                <p><strong>Background:</strong> Being educated does not guarantee skill in checking websites.</p>
+                <p><strong>Method:</strong> Participants evaluated live websites and searched for information while saying their thoughts aloud.</p>
+                <p><strong>Participants:</strong> 45 people in the United States: 10 professional fact-checkers, 10 PhD historians and 25 Stanford undergraduates.</p>
+                <p><strong>Findings:</strong> Historians and students often stayed on a page and were swayed by logos and domain names. Fact-checkers scanned briefly, then opened new tabs to learn about the source from elsewhere. This is lateral reading. They reached better-supported conclusions in less time.</p>
+                <p><strong>Limitations:</strong> A small, deliberately chosen sample. It compares groups and does not by itself prove that teaching the strategy improves judgement.</p>
+                <p><strong>Everyday relevance:</strong> When a source is unfamiliar, check what others say about it before reading it closely.</p>
+                <p class="muted">Source: Wineburg, S. and McGrew, S. (2019). Lateral reading and the nature of expertise. <em>Teachers College Record</em>, 121(11). <a class="text-link" href="https://doi.org/10.1177/016146811912101102" target="_blank" rel="noopener">DOI</a></p>
+              </article>
 
-            <!-- C. PRACTICAL RESOURCES -->
-            <h2 class="prose-heading">Practical resources</h2>
-            <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
-
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sheet-1" onclick="togglePanel(this, 'sheet-1')">
-                <span>1. Daily Focus Observation Sheet</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sheet-1" class="disclosure-panel" hidden>
+              <!-- Practical resources -->
+              <div id="lib-res-sheet-1" class="reading-entry">
+                <p class="entry-area">Practical resource &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Daily Focus Observation Sheet</h3>
+                <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: one study or work day. After a focus period, record when your concentration broke.</p>
                 <table class="sheet-grid">
                   <thead>
@@ -1161,14 +1246,11 @@
                 </table>
                 <p class="muted">At the end of the day: Which interruption appeared most? When was it easiest to concentrate? What one thing could you change tomorrow?</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sheet-2" onclick="togglePanel(this, 'sheet-2')">
-                <span>2. Phone-Use Observation Sheet</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sheet-2" class="disclosure-panel" hidden>
+              <div id="lib-res-sheet-2" class="reading-entry">
+                <p class="entry-area">Practical resource &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Phone-Use Observation Sheet</h3>
+                <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: two or three hours. Note each time you pick up your phone when you had not planned to.</p>
                 <table class="sheet-grid">
                   <thead>
@@ -1183,19 +1265,14 @@
                 </table>
                 <p class="muted">Look back: Were checks linked to alerts, boredom, difficulty, worry or habit? Which were useful? Recording can itself change what you do, so treat this as a snapshot.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sheet-3" onclick="togglePanel(this, 'sheet-3')">
-                <span>3. Digital Learning Reflection Sheet</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sheet-3" class="disclosure-panel" hidden>
+              <div id="lib-res-sheet-3" class="reading-entry">
+                <p class="entry-area">Practical resource &middot; Digital Learning and AI</p>
+                <h3 class="prose-subheading">Digital Learning Reflection Sheet</h3>
+                <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: one study session.</p>
                 <table class="sheet-grid">
-                  <thead>
-                    <tr><th>Before</th><th>Your answer</th></tr>
-                  </thead>
+                  <thead><tr><th>Before</th><th>Your answer</th></tr></thead>
                   <tbody>
                     <tr><td>What am I trying to understand or be able to do?</td><td>&nbsp;</td></tr>
                     <tr><td>What do I already know?</td><td>&nbsp;</td></tr>
@@ -1203,9 +1280,7 @@
                   </tbody>
                 </table>
                 <table class="sheet-grid">
-                  <thead>
-                    <tr><th>After, with notes and tools closed</th><th>Your answer</th></tr>
-                  </thead>
+                  <thead><tr><th>After, with notes and tools closed</th><th>Your answer</th></tr></thead>
                   <tbody>
                     <tr><td>The main idea in my own words</td><td>&nbsp;</td></tr>
                     <tr><td>An example I created myself</td><td>&nbsp;</td></tr>
@@ -1215,14 +1290,11 @@
                 </table>
                 <p class="muted">Two days later: write what you remember before looking. Then compare.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sheet-4" onclick="togglePanel(this, 'sheet-4')">
-                <span>4. Social Media Feed Observation Sheet</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sheet-4" class="disclosure-panel" hidden>
+              <div id="lib-res-sheet-4" class="reading-entry">
+                <p class="entry-area">Practical resource &middot; Social Media and Online Influence</p>
+                <h3 class="prose-subheading">Social Media Feed Observation Sheet</h3>
+                <p class="muted">Each resource works on its own. Fill in only what you are comfortable recording, and keep other people&rsquo;s names and private messages out.</p>
                 <p>Use it for: the first 15 posts in one feed, on a timer of about ten minutes.</p>
                 <table class="sheet-grid">
                   <thead>
@@ -1237,14 +1309,10 @@
                 </table>
                 <p class="muted">Continue the rows to 15. Look back: Which topics repeated? How much was from accounts you chose? Is this the feed you want? One session cannot show how the algorithm works; it only shows what you saw.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="sheet-5" onclick="togglePanel(this, 'sheet-5')">
-                <span>5. Online Information Verification Checklist</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="sheet-5" class="disclosure-panel" hidden>
+              <div id="lib-res-sheet-5" class="reading-entry">
+                <p class="entry-area">Practical resource &middot; Digital Information and Critical Thinking</p>
+                <h3 class="prose-subheading">Online Information Verification Checklist</h3>
                 <ul class="checklist">
                   <li>&#9744; <strong>Claim.</strong> I can state exactly what is being claimed in one sentence.</li>
                   <li>&#9744; <strong>Source.</strong> I know who published it, and I checked what others say about them.</li>
@@ -1257,20 +1325,12 @@
                 </ul>
                 <p class="muted">My judgement: supported / partly supported / unsupported / cannot tell yet. Why:</p>
               </div>
-            </div>
 
-            <!-- D. SELF-ASSESSMENTS -->
-            <h2 class="prose-heading">Self-assessments</h2>
-            <p class="muted">These are educational exercises, not validated tests or diagnoses. They have no pass mark. The first three rely on what you report about yourself. The fourth looks at how you perform on a task. The two are not interchangeable.</p>
-            <div class="scale-legend">For the first three, answer for the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often.</div>
-
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="assess-1" onclick="togglePanel(this, 'assess-1')">
-                <span>Assessment 1: Focus and Phone Use</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="assess-1" class="disclosure-panel" hidden>
-                <p class="muted">What it examines: concentration, interruptions and phone checking.</p>
+              <!-- Self-assessments -->
+              <div id="lib-assess-1" class="reading-entry">
+                <p class="entry-area">Self-assessment &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Assessment 1: Focus and Phone Use</h3>
+                <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
                   <li>I lost my place in a task because of a notification.</li>
                   <li>I checked my phone during study or work without planning to.</li>
@@ -1279,18 +1339,13 @@
                   <li>I found it hard to get back to a task after checking.</li>
                   <li>My mind drifted even when my phone was out of reach.</li>
                 </ol>
-                <p class="muted"><strong>Your summary:</strong> look at items answered 2 or 3. Items 1 and 5: interruptions and returning to tasks (try silencing alerts and noting your next step before pausing). Items 2, 3 and 4: unplanned checking (try the Phone-Use Observation Sheet). Item 6: internal distraction (changing phone settings alone may not address it).</p>
-                <p class="muted">Read next: <em>Why is it difficult to concentrate when your phone is nearby?</em> Then take Lesson 1 on attention.</p>
+                <p class="muted"><strong>Your summary:</strong> look at items answered 2 or 3. Items 1 and 5: interruptions and returning to tasks. Items 2, 3 and 4: unplanned checking. Item 6: internal distraction.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="assess-2" onclick="togglePanel(this, 'assess-2')">
-                <span>Assessment 2: Digital Learning Habits</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="assess-2" class="disclosure-panel" hidden>
-                <p class="muted">What it examines: study practices and reliance on digital tools.</p>
+              <div id="lib-assess-2" class="reading-entry">
+                <p class="entry-area">Self-assessment &middot; Digital Learning and AI</p>
+                <h3 class="prose-subheading">Assessment 2: Digital Learning Habits</h3>
+                <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
                   <li>I asked a tool for an answer before trying myself.</li>
                   <li>I submitted or kept work that I could not fully explain.</li>
@@ -1300,17 +1355,12 @@
                   <li>I came back to material after a day or more.</li>
                 </ol>
                 <p class="muted"><strong>Your summary:</strong> higher answers on items 1 to 3 point to places where a tool or familiarity may be doing the work. Lower answers on items 4 to 6 point to habits you could add.</p>
-                <p class="muted">Read next: <em>Does using AI mean you are actually learning?</em> Then use the Digital Learning Reflection Sheet.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="assess-3" onclick="togglePanel(this, 'assess-3')">
-                <span>Assessment 3: Social Media and Online Influence</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="assess-3" class="disclosure-panel" hidden>
-                <p class="muted">What it examines: engagement, pressure and awareness of platform influence.</p>
+              <div id="lib-assess-3" class="reading-entry">
+                <p class="entry-area">Self-assessment &middot; Social Media and Online Influence</p>
+                <h3 class="prose-subheading">Assessment 3: Social Media and Online Influence</h3>
+                <div class="scale-legend">For the past seven days: <strong>0</strong> never, <strong>1</strong> sometimes, <strong>2</strong> often, <strong>3</strong> very often. Educational exercise only; not a diagnosis.</div>
                 <ol>
                   <li>I stayed on social media longer than I intended.</li>
                   <li>I felt worse about myself after seeing other people&rsquo;s posts.</li>
@@ -1319,19 +1369,12 @@
                   <li>I considered why a particular post was being shown to me.</li>
                   <li>I used controls such as mute, hide or notification settings.</li>
                 </ol>
-                <p class="muted"><strong>Your summary:</strong> items 1 to 4 describe experiences worth watching. Items 5 and 6 describe awareness and control, where higher answers mean you did these more often. Do not add all six together.</p>
-                <p class="muted">Read next: <em>How do social media algorithms work?</em> Then use the Feed Observation Sheet.</p>
-                <p class="muted">If online experiences are causing you serious or lasting distress, speak with someone you trust or a qualified professional.</p>
+                <p class="muted"><strong>Your summary:</strong> items 1 to 4 describe experiences worth watching. Items 5 and 6 describe awareness and control. Do not add all six together.</p>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="assess-4" onclick="togglePanel(this, 'assess-4')">
-                <span>Assessment 4: Information Evaluation Exercise</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="assess-4" class="disclosure-panel" hidden>
-                <p class="muted">What it examines: how you assess a claim. The post below is invented for this exercise.</p>
+              <div id="lib-assess-4" class="reading-entry">
+                <p class="entry-area">Self-assessment &middot; Digital Information and Critical Thinking</p>
+                <h3 class="prose-subheading">Assessment 4: Information Evaluation Exercise</h3>
                 <p><em>HealthyMind Daily: &ldquo;SCIENTISTS PROVE background music doubles memory! A study of 12 students found higher scores after listening. Share before your exams!&rdquo;</em> No link or author is given.</p>
                 <ol>
                   <li>State the main claim in one sentence.</li>
@@ -1340,97 +1383,39 @@
                   <li>Say what you would search for next.</li>
                   <li>Choose: share, do not share yet, or share as fact. Explain.</li>
                 </ol>
-                <table class="sheet-grid">
-                  <thead>
-                    <tr><th>Task</th><th>A strong answer includes</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>1</td><td>The claim that background music doubles memory</td></tr>
-                    <tr><td>2</td><td>Any two of: original study, author, date, publication, what was measured, comparison group</td></tr>
-                    <tr><td>3</td><td>Very small sample, chance results, or students unlike other people</td></tr>
-                    <tr><td>4</td><td>The original study, information about the publisher, other research on music and memory</td></tr>
-                    <tr><td>5</td><td>Do not share yet, because the evidence cannot be examined</td></tr>
-                  </tbody>
-                </table>
-                <p class="muted">Your summary: count the tasks where your answer included the key point. Revisit any you missed. One short exercise cannot measure your overall ability. Read next: Lesson 4 on sources and evidence.</p>
+                <div class="answer-key">
+                  <strong>Check your answers:</strong> (1) Background music doubles memory. (2) Original study, author, date, publication, measure, comparison group. (3) Small sample or chance results. (4) Original study and publisher background. (5) Do not share yet.
+                </div>
               </div>
-            </div>
 
-            <!-- E. INTRODUCTORY LESSONS -->
-            <h2 class="prose-heading">Introductory lessons</h2>
-            <p class="muted">Each lesson takes about 15 minutes. Try the knowledge check before reading the answers.</p>
-
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="lesson-1" onclick="togglePanel(this, 'lesson-1')">
-                <span>Lesson 1: Understanding why your attention gets interrupted</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="lesson-1" class="disclosure-panel" hidden>
-                <p class="entry-area">Focus and Phone Use</p>
+              <!-- Introductory lessons -->
+              <div id="lib-lesson-1" class="reading-entry">
+                <p class="entry-area">Introductory lesson &middot; Focus and Phone Use</p>
+                <h3 class="prose-subheading">Lesson 1: Understanding why your attention gets interrupted</h3>
                 <p>By the end you can describe attention and tell external from internal distraction.</p>
-                <p><strong>What attention means:</strong> Attention is the process of giving priority to some information over other information. Concentration is the everyday word for keeping that focus on a chosen task for a while.</p>
-                <p><strong>Different processes:</strong> Selecting (focusing on a lecture while others whisper), sustaining (staying with a long reading), switching (moving from one task to another). These are simplified labels for processes that work together.</p>
-                <p>External interruptions begin outside you (a ringtone, a lit screen, someone calling your name). Internal distractions begin within (worry, hunger, boredom, curiosity or a sudden memory).</p>
-                <p>Amina is solving a problem and gets stuck. She feels frustrated (internal), glances at her phone and sees a message (external). Ten minutes later she returns and has to work out where she was. Researcher Sophie Leroy called this &ldquo;attention residue&rdquo;.</p>
-                <p class="muted">Reflect: Think of your last interrupted task. What started the interruption? What would have made returning easier?</p>
-                <div class="answer-key">
-                  <strong>Knowledge check:</strong> (1) Worry about money while reading &rarr; internal. (2) Process to follow one speaker in a noisy room &rarr; selecting. (3) What to write down before pausing &rarr; your next step.
-                </div>
-                <p class="muted">Further reading: Leroy, S. (2009). <em>Organizational Behavior and Human Decision Processes</em>, 109(2), 168&ndash;181.</p>
+                <p>Attention is giving priority to some information over other information. Selecting, sustaining and switching work together. External interruptions begin outside you; internal distractions begin within.</p>
+                <div class="answer-key"><strong>Knowledge check:</strong> Worry while reading &rarr; internal. Following one speaker &rarr; selecting. Write before pausing &rarr; your next step.</div>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="lesson-2" onclick="togglePanel(this, 'lesson-2')">
-                <span>Lesson 2: Understanding learning and memory</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="lesson-2" class="disclosure-panel" hidden>
-                <p class="entry-area">Digital Learning and AI</p>
-                <p>By the end you can describe three memory processes and use retrieval in study.</p>
-                <p>Learning is a lasting change in knowledge or skill. Memory helps make that change usable through <strong>encoding</strong> (taking in and making sense), <strong>storage</strong> (keeping over time) and <strong>retrieval</strong> (bringing back when needed).</p>
-                <p>In a 2006 study, Henry Roediger and Jeffrey Karpicke found that students who practised recalling a passage remembered more after a delay than students who reread it. Spacing over several days usually helps more than one long session.</p>
-                <p><strong>Cognitive offloading</strong> means using something outside your head (such as a reminder or search engine) to reduce mental work. It becomes a problem when you offload the very skill you are trying to build.</p>
-                <p class="muted">Reflect: What do you store on a device that you do not need to remember? What do you need to carry in your head?</p>
-                <div class="answer-key">
-                  <strong>Knowledge check:</strong> (1) Closing a book and writing recall &rarr; retrieval. (2) Why rereading misleads &rarr; familiarity feels like mastery. (3) Helpful offloading &rarr; e.g. a calendar reminder.
-                </div>
-                <p class="muted">Further reading: Roediger &amp; Karpicke (2006), <em>Psychological Science</em>, 17(3), 249&ndash;255; Risko &amp; Gilbert (2016), <em>Trends in Cognitive Sciences</em>, 20(9), 676&ndash;688.</p>
+              <div id="lib-lesson-2" class="reading-entry">
+                <p class="entry-area">Introductory lesson &middot; Digital Learning and AI</p>
+                <h3 class="prose-subheading">Lesson 2: Understanding learning and memory</h3>
+                <p>By the end you can describe three memory processes (encoding, storage, retrieval) and use retrieval in study.</p>
+                <div class="answer-key"><strong>Knowledge check:</strong> Closing a book and writing recall &rarr; retrieval. Rereading misleads &rarr; familiarity feels like mastery. Helpful offloading &rarr; calendar reminder.</div>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="lesson-3" onclick="togglePanel(this, 'lesson-3')">
-                <span>Lesson 3: Understanding recommendation algorithms</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="lesson-3" class="disclosure-panel" hidden>
-                <p class="entry-area">Social Media and Online Influence</p>
-                <p>By the end you can explain how a feed is assembled and where your choices enter.</p>
-                <p>A recommendation system gathers candidate posts, predicts responses, ranks, shows, learns from what you do, and repeats. Direct signals include follows, likes and &ldquo;not interested&rdquo;; indirect signals include watch time.</p>
-                <p>Tunde watches one video about an expensive lifestyle to the end. Similar videos appear; soon they feel everywhere. His feed is a selection, not a survey of real life.</p>
-                <p><strong>Persuasive design</strong> (autoplay, endless scrolling, streaks, alerts) is separate from ranking but often works beside it.</p>
-                <p class="muted">Reflect: Name one thing you pause on but would not choose to see more often.</p>
-                <div class="answer-key">
-                  <strong>Knowledge check:</strong> (1) Direct &amp; indirect signals &rarr; e.g. a like and watch time. (2) Watching proves value? &rarr; No. (3) Autoplay &rarr; a design feature.
-                </div>
+              <div id="lib-lesson-3" class="reading-entry">
+                <p class="entry-area">Introductory lesson &middot; Social Media and Online Influence</p>
+                <h3 class="prose-subheading">Lesson 3: Understanding recommendation algorithms</h3>
+                <p>By the end you can explain how a feed is assembled (gather, predict, rank, show, learn, repeat) and separate ranking from persuasive design.</p>
+                <div class="answer-key"><strong>Knowledge check:</strong> Direct/indirect &rarr; like and watch time. Watching proves value? &rarr; No. Autoplay &rarr; design feature.</div>
               </div>
-            </div>
 
-            <div class="disclosure">
-              <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="lesson-4" onclick="togglePanel(this, 'lesson-4')">
-                <span>Lesson 4: Understanding sources and evidence</span>
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div id="lesson-4" class="disclosure-panel" hidden>
-                <p class="entry-area">Digital Information and Critical Thinking</p>
-                <p>By the end you can separate claim, source and evidence.</p>
-                <p>Separate <strong>claim</strong> (statement that something is so), <strong>source</strong> (who published it), <strong>evidence</strong> (what supports it) and <strong>opinion</strong> (judgement or preference). Original studies are closer to findings than posts about news stories.</p>
-                <p>Correlation is not causation. <strong>Confirmation bias</strong> is seeking information that supports existing beliefs. <strong>Misinformation</strong> is false or misleading content regardless of intent; <strong>disinformation</strong> is spread deliberately to deceive.</p>
-                <p class="muted">Reflect: Think of a claim you accepted quickly. Who made it, and what did they show?</p>
-                <div class="answer-key">
-                  <strong>Knowledge check:</strong> (1) &ldquo;Best looking phone&rdquo; &rarr; opinion. (2) Sleep &amp; scores correlation proves cause? &rarr; No. (3) Unknowingly sharing a false story &rarr; misinformation.
-                </div>
+              <div id="lib-lesson-4" class="reading-entry">
+                <p class="entry-area">Introductory lesson &middot; Digital Information and Critical Thinking</p>
+                <h3 class="prose-subheading">Lesson 4: Understanding sources and evidence</h3>
+                <p>By the end you can separate claim, source, evidence and opinion, and distinguish misinformation from disinformation.</p>
+                <div class="answer-key"><strong>Knowledge check:</strong> &ldquo;Best looking phone&rdquo; &rarr; opinion. Correlation proves cause? &rarr; No. Unknowingly sharing a false story &rarr; misinformation.</div>
               </div>
             </div>
 
@@ -1443,41 +1428,39 @@
       </div>
     </section>
 
-    <!-- 2: PROGRAMMES (OVERVIEW) -->
+    <!-- 2: PROGRAMMES -->
     <section id="page-programmes" class="stage" data-route="programmes" data-view-type="chapter" data-chapter-index="2" aria-label="Programmes">
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Paid Education · $12 Each</p>
+            <p class="meta-line">Paid Education &middot; $12 per programme</p>
             <h1 class="prose-title">Programmes</h1>
             <p>
-              Choose a specific challenge you want to address and work through a structured <strong>six-week</strong> learning programme (approximately 2&ndash;3 hours per week). You&rsquo;ll follow guided lessons, complete practical assignments, assess your progress and receive individual feedback as you put what you&rsquo;ve learned into practice, plus a completion certificate for participants who meet the requirements.
+              Choose the challenge you want to address. Acadicia offers six-week educational programmes focused on difficulties involving phone use, digital learning and social media.
+            </p>
+            <p>
+              Each programme requires approximately <strong>2&ndash;3 hours per week</strong>. You&rsquo;ll learn within a group, work through weekly activities at your own pace and receive individual educational feedback on your submitted work. Every programme includes guided lessons, practical assignments, progress records and assessments. Participants who meet the published completion requirements receive a certificate of completion.
             </p>
 
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Programme</th><th>Problem addressed</th><th>Price</th></tr>
+                  <tr><th>Programme</th><th>For you if</th><th>Price</th></tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>01. Focus and Phone Use</strong></td>
-                    <td>Phone habits and digital interruptions interfere with studying and focused work.</td>
+                    <td>You frequently check your phone when studying or working, struggle to maintain concentration or find it difficult to return to a task after an interruption.</td>
                     <td>$12</td>
                   </tr>
                   <tr>
                     <td><strong>02. Digital Learning and AI</strong></td>
-                    <td>Using digital tools and AI to study while struggling to understand, remember and explain independently.</td>
+                    <td>You study using digital resources or AI tools but struggle to remember what you have learned, explain ideas in your own words or complete work independently.</td>
                     <td>$12</td>
                   </tr>
                   <tr>
                     <td><strong>03. Social Media and Online Influence</strong></td>
-                    <td>Platforms influence what people see, engage with and think or do without users recognising the mechanisms.</td>
-                    <td>$12</td>
-                  </tr>
-                  <tr>
-                    <td><strong>04. Digital Information and Critical Thinking</strong></td>
-                    <td>Distinguishing credible evidence from misleading, manipulated or inaccurate online material.</td>
+                    <td>You spend more time on social media than you intend, find yourself repeatedly checking platforms or notice that online content affects how you feel, think or behave.</td>
                     <td>$12</td>
                   </tr>
                 </tbody>
@@ -1486,60 +1469,58 @@
 
             <div class="disclosure">
               <button type="button" class="disclosure-btn" aria-expanded="false" aria-controls="prog-details" onclick="togglePanel(this, 'prog-details')">
-                <span>View what each of the four programmes includes</span>
+                <span>View weekly outlines &amp; academic commitment</span>
                 <span aria-hidden="true">▾</span>
               </button>
               <div id="prog-details" class="disclosure-panel" hidden>
-                <h3 class="prose-subheading">Programme 1: Focus and Phone Use</h3>
-                <p>Includes six weeks of structured lessons, starting attention assessment, personal attention-pattern observation, phone-use trigger identification, timed concentration exercises, an intentional phone-use plan, final assessment and progress report, and a knowledge check.</p>
-                <p class="muted"><strong>Expected outcome:</strong> Explain why attention gets interrupted, identify personal phone-use triggers, apply a focus plan and compare starting and final records honestly.</p>
+                <h3 class="prose-subheading">01. Focus and Phone Use</h3>
+                <ol>
+                  <li>Understand how attention works and complete an initial focus assessment.</li>
+                  <li>Observe when your concentration breaks and record what interrupts you.</li>
+                  <li>Identify the situations, feelings and habits that prompt you to reach for your phone.</li>
+                  <li>Practise timed concentration sessions and monitor how you respond to distractions.</li>
+                  <li>Adjust your study environment, phone settings and daily routines to support more intentional use.</li>
+                  <li>Repeat your initial assessment, compare your records and develop a personal focus plan.</li>
+                </ol>
 
-                <h3 class="prose-subheading">Programme 2: Digital Learning and AI</h3>
-                <p>Includes six weeks of structured lessons, learning and memory exercises, digital reading and comprehension activities, exercises on cognitive offloading, practical AI-assisted learning activities, recall and independent-work exercises, starting and final learning assessments, and a knowledge check.</p>
-                <p class="muted"><strong>Expected outcome:</strong> Explain and recall studied material without depending on the digital tool that helped you access it.</p>
+                <h3 class="prose-subheading">02. Digital Learning and AI</h3>
+                <ol>
+                  <li>Understand how learning and memory work and complete an initial learning assessment.</li>
+                  <li>Practise reading digital material for understanding and remembering key ideas.</li>
+                  <li>Examine which parts of your learning you should do independently and where digital tools can help.</li>
+                  <li>Practise using AI for explanations, hints and questions while doing the thinking yourself.</li>
+                  <li>Apply recall exercises and practise explaining and using what you have learned without assistance.</li>
+                  <li>Repeat your initial learning task, compare your results and identify what you need to improve.</li>
+                </ol>
 
-                <h3 class="prose-subheading">Programme 3: Social Media and Online Influence</h3>
-                <p>Includes six weeks of structured lessons, platform business models and attention, recommendation algorithm and feed analysis, notification and persuasive-design exercises, social comparison and online identity activities, social pressure and deliberate-choice exercises, personal feed analysis and written plan, and a final evaluation.</p>
-                <p class="muted"><strong>Expected outcome:</strong> Analyse how a platform or feature influences your online experience and make more deliberate choices about engagement.</p>
+                <h3 class="prose-subheading">03. Social Media and Online Influence</h3>
+                <ol>
+                  <li>Understand how social media platforms compete for attention and record your current usage patterns.</li>
+                  <li>Examine how recommendation systems select and organise the content in your feeds.</li>
+                  <li>Identify how notifications, autoplay and other persuasive design features encourage continued engagement.</li>
+                  <li>Explore social comparison, online identity and the pressure created by other people&rsquo;s activity.</li>
+                  <li>Practise responding more deliberately to social pressure and reducing unwanted engagement.</li>
+                  <li>Review your usage records, evaluate your experiences and develop a personal social media plan.</li>
+                </ol>
 
-                <h3 class="prose-subheading">Programme 4: Digital Information and Critical Thinking</h3>
-                <p>Includes six weeks of structured lessons, claim-evaluation exercises, source-checking activities, evidence, headline and numerical analysis, manipulated and AI-generated media exercises, persuasion and bias activities, practical information-verification assignments, and a final claim assessment and justification of judgements.</p>
-                <p class="muted"><strong>Expected outcome:</strong> Examine online claims, assess supporting evidence and justify how much you trust a piece of information.</p>
+                <h3 class="prose-subheading">Participation status</h3>
+                <table class="sheet-grid">
+                  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Active</strong></td><td>You regularly engage with lessons, exercises and required submissions.</td></tr>
+                    <tr><td><strong>At risk</strong></td><td>You miss required activities or submissions and your participation becomes inconsistent.</td></tr>
+                    <tr><td><strong>Inactive</strong></td><td>You repeatedly fail to participate or respond to communication about your continued absence.</td></tr>
+                  </tbody>
+                </table>
               </div>
             </div>
-
-            <h2 class="prose-heading">The difference between free and paid</h2>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>What Acadicia provides</th><th>Free</th><th>Paid</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Educational articles</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><td>Research explainers</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><td>Selected practical resources</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><td>Introductory assessments</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><td>Complete six-week curriculum</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Full programme workbook</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Programme-specific exercises</td><td>Selected</td><td>Yes</td></tr>
-                  <tr><td>Structured weekly assignments</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Starting and final assessments</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Progress records and evaluation</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Guided programme experience</td><td>No</td><td>Yes</td></tr>
-                  <tr><td>Completion certificate</td><td>No</td><td>Yes</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="muted">
-              Note: Enrolled participants access lessons, workbooks, assessments and progress records on a separate private learning portal behind secure accounts.
-            </p>
 
             <div class="seal-row">
               <a class="btn" href="#register">Register interest or apply</a>
             </div>
 
             <nav class="chapter-nav" aria-label="Section navigation">
-              <a class="text-link" href="#learn">The Library (Free)</a>
+              <a class="text-link" href="#learn">The Library</a>
               <a class="text-link primary" href="#about">About &amp; Standards</a>
             </nav>
           </div>
@@ -1555,26 +1536,36 @@
             <p class="meta-line">Purpose &amp; Academic Standards</p>
             <h1 class="prose-title">About Acadicia</h1>
             <p>
-              Acadicia is an independent online academy operated by S. Shehu Abbas in Nigeria. Its purpose is to make reliable knowledge about digital technology and human behaviour accessible to everyone while offering structured, research-informed educational programmes for deeper study.
+              An independent online academy for understanding and addressing challenges involving digital technology and human behaviour. Operated by S. Shehu Abbas in Nigeria and open to learners internationally.
             </p>
 
-            <h2 class="prose-heading">The standard every programme must meet</h2>
-            <p>Before enrolment opens, each paid programme must have:</p>
+            <h2 class="prose-heading">Our educational approach</h2>
             <ol>
-              <li>A clearly defined participant problem.</li>
-              <li>A specific target audience.</li>
-              <li>Research supporting its content.</li>
-              <li>Six complete weeks of lessons.</li>
-              <li>A complete workbook.</li>
-              <li>Practical exercises and assignments.</li>
-              <li>Starting and final assessments.</li>
-              <li>Clear completion requirements.</li>
-              <li>An independent expert review.</li>
-              <li>A functioning enrolment and learning process.</li>
+              <li><strong>Understand</strong> &mdash; Learn the concepts, mechanisms and research relevant to a particular challenge.</li>
+              <li><strong>Observe</strong> &mdash; Examine your own experiences, habits and patterns.</li>
+              <li><strong>Practise</strong> &mdash; Apply practical methods and exercises to situations in your everyday life.</li>
+              <li><strong>Evaluate</strong> &mdash; Assess your experiences and compare your progress with your starting point.</li>
+              <li><strong>Develop</strong> &mdash; Use what you have learned to identify further improvements and make more deliberate choices.</li>
             </ol>
 
+            <h2 class="prose-heading">The standards behind our programmes</h2>
+            <p>Before a programme is delivered, it must be developed around:</p>
+            <ol>
+              <li>A clearly defined problem.</li>
+              <li>A defined audience.</li>
+              <li>Research-supported content.</li>
+              <li>Six complete weeks of lessons.</li>
+              <li>A complete workbook.</li>
+              <li>Practical activities.</li>
+              <li>Starting and final assessments.</li>
+              <li>Clear completion requirements.</li>
+              <li>Independent expert review.</li>
+              <li>A functioning learning process.</li>
+            </ol>
+
+            <h2 class="prose-heading">Our educational boundaries</h2>
             <p class="muted">
-              All four programmes are intended to open together. None is advertised as ready until its lessons, workbook, assessments and expert review are complete.
+              Acadicia is an independent educational initiative, not a medical clinic or mental health service. Programmes do not provide clinical diagnosis or treatment, nor accredited academic or professional qualifications.
             </p>
 
             <nav class="chapter-nav" aria-label="Section navigation">
@@ -1595,16 +1586,16 @@
             <h1 class="prose-title">Questions</h1>
 
             <h3 class="prose-subheading">What is free and what is paid?</h3>
-            <p>Everything in <strong>The Library</strong> (educational articles, research explainers, practical resources, introductory self-assessments and introductory lessons) is free. The four complete six-week programmes are $12 each under the current working model.</p>
+            <p>The Library is free. Programmes cost $12 each and provide a complete six-week learning experience with guided lessons, a workbook, practical assignments, progress assessments and individual educational feedback.</p>
 
-            <h3 class="prose-subheading">Where do I access a paid programme?</h3>
-            <p>The private learning portal is separate from this public site. Enrolled participants receive access to guided lessons, practical assignments, assessments and individual feedback behind secure accounts.</p>
+            <h3 class="prose-subheading">Do I have to give up my phone, AI tools or social media?</h3>
+            <p>No. Acadicia does not promote abandoning digital technology; the aim is to understand how these tools affect your behaviour and use them more deliberately.</p>
+
+            <h3 class="prose-subheading">Where do paid lessons take place?</h3>
+            <p>Paid programmes take place in a private learning portal separate from the public Acadicia website, behind secure accounts.</p>
 
             <h3 class="prose-subheading">What does the completion certificate confirm?</h3>
-            <p>It confirms completion of an Acadicia educational programme. It is not an accredited academic or professional qualification, nor clinical treatment.</p>
-
-            <h3 class="prose-subheading">How do enrolment and payment work?</h3>
-            <p>Programmes enrol in cohorts. Register your interest on the <a class="text-link" href="#register">Register</a> page to be notified when enrolment opens.</p>
+            <p>It confirms you met the published completion requirements of an Acadicia educational programme. It is not an accredited qualification or clinical certification.</p>
 
             <nav class="chapter-nav" aria-label="Section navigation">
               <a class="text-link" href="#about">About</a>
@@ -1620,62 +1611,61 @@
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Applications &amp; Enrolment Interest</p>
+            <p class="meta-line">Tell us what you want to work on</p>
             <h1 class="prose-title">Register</h1>
             <p>
-              Register your interest for any of the four six-week programmes ($12 each), volunteer for research interviews, or submit a general enquiry.
+              Submitting this form is free and does not enrol you in a programme or require payment. We&rsquo;ll review your message and reply within seven days.
             </p>
 
             <form id="application-form" class="app-form" onsubmit="handleApplicationSubmit(event)">
               <div class="field">
-                <label for="app-type">Enquiry or registration type</label>
+                <label for="app-type">1. What are you contacting us about?</label>
                 <select id="app-type" name="enquiry_type" required>
-                  <option value="focus-and-phone-use">Programme 1 — Focus and Phone Use</option>
-                  <option value="digital-learning-and-ai">Programme 2 — Digital Learning and AI</option>
-                  <option value="social-media-and-influence">Programme 3 — Social Media and Online Influence</option>
-                  <option value="digital-information-critical-thinking">Programme 4 — Digital Information and Critical Thinking</option>
-                  <option value="interview-volunteer">Participant interview volunteer</option>
-                  <option value="general-enquiry">General enquiry</option>
+                  <option value="focus-and-phone-use">Focus and Phone Use</option>
+                  <option value="digital-learning-and-ai">Digital Learning and AI</option>
+                  <option value="social-media-and-influence">Social Media and Online Influence</option>
+                  <option value="interview-volunteer">Research interview volunteer</option>
+                  <option value="general-enquiry">General question</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="app-name">Name</label>
+                <label for="app-name">2. Your name</label>
                 <input id="app-name" name="name" type="text" required />
               </div>
 
               <div class="field">
-                <label for="app-email">Email address</label>
+                <label for="app-email">3. Email address</label>
                 <input id="app-email" name="email" type="email" required />
               </div>
 
               <div class="field">
-                <label for="app-country">Country</label>
+                <label for="app-country">4. Country</label>
                 <input id="app-country" name="country" type="text" required />
               </div>
 
               <div class="field">
-                <label for="app-notes">Details (which problem you are addressing or your question)</label>
+                <label for="app-notes">5. Details</label>
                 <textarea id="app-notes" name="notes" rows="4" required></textarea>
               </div>
 
               <fieldset class="field field-group">
-                <legend>Required</legend>
+                <legend>Before submitting</legend>
                 <label class="choice-row">
                   <input type="checkbox" name="req_not_treatment" required />
-                  <span>I understand that Acadicia provides educational programmes, not clinical treatment or accredited qualifications.</span>
+                  <span>I understand that Acadicia provides educational programmes, not clinical treatment or accredited academic or professional qualifications.</span>
                 </label>
                 <label class="choice-row">
                   <input type="checkbox" name="req_terms" required />
-                  <span>I agree to the <a class="text-link" href="#terms-and-refunds">Terms</a> and <a class="text-link" href="#privacy-policy">Privacy policy</a>.</span>
+                  <span>I agree to the <a class="text-link" href="#terms-and-refunds">Terms</a> and <a class="text-link" href="#privacy-policy">Privacy Policy</a>.</span>
                 </label>
               </fieldset>
 
               <div>
-                <button type="submit" class="btn">Submit</button>
+                <button type="submit" class="btn">Send</button>
               </div>
 
-              <p id="app-confirmation" class="form-status" hidden>We have received your submission. We will reply within 7 days.</p>
+              <p id="app-confirmation" class="form-status" hidden>Thank you. We&rsquo;ve received your submission and will reply within seven days.</p>
               <p id="app-error" class="form-status is-error" hidden></p>
             </form>
 
@@ -1694,18 +1684,21 @@
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
-            <h1 class="prose-title">Privacy policy</h1>
-            <p class="muted">Last updated 31 December 2026.</p>
+            <h1 class="prose-title">Privacy Policy</h1>
+            <p class="muted">Last updated: 31 December 2026.</p>
 
-            <h2 class="prose-heading">Who runs Acadicia</h2>
-            <p>Acadicia is operated by S. Shehu Abbas in Nigeria. Contact hello.acadicia@gmail.com.</p>
+            <h2 class="prose-heading">1. Who runs Acadicia</h2>
+            <p>Acadicia is operated by S. Shehu Abbas in Nigeria. Contact: hello.acadicia@gmail.com.</p>
 
-            <h2 class="prose-heading">What we collect &amp; why</h2>
-            <p>We collect contact and registration details submitted through the form to respond to enquiries and notify applicants when cohorts open. We do not sell your data.</p>
+            <h2 class="prose-heading">2. Information we collect</h2>
+            <p>Name, email address, country, enquiry or programme interest, message details, and scope/terms confirmations. Please do not submit medical or sensitive personal data.</p>
+
+            <h2 class="prose-heading">3. How we use &amp; store your information</h2>
+            <p>Submissions are stored using Supabase to respond to enquiries, manage programme interest and arrange voluntary interviews. We do not sell your personal information.</p>
 
             <div class="prose-links">
               <a class="text-link" href="#cover">Home</a>
-              <a class="text-link" href="#terms-and-refunds">Terms and refunds</a>
+              <a class="text-link" href="#terms-and-refunds">Terms and Refunds</a>
             </div>
           </div>
         </div>
@@ -1718,18 +1711,18 @@
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
             <p class="meta-line">Legal</p>
-            <h1 class="prose-title">Terms and refunds</h1>
-            <p class="muted">Last updated 31 December 2026.</p>
+            <h1 class="prose-title">Terms and Refunds</h1>
+            <p class="muted">Last updated: 31 December 2026.</p>
 
-            <h2 class="prose-heading">Scope</h2>
-            <p>Educational programmes are not medical or psychological treatment, nor accredited academic or professional qualifications.</p>
+            <h2 class="prose-heading">1. Nature of our services</h2>
+            <p>Educational resources and structured programmes only; not medical or psychological treatment, clinical services, or accredited qualifications.</p>
 
-            <h2 class="prose-heading">Pricing &amp; refunds</h2>
-            <p>Current working programme price is $12 per six-week programme, confirmed before enrolment opens. Full refund policy terms are confirmed in the enrolment agreement.</p>
+            <h2 class="prose-heading">2. Programme fees &amp; cancellations</h2>
+            <p>Current working price is $12 per six-week programme. Registering interest is free. Cancellation, withdrawal and refund terms are confirmed in the enrolment agreement before payment.</p>
 
             <div class="prose-links">
               <a class="text-link" href="#cover">Home</a>
-              <a class="text-link" href="#privacy-policy">Privacy policy</a>
+              <a class="text-link" href="#privacy-policy">Privacy Policy</a>
             </div>
           </div>
         </div>
@@ -2285,6 +2278,12 @@
     }, { passive: true });
 
     document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('.table-trigger[data-lib-target]');
+      if (trigger) {
+        openLibraryEntry(trigger.dataset.libTarget, trigger);
+        return;
+      }
+
       var a = e.target.closest('a[href^="#"]');
       if (!a) return;
       var route = a.getAttribute('href').replace(/^#/, '').trim();
@@ -2295,6 +2294,46 @@
         goTo({ type: 'chapter', index: idx, id: route }, idx >= activeIndex ? 'up' : 'down');
       }
     });
+
+    function openLibraryEntry(targetId, triggerEl) {
+      var source = document.getElementById(targetId);
+      var reader = document.getElementById('library-reader');
+      var body = document.getElementById('library-reader-body');
+      var label = document.getElementById('library-reader-label');
+      if (!source || !reader || !body) return;
+
+      var isSameOpen = !reader.hidden && reader.dataset.currentId === targetId;
+      document.querySelectorAll('.table-trigger[data-lib-target]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (isSameOpen) {
+        closeLibraryReader();
+        return;
+      }
+
+      body.innerHTML = source.innerHTML;
+      var areaEl = body.querySelector('.entry-area');
+      if (label && areaEl) label.textContent = areaEl.textContent;
+      reader.dataset.currentId = targetId;
+      reader.hidden = false;
+      if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
+      reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      requestAnimationFrame(syncAllScrollCues);
+    }
+
+    function closeLibraryReader() {
+      var reader = document.getElementById('library-reader');
+      var body = document.getElementById('library-reader-body');
+      if (!reader) return;
+      reader.hidden = true;
+      delete reader.dataset.currentId;
+      if (body) body.innerHTML = '';
+      document.querySelectorAll('.table-trigger[data-lib-target]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      requestAnimationFrame(syncAllScrollCues);
+    }
 
     window.addEventListener('resize', function () {
       deckEl.scrollTo({ left: activeIndex * window.innerWidth, behavior: 'auto' });
@@ -2344,7 +2383,7 @@
       errorEl.hidden = true;
 
       if (typeof SUPABASE_URL === 'undefined' || typeof SUPABASE_KEY === 'undefined' || !window.supabase) {
-        errorEl.textContent = 'Configuration not loaded. Please try again or email hello.acadicia@gmail.com.';
+        errorEl.textContent = 'The form is temporarily unavailable. Please try again later or email hello.acadicia@gmail.com.';
         errorEl.hidden = false;
         return;
       }
@@ -2359,7 +2398,7 @@
         confirmEl.hidden = false;
         requestAnimationFrame(syncAllScrollCues);
       } catch (err) {
-        errorEl.textContent = 'Not sent. Please try again or email hello.acadicia@gmail.com.';
+        errorEl.textContent = 'Your message was not sent. Please try again or email hello.acadicia@gmail.com.';
         errorEl.hidden = false;
       } finally {
         button.disabled = false;
