@@ -394,11 +394,11 @@
     }
 
     .library-reader {
-      margin: 1.2rem 0 1.6rem;
-      padding: 1rem 1.1rem;
-      border: 1px solid var(--hairline-strong);
-      border-radius: 2px;
-      background: color-mix(in srgb, var(--bg) 92%, var(--ink) 8%);
+      margin: 1.6rem 0 2rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
 
     .library-reader-bar {
@@ -947,7 +947,7 @@
             <p class="muted">Start exploring the Library or find a Programme that addresses a challenge you&rsquo;re experiencing.</p>
 
             <h2 class="prose-heading">Find your way around Acadicia</h2>
-            <p>Visit the sections below to explore our resources, learn about our standards or find information about enrolment.</p>
+            <p>Discover our educational resources, learn about our purpose and academic standards, and find the information you need about programmes and enrolment.</p>
             <ul class="archive-nav" aria-label="Find your way around Acadicia">
               <li class="archive-nav-item">
                 <a class="archive-nav-link" href="#learn" data-route-link="learn">
@@ -991,10 +991,9 @@
           <div class="prose">
             <h1 class="prose-title">The Library</h1>
             <p>
-              <strong>The Library brings together educational materials organised by subject and resource type.</strong> Browse the collections below and choose what interests you. Every entry is hidden until selected in the table.
+              Browse educational materials organised by subject and resource type. Select an entry in the table below to view its contents.
             </p>
 
-            <h2 class="prose-heading">Browse the collections</h2>
             <div class="table-wrap">
               <table class="collection-table">
                 <thead>
@@ -1683,7 +1682,7 @@
       <button type="button" class="zoom-btn" onclick="adjustTextScale(1)" aria-label="Increase text size">A+</button>
     </div>
     <span class="dock-divider" aria-hidden="true"></span>
-    <button type="button" id="page-counter" class="page-counter" onclick="goHomeFromCounter()" aria-label="Current page: 1 of 6. Click to return home.">1 / 6</button>
+    <button type="button" id="page-counter" class="page-counter" onclick="goHomeFromCounter()" aria-label="Current page: 1 of 8. Click to return home.">1 / 8</button>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -2106,13 +2105,9 @@
 
     function syncPageCounter(idx) {
       if (!pageCounterEl) return;
-      if (idx < 6) {
-        pageCounterEl.textContent = (idx + 1) + ' / 6';
-        pageCounterEl.setAttribute('aria-label', 'Page ' + (idx + 1) + ' of 6. Click to return home.');
-      } else {
-        pageCounterEl.textContent = 'Legal';
-        pageCounterEl.setAttribute('aria-label', 'Legal section. Click to return home.');
-      }
+      var total = ROUTES.length;
+      pageCounterEl.textContent = (idx + 1) + ' / ' + total;
+      pageCounterEl.setAttribute('aria-label', 'Page ' + (idx + 1) + ' of ' + total + '. Click to return home.');
     }
 
     function goHomeFromCounter() {
@@ -2256,7 +2251,10 @@
 
       body.innerHTML = source.innerHTML;
       var areaEl = body.querySelector('.entry-area');
-      if (label && areaEl) label.textContent = areaEl.textContent;
+      if (label && areaEl) {
+        label.textContent = areaEl.textContent;
+        areaEl.remove();
+      }
       reader.dataset.currentId = targetId;
       reader.hidden = false;
       if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
