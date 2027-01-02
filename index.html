@@ -1274,7 +1274,6 @@
       <div class="slip">
         <div class="prose-band-middle is-prose-scroll slip-motion">
           <div class="prose">
-            <p class="meta-line">Independent online academy &middot; For ages 18 to 30</p>
             <h1 class="prose-title">Navigate digital life with greater control.</h1>
             <p>
               <strong>Your phone, AI tools and social media are part of your everyday life. But when they begin to interfere with your concentration, learning or ability to manage your time, it&rsquo;s worth understanding why and what you can do about it.</strong>
@@ -1824,36 +1823,40 @@
                 </div>
               </article>
 
-              <div id="lib-res-sheet-3" class="reading-entry">
+              <div id="lib-res-sheet-3" class="reading-entry" data-sheet-id="digital-learning-reflection">
                 <h3 class="prose-subheading">Digital Learning Reflection Sheet</h3>
                 <p class="muted">Purpose: to check what you can do yourself after a study session that used digital tools. For: students and independent learners.</p>
                 <table class="sheet-grid">
                   <thead><tr><th>Before</th><th>Your answer</th></tr></thead>
                   <tbody>
-                    <tr><td>What am I trying to understand or be able to do?</td><td>&nbsp;</td></tr>
-                    <tr><td>What do I already know?</td><td>&nbsp;</td></tr>
-                    <tr><td>Which digital tools will I use, and for what?</td><td>&nbsp;</td></tr>
-                    <tr><td>Which part of the thinking will I do myself?</td><td>&nbsp;</td></tr>
+                    <tr><td>What am I trying to understand or be able to do?</td><td><textarea class="sheet-textarea" data-save-key="dlr-before-1" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>What do I already know?</td><td><textarea class="sheet-textarea" data-save-key="dlr-before-2" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>Which digital tools will I use, and for what?</td><td><textarea class="sheet-textarea" data-save-key="dlr-before-3" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>Which part of the thinking will I do myself?</td><td><textarea class="sheet-textarea" data-save-key="dlr-before-4" placeholder="Type your answer..."></textarea></td></tr>
                   </tbody>
                 </table>
                 <table class="sheet-grid">
                   <thead><tr><th>After, with notes and tools closed</th><th>Your answer</th></tr></thead>
                   <tbody>
-                    <tr><td>The main idea in my own words</td><td>&nbsp;</td></tr>
-                    <tr><td>An example I created myself</td><td>&nbsp;</td></tr>
-                    <tr><td>A question or problem I solved without help</td><td>&nbsp;</td></tr>
-                    <tr><td>What I still cannot explain</td><td>&nbsp;</td></tr>
-                    <tr><td>Something a tool did for me that I need to practise</td><td>&nbsp;</td></tr>
+                    <tr><td>The main idea in my own words</td><td><textarea class="sheet-textarea" data-save-key="dlr-after-1" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>An example I created myself</td><td><textarea class="sheet-textarea" data-save-key="dlr-after-2" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>A question or problem I solved without help</td><td><textarea class="sheet-textarea" data-save-key="dlr-after-3" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>What I still cannot explain</td><td><textarea class="sheet-textarea" data-save-key="dlr-after-4" placeholder="Type your answer..."></textarea></td></tr>
+                    <tr><td>Something a tool did for me that I need to practise</td><td><textarea class="sheet-textarea" data-save-key="dlr-after-5" placeholder="Type your answer..."></textarea></td></tr>
                   </tbody>
                 </table>
                 <table class="sheet-grid">
                   <thead><tr><th>Two days later (before looking)</th><th>Your notes</th></tr></thead>
                   <tbody>
-                    <tr><td>What I remembered</td><td>&nbsp;</td></tr>
-                    <tr><td>What I missed or got wrong</td><td>&nbsp;</td></tr>
-                    <tr><td>What I will practise next</td><td>&nbsp;</td></tr>
+                    <tr><td>What I remembered</td><td><textarea class="sheet-textarea" data-save-key="dlr-later-1" placeholder="Type your notes..."></textarea></td></tr>
+                    <tr><td>What I missed or got wrong</td><td><textarea class="sheet-textarea" data-save-key="dlr-later-2" placeholder="Type your notes..."></textarea></td></tr>
+                    <tr><td>What I will practise next</td><td><textarea class="sheet-textarea" data-save-key="dlr-later-3" placeholder="Type your notes..."></textarea></td></tr>
                   </tbody>
                 </table>
+                <div class="sheet-actions">
+                  <span class="save-status" data-save-status>Saved locally on this device.</span>
+                  <button type="button" class="clear-sheet-btn" onclick="clearCurrentSheet()">Clear saved answers</button>
+                </div>
               </div>
 
               <div id="lib-assess-2" class="reading-entry">
@@ -1927,7 +1930,7 @@
                 </div>
               </article>
 
-              <div id="lib-res-sheet-4" class="reading-entry">
+              <div id="lib-res-sheet-4" class="reading-entry" data-sheet-id="social-media-observation">
                 <h3 class="prose-subheading">Social Media Feed Observation Sheet</h3>
                 <p class="muted">Purpose: to record what one feed actually shows you. Instructions: Open one feed, set a timer for about ten minutes, and record the first 15 posts. Source: F = followed, S = suggested, ? = unsure. Advert: Y, N or ?. Action: K = skipped, W = watched/read, R = reacted, C = commented/shared.</p>
                 <table class="sheet-grid">
@@ -1935,12 +1938,37 @@
                     <tr><th>Post</th><th>Topic</th><th>Source</th><th>Advert?</th><th>What I did</th><th>How I felt, in a word</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>1&ndash;5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>6&ndash;10</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-                    <tr><td>11&ndash;15</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr>
+                      <td>1&ndash;5</td>
+                      <td><textarea class="sheet-textarea" data-save-key="smfo-1-topic" placeholder="Topic..."></textarea></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-1-source" placeholder="F / S / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-1-advert" placeholder="Y / N / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-1-action" placeholder="K / W / R / C" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-1-felt" placeholder="One word..." /></td>
+                    </tr>
+                    <tr>
+                      <td>6&ndash;10</td>
+                      <td><textarea class="sheet-textarea" data-save-key="smfo-2-topic" placeholder="Topic..."></textarea></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-2-source" placeholder="F / S / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-2-advert" placeholder="Y / N / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-2-action" placeholder="K / W / R / C" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-2-felt" placeholder="One word..." /></td>
+                    </tr>
+                    <tr>
+                      <td>11&ndash;15</td>
+                      <td><textarea class="sheet-textarea" data-save-key="smfo-3-topic" placeholder="Topic..."></textarea></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-3-source" placeholder="F / S / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-3-advert" placeholder="Y / N / ?" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-3-action" placeholder="K / W / R / C" /></td>
+                      <td><input type="text" class="sheet-input" data-save-key="smfo-3-felt" placeholder="One word..." /></td>
+                    </tr>
                   </tbody>
                 </table>
                 <p class="muted">Look back: How many posts came from accounts you chose? Which topics repeated? Which posts were trying to sell or persuade? One session shows what you saw, not why the system chose it.</p>
+                <div class="sheet-actions">
+                  <span class="save-status" data-save-status>Saved locally on this device.</span>
+                  <button type="button" class="clear-sheet-btn" onclick="clearCurrentSheet()">Clear saved answers</button>
+                </div>
               </div>
 
               <div id="lib-assess-3" class="reading-entry">
