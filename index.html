@@ -422,14 +422,18 @@
 
     .library-group {
       margin: 0 0 1.15rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--hairline);
     }
 
     .library-group:last-child {
       margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
     }
 
     .library-group-heading {
-      margin: 0 0 0.45rem;
+      margin: 0 0 0.55rem;
       font-family: var(--font-body);
       font-size: var(--text-xs);
       letter-spacing: 0.12em;
@@ -437,6 +441,15 @@
       font-weight: var(--weight-bold);
       color: var(--accent-sage);
       line-height: 1.3;
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .library-step-num {
+      color: var(--ink-muted);
+      font-weight: var(--weight-regular);
+      letter-spacing: 0.04em;
     }
 
     .library-list {
@@ -446,8 +459,12 @@
     }
 
     .library-list li {
-      margin: 0 0 0.5rem;
-      line-height: 1.5;
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      align-items: baseline;
+      gap: 0.65rem;
+      margin: 0 0 0.48rem;
+      line-height: 1.48;
     }
 
     .library-list li:last-child {
@@ -456,9 +473,20 @@
 
     .library-item-type {
       color: var(--ink-muted);
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
+      letter-spacing: 0.03em;
       font-weight: var(--weight-regular);
-      margin-right: 0.25rem;
+      line-height: 1.45;
+      margin-right: 0;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .library-list li {
+        grid-template-columns: 1fr;
+        gap: 0.12rem;
+        margin-bottom: 0.65rem;
+      }
     }
 
     .library-reader {
@@ -867,6 +895,205 @@
       border-bottom-color: var(--accent);
     }
 
+
+    /* Mobile-first interactive worksheet & assessment layouts */
+    .tally-list {
+      display: flex;
+      flex-direction: column;
+      margin: 0.75rem 0 1.1rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .tally-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tally-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .tally-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .tally-btn {
+      appearance: none;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tally-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tally-count {
+      min-width: 1.6rem;
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-bold);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .obs-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin: 0.75rem 0 1.15rem;
+    }
+
+    .obs-card {
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      background: transparent;
+    }
+
+    .obs-card-label {
+      margin: 0 0 0.55rem;
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      font-weight: var(--weight-bold);
+    }
+
+    .obs-field {
+      margin-bottom: 0.65rem;
+    }
+
+    .obs-field-title {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .obs-necessary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.2rem;
+      font-size: var(--text-sm);
+    }
+
+    .habits-cards {
+      display: flex;
+      flex-direction: column;
+      margin: 0.75rem 0 1.15rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .habits-card {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .habits-prompt {
+      margin: 0 0 0.6rem;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .habits-num {
+      color: var(--accent-sage);
+      font-weight: var(--weight-bold);
+      margin-right: 0.35rem;
+    }
+
+    .habits-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .habits-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.32rem 0.6rem;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-pill);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .habits-pill input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .habits-pill:has(input:checked) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    @media (max-width: 560px) {
+      .tally-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+
+    .auto-summary {
+      margin: 0.7rem 0 0.95rem;
+      padding: 0.65rem 0.85rem;
+      border-left: 2px solid var(--accent-sage);
+      background: color-mix(in srgb, var(--bg) 90%, var(--ink) 10%);
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .suggested-tag {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.08rem 0.45rem;
+      border: 1px solid var(--accent);
+      border-radius: var(--r-pill);
+      font-size: 0.72rem;
+      font-style: normal;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+
+    .habits-list li.is-suggested {
+      color: var(--ink);
+      font-weight: var(--weight-medium);
+    }
+
     .answer-key {
       margin-top: 0.85rem;
       padding: 0.7rem 0.9rem;
@@ -1141,24 +1368,24 @@
               <div class="library-subject">
                 <h2 class="library-subject-title">01. Focus and Phone Use</h2>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Reading materials</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">1.</span> Read</h3>
                   <ul class="library-list">
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding attention and interruptions</button></li>
-                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></li>
-                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone alerts make people feel less attentive?</button></li>
+                    <li><span class="library-item-type">Lesson</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-1" aria-expanded="false">Understanding attention and interruptions</button></li>
+                    <li><span class="library-item-type">Article</span> <button type="button" class="table-trigger" data-lib-target="lib-art-focus" aria-expanded="false">Why is it difficult to concentrate when your phone is nearby?</button></li>
+                    <li><span class="library-item-type">Explainer</span> <button type="button" class="table-trigger" data-lib-target="lib-res-focus" aria-expanded="false">Do phone alerts make people feel less attentive?</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Practical resources</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">2.</span> Try</h3>
                   <ul class="library-list">
-                    <li><span class="library-item-type">I get distracted while working:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Focus Check</button></li>
-                    <li><span class="library-item-type">I keep picking up my phone:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button></li>
+                    <li><span class="library-item-type">Worksheet</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-1" aria-expanded="false">Focus Check</button></li>
+                    <li><span class="library-item-type">Observation</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-2" aria-expanded="false">Phone-Use Observation Sheet</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Assessment</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">3.</span> Check</h3>
                   <ul class="library-list">
-                    <li><span class="library-item-type">Quick reflection:</span> <button type="button" class="table-trigger" data-lib-target="lib-assess-1" aria-expanded="false">Phone and Focus Habits Check</button></li>
+                    <li><span class="library-item-type">Reflection</span> <button type="button" class="table-trigger" data-lib-target="lib-assess-1" aria-expanded="false">Phone and Focus Habits Check</button></li>
                   </ul>
                 </div>
               </div>
@@ -1166,23 +1393,23 @@
               <div class="library-subject">
                 <h2 class="library-subject-title">02. Digital Learning and AI</h2>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Reading materials</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">1.</span> Read</h3>
                   <ul class="library-list">
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></li>
-                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></li>
-                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></li>
+                    <li><span class="library-item-type">Lesson</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-2" aria-expanded="false">Understanding learning and memory</button></li>
+                    <li><span class="library-item-type">Article</span> <button type="button" class="table-trigger" data-lib-target="lib-art-ai" aria-expanded="false">Does using AI mean you are actually learning?</button></li>
+                    <li><span class="library-item-type">Explainer</span> <button type="button" class="table-trigger" data-lib-target="lib-res-ai" aria-expanded="false">Can AI help with practice but harm learning?</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Practical resources</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">2.</span> Try</h3>
                   <ul class="library-list">
-                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-3" aria-expanded="false">Digital Learning Reflection Sheet</button></li>
+                    <li><span class="library-item-type">Worksheet</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-3" aria-expanded="false">Digital Learning Reflection Sheet</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Assessment</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">3.</span> Check</h3>
                   <ul class="library-list">
-                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-2" aria-expanded="false">Digital Learning Habits</button></li>
+                    <li><span class="library-item-type">Reflection</span> <button type="button" class="table-trigger" data-lib-target="lib-assess-2" aria-expanded="false">Digital Learning Habits</button></li>
                   </ul>
                 </div>
               </div>
@@ -1190,23 +1417,23 @@
               <div class="library-subject">
                 <h2 class="library-subject-title">03. Social Media and Online Influence</h2>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Reading materials</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">1.</span> Read</h3>
                   <ul class="library-list">
-                    <li><span class="library-item-type">Introductory lesson:</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></li>
-                    <li><span class="library-item-type">Article:</span> <button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How much does an algorithm shape what you see?</button></li>
-                    <li><span class="library-item-type">Research explainer:</span> <button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></li>
+                    <li><span class="library-item-type">Lesson</span> <button type="button" class="table-trigger" data-lib-target="lib-lesson-3" aria-expanded="false">Understanding recommendation algorithms</button></li>
+                    <li><span class="library-item-type">Article</span> <button type="button" class="table-trigger" data-lib-target="lib-art-social" aria-expanded="false">How much does an algorithm shape what you see?</button></li>
+                    <li><span class="library-item-type">Explainer</span> <button type="button" class="table-trigger" data-lib-target="lib-res-social" aria-expanded="false">Does comparing yourself with others on social media affect how you feel?</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Practical resources</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">2.</span> Try</h3>
                   <ul class="library-list">
-                    <li><button type="button" class="table-trigger" data-lib-target="lib-res-sheet-4" aria-expanded="false">Social Media Feed Observation Sheet</button></li>
+                    <li><span class="library-item-type">Observation</span> <button type="button" class="table-trigger" data-lib-target="lib-res-sheet-4" aria-expanded="false">Social Media Feed Observation Sheet</button></li>
                   </ul>
                 </div>
                 <div class="library-group">
-                  <h3 class="library-group-heading">Assessment</h3>
+                  <h3 class="library-group-heading"><span class="library-step-num">3.</span> Check</h3>
                   <ul class="library-list">
-                    <li><button type="button" class="table-trigger" data-lib-target="lib-assess-3" aria-expanded="false">Social Media Experience and Control Check</button></li>
+                    <li><span class="library-item-type">Reflection</span> <button type="button" class="table-trigger" data-lib-target="lib-assess-3" aria-expanded="false">Social Media Experience and Control Check</button></li>
                   </ul>
                 </div>
               </div>
@@ -1297,43 +1524,60 @@
                 <p><strong>My task:</strong> <input type="text" class="sheet-input" data-save-key="fc-task-v2" placeholder="Write your task..." style="width:18rem; max-width:100%; display:inline-block;" /></p>
                 <p><strong>Minutes I plan to work:</strong> <input type="text" class="sheet-input" data-save-key="fc-minutes-v2" placeholder="e.g. 40" style="width:6rem; display:inline-block;" /></p>
                 <p><strong>Where my phone will be:</strong> <input type="text" class="sheet-input" data-save-key="fc-phone-place-v2" placeholder="e.g. In another room" style="width:15rem; max-width:100%; display:inline-block;" /></p>
-                <p class="muted">Each time you get distracted, tick one box, then return to your task.</p>
-                <table class="sheet-grid">
-                  <thead>
-                    <tr><th>What distracted me?</th><th>Tally</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Phone:</strong> a call, notification or message</td>
-                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-t-phone-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-phone-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-phone-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-phone-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-phone-5" /></span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>People or surroundings:</strong> talking, noise or movement</td>
-                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-t-people-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-people-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-people-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-people-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-people-5" /></span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>My thoughts:</strong> something unrelated to my task</td>
-                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-t-thoughts-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-thoughts-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-thoughts-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-thoughts-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-thoughts-5" /></span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>An urge or feeling:</strong> wanting to check something, or boredom</td>
-                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-t-urge-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-urge-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-urge-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-urge-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-urge-5" /></span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>Something to remember:</strong> a thing to deal with later</td>
-                      <td><span class="tick-group"><input type="checkbox" class="tick-box" data-save-key="fc-t-later-1" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-later-2" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-later-3" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-later-4" /> <input type="checkbox" class="tick-box" data-save-key="fc-t-later-5" /></span></td>
-                    </tr>
-                  </tbody>
-                </table>
+                <p class="muted">Each time you get distracted, tap + once, then return to your task.</p>
+                <div class="tally-list" role="group" aria-label="Distraction tally" data-fc-tallies>
+                  <div class="tally-row">
+                    <div class="tally-copy"><strong>Phone:</strong> a call, notification or message</div>
+                    <div class="tally-controls">
+                      <button type="button" class="tally-btn" data-tally-step="-1" data-tally-key="fc-count-phone" aria-label="Decrease phone tally">&minus;</button>
+                      <span class="tally-count" data-tally-display="fc-count-phone" data-save-key="fc-count-phone" aria-live="polite">0</span>
+                      <button type="button" class="tally-btn" data-tally-step="1" data-tally-key="fc-count-phone" aria-label="Increase phone tally">+</button>
+                    </div>
+                  </div>
+                  <div class="tally-row">
+                    <div class="tally-copy"><strong>People or surroundings:</strong> talking, noise or movement</div>
+                    <div class="tally-controls">
+                      <button type="button" class="tally-btn" data-tally-step="-1" data-tally-key="fc-count-people" aria-label="Decrease people or surroundings tally">&minus;</button>
+                      <span class="tally-count" data-tally-display="fc-count-people" data-save-key="fc-count-people" aria-live="polite">0</span>
+                      <button type="button" class="tally-btn" data-tally-step="1" data-tally-key="fc-count-people" aria-label="Increase people or surroundings tally">+</button>
+                    </div>
+                  </div>
+                  <div class="tally-row">
+                    <div class="tally-copy"><strong>My thoughts:</strong> something unrelated to my task</div>
+                    <div class="tally-controls">
+                      <button type="button" class="tally-btn" data-tally-step="-1" data-tally-key="fc-count-thoughts" aria-label="Decrease thoughts tally">&minus;</button>
+                      <span class="tally-count" data-tally-display="fc-count-thoughts" data-save-key="fc-count-thoughts" aria-live="polite">0</span>
+                      <button type="button" class="tally-btn" data-tally-step="1" data-tally-key="fc-count-thoughts" aria-label="Increase thoughts tally">+</button>
+                    </div>
+                  </div>
+                  <div class="tally-row">
+                    <div class="tally-copy"><strong>An urge or feeling:</strong> wanting to check something, or boredom</div>
+                    <div class="tally-controls">
+                      <button type="button" class="tally-btn" data-tally-step="-1" data-tally-key="fc-count-urge" aria-label="Decrease urge or feeling tally">&minus;</button>
+                      <span class="tally-count" data-tally-display="fc-count-urge" data-save-key="fc-count-urge" aria-live="polite">0</span>
+                      <button type="button" class="tally-btn" data-tally-step="1" data-tally-key="fc-count-urge" aria-label="Increase urge or feeling tally">+</button>
+                    </div>
+                  </div>
+                  <div class="tally-row">
+                    <div class="tally-copy"><strong>Something to remember:</strong> a thing to deal with later</div>
+                    <div class="tally-controls">
+                      <button type="button" class="tally-btn" data-tally-step="-1" data-tally-key="fc-count-later" aria-label="Decrease something to remember tally">&minus;</button>
+                      <span class="tally-count" data-tally-display="fc-count-later" data-save-key="fc-count-later" aria-live="polite">0</span>
+                      <button type="button" class="tally-btn" data-tally-step="1" data-tally-key="fc-count-later" aria-label="Increase something to remember tally">+</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="po-auto-summary" class="auto-summary" aria-live="polite">Logged: 0 pickups &middot; Necessary: 0 &middot; Not necessary: 0</div>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">Afterwards</h4>
                 <p><strong>Which happened most often?</strong> <input type="text" class="sheet-input" data-save-key="fc-most-v2" placeholder="Your answer..." style="width:16rem; max-width:100%; display:inline-block;" /></p>
+                <div id="fc-auto-summary" class="auto-summary" aria-live="polite">No tallies logged yet. Tap + above as distractions happen to see your most frequent trigger.</div>
                 <p class="muted"><strong>One thing I&rsquo;ll try next time:</strong></p>
-                <ul>
-                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-phone" /> <span>Put my phone out of reach or turn off notifications</span></label></li>
-                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-quiet" /> <span>Find a quieter place or ask not to be interrupted</span></label></li>
-                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-thoughts" /> <span>Write unrelated thoughts down and carry on</span></label></li>
-                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-five" /> <span>Work five more minutes before deciding whether to stop</span></label></li>
-                  <li><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-later" /> <span>Note the thing down and deal with it after my session</span></label></li>
+                <ul class="habits-list">
+                  <li data-suggest-for="phone"><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-phone" /> <span>Put my phone out of reach or turn off notifications</span></label></li>
+                  <li data-suggest-for="people"><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-quiet" /> <span>Find a quieter place or ask not to be interrupted</span></label></li>
+                  <li data-suggest-for="thoughts"><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-thoughts" /> <span>Write unrelated thoughts down and carry on</span></label></li>
+                  <li data-suggest-for="urge"><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-five" /> <span>Work five more minutes before deciding whether to stop</span></label></li>
+                  <li data-suggest-for="later"><label class="choice-pill" style="font-style:normal;"><input type="checkbox" class="tick-box" data-save-key="fc-next-later" /> <span>Note the thing down and deal with it after my session</span></label></li>
                 </ul>
                 <p class="muted">You won&rsquo;t notice every distraction, and that&rsquo;s okay. This is a picture of one session.</p>
                 <p><strong>Want to go further?</strong> Noticing what interrupts you is a first step. The six-week <strong>Focus and Phone Use Programme</strong> helps you practise changes, record what happens and get weekly feedback.</p>
@@ -1349,23 +1593,97 @@
                 <h3 class="prose-subheading">Phone-Use Observation Sheet</h3>
                 <p>Choose two or three hours in your day. Each time you pick up your phone without first deciding to, fill in one row. A few words is enough.</p>
                 <p><strong>From</strong> <input type="text" class="sheet-input" data-save-key="po-from-v2" placeholder="Start time" style="width:8.5rem; display:inline-block;" /> <strong>to</strong> <input type="text" class="sheet-input" data-save-key="po-to-v2" placeholder="End time" style="width:8.5rem; display:inline-block;" /></p>
-                <div class="table-wrap">
-                  <table class="sheet-grid">
-                    <thead>
-                      <tr>
-                        <th>What was happening just before?</th>
-                        <th>What did you do on your phone?</th>
-                        <th>Was it necessary right then?</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><td><textarea class="sheet-textarea" data-save-key="po-before-v2-1" placeholder="A few words..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-did-v2-1" placeholder="A few words..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-v2-1" value="Yes" data-save-key="po-nec-v2-1" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-v2-1" value="No" data-save-key="po-nec-v2-1" /> No</label></span></td></tr>
-                      <tr><td><textarea class="sheet-textarea" data-save-key="po-before-v2-2" placeholder="A few words..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-did-v2-2" placeholder="A few words..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-v2-2" value="Yes" data-save-key="po-nec-v2-2" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-v2-2" value="No" data-save-key="po-nec-v2-2" /> No</label></span></td></tr>
-                      <tr><td><textarea class="sheet-textarea" data-save-key="po-before-v2-3" placeholder="A few words..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-did-v2-3" placeholder="A few words..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-v2-3" value="Yes" data-save-key="po-nec-v2-3" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-v2-3" value="No" data-save-key="po-nec-v2-3" /> No</label></span></td></tr>
-                      <tr><td><textarea class="sheet-textarea" data-save-key="po-before-v2-4" placeholder="A few words..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-did-v2-4" placeholder="A few words..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-v2-4" value="Yes" data-save-key="po-nec-v2-4" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-v2-4" value="No" data-save-key="po-nec-v2-4" /> No</label></span></td></tr>
-                      <tr><td><textarea class="sheet-textarea" data-save-key="po-before-v2-5" placeholder="A few words..."></textarea></td><td><textarea class="sheet-textarea" data-save-key="po-did-v2-5" placeholder="A few words..."></textarea></td><td><span class="choice-pills"><label class="choice-pill"><input type="radio" name="po-nec-v2-5" value="Yes" data-save-key="po-nec-v2-5" /> Yes</label><label class="choice-pill"><input type="radio" name="po-nec-v2-5" value="No" data-save-key="po-nec-v2-5" /> No</label></span></td></tr>
-                    </tbody>
-                  </table>
+<div class="obs-cards">
+                  <div class="obs-card">
+                    <p class="obs-card-label">Pickup 1</p>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-before-1">What was happening just before?</label>
+                      <textarea id="po-before-1" class="sheet-textarea" data-save-key="po-before-v2-1" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-did-1">What did you do on your phone?</label>
+                      <textarea id="po-did-1" class="sheet-textarea" data-save-key="po-did-v2-1" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-necessary">
+                      <span>Was it necessary right then?</span>
+                      <span class="choice-pills">
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-1" value="Yes" data-save-key="po-nec-v2-1" /> Yes</label>
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-1" value="No" data-save-key="po-nec-v2-1" /> No</label>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="obs-card">
+                    <p class="obs-card-label">Pickup 2</p>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-before-2">What was happening just before?</label>
+                      <textarea id="po-before-2" class="sheet-textarea" data-save-key="po-before-v2-2" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-did-2">What did you do on your phone?</label>
+                      <textarea id="po-did-2" class="sheet-textarea" data-save-key="po-did-v2-2" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-necessary">
+                      <span>Was it necessary right then?</span>
+                      <span class="choice-pills">
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-2" value="Yes" data-save-key="po-nec-v2-2" /> Yes</label>
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-2" value="No" data-save-key="po-nec-v2-2" /> No</label>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="obs-card">
+                    <p class="obs-card-label">Pickup 3</p>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-before-3">What was happening just before?</label>
+                      <textarea id="po-before-3" class="sheet-textarea" data-save-key="po-before-v2-3" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-did-3">What did you do on your phone?</label>
+                      <textarea id="po-did-3" class="sheet-textarea" data-save-key="po-did-v2-3" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-necessary">
+                      <span>Was it necessary right then?</span>
+                      <span class="choice-pills">
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-3" value="Yes" data-save-key="po-nec-v2-3" /> Yes</label>
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-3" value="No" data-save-key="po-nec-v2-3" /> No</label>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="obs-card">
+                    <p class="obs-card-label">Pickup 4</p>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-before-4">What was happening just before?</label>
+                      <textarea id="po-before-4" class="sheet-textarea" data-save-key="po-before-v2-4" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-did-4">What did you do on your phone?</label>
+                      <textarea id="po-did-4" class="sheet-textarea" data-save-key="po-did-v2-4" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-necessary">
+                      <span>Was it necessary right then?</span>
+                      <span class="choice-pills">
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-4" value="Yes" data-save-key="po-nec-v2-4" /> Yes</label>
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-4" value="No" data-save-key="po-nec-v2-4" /> No</label>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="obs-card">
+                    <p class="obs-card-label">Pickup 5</p>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-before-5">What was happening just before?</label>
+                      <textarea id="po-before-5" class="sheet-textarea" data-save-key="po-before-v2-5" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-field">
+                      <label class="obs-field-title" for="po-did-5">What did you do on your phone?</label>
+                      <textarea id="po-did-5" class="sheet-textarea" data-save-key="po-did-v2-5" placeholder="A few words..."></textarea>
+                    </div>
+                    <div class="obs-necessary">
+                      <span>Was it necessary right then?</span>
+                      <span class="choice-pills">
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-5" value="Yes" data-save-key="po-nec-v2-5" /> Yes</label>
+                        <label class="choice-pill"><input type="radio" name="po-nec-v2-5" value="No" data-save-key="po-nec-v2-5" /> No</label>
+                      </span>
+                    </div>
+                  </div>
                 </div>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">Afterwards</h4>
                 <p><strong>What usually happened just before you picked up your phone?</strong><br /><textarea class="sheet-textarea" data-save-key="po-usual-v2" placeholder="Your answer..."></textarea></p>
@@ -1384,106 +1702,41 @@
                 <p class="muted"><em>Pick the one that fits you best. You don&rsquo;t need to do all three.</em></p>
                 <p class="meta-line">Quick reflection</p>
                 <h3 class="prose-subheading">Phone and Focus Habits Check</h3>
-                <p>Think about your study or work over the past seven days.</p>
-                <div class="scale-legend"><strong>0</strong> Never &middot; <strong>1</strong> Sometimes &middot; <strong>2</strong> Often &middot; <strong>3</strong> Very often &middot; <strong>N</strong> Did not arise</div>
-                <div class="table-wrap">
-                  <table class="sheet-grid">
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>In the past seven days&hellip;</th>
-                        <th>0</th>
-                        <th>1</th>
-                        <th>2</th>
-                        <th>3</th>
-                        <th>N</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>1</td>
-                        <td>A phone alert pulled me away from something I was concentrating on.</td>
-                        <td><input type="radio" name="hc-1" value="0" data-save-key="hc-1" /></td>
-                        <td><input type="radio" name="hc-1" value="1" data-save-key="hc-1" /></td>
-                        <td><input type="radio" name="hc-1" value="2" data-save-key="hc-1" /></td>
-                        <td><input type="radio" name="hc-1" value="3" data-save-key="hc-1" /></td>
-                        <td><input type="radio" name="hc-1" value="N" data-save-key="hc-1" /></td>
-                      </tr>
-                      <tr>
-                        <td>2</td>
-                        <td>I kept thinking about a message or post after putting the phone down.</td>
-                        <td><input type="radio" name="hc-2" value="0" data-save-key="hc-2" /></td>
-                        <td><input type="radio" name="hc-2" value="1" data-save-key="hc-2" /></td>
-                        <td><input type="radio" name="hc-2" value="2" data-save-key="hc-2" /></td>
-                        <td><input type="radio" name="hc-2" value="3" data-save-key="hc-2" /></td>
-                        <td><input type="radio" name="hc-2" value="N" data-save-key="hc-2" /></td>
-                      </tr>
-                      <tr>
-                        <td>3</td>
-                        <td>I checked my phone during a task without having planned to.</td>
-                        <td><input type="radio" name="hc-3" value="0" data-save-key="hc-3" /></td>
-                        <td><input type="radio" name="hc-3" value="1" data-save-key="hc-3" /></td>
-                        <td><input type="radio" name="hc-3" value="2" data-save-key="hc-3" /></td>
-                        <td><input type="radio" name="hc-3" value="3" data-save-key="hc-3" /></td>
-                        <td><input type="radio" name="hc-3" value="N" data-save-key="hc-3" /></td>
-                      </tr>
-                      <tr>
-                        <td>4</td>
-                        <td>I reached for my phone when a task became difficult or dull.</td>
-                        <td><input type="radio" name="hc-4" value="0" data-save-key="hc-4" /></td>
-                        <td><input type="radio" name="hc-4" value="1" data-save-key="hc-4" /></td>
-                        <td><input type="radio" name="hc-4" value="2" data-save-key="hc-4" /></td>
-                        <td><input type="radio" name="hc-4" value="3" data-save-key="hc-4" /></td>
-                        <td><input type="radio" name="hc-4" value="N" data-save-key="hc-4" /></td>
-                      </tr>
-                      <tr>
-                        <td>5</td>
-                        <td>I picked up my phone for one purpose and ended up doing something else.</td>
-                        <td><input type="radio" name="hc-5" value="0" data-save-key="hc-5" /></td>
-                        <td><input type="radio" name="hc-5" value="1" data-save-key="hc-5" /></td>
-                        <td><input type="radio" name="hc-5" value="2" data-save-key="hc-5" /></td>
-                        <td><input type="radio" name="hc-5" value="3" data-save-key="hc-5" /></td>
-                        <td><input type="radio" name="hc-5" value="N" data-save-key="hc-5" /></td>
-                      </tr>
-                      <tr>
-                        <td>6</td>
-                        <td>After using my phone, I found it hard to restart what I had been doing.</td>
-                        <td><input type="radio" name="hc-6" value="0" data-save-key="hc-6" /></td>
-                        <td><input type="radio" name="hc-6" value="1" data-save-key="hc-6" /></td>
-                        <td><input type="radio" name="hc-6" value="2" data-save-key="hc-6" /></td>
-                        <td><input type="radio" name="hc-6" value="3" data-save-key="hc-6" /></td>
-                        <td><input type="radio" name="hc-6" value="N" data-save-key="hc-6" /></td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <p>Think about your study or work over the past seven days. <span id="hc-progress" class="muted">0 of 7 answered.</span></p>
+                <div class="habits-cards">
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">1.</span> A phone alert pulled me away from something I was concentrating on.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-1" value="0" data-save-key="hc-1" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-1" value="1" data-save-key="hc-1" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-1" value="2" data-save-key="hc-1" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-1" value="3" data-save-key="hc-1" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-1" value="N" data-save-key="hc-1" /> N Did not arise</label></div>
+                  </div>
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">2.</span> I kept thinking about a message or post after putting the phone down.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-2" value="0" data-save-key="hc-2" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-2" value="1" data-save-key="hc-2" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-2" value="2" data-save-key="hc-2" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-2" value="3" data-save-key="hc-2" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-2" value="N" data-save-key="hc-2" /> N Did not arise</label></div>
+                  </div>
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">3.</span> I checked my phone during a task without having planned to.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-3" value="0" data-save-key="hc-3" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-3" value="1" data-save-key="hc-3" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-3" value="2" data-save-key="hc-3" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-3" value="3" data-save-key="hc-3" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-3" value="N" data-save-key="hc-3" /> N Did not arise</label></div>
+                  </div>
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">4.</span> I reached for my phone when a task became difficult or dull.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-4" value="0" data-save-key="hc-4" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-4" value="1" data-save-key="hc-4" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-4" value="2" data-save-key="hc-4" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-4" value="3" data-save-key="hc-4" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-4" value="N" data-save-key="hc-4" /> N Did not arise</label></div>
+                  </div>
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">5.</span> I picked up my phone for one purpose and ended up doing something else.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-5" value="0" data-save-key="hc-5" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-5" value="1" data-save-key="hc-5" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-5" value="2" data-save-key="hc-5" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-5" value="3" data-save-key="hc-5" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-5" value="N" data-save-key="hc-5" /> N Did not arise</label></div>
+                  </div>
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">6.</span> After using my phone, I found it hard to restart what I had been doing.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-6" value="0" data-save-key="hc-6" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-6" value="1" data-save-key="hc-6" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-6" value="2" data-save-key="hc-6" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-6" value="3" data-save-key="hc-6" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-6" value="N" data-save-key="hc-6" /> N Did not arise</label></div>
+                  </div>
                 </div>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">One helpful habit</h4>
-                <div class="table-wrap">
-                  <table class="sheet-grid">
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>In the past seven days&hellip;</th>
-                        <th>0</th>
-                        <th>1</th>
-                        <th>2</th>
-                        <th>3</th>
-                        <th>N</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>7</td>
-                        <td>Before demanding work, I chose where to put my phone or how to set it.</td>
-                        <td><input type="radio" name="hc-7" value="0" data-save-key="hc-7" /></td>
-                        <td><input type="radio" name="hc-7" value="1" data-save-key="hc-7" /></td>
-                        <td><input type="radio" name="hc-7" value="2" data-save-key="hc-7" /></td>
-                        <td><input type="radio" name="hc-7" value="3" data-save-key="hc-7" /></td>
-                        <td><input type="radio" name="hc-7" value="N" data-save-key="hc-7" /></td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div class="habits-cards">
+                  <div class="habits-card">
+                    <p class="habits-prompt"><span class="habits-num">7.</span> Before demanding work, I chose where to put my phone or how to set it.</p>
+                    <div class="habits-options"><label class="habits-pill"><input type="radio" name="hc-7" value="0" data-save-key="hc-7" /> 0 Never</label><label class="habits-pill"><input type="radio" name="hc-7" value="1" data-save-key="hc-7" /> 1 Sometimes</label><label class="habits-pill"><input type="radio" name="hc-7" value="2" data-save-key="hc-7" /> 2 Often</label><label class="habits-pill"><input type="radio" name="hc-7" value="3" data-save-key="hc-7" /> 3 Very often</label><label class="habits-pill"><input type="radio" name="hc-7" value="N" data-save-key="hc-7" /> N Did not arise</label></div>
+                  </div>
                 </div>
+                <div id="hc-auto-reflection" class="auto-summary" aria-live="polite">Select a few options above to see a plain-language reflection of your patterns (no scores).</div>
                 <h4 class="prose-subheading" style="font-size:var(--text-base);">Reading your answers</h4>
                 <p>Don&rsquo;t add them up. There is no score that separates good habits from bad ones.</p>
                 <ul>
@@ -2678,6 +2931,24 @@
     }, { passive: true });
 
     document.addEventListener('click', function (e) {
+      var tallyBtn = e.target.closest('.tally-btn[data-tally-key]');
+      if (tallyBtn) {
+        var keyName = tallyBtn.getAttribute('data-tally-key');
+        var step = parseInt(tallyBtn.getAttribute('data-tally-step'), 10) || 0;
+        var host = tallyBtn.closest('#library-reader-body') || document;
+        var display = host.querySelector('[data-tally-display="' + keyName + '"]');
+        if (display) {
+          var current = Math.max(0, parseInt(display.textContent, 10) || 0);
+          var next = Math.max(0, current + step);
+          display.textContent = String(next);
+          try { localStorage.setItem(SHEET_STORAGE_PREFIX + keyName, String(next)); } catch (err) {}
+          var statusEl = host.querySelector('[data-save-status]');
+          if (statusEl) statusEl.textContent = 'Saved locally on this device.';
+          syncSheetAutomations(host);
+        }
+        return;
+      }
+
       var trigger = e.target.closest('.table-trigger[data-lib-target]');
       if (trigger) {
         openLibraryEntry(trigger.dataset.libTarget, trigger);
@@ -2696,6 +2967,119 @@
     });
 
 
+
+    var FC_CATEGORIES = [
+      { key: 'fc-count-phone', slug: 'phone', label: 'Phone' },
+      { key: 'fc-count-people', slug: 'people', label: 'People or surroundings' },
+      { key: 'fc-count-thoughts', slug: 'thoughts', label: 'My thoughts' },
+      { key: 'fc-count-urge', slug: 'urge', label: 'An urge or feeling' },
+      { key: 'fc-count-later', slug: 'later', label: 'Something to remember' }
+    ];
+
+    function syncSheetAutomations(container) {
+      if (!container) return;
+
+      // 1. Focus Check: top distraction + prefill most + matched suggestion
+      var fcSummary = container.querySelector('#fc-auto-summary');
+      if (fcSummary) {
+        var counts = FC_CATEGORIES.map(function (c) {
+          var el = container.querySelector('[data-tally-display="' + c.key + '"]');
+          var val = el ? Math.max(0, parseInt(el.textContent, 10) || 0) : 0;
+          return { key: c.key, slug: c.slug, label: c.label, val: val };
+        });
+        var total = counts.reduce(function (s, item) { return s + item.val; }, 0);
+        var maxVal = counts.reduce(function (m, item) { return Math.max(m, item.val); }, 0);
+        var topItems = maxVal > 0 ? counts.filter(function (item) { return item.val === maxVal; }) : [];
+
+        container.querySelectorAll('[data-suggest-for]').forEach(function (li) {
+          li.classList.remove('is-suggested');
+          var tag = li.querySelector('.suggested-tag');
+          if (tag) tag.remove();
+        });
+
+        if (total === 0) {
+          fcSummary.textContent = 'No tallies logged yet. Tap + above as distractions happen to see your most frequent trigger.';
+        } else {
+          var names = topItems.map(function (t) { return t.label + ' (' + t.val + ')'; }).join(' and ');
+          fcSummary.textContent = 'Total distractions logged: ' + total + ' — most frequent: ' + names + '.';
+          var mostInput = container.querySelector('[data-save-key="fc-most-v2"]');
+          if (mostInput && !mostInput.dataset.userEdited && !mostInput.value.trim()) {
+            mostInput.value = topItems.map(function (t) { return t.label; }).join(', ');
+            try { localStorage.setItem(SHEET_STORAGE_PREFIX + 'fc-most-v2', mostInput.value); } catch (e) {}
+          }
+          topItems.forEach(function (t) {
+            var li = container.querySelector('[data-suggest-for="' + t.slug + '"]');
+            if (li) {
+              li.classList.add('is-suggested');
+              var span = li.querySelector('span:last-child');
+              if (span && !span.querySelector('.suggested-tag')) {
+                var badge = document.createElement('span');
+                badge.className = 'suggested-tag';
+                badge.textContent = 'Suggested';
+                span.appendChild(badge);
+              }
+            }
+          });
+        }
+      }
+
+      // 2. Observation Sheet: necessary vs not necessary count
+      var poSummary = container.querySelector('#po-auto-summary');
+      if (poSummary) {
+        var logged = 0, necYes = 0, necNo = 0;
+        for (var i = 1; i <= 5; i++) {
+          var beforeVal = (container.querySelector('[data-save-key="po-before-v2-' + i + '"]') || {}).value || '';
+          var didVal = (container.querySelector('[data-save-key="po-did-v2-' + i + '"]') || {}).value || '';
+          var checkedRadio = container.querySelector('input[name="po-nec-v2-' + i + '"]:checked');
+          var necVal = checkedRadio ? checkedRadio.value : '';
+          if (beforeVal.trim() || didVal.trim() || necVal) logged++;
+          if (necVal === 'Yes') necYes++;
+          if (necVal === 'No') necNo++;
+        }
+        poSummary.textContent = 'Logged: ' + logged + ' of 5 pickups · Necessary: ' + necYes + ' · Not necessary: ' + necNo + '.';
+      }
+
+      // 3. Habits Check: completion cue & plain-language reflection
+      var hcReflection = container.querySelector('#hc-auto-reflection');
+      var hcProgress = container.querySelector('#hc-progress');
+      if (hcReflection) {
+        var answers = {};
+        var answeredCount = 0;
+        for (var q = 1; q <= 7; q++) {
+          var sel = container.querySelector('input[name="hc-' + q + '"]:checked');
+          if (sel) {
+            answers[q] = sel.value;
+            answeredCount++;
+          }
+        }
+        if (hcProgress) hcProgress.textContent = answeredCount + ' of 7 answered.';
+        if (answeredCount === 0) {
+          hcReflection.textContent = 'Select a few options above to see a plain-language reflection of your patterns (no scores).';
+        } else {
+          var isHigh = function (k) { return answers[k] === '2' || answers[k] === '3'; };
+          var notes = [];
+          if (isHigh(1) || isHigh(2)) {
+            notes.push('Phone content and alerts have been pulling at your attention fairly often.');
+          }
+          if (isHigh(3) || isHigh(4) || isHigh(5)) {
+            notes.push('Unplanned or self-started checks show up regularly, especially around friction or boredom.');
+          }
+          if (isHigh(6)) {
+            notes.push('Restarting after a pickup looks like a main point of resistance.');
+          }
+          if (answers[7] === '2' || answers[7] === '3') {
+            notes.push('You already have a habit of setting up your phone before demanding work.');
+          } else if (answers[7] === '0' || answers[7] === '1') {
+            notes.push('Deciding where your phone sits before starting could be a simple first experiment.');
+          }
+          if (!notes.length) {
+            notes.push('Most items came up rarely or did not arise over the past seven days.');
+          }
+          hcReflection.textContent = notes.join(' ');
+        }
+      }
+    }
+
     var SHEET_STORAGE_PREFIX = 'acadicia_sheet_';
 
     function loadSheetData(container) {
@@ -2710,6 +3094,9 @@
           el.checked = saved === '1';
         } else if (el.type === 'radio') {
           el.checked = saved === el.value;
+        } else if (el.hasAttribute('data-tally-display')) {
+          var n = Math.max(0, parseInt(saved, 10) || 0);
+          el.textContent = String(n);
         } else {
           el.value = saved;
         }
@@ -2719,6 +3106,8 @@
     function bindSheetAutosave(container) {
       if (!container) return;
       var statusEl = container.querySelector('[data-save-status]');
+      var fcMost = container.querySelector('[data-save-key="fc-most-v2"]');
+      if (fcMost && !fcMost.dataset.editBound) { fcMost.dataset.editBound = '1'; fcMost.addEventListener('input', function () { fcMost.dataset.userEdited = fcMost.value.trim() ? '1' : ''; }); }
       var inputs = container.querySelectorAll('[data-save-key]');
       inputs.forEach(function (el) {
         var handler = function () {
@@ -2734,9 +3123,10 @@
             if (statusEl) statusEl.textContent = 'Saved locally on this device.';
           } catch (e) {}
         };
-        el.addEventListener('input', handler);
-        el.addEventListener('change', handler);
+        el.addEventListener('input', function () { handler(); syncSheetAutomations(container); });
+        el.addEventListener('change', function () { handler(); syncSheetAutomations(container); });
       });
+      syncSheetAutomations(container);
     }
 
     function clearCurrentSheet() {
@@ -2748,12 +3138,17 @@
         try { localStorage.removeItem(key); } catch (e) {}
         if (el.type === 'checkbox' || el.type === 'radio') {
           el.checked = false;
+        } else if (el.hasAttribute('data-tally-display')) {
+          el.textContent = '0';
         } else {
           el.value = '';
         }
       });
+      var mostInput = body.querySelector('[data-save-key="fc-most-v2"]');
+      if (mostInput) delete mostInput.dataset.userEdited;
       var statusEl = body.querySelector('[data-save-status]');
       if (statusEl) statusEl.textContent = 'Cleared.';
+      syncSheetAutomations(body);
     }
 
     function openLibraryEntry(targetId, triggerEl) {
